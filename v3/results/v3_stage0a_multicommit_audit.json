@@ -1,0 +1,3109 @@
+{
+  "generated_at": "2026-12-26T18:31:49Z",
+  "elapsed_s": 45.19,
+  "multi_swe_bench_summary": {
+    "Kong/insomnia": {
+      "dataset": "Multi-SWE-bench",
+      "lang": "js",
+      "n_tasks": 1,
+      "n_unique_commits": 1
+    },
+    "anuraghazra/github-readme-stats": {
+      "dataset": "Multi-SWE-bench",
+      "lang": "js",
+      "n_tasks": 19,
+      "n_unique_commits": 19
+    },
+    "axios/axios": {
+      "dataset": "Multi-SWE-bench",
+      "lang": "js",
+      "n_tasks": 4,
+      "n_unique_commits": 4
+    },
+    "expressjs/express": {
+      "dataset": "Multi-SWE-bench",
+      "lang": "js",
+      "n_tasks": 4,
+      "n_unique_commits": 4
+    },
+    "iamkun/dayjs": {
+      "dataset": "Multi-SWE-bench",
+      "lang": "js",
+      "n_tasks": 56,
+      "n_unique_commits": 49
+    },
+    "sveltejs/svelte": {
+      "dataset": "Multi-SWE-bench",
+      "lang": "js",
+      "n_tasks": 272,
+      "n_unique_commits": 242
+    },
+    "darkreader/darkreader": {
+      "dataset": "Multi-SWE-bench",
+      "lang": "ts",
+      "n_tasks": 2,
+      "n_unique_commits": 2
+    },
+    "mui/material-ui": {
+      "dataset": "Multi-SWE-bench",
+      "lang": "ts",
+      "n_tasks": 174,
+      "n_unique_commits": 166
+    },
+    "vuejs/core": {
+      "dataset": "Multi-SWE-bench",
+      "lang": "ts",
+      "n_tasks": 48,
+      "n_unique_commits": 44
+    }
+  },
+  "swe_polybench_lang_counts": {
+    "java": 165,
+    "javascript": 1017,
+    "typescript": 729,
+    "python": 199
+  },
+  "swe_polybench_js_ts_summary": {
+    "sveltejs/svelte": {
+      "dataset": "SWE-PolyBench",
+      "lang": "javascript",
+      "n_tasks": 496,
+      "n_unique_commits": 375
+    },
+    "mui/material-ui": {
+      "dataset": "SWE-PolyBench",
+      "lang": "typescript",
+      "n_tasks": 488,
+      "n_unique_commits": 456
+    },
+    "serverless/serverless": {
+      "dataset": "SWE-PolyBench",
+      "lang": "javascript",
+      "n_tasks": 307,
+      "n_unique_commits": 269
+    },
+    "microsoft/vscode": {
+      "dataset": "SWE-PolyBench",
+      "lang": "typescript",
+      "n_tasks": 205,
+      "n_unique_commits": 202
+    },
+    "prettier/prettier": {
+      "dataset": "SWE-PolyBench",
+      "lang": "javascript",
+      "n_tasks": 196,
+      "n_unique_commits": 186
+    },
+    "tailwindlabs/tailwindcss": {
+      "dataset": "SWE-PolyBench",
+      "lang": "typescript",
+      "n_tasks": 20,
+      "n_unique_commits": 19
+    },
+    "mrdoob/three.js": {
+      "dataset": "SWE-PolyBench",
+      "lang": "javascript",
+      "n_tasks": 18,
+      "n_unique_commits": 18
+    },
+    "coder/code-server": {
+      "dataset": "SWE-PolyBench",
+      "lang": "typescript",
+      "n_tasks": 14,
+      "n_unique_commits": 14
+    },
+    "angular/angular": {
+      "dataset": "SWE-PolyBench",
+      "lang": "typescript",
+      "n_tasks": 2,
+      "n_unique_commits": 2
+    }
+  },
+  "global_audit_aggregate": {
+    "n_repos_audited": 13,
+    "total_unique_commit_transitions": 558,
+    "total_exact_dep_root_hits": 109,
+    "overall_exact_dep_root_hit_rate": 0.1953,
+    "total_dep_root_misses_with_prior": 449,
+    "overall_miss_safe_j35_rate": 0.7506,
+    "overall_miss_safe_j70_rate": 0.6503,
+    "overall_miss_safe_j90_rate": 0.3964
+  },
+  "repo_audits": {
+    "mui/material-ui": {
+      "repo": "mui/material-ui",
+      "audit_s": 4.53,
+      "total_tasks": 488,
+      "total_unique_commits_in_dataset": 456,
+      "valid_unique_commits_in_git": 456,
+      "sampled_unique_commits": 80,
+      "unique_full_closures": 80,
+      "unique_lock_only": 80,
+      "unique_commit_exact_dep_root_hit_rate": 0.0,
+      "unique_commit_lock_only_hit_rate": 0.0,
+      "task_level_exact_hit_rate": 0.0814,
+      "misses_with_prior": 79,
+      "safe_incremental_eligible_rate": 0.7975,
+      "safe_incremental_j35_rate": 0.7975,
+      "safe_incremental_j70_rate": 0.7595,
+      "safe_incremental_j90_rate": 0.3291,
+      "miss_jaccard_all_dist": {
+        "count": 79,
+        "min": 0.3102,
+        "p25": 0.7941,
+        "median": 0.8569,
+        "mean": 0.8459,
+        "p75": 0.9443,
+        "max": 0.9972
+      },
+      "miss_jaccard_safe_dist": {
+        "count": 63,
+        "min": 0.6052,
+        "p25": 0.8085,
+        "median": 0.8707,
+        "mean": 0.8687,
+        "p75": 0.9498,
+        "max": 0.9972
+      },
+      "guard_blocks": {
+        "local_deps": 1,
+        "pm_cfg+local_deps": 14,
+        "pm_cfg+lifecycle+local_deps": 1
+      },
+      "avg_sub_roots_per_commit": 15.36,
+      "sub_root_exact_hit_rate": 0.2671,
+      "sub_root_eval_count": 1172,
+      "lockfile_types": {
+        "yarn.lock": 80
+      },
+      "median_packages": 2168,
+      "max_packages": 2420,
+      "has_workspaces_frac": 0.988,
+      "has_build_script_frac": 0.037,
+      "sample_commits_detail": [
+        {
+          "commit": "d3dcda1a55afeb7ade33d9fa659afef15b163255",
+          "ts": 1500404807,
+          "lockfile": "yarn.lock",
+          "n_packages": 1102,
+          "full_closure_key": "12a5201b04f3c63060338071",
+          "n_sub_roots": 3
+        },
+        {
+          "commit": "e3e8c13c5fd727164999603228d8895bce8fc83d",
+          "ts": 1524250513,
+          "lockfile": "yarn.lock",
+          "n_packages": 1686,
+          "full_closure_key": "15c5a52f712a0542cc40d307",
+          "n_sub_roots": 6
+        },
+        {
+          "commit": "2b7cb47228766df6a02a8a8ba9ab14a37324bcad",
+          "ts": 1527279710,
+          "lockfile": "yarn.lock",
+          "n_packages": 1779,
+          "full_closure_key": "b6ee82417ec1fc4726dede13",
+          "n_sub_roots": 6
+        },
+        {
+          "commit": "601e9a4b0a9956c2dce6ed550ee3288497897f85",
+          "ts": 1529263508,
+          "lockfile": "yarn.lock",
+          "n_packages": 1728,
+          "full_closure_key": "947901e58470426eb0a3480a",
+          "n_sub_roots": 6
+        },
+        {
+          "commit": "8e4b2528d94e0d0ad73c7674a37d882398df72c7",
+          "ts": 1531169691,
+          "lockfile": "yarn.lock",
+          "n_packages": 1747,
+          "full_closure_key": "a424d58dc0cff02cc4c03041",
+          "n_sub_roots": 6
+        },
+        {
+          "commit": "f432f8a733514b3fa83718102d78f1311cb19de0",
+          "ts": 1532705642,
+          "lockfile": "yarn.lock",
+          "n_packages": 1688,
+          "full_closure_key": "7f65740fbb7481274e5577ea",
+          "n_sub_roots": 6
+        },
+        {
+          "commit": "8610f8705dea228c1385c030cf279932d84a63d8",
+          "ts": 1533890291,
+          "lockfile": "yarn.lock",
+          "n_packages": 1764,
+          "full_closure_key": "cd0a905f3ceab72e2d37dd09",
+          "n_sub_roots": 6
+        },
+        {
+          "commit": "e3af9e9850c93d319b2b26f8cd77dca897b4d7f7",
+          "ts": 1536962276,
+          "lockfile": "yarn.lock",
+          "n_packages": 1628,
+          "full_closure_key": "3960cc6cc8dbd6a08e0e2ed5",
+          "n_sub_roots": 6
+        },
+        {
+          "commit": "770c375ad020884b0eeda376302ef40f42b09657",
+          "ts": 1538571813,
+          "lockfile": "yarn.lock",
+          "n_packages": 1689,
+          "full_closure_key": "223ed03eb489b91a2f4e435e",
+          "n_sub_roots": 6
+        },
+        {
+          "commit": "ad8695b5771b2f6bec66f0b20b409425cf8e629d",
+          "ts": 1540661415,
+          "lockfile": "yarn.lock",
+          "n_packages": 1647,
+          "full_closure_key": "a67c59f6bb648e86e5062a61",
+          "n_sub_roots": 7
+        },
+        {
+          "commit": "a2c35232889603e3f2c5930403a4df1a90a37ece",
+          "ts": 1542101060,
+          "lockfile": "yarn.lock",
+          "n_packages": 1789,
+          "full_closure_key": "e00e5b30add8fc99f17afbb2",
+          "n_sub_roots": 9
+        },
+        {
+          "commit": "2ce70f048358680ef96536fd34c8ac679710bdca",
+          "ts": 1543444359,
+          "lockfile": "yarn.lock",
+          "n_packages": 1794,
+          "full_closure_key": "3dcf2a4cc758f2d2fa62a9b2",
+          "n_sub_roots": 9
+        },
+        {
+          "commit": "550e949bab55d3fe3f3aba04f76baa7e45d324cc",
+          "ts": 1543961475,
+          "lockfile": "yarn.lock",
+          "n_packages": 1797,
+          "full_closure_key": "15c5151f637cec54233816ae",
+          "n_sub_roots": 9
+        },
+        {
+          "commit": "5773bd0b4714a43bc11ef4bf509207a5336fd112",
+          "ts": 1545163818,
+          "lockfile": "yarn.lock",
+          "n_packages": 1842,
+          "full_closure_key": "0b92db8b93627199ac0ba467",
+          "n_sub_roots": 9
+        },
+        {
+          "commit": "abb0f18a78d933bd9ea9f16c2991fd512527c80f",
+          "ts": 1547767354,
+          "lockfile": "yarn.lock",
+          "n_packages": 1895,
+          "full_closure_key": "9c75760257d869281392b3fd",
+          "n_sub_roots": 10
+        },
+        {
+          "commit": "45079440a6151358e69ab23e8e8aeed71cef95ce",
+          "ts": 1548840957,
+          "lockfile": "yarn.lock",
+          "n_packages": 1913,
+          "full_closure_key": "da15aeb5b4df3609d4a7a4b0",
+          "n_sub_roots": 10
+        },
+        {
+          "commit": "cbed92306fc1a4a59599eb9c114b1d62162c0c18",
+          "ts": 1550933466,
+          "lockfile": "yarn.lock",
+          "n_packages": 1859,
+          "full_closure_key": "a4d0e038c678339ef61c2825",
+          "n_sub_roots": 11
+        },
+        {
+          "commit": "0c0f9b1640990a93f70d9f097081341fe612af5a",
+          "ts": 1553501292,
+          "lockfile": "yarn.lock",
+          "n_packages": 1850,
+          "full_closure_key": "646ff2fe9598efbbe6e0c740",
+          "n_sub_roots": 11
+        },
+        {
+          "commit": "dcb334e5c2fbb77a43dda7cc617868e5d9051684",
+          "ts": 1554883542,
+          "lockfile": "yarn.lock",
+          "n_packages": 1832,
+          "full_closure_key": "79b73ea4bc532da5421207df",
+          "n_sub_roots": 11
+        },
+        {
+          "commit": "a97c70fcbd4891e283e2efa2ba9c067f524826be",
+          "ts": 1556231297,
+          "lockfile": "yarn.lock",
+          "n_packages": 1846,
+          "full_closure_key": "55a8f806da05145c28182177",
+          "n_sub_roots": 11
+        },
+        {
+          "commit": "048c9ced0258f38aa38d95d9f1cfa4c7b993a6a5",
+          "ts": 1557431942,
+          "lockfile": "yarn.lock",
+          "n_packages": 1880,
+          "full_closure_key": "b2d737b515e701940d756bb2",
+          "n_sub_roots": 12
+        },
+        {
+          "commit": "c48ee6122e585087f9dd0b7cbafee1c8ac96e812",
+          "ts": 1558822915,
+          "lockfile": "yarn.lock",
+          "n_packages": 1884,
+          "full_closure_key": "a98d188fb1bc56530fb36560",
+          "n_sub_roots": 12
+        },
+        {
+          "commit": "1d01a824065cfd5fc784002e77dc7ec38b5db474",
+          "ts": 1560377025,
+          "lockfile": "yarn.lock",
+          "n_packages": 1884,
+          "full_closure_key": "0c006f2fd4a002b38a77cd29",
+          "n_sub_roots": 12
+        },
+        {
+          "commit": "ac392058af280e2247b6e5d4ca702d72839c4695",
+          "ts": 1560973831,
+          "lockfile": "yarn.lock",
+          "n_packages": 1890,
+          "full_closure_key": "210bb2f68e29bcbdba30372c",
+          "n_sub_roots": 12
+        },
+        {
+          "commit": "6d85b4b9d742959eed7907ef6f0e7e50233db60e",
+          "ts": 1563261751,
+          "lockfile": "yarn.lock",
+          "n_packages": 1921,
+          "full_closure_key": "58860aa5bfe7fa0978c6aeef",
+          "n_sub_roots": 12
+        },
+        {
+          "commit": "e3144c52bc2f215c8dddb4d65ef6bcd9f5980b66",
+          "ts": 1564742504,
+          "lockfile": "yarn.lock",
+          "n_packages": 1985,
+          "full_closure_key": "2d6a761b278e74b6ad78ce0e",
+          "n_sub_roots": 12
+        },
+        {
+          "commit": "8ec0e6faf0dfebb6843adb4f684e35ae8274beef",
+          "ts": 1566893727,
+          "lockfile": "yarn.lock",
+          "n_packages": 2011,
+          "full_closure_key": "7f47e05cebda8d695b944bb9",
+          "n_sub_roots": 12
+        },
+        {
+          "commit": "0ddd56f5d389bfd19120d38fc4302f32f238be6f",
+          "ts": 1568452784,
+          "lockfile": "yarn.lock",
+          "n_packages": 2011,
+          "full_closure_key": "1a64e048be0a8b562325c933",
+          "n_sub_roots": 12
+        },
+        {
+          "commit": "40fad153618b93c17726b35d110718a0929de5c6",
+          "ts": 1569928579,
+          "lockfile": "yarn.lock",
+          "n_packages": 2036,
+          "full_closure_key": "4ba96389068d27421482c82f",
+          "n_sub_roots": 12
+        },
+        {
+          "commit": "a6e9efff2b1cbc977b6285a2febf15c8e2ddb933",
+          "ts": 1571560553,
+          "lockfile": "yarn.lock",
+          "n_packages": 2031,
+          "full_closure_key": "984a8b69a0657aac40665fe1",
+          "n_sub_roots": 12
+        }
+      ]
+    },
+    "sveltejs/svelte": {
+      "repo": "sveltejs/svelte",
+      "audit_s": 1.88,
+      "total_tasks": 496,
+      "total_unique_commits_in_dataset": 375,
+      "valid_unique_commits_in_git": 375,
+      "sampled_unique_commits": 80,
+      "unique_full_closures": 68,
+      "unique_lock_only": 68,
+      "unique_commit_exact_dep_root_hit_rate": 0.1519,
+      "unique_commit_lock_only_hit_rate": 0.1519,
+      "task_level_exact_hit_rate": 0.3738,
+      "misses_with_prior": 67,
+      "safe_incremental_eligible_rate": 0.9851,
+      "safe_incremental_j35_rate": 0.9701,
+      "safe_incremental_j70_rate": 0.8955,
+      "safe_incremental_j90_rate": 0.7015,
+      "miss_jaccard_all_dist": {
+        "count": 67,
+        "min": 0.0039,
+        "p25": 0.8798,
+        "median": 0.9816,
+        "mean": 0.8979,
+        "p75": 0.9953,
+        "max": 1.0
+      },
+      "miss_jaccard_safe_dist": {
+        "count": 66,
+        "min": 0.0039,
+        "p25": 0.8838,
+        "median": 0.9816,
+        "mean": 0.9015,
+        "p75": 0.9953,
+        "max": 1.0
+      },
+      "guard_blocks": {
+        "lifecycle": 1
+      },
+      "avg_sub_roots_per_commit": 0.55,
+      "sub_root_exact_hit_rate": 0.3488,
+      "sub_root_eval_count": 43,
+      "lockfile_types": {
+        "none": 5,
+        "yarn.lock": 25,
+        "package-lock.json": 50
+      },
+      "median_packages": 489,
+      "max_packages": 658,
+      "has_workspaces_frac": 0.0,
+      "has_build_script_frac": 1.0,
+      "sample_commits_detail": [
+        {
+          "commit": "b9d3c235e79a4426c4eaea6c4029139737bdc718",
+          "ts": 1490619219,
+          "lockfile": null,
+          "n_packages": 34,
+          "full_closure_key": "4591426ba8ec9edf79f6f6fa",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "d105b6ba4c0d87ddb1ada58a0e7ba9fc76aafac6",
+          "ts": 1491316910,
+          "lockfile": null,
+          "n_packages": 34,
+          "full_closure_key": "4591426ba8ec9edf79f6f6fa",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "ef630b1483fccb4e1b97fd4a33877573c07d6050",
+          "ts": 1492039218,
+          "lockfile": null,
+          "n_packages": 34,
+          "full_closure_key": "4591426ba8ec9edf79f6f6fa",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "1fd3c21194e19294ca038c88850da1c982a47647",
+          "ts": 1492639691,
+          "lockfile": null,
+          "n_packages": 34,
+          "full_closure_key": "4591426ba8ec9edf79f6f6fa",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "a2ce4a4628eb376f81cb86ff9496598fed873c85",
+          "ts": 1493555229,
+          "lockfile": null,
+          "n_packages": 34,
+          "full_closure_key": "4591426ba8ec9edf79f6f6fa",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "90a67d26c0bc01a0c8d0bf2c2e2b09120f8ad9d3",
+          "ts": 1494099346,
+          "lockfile": "yarn.lock",
+          "n_packages": 476,
+          "full_closure_key": "910f9ab7405ffcdd8dfe92fd",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "79d3c44785fcec59901ae6639334deafa4d7448d",
+          "ts": 1495995049,
+          "lockfile": "yarn.lock",
+          "n_packages": 481,
+          "full_closure_key": "45e65d628096c8744cc77e84",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "b1d1cea3a4e8294a8574f56324c93ca05a07e72a",
+          "ts": 1498416805,
+          "lockfile": "yarn.lock",
+          "n_packages": 493,
+          "full_closure_key": "72299fcb5d414ba8d558b9e4",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "71047c2961d037cfcabb5c7382fb4b75ea2625f9",
+          "ts": 1501368451,
+          "lockfile": "yarn.lock",
+          "n_packages": 494,
+          "full_closure_key": "b70eb0ddf620f8d0913ff931",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "dff1cb5fe33acddd37e72769414b89e0e65c77c6",
+          "ts": 1502244496,
+          "lockfile": "yarn.lock",
+          "n_packages": 475,
+          "full_closure_key": "3b6e89a8790f2601eccf791d",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "c7dda9ff79f5588cce6e77edbb9ff243f2db43f5",
+          "ts": 1503595309,
+          "lockfile": "yarn.lock",
+          "n_packages": 475,
+          "full_closure_key": "9b85617ab68ad1de18d493e4",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "865e84b85608b6e4fd900ab791ca873d3ce04ee2",
+          "ts": 1504197767,
+          "lockfile": "yarn.lock",
+          "n_packages": 475,
+          "full_closure_key": "9b85617ab68ad1de18d493e4",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "b64d95021a2b0d024520a8fdfe12f1cf8817f9b3",
+          "ts": 1505220474,
+          "lockfile": "yarn.lock",
+          "n_packages": 533,
+          "full_closure_key": "575569914cba3969ebbc358f",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "30f223b54c718d48b6db1d428802d799f3f96147",
+          "ts": 1506177629,
+          "lockfile": "yarn.lock",
+          "n_packages": 533,
+          "full_closure_key": "575569914cba3969ebbc358f",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "4411ab116e71d40ee0aa07c47dbb14164e828fa5",
+          "ts": 1511030710,
+          "lockfile": "yarn.lock",
+          "n_packages": 560,
+          "full_closure_key": "b002d06c07cdd1a6be6668d4",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "6641684bcfd6c5b5370320332bd44d047eb9ec87",
+          "ts": 1512327501,
+          "lockfile": "yarn.lock",
+          "n_packages": 578,
+          "full_closure_key": "f88a0ee3ff7884ecda42ccf2",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "4202c56d8e886715eb653da489be41729f8703ce",
+          "ts": 1514123638,
+          "lockfile": "yarn.lock",
+          "n_packages": 580,
+          "full_closure_key": "d7ea360139d06968d486798d",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "8b5dba9f4a9dce79ece0b4cb4f9eabb54d540634",
+          "ts": 1514647506,
+          "lockfile": "yarn.lock",
+          "n_packages": 580,
+          "full_closure_key": "d7ea360139d06968d486798d",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "86a07652d8d0c2f2895a7fea4610cf7beb43609b",
+          "ts": 1516991884,
+          "lockfile": "yarn.lock",
+          "n_packages": 587,
+          "full_closure_key": "80522cb92543cf8364cd87e2",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "0ef8229077908ffbfe8507804f3fb9f5a13fee28",
+          "ts": 1518008944,
+          "lockfile": "yarn.lock",
+          "n_packages": 586,
+          "full_closure_key": "b5531db67a37f3a4fac4ab35",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "18d3313838bb744017f18a60d28046c2af645ac8",
+          "ts": 1520282527,
+          "lockfile": "yarn.lock",
+          "n_packages": 586,
+          "full_closure_key": "905c5d3c1078bdecc63ce3c9",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "dc4fdcf77e6156da9579c03d83668f86b5a54c1a",
+          "ts": 1520865754,
+          "lockfile": "yarn.lock",
+          "n_packages": 587,
+          "full_closure_key": "088a036e4001294e683c7d64",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "ae25641f8b5c3deb393b4aed5eba26e4f8b52f3a",
+          "ts": 1522442297,
+          "lockfile": "yarn.lock",
+          "n_packages": 587,
+          "full_closure_key": "088a036e4001294e683c7d64",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "8717ff8c3c4fdb71b1cac0da6173b02bf82af56d",
+          "ts": 1522839458,
+          "lockfile": "yarn.lock",
+          "n_packages": 587,
+          "full_closure_key": "088a036e4001294e683c7d64",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "ed605bfa790f5989bca5241adddcb30367a8c70b",
+          "ts": 1524962621,
+          "lockfile": "yarn.lock",
+          "n_packages": 650,
+          "full_closure_key": "db713b528450994e601a1f13",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "8eb327b492a0e84720d0df4ad1974249d973b3c6",
+          "ts": 1525309488,
+          "lockfile": "yarn.lock",
+          "n_packages": 658,
+          "full_closure_key": "a36288c2e5b7a5b2d1aa2967",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "dc8b0d6be148ec636ebf9e98947b67740876d5d5",
+          "ts": 1525561292,
+          "lockfile": "yarn.lock",
+          "n_packages": 658,
+          "full_closure_key": "a36288c2e5b7a5b2d1aa2967",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "cffbd2709c9004acd99acb37993a65728a721986",
+          "ts": 1526519536,
+          "lockfile": "yarn.lock",
+          "n_packages": 658,
+          "full_closure_key": "a142a210fad579f769c8a673",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "7c0986fded4b24a62881929912bf33283175aa8a",
+          "ts": 1528232246,
+          "lockfile": "yarn.lock",
+          "n_packages": 636,
+          "full_closure_key": "3087f9db11a2fe230405c7d4",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "2edc56b91996288f1a86c3fe409d8e3d85dc7e8f",
+          "ts": 1530883874,
+          "lockfile": "yarn.lock",
+          "n_packages": 636,
+          "full_closure_key": "3087f9db11a2fe230405c7d4",
+          "n_sub_roots": 0
+        }
+      ]
+    },
+    "serverless/serverless": {
+      "repo": "serverless/serverless",
+      "audit_s": 0.56,
+      "total_tasks": 307,
+      "total_unique_commits_in_dataset": 269,
+      "valid_unique_commits_in_git": 269,
+      "sampled_unique_commits": 80,
+      "unique_full_closures": 72,
+      "unique_lock_only": 72,
+      "unique_commit_exact_dep_root_hit_rate": 0.1013,
+      "unique_commit_lock_only_hit_rate": 0.1013,
+      "task_level_exact_hit_rate": 0.2366,
+      "misses_with_prior": 71,
+      "safe_incremental_eligible_rate": 0.7746,
+      "safe_incremental_j35_rate": 0.7324,
+      "safe_incremental_j70_rate": 0.6056,
+      "safe_incremental_j90_rate": 0.3099,
+      "miss_jaccard_all_dist": {
+        "count": 71,
+        "min": 0.0013,
+        "p25": 0.7303,
+        "median": 0.8571,
+        "mean": 0.8114,
+        "p75": 0.9615,
+        "max": 1.0
+      },
+      "miss_jaccard_safe_dist": {
+        "count": 55,
+        "min": 0.2519,
+        "p25": 0.7303,
+        "median": 0.8571,
+        "mean": 0.8173,
+        "p75": 0.9615,
+        "max": 1.0
+      },
+      "guard_blocks": {
+        "lifecycle": 16
+      },
+      "avg_sub_roots_per_commit": 0.0,
+      "sub_root_exact_hit_rate": null,
+      "sub_root_eval_count": 0,
+      "lockfile_types": {
+        "npm-shrinkwrap.json": 21,
+        "package-lock.json": 32,
+        "yarn.lock": 1,
+        "none": 26
+      },
+      "median_packages": 164,
+      "max_packages": 927,
+      "has_workspaces_frac": 0.0,
+      "has_build_script_frac": 0.0,
+      "sample_commits_detail": [
+        {
+          "commit": "0a5cab72362a2d20e403ddfa88aab121daecc901",
+          "ts": 1466689938,
+          "lockfile": "npm-shrinkwrap.json",
+          "n_packages": 306,
+          "full_closure_key": "df8bbf140ca0b36bfa6bd930",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "39c330569e4231a909c74e3c4a7374327a5667b2",
+          "ts": 1472048824,
+          "lockfile": "npm-shrinkwrap.json",
+          "n_packages": 320,
+          "full_closure_key": "104f109c156fe8112207ea42",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "67644f72843e558d5d407a40480e3ca011a3a6ce",
+          "ts": 1474295654,
+          "lockfile": "npm-shrinkwrap.json",
+          "n_packages": 332,
+          "full_closure_key": "76bced05d617ffb1d18c6638",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "866ae8d01d1e49ad9092972f30231e474afbcbf0",
+          "ts": 1477135979,
+          "lockfile": "npm-shrinkwrap.json",
+          "n_packages": 155,
+          "full_closure_key": "0462022350adc29f3705d2fa",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "433030918e04c5b0d82690d0e22f816c95c298cc",
+          "ts": 1477413258,
+          "lockfile": "npm-shrinkwrap.json",
+          "n_packages": 155,
+          "full_closure_key": "0462022350adc29f3705d2fa",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "cf927bf8a68496f762a55e5222415c808aa6087b",
+          "ts": 1478103062,
+          "lockfile": "npm-shrinkwrap.json",
+          "n_packages": 160,
+          "full_closure_key": "e9d2b64402b38314c9f8b4d4",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "823cd6847446cd5b9fcc0e57329d28be57753108",
+          "ts": 1478535236,
+          "lockfile": "npm-shrinkwrap.json",
+          "n_packages": 160,
+          "full_closure_key": "e9d2b64402b38314c9f8b4d4",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "ffadf3da18475179aa622b5df6391b17e66e4f1a",
+          "ts": 1479577089,
+          "lockfile": "npm-shrinkwrap.json",
+          "n_packages": 160,
+          "full_closure_key": "e9d2b64402b38314c9f8b4d4",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "f6cf176b5259cb718b1f811d7d808729a43705c3",
+          "ts": 1480401014,
+          "lockfile": "npm-shrinkwrap.json",
+          "n_packages": 372,
+          "full_closure_key": "e727f6fec8adeb25672f33a3",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "cb9f8187e14c333d6a521b8f05ea3e07de126f3e",
+          "ts": 1481182429,
+          "lockfile": "npm-shrinkwrap.json",
+          "n_packages": 162,
+          "full_closure_key": "4d60ebd5bcaab1371bb3d872",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "cee63f183a47680c35e782834aad02b227255c61",
+          "ts": 1481628079,
+          "lockfile": "npm-shrinkwrap.json",
+          "n_packages": 163,
+          "full_closure_key": "e61b633d01c264c696c18cae",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "f78fee916ddc48a69277f0940d4d89e219cbdaee",
+          "ts": 1481722583,
+          "lockfile": "npm-shrinkwrap.json",
+          "n_packages": 163,
+          "full_closure_key": "e61b633d01c264c696c18cae",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "6ab2040672d88d4900e05dedaa0d8448f49dd117",
+          "ts": 1484536201,
+          "lockfile": "npm-shrinkwrap.json",
+          "n_packages": 163,
+          "full_closure_key": "4fb0991c45d65cda069cb07c",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "4d63ddbbf36c30cf99c63f69e83788208b2fce29",
+          "ts": 1485770469,
+          "lockfile": "npm-shrinkwrap.json",
+          "n_packages": 163,
+          "full_closure_key": "4000577b2b1c77f7e3f58890",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "d98dfa3e07089a8242ea4a0f3a3726e6834581ec",
+          "ts": 1486569355,
+          "lockfile": "npm-shrinkwrap.json",
+          "n_packages": 163,
+          "full_closure_key": "3e6c89b02a15a88766f811c2",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "7a71a5ba298664e556213524c2d49989244ab43c",
+          "ts": 1488378393,
+          "lockfile": "npm-shrinkwrap.json",
+          "n_packages": 163,
+          "full_closure_key": "47e6d7f5d951da3851e78e96",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "b1a880c30d9c92c2bd0c14d7bb98b8ff38baa5cc",
+          "ts": 1492153839,
+          "lockfile": "npm-shrinkwrap.json",
+          "n_packages": 164,
+          "full_closure_key": "5dfa433f695bcbb607eec295",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "cc941f8171cfd9d27c4df759b9e5e15e96ef0d24",
+          "ts": 1493813623,
+          "lockfile": "npm-shrinkwrap.json",
+          "n_packages": 164,
+          "full_closure_key": "6b46f713a48a4c2d33b96e98",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "6140af1e081e8f89a950a39136073514ff0e18ef",
+          "ts": 1494921884,
+          "lockfile": "npm-shrinkwrap.json",
+          "n_packages": 162,
+          "full_closure_key": "2d8580bdb68b146815cc40ad",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "dd7909d055bc6cc8333cbfc93f9cee5f204e9454",
+          "ts": 1495182612,
+          "lockfile": "npm-shrinkwrap.json",
+          "n_packages": 630,
+          "full_closure_key": "91c33b6bb251a4581130dea7",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "97116b2b9606d16ba51001b277a558a4a37186f3",
+          "ts": 1496215365,
+          "lockfile": "npm-shrinkwrap.json",
+          "n_packages": 169,
+          "full_closure_key": "b9d771c0de934c8214712357",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "6a9e99656d3288fc797cbf9dcf7003b7b23e4413",
+          "ts": 1497593984,
+          "lockfile": "package-lock.json",
+          "n_packages": 209,
+          "full_closure_key": "34c12358500a69d5d5d4371a",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "771e212437c19bf2761b7f7d0d58543ada816540",
+          "ts": 1498384096,
+          "lockfile": "package-lock.json",
+          "n_packages": 222,
+          "full_closure_key": "5cf293ba41035cf33e82534b",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "341198420c56f765430c5556397a83e5dfdfaaf9",
+          "ts": 1499331705,
+          "lockfile": "package-lock.json",
+          "n_packages": 222,
+          "full_closure_key": "4dfdc90071f990d50136e446",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "0ff7b8463f127d3f321c1aedc2c00ed2be552049",
+          "ts": 1502648179,
+          "lockfile": "yarn.lock",
+          "n_packages": 695,
+          "full_closure_key": "1cee483efba9b7bab5e6cef0",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "a43ffcb4de11f56637b3e85683d78ea5d53d0c4d",
+          "ts": 1504519135,
+          "lockfile": "package-lock.json",
+          "n_packages": 694,
+          "full_closure_key": "adc411e4481c70a551d2efec",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "b8e4089e396fe6b595d5116d381fb2fcb5a03eb5",
+          "ts": 1507968972,
+          "lockfile": "package-lock.json",
+          "n_packages": 694,
+          "full_closure_key": "87f5aaba668e2273855acb26",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "e251dc7e21204a7617a10f6c1847ed76ace25d5b",
+          "ts": 1510159259,
+          "lockfile": "package-lock.json",
+          "n_packages": 730,
+          "full_closure_key": "a2a61830451ff291afbbaef8",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "95f678955fe69309907fdac478b8a6e2df4c43dd",
+          "ts": 1513329750,
+          "lockfile": "package-lock.json",
+          "n_packages": 734,
+          "full_closure_key": "c4adaed9ab28a7ba5d2f1522",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "13bda4bf1e4771e6d52f1d07bb3ed0645f32c93c",
+          "ts": 1515220920,
+          "lockfile": "package-lock.json",
+          "n_packages": 735,
+          "full_closure_key": "7a22427bc491bbdc219a5866",
+          "n_sub_roots": 0
+        }
+      ]
+    },
+    "microsoft/vscode": {
+      "repo": "microsoft/vscode",
+      "audit_s": 4.71,
+      "total_tasks": 205,
+      "total_unique_commits_in_dataset": 202,
+      "valid_unique_commits_in_git": 202,
+      "sampled_unique_commits": 80,
+      "unique_full_closures": 76,
+      "unique_lock_only": 76,
+      "unique_commit_exact_dep_root_hit_rate": 0.0506,
+      "unique_commit_lock_only_hit_rate": 0.0506,
+      "task_level_exact_hit_rate": 0.0625,
+      "misses_with_prior": 75,
+      "safe_incremental_eligible_rate": 0.4533,
+      "safe_incremental_j35_rate": 0.4533,
+      "safe_incremental_j70_rate": 0.4533,
+      "safe_incremental_j90_rate": 0.4533,
+      "miss_jaccard_all_dist": {
+        "count": 75,
+        "min": 0.5861,
+        "p25": 0.9767,
+        "median": 0.9883,
+        "mean": 0.9693,
+        "p75": 0.9947,
+        "max": 0.9988
+      },
+      "miss_jaccard_safe_dist": {
+        "count": 34,
+        "min": 0.9679,
+        "p25": 0.9834,
+        "median": 0.9927,
+        "mean": 0.9892,
+        "p75": 0.9952,
+        "max": 0.9988
+      },
+      "guard_blocks": {
+        "pm_cfg": 2,
+        "pm_cfg+lifecycle": 39
+      },
+      "avg_sub_roots_per_commit": 92.69,
+      "sub_root_exact_hit_rate": 0.4887,
+      "sub_root_eval_count": 7314,
+      "lockfile_types": {
+        "yarn.lock": 80
+      },
+      "median_packages": 1623,
+      "max_packages": 1699,
+      "has_workspaces_frac": 0.0,
+      "has_build_script_frac": 1.0,
+      "sample_commits_detail": [
+        {
+          "commit": "8ce35fa28dedbb1b0e78c1bff26ab53d1e702868",
+          "ts": 1600175880,
+          "lockfile": "yarn.lock",
+          "n_packages": 1394,
+          "full_closure_key": "af67441974e4c597f4a100fb",
+          "n_sub_roots": 86
+        },
+        {
+          "commit": "13b3c937dc5e3816c79bdd2cdf2cdf6f9c727b75",
+          "ts": 1603164166,
+          "lockfile": "yarn.lock",
+          "n_packages": 1398,
+          "full_closure_key": "b5a5b19083e2e3ec0e152bb2",
+          "n_sub_roots": 86
+        },
+        {
+          "commit": "cf4b5a703f581944f308b9a6f1e8b386059caef1",
+          "ts": 1604075627,
+          "lockfile": "yarn.lock",
+          "n_packages": 1397,
+          "full_closure_key": "4a038ce35ea9c9d958f8fe79",
+          "n_sub_roots": 86
+        },
+        {
+          "commit": "5ce31a6e8b4feeb1079985aff2d1dce34dcd6876",
+          "ts": 1604958804,
+          "lockfile": "yarn.lock",
+          "n_packages": 1397,
+          "full_closure_key": "f47660445c39ac3a0928a3f6",
+          "n_sub_roots": 86
+        },
+        {
+          "commit": "50ada457c5519c69b5d7a937ed3879e1cf06eec7",
+          "ts": 1607620144,
+          "lockfile": "yarn.lock",
+          "n_packages": 1445,
+          "full_closure_key": "592eefb876aa7ab24f1990ae",
+          "n_sub_roots": 86
+        },
+        {
+          "commit": "45f79f85735868fd7644e811b67f26d0b1633b90",
+          "ts": 1609871022,
+          "lockfile": "yarn.lock",
+          "n_packages": 1543,
+          "full_closure_key": "50dbea4439fd8c8fdc966204",
+          "n_sub_roots": 87
+        },
+        {
+          "commit": "67f9988bdc476e99eedd50ae083ec3d90eb38604",
+          "ts": 1610458841,
+          "lockfile": "yarn.lock",
+          "n_packages": 1543,
+          "full_closure_key": "222767a54fb6ad231bdf4a7c",
+          "n_sub_roots": 88
+        },
+        {
+          "commit": "62bb9b3d3fd94f4a63a9b145b9fa1b5ed4b11207",
+          "ts": 1610717500,
+          "lockfile": "yarn.lock",
+          "n_packages": 1543,
+          "full_closure_key": "6ca121b96a4dd28cce494afc",
+          "n_sub_roots": 77
+        },
+        {
+          "commit": "a6f6b4aa8e3a688d9a5cbcd5df14af511ce2bd8e",
+          "ts": 1616469054,
+          "lockfile": "yarn.lock",
+          "n_packages": 1450,
+          "full_closure_key": "44ca7be60e7e475da02f9fc7",
+          "n_sub_roots": 90
+        },
+        {
+          "commit": "c8bd5b211acd8055a81654dcf40367f422bc22e0",
+          "ts": 1619852783,
+          "lockfile": "yarn.lock",
+          "n_packages": 1426,
+          "full_closure_key": "a3abf21e00f533ce6d5139cb",
+          "n_sub_roots": 89
+        },
+        {
+          "commit": "b023cacd25dbcb68a04b6d164169b79467f454e1",
+          "ts": 1620206424,
+          "lockfile": "yarn.lock",
+          "n_packages": 1427,
+          "full_closure_key": "96d58fb17c7d01d44bc76690",
+          "n_sub_roots": 89
+        },
+        {
+          "commit": "2000f36fdefb06321db6ceaa893e9b7e92e0f466",
+          "ts": 1620294696,
+          "lockfile": "yarn.lock",
+          "n_packages": 1427,
+          "full_closure_key": "96d58fb17c7d01d44bc76690",
+          "n_sub_roots": 89
+        },
+        {
+          "commit": "1a78b7359ebe7b752868771c4e9bfec85fe941bb",
+          "ts": 1620983344,
+          "lockfile": "yarn.lock",
+          "n_packages": 1426,
+          "full_closure_key": "2e91342dc7046060fa661016",
+          "n_sub_roots": 89
+        },
+        {
+          "commit": "8ccc1243fc062396f987fd471ddc1700fb866f77",
+          "ts": 1621985703,
+          "lockfile": "yarn.lock",
+          "n_packages": 1426,
+          "full_closure_key": "2eab35af3d85bdb6a3f0ca32",
+          "n_sub_roots": 89
+        },
+        {
+          "commit": "966eaaee01d571384dc261b76eea9d2f728c0d9e",
+          "ts": 1625849195,
+          "lockfile": "yarn.lock",
+          "n_packages": 1438,
+          "full_closure_key": "ee6241427ae4c43f43af3c0f",
+          "n_sub_roots": 89
+        },
+        {
+          "commit": "f491d5ce972b0b13849bfff7ae18e4f29639998f",
+          "ts": 1626507427,
+          "lockfile": "yarn.lock",
+          "n_packages": 1522,
+          "full_closure_key": "4d3a5ed51f7e3695ebd15111",
+          "n_sub_roots": 89
+        },
+        {
+          "commit": "fdf231d1fbaa33547dff2d43aa0ee646e48c6308",
+          "ts": 1628294141,
+          "lockfile": "yarn.lock",
+          "n_packages": 1531,
+          "full_closure_key": "059a268e601693100b0674bf",
+          "n_sub_roots": 90
+        },
+        {
+          "commit": "5541e0a35a8cfe29bcc85c64c3aff2a7e96e3852",
+          "ts": 1630318593,
+          "lockfile": "yarn.lock",
+          "n_packages": 1534,
+          "full_closure_key": "a7ce1943c5dab224bacdc492",
+          "n_sub_roots": 90
+        },
+        {
+          "commit": "f463e76080ad42270645090c8e13d6768dc7cd06",
+          "ts": 1631052124,
+          "lockfile": "yarn.lock",
+          "n_packages": 1534,
+          "full_closure_key": "a7ce1943c5dab224bacdc492",
+          "n_sub_roots": 90
+        },
+        {
+          "commit": "073a3d974847ded50ddf5ddca3fc502d0c51f1bb",
+          "ts": 1634221427,
+          "lockfile": "yarn.lock",
+          "n_packages": 1509,
+          "full_closure_key": "0bb2d42b0360a159d60a4d72",
+          "n_sub_roots": 90
+        },
+        {
+          "commit": "8eae60df6d9ef2e7afcbe6c3c08f7403a1e737cf",
+          "ts": 1635369064,
+          "lockfile": "yarn.lock",
+          "n_packages": 1509,
+          "full_closure_key": "df129912ece2b33e6b7c9bd4",
+          "n_sub_roots": 90
+        },
+        {
+          "commit": "ed87590a9a0fe14dfcbbce327e9380ea844a5677",
+          "ts": 1636553836,
+          "lockfile": "yarn.lock",
+          "n_packages": 1509,
+          "full_closure_key": "f66d0c27c6036c8403973fe6",
+          "n_sub_roots": 90
+        },
+        {
+          "commit": "ca58cb12bc0ddc525dea35bce886fdf6aa4c8662",
+          "ts": 1636844561,
+          "lockfile": "yarn.lock",
+          "n_packages": 1509,
+          "full_closure_key": "3a6505c410954c128537cd67",
+          "n_sub_roots": 92
+        },
+        {
+          "commit": "6dffb2e35788e0814ef074e35df746d644b3603b",
+          "ts": 1644324724,
+          "lockfile": "yarn.lock",
+          "n_packages": 1699,
+          "full_closure_key": "6f1bc9c1416364b7f65db4ae",
+          "n_sub_roots": 94
+        },
+        {
+          "commit": "24344687a2dacfdc753e870009585d0b008fecb7",
+          "ts": 1646856496,
+          "lockfile": "yarn.lock",
+          "n_packages": 1698,
+          "full_closure_key": "35c9bb6db632d953de6adf41",
+          "n_sub_roots": 94
+        },
+        {
+          "commit": "c56ff000d4327d5f674bbdbd269e3045c0ac017c",
+          "ts": 1647529168,
+          "lockfile": "yarn.lock",
+          "n_packages": 1696,
+          "full_closure_key": "8d9d624abc0735b175b1b888",
+          "n_sub_roots": 95
+        },
+        {
+          "commit": "caaeed565d5967a00728129f15190f611cff268c",
+          "ts": 1648462686,
+          "lockfile": "yarn.lock",
+          "n_packages": 1696,
+          "full_closure_key": "d4aeaf7b5f3aa01cff95bb9c",
+          "n_sub_roots": 95
+        },
+        {
+          "commit": "92ef8f73c5c14ec79f12594c68e138e3a5824af5",
+          "ts": 1649097399,
+          "lockfile": "yarn.lock",
+          "n_packages": 1696,
+          "full_closure_key": "d4aeaf7b5f3aa01cff95bb9c",
+          "n_sub_roots": 95
+        },
+        {
+          "commit": "f64927b52f894cdb1c0643f2dcfe8c75b1de03f7",
+          "ts": 1649895547,
+          "lockfile": "yarn.lock",
+          "n_packages": 1679,
+          "full_closure_key": "9081916f5ce04a8d6fa834e8",
+          "n_sub_roots": 95
+        },
+        {
+          "commit": "c08941b87c2218df5538ae6d3bb48393eca8168b",
+          "ts": 1651705415,
+          "lockfile": "yarn.lock",
+          "n_packages": 1679,
+          "full_closure_key": "8b152935c93815a0397a0a41",
+          "n_sub_roots": 96
+        }
+      ]
+    },
+    "prettier/prettier": {
+      "repo": "prettier/prettier",
+      "audit_s": 5.56,
+      "total_tasks": 196,
+      "total_unique_commits_in_dataset": 186,
+      "valid_unique_commits_in_git": 186,
+      "sampled_unique_commits": 80,
+      "unique_full_closures": 76,
+      "unique_lock_only": 75,
+      "unique_commit_exact_dep_root_hit_rate": 0.0506,
+      "unique_commit_lock_only_hit_rate": 0.0633,
+      "task_level_exact_hit_rate": 0.1071,
+      "misses_with_prior": 75,
+      "safe_incremental_eligible_rate": 0.8267,
+      "safe_incremental_j35_rate": 0.8,
+      "safe_incremental_j70_rate": 0.6533,
+      "safe_incremental_j90_rate": 0.3333,
+      "miss_jaccard_all_dist": {
+        "count": 75,
+        "min": 0.0,
+        "p25": 0.6807,
+        "median": 0.8218,
+        "mean": 0.7857,
+        "p75": 0.9721,
+        "max": 1.0
+      },
+      "miss_jaccard_safe_dist": {
+        "count": 62,
+        "min": 0.0,
+        "p25": 0.7183,
+        "median": 0.8412,
+        "mean": 0.8088,
+        "p75": 0.9781,
+        "max": 1.0
+      },
+      "guard_blocks": {
+        "pm_cfg": 11,
+        "pm_cfg+local_deps": 2
+      },
+      "avg_sub_roots_per_commit": 1.56,
+      "sub_root_exact_hit_rate": 0.374,
+      "sub_root_eval_count": 123,
+      "lockfile_types": {
+        "none": 1,
+        "yarn.lock": 79
+      },
+      "median_packages": 932,
+      "max_packages": 1148,
+      "has_workspaces_frac": 0.0,
+      "has_build_script_frac": 0.838,
+      "sample_commits_detail": [
+        {
+          "commit": "6d39725d47111bbe85f46a1cbb98e12fab3a84a4",
+          "ts": 1484087461,
+          "lockfile": null,
+          "n_packages": 8,
+          "full_closure_key": "6c6af53007a5ad9b43d8230f",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "a4695b16f6001a681e631776b89d15f099f50bcd",
+          "ts": 1484456690,
+          "lockfile": "yarn.lock",
+          "n_packages": 404,
+          "full_closure_key": "dd9c1898e00b28172ad91c62",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "51991448782f217fc72d9a9e6a0c6e966330be5e",
+          "ts": 1484770932,
+          "lockfile": "yarn.lock",
+          "n_packages": 404,
+          "full_closure_key": "0cdd1bb4f4db328589e2444f",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "e31203f4bfca6d878228309643390be784b6ae32",
+          "ts": 1485058462,
+          "lockfile": "yarn.lock",
+          "n_packages": 404,
+          "full_closure_key": "a2987609578dfaef050cea51",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "3d4e0bf166cb4b8ef4e1748b9aaf9a114e397ab6",
+          "ts": 1485142319,
+          "lockfile": "yarn.lock",
+          "n_packages": 404,
+          "full_closure_key": "a2987609578dfaef050cea51",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "d08c0069024f26e2432c30dd3516dd68009ae4a8",
+          "ts": 1485365448,
+          "lockfile": "yarn.lock",
+          "n_packages": 409,
+          "full_closure_key": "a779829729fb69f563a93cec",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "3f776bed3dc0a2b39f138ed525a27eb7b287a1ee",
+          "ts": 1485620340,
+          "lockfile": "yarn.lock",
+          "n_packages": 409,
+          "full_closure_key": "b20ca8ff4ca55d1d7178533a",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "b040be2206e489ebd816b20fd70db6fd7e49a1d9",
+          "ts": 1485995471,
+          "lockfile": "yarn.lock",
+          "n_packages": 409,
+          "full_closure_key": "b20ca8ff4ca55d1d7178533a",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "8c66e44db15dd324d44dbbe8ef1f3bafa91825db",
+          "ts": 1486242984,
+          "lockfile": "yarn.lock",
+          "n_packages": 409,
+          "full_closure_key": "b20ca8ff4ca55d1d7178533a",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "ec6ffbe063a19ae05f211bd26e7fcfcf33ba85bc",
+          "ts": 1487005518,
+          "lockfile": "yarn.lock",
+          "n_packages": 409,
+          "full_closure_key": "c56b9083779f09a6dc500453",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "2111f1152c314d287338de77066eca00a3854632",
+          "ts": 1487910893,
+          "lockfile": "yarn.lock",
+          "n_packages": 400,
+          "full_closure_key": "a9e22175440c8629d120e965",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "f1548e76bd0f2eac284eccf0bb136e399e8ae9ea",
+          "ts": 1488388314,
+          "lockfile": "yarn.lock",
+          "n_packages": 400,
+          "full_closure_key": "20a76655d9d215fc0011aeee",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "25bbe1accb57bc6c45853e1a80f1e4fc1eab4123",
+          "ts": 1488800716,
+          "lockfile": "yarn.lock",
+          "n_packages": 400,
+          "full_closure_key": "20a76655d9d215fc0011aeee",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "e09359d2428bdac40c30cd6a82c92a627d1e1d05",
+          "ts": 1512475776,
+          "lockfile": "yarn.lock",
+          "n_packages": 751,
+          "full_closure_key": "5b26de02bf6af8170b07c95c",
+          "n_sub_roots": 1
+        },
+        {
+          "commit": "69f6ee78296d96e264c195ad273fed99da8911c5",
+          "ts": 1512651835,
+          "lockfile": "yarn.lock",
+          "n_packages": 751,
+          "full_closure_key": "a0ea73ec0d642a10b3a59671",
+          "n_sub_roots": 1
+        },
+        {
+          "commit": "d1c97b362219d62669145bb6bdd66a4be5423257",
+          "ts": 1513594510,
+          "lockfile": "yarn.lock",
+          "n_packages": 752,
+          "full_closure_key": "1e8b00e0f16aca7e26186e0d",
+          "n_sub_roots": 1
+        },
+        {
+          "commit": "51744e10086bd6bc9ab53d5ddcb1e6cea10a1a5e",
+          "ts": 1514732481,
+          "lockfile": "yarn.lock",
+          "n_packages": 766,
+          "full_closure_key": "0ebe749e9f71010e2620d8ad",
+          "n_sub_roots": 1
+        },
+        {
+          "commit": "2891db1a3c44f4ccee482ddd2921c81ba2d3ae41",
+          "ts": 1515536175,
+          "lockfile": "yarn.lock",
+          "n_packages": 772,
+          "full_closure_key": "dcf45dabef27c68598ae6b36",
+          "n_sub_roots": 1
+        },
+        {
+          "commit": "64f1c06727cae5a8ebdd1236b4d51005db034723",
+          "ts": 1515856649,
+          "lockfile": "yarn.lock",
+          "n_packages": 776,
+          "full_closure_key": "63f702cd8facee19bbbb3721",
+          "n_sub_roots": 1
+        },
+        {
+          "commit": "78a4f51662acb236f1a5f327b3429d5cd9cff931",
+          "ts": 1518607179,
+          "lockfile": "yarn.lock",
+          "n_packages": 780,
+          "full_closure_key": "f5e7cb183d209bc23ddc656d",
+          "n_sub_roots": 1
+        },
+        {
+          "commit": "d05a29da05b2084790491eaef85917ce584e4fbd",
+          "ts": 1519737602,
+          "lockfile": "yarn.lock",
+          "n_packages": 780,
+          "full_closure_key": "d8fa3b7b830ddcf54dc0bd54",
+          "n_sub_roots": 1
+        },
+        {
+          "commit": "299cc97ceb6dc18a3d3167b45007770ded106d72",
+          "ts": 1525607488,
+          "lockfile": "yarn.lock",
+          "n_packages": 809,
+          "full_closure_key": "3cef6f0ad0bc15cab34ddbf7",
+          "n_sub_roots": 1
+        },
+        {
+          "commit": "4a16319470cfb929799783118ad78afcf99461d2",
+          "ts": 1528980931,
+          "lockfile": "yarn.lock",
+          "n_packages": 962,
+          "full_closure_key": "be284e7967925a2225999c98",
+          "n_sub_roots": 2
+        },
+        {
+          "commit": "1fe0b01bd4d547793a112718c6264bce78bb4c60",
+          "ts": 1532008227,
+          "lockfile": "yarn.lock",
+          "n_packages": 951,
+          "full_closure_key": "08ca1a1031db14c822017b76",
+          "n_sub_roots": 2
+        },
+        {
+          "commit": "308863e0611941ce5b75d9b93ac905e859f4631d",
+          "ts": 1533639191,
+          "lockfile": "yarn.lock",
+          "n_packages": 963,
+          "full_closure_key": "92c6f9c392269d4a21d6fa66",
+          "n_sub_roots": 2
+        },
+        {
+          "commit": "93e8b15311cc88d30eadf8a34acbc062d0965f2b",
+          "ts": 1535421760,
+          "lockfile": "yarn.lock",
+          "n_packages": 964,
+          "full_closure_key": "01c1c037ac78dd11a6c5fecd",
+          "n_sub_roots": 2
+        },
+        {
+          "commit": "ce952fc8c1c0b8574588c5840ce4cd92e76f7cbd",
+          "ts": 1539019110,
+          "lockfile": "yarn.lock",
+          "n_packages": 984,
+          "full_closure_key": "26a235e4f5c1801ec0db31c7",
+          "n_sub_roots": 2
+        },
+        {
+          "commit": "fd8ec95e0abb8d3685def92491865043f780b798",
+          "ts": 1541656842,
+          "lockfile": "yarn.lock",
+          "n_packages": 987,
+          "full_closure_key": "99f73b937b20e9024ab1faa7",
+          "n_sub_roots": 2
+        },
+        {
+          "commit": "6ee2f464ac5e0bb05f0418a303bdfad2e7710bb7",
+          "ts": 1542530315,
+          "lockfile": "yarn.lock",
+          "n_packages": 988,
+          "full_closure_key": "d944b823e95229285e4957e5",
+          "n_sub_roots": 2
+        },
+        {
+          "commit": "bd3834010cf31a9bb1920892818cefc72950885b",
+          "ts": 1543380725,
+          "lockfile": "yarn.lock",
+          "n_packages": 969,
+          "full_closure_key": "373dfdd1c4effc3e82b8ac31",
+          "n_sub_roots": 2
+        }
+      ]
+    },
+    "iamkun/dayjs": {
+      "repo": "iamkun/dayjs",
+      "audit_s": 1.93,
+      "total_tasks": 56,
+      "total_unique_commits_in_dataset": 49,
+      "valid_unique_commits_in_git": 49,
+      "sampled_unique_commits": 49,
+      "unique_full_closures": 6,
+      "unique_lock_only": 6,
+      "unique_commit_exact_dep_root_hit_rate": 0.8958,
+      "unique_commit_lock_only_hit_rate": 0.8958,
+      "task_level_exact_hit_rate": 0.9091,
+      "misses_with_prior": 5,
+      "safe_incremental_eligible_rate": 1.0,
+      "safe_incremental_j35_rate": 0.6,
+      "safe_incremental_j70_rate": 0.6,
+      "safe_incremental_j90_rate": 0.4,
+      "miss_jaccard_all_dist": {
+        "count": 5,
+        "min": 0.0,
+        "p25": 0.3227,
+        "median": 0.8125,
+        "mean": 0.5927,
+        "p75": 0.9,
+        "max": 0.9286
+      },
+      "miss_jaccard_safe_dist": {
+        "count": 5,
+        "min": 0.0,
+        "p25": 0.3227,
+        "median": 0.8125,
+        "mean": 0.5927,
+        "p75": 0.9,
+        "max": 0.9286
+      },
+      "guard_blocks": {},
+      "avg_sub_roots_per_commit": 0.0,
+      "sub_root_exact_hit_rate": null,
+      "sub_root_eval_count": 0,
+      "lockfile_types": {
+        "package-lock.json": 10,
+        "none": 39
+      },
+      "median_packages": 29,
+      "max_packages": 1233,
+      "has_workspaces_frac": 0.0,
+      "has_build_script_frac": 1.0,
+      "sample_commits_detail": [
+        {
+          "commit": "b14bdd16498fabfd94687aa778e8e11261c858e2",
+          "ts": 1535463047,
+          "lockfile": "package-lock.json",
+          "n_packages": 1206,
+          "full_closure_key": "ec953f8bb0651d00d1fe4638",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "36c4e94f014a78c186b354f003c048fdb5562464",
+          "ts": 1547131436,
+          "lockfile": null,
+          "n_packages": 26,
+          "full_closure_key": "f4545ac6c9da453fba9a1938",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "142b763ffa69ba116827c99cf10b661865b9dd20",
+          "ts": 1549349714,
+          "lockfile": null,
+          "n_packages": 26,
+          "full_closure_key": "f4545ac6c9da453fba9a1938",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "566873acbdb562ff6354d255579eb323777d86f2",
+          "ts": 1554199745,
+          "lockfile": null,
+          "n_packages": 28,
+          "full_closure_key": "63955d93e1d07b1380158783",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "ffffacffd02132aefa0ed811092a02eb7f80d10f",
+          "ts": 1555296208,
+          "lockfile": null,
+          "n_packages": 28,
+          "full_closure_key": "63955d93e1d07b1380158783",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "de14682fa5e5815d73ae3d377b499321648c20ba",
+          "ts": 1557134014,
+          "lockfile": null,
+          "n_packages": 28,
+          "full_closure_key": "63955d93e1d07b1380158783",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "1761ebab0fbba36e401624379289e3777312d9b1",
+          "ts": 1557742712,
+          "lockfile": null,
+          "n_packages": 28,
+          "full_closure_key": "63955d93e1d07b1380158783",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "95e70b41e3be6882b0d2ba6c06aa8ad767873024",
+          "ts": 1565092581,
+          "lockfile": null,
+          "n_packages": 28,
+          "full_closure_key": "63955d93e1d07b1380158783",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "4c862f682e763c5ad27ebc2492f7a40d0030ea4f",
+          "ts": 1566886420,
+          "lockfile": null,
+          "n_packages": 28,
+          "full_closure_key": "63955d93e1d07b1380158783",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "9ad2e47e0569b23991bb0d5578f49c792c12df08",
+          "ts": 1573747973,
+          "lockfile": null,
+          "n_packages": 28,
+          "full_closure_key": "63955d93e1d07b1380158783",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "15d1b813e7faf5a1f9d1ea6fc673fd27ac49d8b1",
+          "ts": 1575830626,
+          "lockfile": null,
+          "n_packages": 28,
+          "full_closure_key": "63955d93e1d07b1380158783",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "c39fb96e2a9102c14b004c14a6c073af9d266f2f",
+          "ts": 1585911642,
+          "lockfile": null,
+          "n_packages": 28,
+          "full_closure_key": "63955d93e1d07b1380158783",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "3188e158ed4ebca6669b5464ff7d3d85bf1c8615",
+          "ts": 1586487983,
+          "lockfile": null,
+          "n_packages": 28,
+          "full_closure_key": "63955d93e1d07b1380158783",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "62b092d9f9a3db5506ef01f798bdf211f163f53f",
+          "ts": 1587090967,
+          "lockfile": null,
+          "n_packages": 28,
+          "full_closure_key": "63955d93e1d07b1380158783",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "bcea06730da2d19ddbad844de3557ee077af821c",
+          "ts": 1587441489,
+          "lockfile": null,
+          "n_packages": 28,
+          "full_closure_key": "63955d93e1d07b1380158783",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "db642ac73e52e00d8c41546b2935c9e691cf66e0",
+          "ts": 1587965647,
+          "lockfile": null,
+          "n_packages": 28,
+          "full_closure_key": "63955d93e1d07b1380158783",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "a08756e80bd1d7126fca28c5ad9e382613fc86c4",
+          "ts": 1590137963,
+          "lockfile": null,
+          "n_packages": 28,
+          "full_closure_key": "63955d93e1d07b1380158783",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "72cdb20552dd5af6c2295bf52075ba19cceb000f",
+          "ts": 1592038361,
+          "lockfile": null,
+          "n_packages": 28,
+          "full_closure_key": "63955d93e1d07b1380158783",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "81d4740511d47e34f891b21afeb0449ef8a28688",
+          "ts": 1593487175,
+          "lockfile": null,
+          "n_packages": 28,
+          "full_closure_key": "63955d93e1d07b1380158783",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "14ab808a7b7e226f2eb2cbe894916a18ed5d967d",
+          "ts": 1594349046,
+          "lockfile": null,
+          "n_packages": 28,
+          "full_closure_key": "63955d93e1d07b1380158783",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "70c123990dcc6bd479fa2b5d7f9985127872a826",
+          "ts": 1595990533,
+          "lockfile": null,
+          "n_packages": 28,
+          "full_closure_key": "63955d93e1d07b1380158783",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "5a465cc90c0ace55268b2640512d0a4c6544ac7f",
+          "ts": 1597428159,
+          "lockfile": null,
+          "n_packages": 29,
+          "full_closure_key": "40bae5f4942941424ec83d04",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "e1890c969122c677350af2f457b7066d1fcf787a",
+          "ts": 1597894189,
+          "lockfile": null,
+          "n_packages": 29,
+          "full_closure_key": "40bae5f4942941424ec83d04",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "a09d259a407b81d1cb6bb5623fad551c775d8674",
+          "ts": 1598084105,
+          "lockfile": null,
+          "n_packages": 29,
+          "full_closure_key": "40bae5f4942941424ec83d04",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "cdc49a1911c74b7ea96ed222f42796d53715cfed",
+          "ts": 1600069959,
+          "lockfile": null,
+          "n_packages": 29,
+          "full_closure_key": "40bae5f4942941424ec83d04",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "7937ccdeac47d094a60e65ebb62a6020b81c46f4",
+          "ts": 1601803290,
+          "lockfile": null,
+          "n_packages": 29,
+          "full_closure_key": "40bae5f4942941424ec83d04",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "9a407a140b089345a387d1aceab4d0d1635229c7",
+          "ts": 1603252343,
+          "lockfile": null,
+          "n_packages": 29,
+          "full_closure_key": "40bae5f4942941424ec83d04",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "1d429e5fe4467ebddcf81b43cf6f36e5e3be944c",
+          "ts": 1603432045,
+          "lockfile": null,
+          "n_packages": 29,
+          "full_closure_key": "40bae5f4942941424ec83d04",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "ed9629b5ab2895652111fc854e6081422ed5c010",
+          "ts": 1604990259,
+          "lockfile": null,
+          "n_packages": 29,
+          "full_closure_key": "40bae5f4942941424ec83d04",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "9544ed2a6c466b8308d26b33a388a6737435a1f4",
+          "ts": 1605022525,
+          "lockfile": null,
+          "n_packages": 29,
+          "full_closure_key": "40bae5f4942941424ec83d04",
+          "n_sub_roots": 0
+        }
+      ]
+    },
+    "vuejs/core": {
+      "repo": "vuejs/core",
+      "audit_s": 2.95,
+      "total_tasks": 48,
+      "total_unique_commits_in_dataset": 44,
+      "valid_unique_commits_in_git": 44,
+      "sampled_unique_commits": 44,
+      "unique_full_closures": 32,
+      "unique_lock_only": 32,
+      "unique_commit_exact_dep_root_hit_rate": 0.2791,
+      "unique_commit_lock_only_hit_rate": 0.2791,
+      "task_level_exact_hit_rate": 0.3404,
+      "misses_with_prior": 31,
+      "safe_incremental_eligible_rate": 0.8387,
+      "safe_incremental_j35_rate": 0.8387,
+      "safe_incremental_j70_rate": 0.8065,
+      "safe_incremental_j90_rate": 0.3871,
+      "miss_jaccard_all_dist": {
+        "count": 31,
+        "min": 0.4217,
+        "p25": 0.7715,
+        "median": 0.8788,
+        "mean": 0.8516,
+        "p75": 0.9497,
+        "max": 0.9773
+      },
+      "miss_jaccard_safe_dist": {
+        "count": 26,
+        "min": 0.5533,
+        "p25": 0.8428,
+        "median": 0.891,
+        "mean": 0.8728,
+        "p75": 0.9497,
+        "max": 0.9773
+      },
+      "guard_blocks": {
+        "lifecycle": 1,
+        "pm_cfg+lifecycle": 4
+      },
+      "avg_sub_roots_per_commit": 16.41,
+      "sub_root_exact_hit_rate": 0.5136,
+      "sub_root_eval_count": 699,
+      "lockfile_types": {
+        "pnpm-lock.yaml": 44
+      },
+      "median_packages": 755,
+      "max_packages": 798,
+      "has_workspaces_frac": 0.0,
+      "has_build_script_frac": 1.0,
+      "sample_commits_detail": [
+        {
+          "commit": "0e8bbe873e579f3d3a74c44af28f7df9e7a06978",
+          "ts": 1684398663,
+          "lockfile": "pnpm-lock.yaml",
+          "n_packages": 755,
+          "full_closure_key": "108bb3bbeba3ff6a566a4eba",
+          "n_sub_roots": 17
+        },
+        {
+          "commit": "020851e57d9a9f727c6ea07e9c1575430af02b73",
+          "ts": 1684458561,
+          "lockfile": "pnpm-lock.yaml",
+          "n_packages": 755,
+          "full_closure_key": "108bb3bbeba3ff6a566a4eba",
+          "n_sub_roots": 17
+        },
+        {
+          "commit": "6277cb994acecf56f5f0745f5e2dac9785a34957",
+          "ts": 1686388661,
+          "lockfile": "pnpm-lock.yaml",
+          "n_packages": 755,
+          "full_closure_key": "108bb3bbeba3ff6a566a4eba",
+          "n_sub_roots": 17
+        },
+        {
+          "commit": "0e63cbfaf57979e2c6fcfa986281c7521d82d893",
+          "ts": 1686408236,
+          "lockfile": "pnpm-lock.yaml",
+          "n_packages": 755,
+          "full_closure_key": "108bb3bbeba3ff6a566a4eba",
+          "n_sub_roots": 17
+        },
+        {
+          "commit": "3be4e3cbe34b394096210897c1be8deeb6d748d8",
+          "ts": 1689921398,
+          "lockfile": "pnpm-lock.yaml",
+          "n_packages": 784,
+          "full_closure_key": "18c52a2afa9f3e88a4acf2cf",
+          "n_sub_roots": 17
+        },
+        {
+          "commit": "4162311efdb0db5ca458542e1604b19efa2fae0e",
+          "ts": 1697791324,
+          "lockfile": "pnpm-lock.yaml",
+          "n_packages": 787,
+          "full_closure_key": "6c9d434167d136325735caac",
+          "n_sub_roots": 16
+        },
+        {
+          "commit": "edf2572615d0b065bb7ae49de4c3b71086771310",
+          "ts": 1698311317,
+          "lockfile": "pnpm-lock.yaml",
+          "n_packages": 784,
+          "full_closure_key": "30d445b94690edbebaa47c23",
+          "n_sub_roots": 17
+        },
+        {
+          "commit": "a9893458ec519aae442e1b99e64e6d74685cd22c",
+          "ts": 1698651958,
+          "lockfile": "pnpm-lock.yaml",
+          "n_packages": 784,
+          "full_closure_key": "30d445b94690edbebaa47c23",
+          "n_sub_roots": 17
+        },
+        {
+          "commit": "a93bcc4e29be0db6c310f717db3687feb3e4287c",
+          "ts": 1698900588,
+          "lockfile": "pnpm-lock.yaml",
+          "n_packages": 784,
+          "full_closure_key": "c1814bcc41991222f362687c",
+          "n_sub_roots": 17
+        },
+        {
+          "commit": "fc772dbf7398e8ce961025556594b4a7d3f64871",
+          "ts": 1700530657,
+          "lockfile": "pnpm-lock.yaml",
+          "n_packages": 796,
+          "full_closure_key": "d4c7e81eeb88a9a56fcaa014",
+          "n_sub_roots": 17
+        },
+        {
+          "commit": "7cbcee3d831241a8bd3588ae92d3f27e3641e25f",
+          "ts": 1701338603,
+          "lockfile": "pnpm-lock.yaml",
+          "n_packages": 796,
+          "full_closure_key": "502e51f296c8225b3e8076d7",
+          "n_sub_roots": 17
+        },
+        {
+          "commit": "634519720a21fb5a6871454e1cadad7053a568b8",
+          "ts": 1701420353,
+          "lockfile": "pnpm-lock.yaml",
+          "n_packages": 796,
+          "full_closure_key": "502e51f296c8225b3e8076d7",
+          "n_sub_roots": 17
+        },
+        {
+          "commit": "c3e2c556b532656b50b8ab5cd2d9eabc26622d63",
+          "ts": 1701680001,
+          "lockfile": "pnpm-lock.yaml",
+          "n_packages": 798,
+          "full_closure_key": "3d8e74b93eb28bbd6a8fce57",
+          "n_sub_roots": 17
+        },
+        {
+          "commit": "0275dd329d241bdd84ce3ca0c7fc07211cb21751",
+          "ts": 1704360084,
+          "lockfile": "pnpm-lock.yaml",
+          "n_packages": 772,
+          "full_closure_key": "6dbf37a2bc81f8cbddb633f9",
+          "n_sub_roots": 16
+        },
+        {
+          "commit": "68e5cc6ac8fc289372831c5fbdff09e63728fc00",
+          "ts": 1704569198,
+          "lockfile": "pnpm-lock.yaml",
+          "n_packages": 772,
+          "full_closure_key": "6dbf37a2bc81f8cbddb633f9",
+          "n_sub_roots": 16
+        },
+        {
+          "commit": "ffd0473e0f56de0f0d16b05b85d6b6f2e46bf10e",
+          "ts": 1705113689,
+          "lockfile": "pnpm-lock.yaml",
+          "n_packages": 776,
+          "full_closure_key": "22c821ac79da81d416eb1640",
+          "n_sub_roots": 16
+        },
+        {
+          "commit": "07922dacc7422e828eb4238eac58dd11cd2cdb5c",
+          "ts": 1705333272,
+          "lockfile": "pnpm-lock.yaml",
+          "n_packages": 776,
+          "full_closure_key": "db78b0e246b6e0e12433542f",
+          "n_sub_roots": 16
+        },
+        {
+          "commit": "f1068fc60ca511f68ff0aaedcc18b39124791d29",
+          "ts": 1705902025,
+          "lockfile": "pnpm-lock.yaml",
+          "n_packages": 776,
+          "full_closure_key": "0ad1b1225270f8a6eac3e56e",
+          "n_sub_roots": 16
+        },
+        {
+          "commit": "d276a4f3e914aaccc291f7b2513e5d978919d0f9",
+          "ts": 1706492652,
+          "lockfile": "pnpm-lock.yaml",
+          "n_packages": 720,
+          "full_closure_key": "ef74ba255be7e316b7685ac0",
+          "n_sub_roots": 16
+        },
+        {
+          "commit": "75e02b5099a08166bdf407127916734c48209ee9",
+          "ts": 1707284024,
+          "lockfile": "pnpm-lock.yaml",
+          "n_packages": 745,
+          "full_closure_key": "11c4604a611b13592848c9b2",
+          "n_sub_roots": 16
+        },
+        {
+          "commit": "3f92126a26a544dfa69211cf2977556a2706bb2c",
+          "ts": 1707541391,
+          "lockfile": "pnpm-lock.yaml",
+          "n_packages": 745,
+          "full_closure_key": "11c4604a611b13592848c9b2",
+          "n_sub_roots": 16
+        },
+        {
+          "commit": "89de26cdcdddef8096417ea494de113399629d5b",
+          "ts": 1708913233,
+          "lockfile": "pnpm-lock.yaml",
+          "n_packages": 745,
+          "full_closure_key": "7839c1968974f2bb0bb1d565",
+          "n_sub_roots": 16
+        },
+        {
+          "commit": "caeb8a68811a1b0f799632582289fcf169fb673c",
+          "ts": 1710990770,
+          "lockfile": "pnpm-lock.yaml",
+          "n_packages": 744,
+          "full_closure_key": "6b01a748487ace4ae606b095",
+          "n_sub_roots": 16
+        },
+        {
+          "commit": "c0c9432b64091fa15fd8619cfb06828735356a42",
+          "ts": 1714768009,
+          "lockfile": "pnpm-lock.yaml",
+          "n_packages": 758,
+          "full_closure_key": "1431fa59e5452794b0a35461",
+          "n_sub_roots": 16
+        },
+        {
+          "commit": "b2b5f57c2c945edd0eebc1b545ec1b7568e51484",
+          "ts": 1715211797,
+          "lockfile": "pnpm-lock.yaml",
+          "n_packages": 717,
+          "full_closure_key": "ea6aa37e47fc759e52e8763c",
+          "n_sub_roots": 16
+        },
+        {
+          "commit": "107e6143e716986269fc7c1d96733cb59dfadc53",
+          "ts": 1715614493,
+          "lockfile": "pnpm-lock.yaml",
+          "n_packages": 748,
+          "full_closure_key": "fea0ca57d1796c1400b330c3",
+          "n_sub_roots": 16
+        },
+        {
+          "commit": "6a8d54850610b65091b52c825b66e3510f4b9fe8",
+          "ts": 1715767434,
+          "lockfile": "pnpm-lock.yaml",
+          "n_packages": 748,
+          "full_closure_key": "fea0ca57d1796c1400b330c3",
+          "n_sub_roots": 16
+        },
+        {
+          "commit": "530d9ec5f69a39246314183d942d37986c01dc46",
+          "ts": 1716540193,
+          "lockfile": "pnpm-lock.yaml",
+          "n_packages": 737,
+          "full_closure_key": "39b2f647a7d0e4c25fa69884",
+          "n_sub_roots": 16
+        },
+        {
+          "commit": "1c3327a0fa5983aa9078e3f7bb2330f572435425",
+          "ts": 1718633814,
+          "lockfile": "pnpm-lock.yaml",
+          "n_packages": 736,
+          "full_closure_key": "90111a83d9f6d92889d58cae",
+          "n_sub_roots": 16
+        },
+        {
+          "commit": "dadb3632a0f824f6e6a1c246ed8788bea5cbcad6",
+          "ts": 1718705546,
+          "lockfile": "pnpm-lock.yaml",
+          "n_packages": 745,
+          "full_closure_key": "d37d4bee4844d2272464d597",
+          "n_sub_roots": 16
+        }
+      ]
+    },
+    "anuraghazra/github-readme-stats": {
+      "repo": "anuraghazra/github-readme-stats",
+      "audit_s": 1.61,
+      "total_tasks": 19,
+      "total_unique_commits_in_dataset": 19,
+      "valid_unique_commits_in_git": 19,
+      "sampled_unique_commits": 19,
+      "unique_full_closures": 9,
+      "unique_lock_only": 9,
+      "unique_commit_exact_dep_root_hit_rate": 0.5556,
+      "unique_commit_lock_only_hit_rate": 0.5556,
+      "task_level_exact_hit_rate": 0.5556,
+      "misses_with_prior": 8,
+      "safe_incremental_eligible_rate": 0.75,
+      "safe_incremental_j35_rate": 0.75,
+      "safe_incremental_j70_rate": 0.375,
+      "safe_incremental_j90_rate": 0.25,
+      "miss_jaccard_all_dist": {
+        "count": 8,
+        "min": 0.0,
+        "p25": 0.4108,
+        "median": 0.6193,
+        "mean": 0.6355,
+        "p75": 0.875,
+        "max": 1.0
+      },
+      "miss_jaccard_safe_dist": {
+        "count": 6,
+        "min": 0.4108,
+        "p25": 0.5333,
+        "median": 0.65,
+        "mean": 0.7441,
+        "p75": 0.875,
+        "max": 1.0
+      },
+      "guard_blocks": {
+        "lifecycle": 1,
+        "pm_cfg+lifecycle": 1
+      },
+      "avg_sub_roots_per_commit": 0.0,
+      "sub_root_exact_hit_rate": null,
+      "sub_root_eval_count": 0,
+      "lockfile_types": {
+        "none": 13,
+        "package-lock.json": 6
+      },
+      "median_packages": 15,
+      "max_packages": 545,
+      "has_workspaces_frac": 0.0,
+      "has_build_script_frac": 0.0,
+      "sample_commits_detail": [
+        {
+          "commit": "2efb399f33d8f3dca7eb156404598384f419cb8b",
+          "ts": 1594756152,
+          "lockfile": null,
+          "n_packages": 7,
+          "full_closure_key": "0937db56a59f700ab181376f",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "96f89ad2b7ef282b3dc15642e3c658af86972b19",
+          "ts": 1594999488,
+          "lockfile": null,
+          "n_packages": 7,
+          "full_closure_key": "0937db56a59f700ab181376f",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "b039fa16afedf91cc9044f790ec63f23dbfa0299",
+          "ts": 1595075817,
+          "lockfile": null,
+          "n_packages": 7,
+          "full_closure_key": "0937db56a59f700ab181376f",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "b4a9bd4468cfddfac0b556c16ead03f0683a2656",
+          "ts": 1595162338,
+          "lockfile": null,
+          "n_packages": 7,
+          "full_closure_key": "0937db56a59f700ab181376f",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "9fb28c91126d798b9f489dc25d0055b805cd40e6",
+          "ts": 1595259623,
+          "lockfile": null,
+          "n_packages": 7,
+          "full_closure_key": "0937db56a59f700ab181376f",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "aa44bd7615442cc927ac070c5aedf35cb865c3a2",
+          "ts": 1595518283,
+          "lockfile": null,
+          "n_packages": 8,
+          "full_closure_key": "826ddfd7f03d705759dc35cf",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "e1932fdf7479fd48051de5ec788fcb76d4e783f0",
+          "ts": 1601190735,
+          "lockfile": null,
+          "n_packages": 15,
+          "full_closure_key": "c7617a8557840ad534fa892e",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "99591915eceb5136c0882037aa893cda5b5dbb34",
+          "ts": 1607621212,
+          "lockfile": null,
+          "n_packages": 15,
+          "full_closure_key": "c7617a8557840ad534fa892e",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "fef8bc3a4a4ddb12a5c779e7cae18438231845a7",
+          "ts": 1620328783,
+          "lockfile": null,
+          "n_packages": 15,
+          "full_closure_key": "c7617a8557840ad534fa892e",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "4dbb9e93b9be070169228d89bff9a82342587a81",
+          "ts": 1631715211,
+          "lockfile": null,
+          "n_packages": 15,
+          "full_closure_key": "c7617a8557840ad534fa892e",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "d0ab2ff030edfecf74373de8ca16e9d09a273afa",
+          "ts": 1633541983,
+          "lockfile": null,
+          "n_packages": 15,
+          "full_closure_key": "c7617a8557840ad534fa892e",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "02ebd3243b4dc1aba224c7c75c23ebd3e4867ed2",
+          "ts": 1633878700,
+          "lockfile": null,
+          "n_packages": 15,
+          "full_closure_key": "c7617a8557840ad534fa892e",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "d57251cdf1cb5e7b6cea6081147eb9daf8257eef",
+          "ts": 1645627501,
+          "lockfile": null,
+          "n_packages": 18,
+          "full_closure_key": "26337a7c8e50096c87c95290",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "60012707c7eaa51fd0377ce8ae46da6ebad24342",
+          "ts": 1665234289,
+          "lockfile": "package-lock.json",
+          "n_packages": 445,
+          "full_closure_key": "64ab43aa1ea1c62589c66ca5",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "8e3147014ca6ef63033574f12c70c1372ec26db8",
+          "ts": 1666613917,
+          "lockfile": "package-lock.json",
+          "n_packages": 445,
+          "full_closure_key": "64ab43aa1ea1c62589c66ca5",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "112000667c01f18fd161f204ae3ee796ec2e3011",
+          "ts": 1675001941,
+          "lockfile": "package-lock.json",
+          "n_packages": 445,
+          "full_closure_key": "a4b2503533fd7893a1d03ef7",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "daa1977ba310f5dcb44f7945e7ecb5537e708c05",
+          "ts": 1683615842,
+          "lockfile": "package-lock.json",
+          "n_packages": 445,
+          "full_closure_key": "966974e33fac4569547e41b2",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "c5d4bcbc1ac5e1811681e4acd825cd39145fb2d9",
+          "ts": 1686975560,
+          "lockfile": "package-lock.json",
+          "n_packages": 444,
+          "full_closure_key": "b4ad8da9cdf5dce8b2039ae6",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "9c6eb2286284a44ea3ba983ab4d2d2f8a8c2203e",
+          "ts": 1698521484,
+          "lockfile": "package-lock.json",
+          "n_packages": 545,
+          "full_closure_key": "e658fb78721152b7996c749a",
+          "n_sub_roots": 0
+        }
+      ]
+    },
+    "tailwindlabs/tailwindcss": {
+      "repo": "tailwindlabs/tailwindcss",
+      "audit_s": 2.31,
+      "total_tasks": 20,
+      "total_unique_commits_in_dataset": 19,
+      "valid_unique_commits_in_git": 19,
+      "sampled_unique_commits": 19,
+      "unique_full_closures": 7,
+      "unique_lock_only": 7,
+      "unique_commit_exact_dep_root_hit_rate": 0.6667,
+      "unique_commit_lock_only_hit_rate": 0.6667,
+      "task_level_exact_hit_rate": 0.6842,
+      "misses_with_prior": 6,
+      "safe_incremental_eligible_rate": 0.5,
+      "safe_incremental_j35_rate": 0.5,
+      "safe_incremental_j70_rate": 0.1667,
+      "safe_incremental_j90_rate": 0.0,
+      "miss_jaccard_all_dist": {
+        "count": 6,
+        "min": 0.3124,
+        "p25": 0.518,
+        "median": 0.6941,
+        "mean": 0.6725,
+        "p75": 0.7819,
+        "max": 0.9307
+      },
+      "miss_jaccard_safe_dist": {
+        "count": 3,
+        "min": 0.518,
+        "p25": 0.518,
+        "median": 0.6879,
+        "mean": 0.6626,
+        "p75": 0.6879,
+        "max": 0.7819
+      },
+      "guard_blocks": {
+        "lifecycle": 3
+      },
+      "avg_sub_roots_per_commit": 0.0,
+      "sub_root_exact_hit_rate": null,
+      "sub_root_eval_count": 0,
+      "lockfile_types": {
+        "yarn.lock": 19
+      },
+      "median_packages": 703,
+      "max_packages": 721,
+      "has_workspaces_frac": 0.0,
+      "has_build_script_frac": 0.0,
+      "sample_commits_detail": [
+        {
+          "commit": "9210b7f747d73888a6da5dc554e627f01e2c7265",
+          "ts": 1509985580,
+          "lockfile": "yarn.lock",
+          "n_packages": 671,
+          "full_closure_key": "7d11405868a03475bc527f0f",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "7b5c4412e8f4333054fa4820775f279c4dd69361",
+          "ts": 1509986683,
+          "lockfile": "yarn.lock",
+          "n_packages": 671,
+          "full_closure_key": "7d11405868a03475bc527f0f",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "ca366ee12d1f0f9bba4ae8ada0ccb43f865f84aa",
+          "ts": 1509999108,
+          "lockfile": "yarn.lock",
+          "n_packages": 721,
+          "full_closure_key": "11d55c0f09883e4993b631b2",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "1ab8bfbe15bdc630aad637f77fac7155256f3b0c",
+          "ts": 1510152507,
+          "lockfile": "yarn.lock",
+          "n_packages": 721,
+          "full_closure_key": "11d55c0f09883e4993b631b2",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "6bc3b0a9dd53f77555418b7b18d9b85ae7902c6e",
+          "ts": 1510237723,
+          "lockfile": "yarn.lock",
+          "n_packages": 721,
+          "full_closure_key": "11d55c0f09883e4993b631b2",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "5e6bfb2f9e6aa220262d9b90c19bb46463829c9a",
+          "ts": 1510420058,
+          "lockfile": "yarn.lock",
+          "n_packages": 721,
+          "full_closure_key": "11d55c0f09883e4993b631b2",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "a33596831e8762a985aad6902539c108d0ddfc82",
+          "ts": 1510853317,
+          "lockfile": "yarn.lock",
+          "n_packages": 721,
+          "full_closure_key": "11d55c0f09883e4993b631b2",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "d9c3f7b6cf3584858ea59bb191c87c95b6efc6f7",
+          "ts": 1510953577,
+          "lockfile": "yarn.lock",
+          "n_packages": 721,
+          "full_closure_key": "11d55c0f09883e4993b631b2",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "b696cbcbf00a1cb1d13f409fc2ca69e63600b6b8",
+          "ts": 1511545500,
+          "lockfile": "yarn.lock",
+          "n_packages": 721,
+          "full_closure_key": "11d55c0f09883e4993b631b2",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "7831312c122fae4939744bfcf0d774f7d9927d8d",
+          "ts": 1520867711,
+          "lockfile": "yarn.lock",
+          "n_packages": 712,
+          "full_closure_key": "1fd19696cdccf9553752d734",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "02bac50589b69d0159c3d71fa1e4b0b3c10cf413",
+          "ts": 1520883233,
+          "lockfile": "yarn.lock",
+          "n_packages": 712,
+          "full_closure_key": "1fd19696cdccf9553752d734",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "14f1ba6cb9133a9eaddf17f124b80b76882d1dbd",
+          "ts": 1522420160,
+          "lockfile": "yarn.lock",
+          "n_packages": 604,
+          "full_closure_key": "e594a66017e3aa6f696dd67b",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "95f1d90b70c4bb318f35ea475b903d07aee01fb4",
+          "ts": 1534268452,
+          "lockfile": "yarn.lock",
+          "n_packages": 667,
+          "full_closure_key": "f494c12a1ef88271311a1186",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "737e0628dac5f0bfde43337ecf35927375e842ea",
+          "ts": 1536840489,
+          "lockfile": "yarn.lock",
+          "n_packages": 667,
+          "full_closure_key": "f494c12a1ef88271311a1186",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "a63c976dc77137d6b67d718560a4b9847907880c",
+          "ts": 1536841184,
+          "lockfile": "yarn.lock",
+          "n_packages": 667,
+          "full_closure_key": "f494c12a1ef88271311a1186",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "41d1c29d62dd3073e41e0d59de5e785cf3912d27",
+          "ts": 1552665162,
+          "lockfile": "yarn.lock",
+          "n_packages": 694,
+          "full_closure_key": "8f9769eae391e7d9fa266e76",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "8699f39ce17693a73cb7669cd2476729baea17a9",
+          "ts": 1552762950,
+          "lockfile": "yarn.lock",
+          "n_packages": 694,
+          "full_closure_key": "8f9769eae391e7d9fa266e76",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "4f58205d1d139dd2c296aaa8a01cb98383a7ea0a",
+          "ts": 1555502883,
+          "lockfile": "yarn.lock",
+          "n_packages": 703,
+          "full_closure_key": "1f767bdde526099a538a0c84",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "daea6623fd691d52e6ff1ce440f6a7d29b9d3adb",
+          "ts": 1555597036,
+          "lockfile": "yarn.lock",
+          "n_packages": 703,
+          "full_closure_key": "1f767bdde526099a538a0c84",
+          "n_sub_roots": 0
+        }
+      ]
+    },
+    "mrdoob/three.js": {
+      "repo": "mrdoob/three.js",
+      "audit_s": 7.16,
+      "total_tasks": 18,
+      "total_unique_commits_in_dataset": 18,
+      "valid_unique_commits_in_git": 18,
+      "sampled_unique_commits": 18,
+      "unique_full_closures": 16,
+      "unique_lock_only": 16,
+      "unique_commit_exact_dep_root_hit_rate": 0.1176,
+      "unique_commit_lock_only_hit_rate": 0.1176,
+      "task_level_exact_hit_rate": 0.1176,
+      "misses_with_prior": 15,
+      "safe_incremental_eligible_rate": 1.0,
+      "safe_incremental_j35_rate": 0.8667,
+      "safe_incremental_j70_rate": 0.2667,
+      "safe_incremental_j90_rate": 0.0,
+      "miss_jaccard_all_dist": {
+        "count": 15,
+        "min": 0.1916,
+        "p25": 0.3874,
+        "median": 0.5618,
+        "mean": 0.569,
+        "p75": 0.6991,
+        "max": 0.8856
+      },
+      "miss_jaccard_safe_dist": {
+        "count": 15,
+        "min": 0.1916,
+        "p25": 0.3874,
+        "median": 0.5618,
+        "mean": 0.569,
+        "p75": 0.6991,
+        "max": 0.8856
+      },
+      "guard_blocks": {},
+      "avg_sub_roots_per_commit": 0.0,
+      "sub_root_exact_hit_rate": null,
+      "sub_root_eval_count": 0,
+      "lockfile_types": {
+        "package-lock.json": 18
+      },
+      "median_packages": 522,
+      "max_packages": 602,
+      "has_workspaces_frac": 0.0,
+      "has_build_script_frac": 1.0,
+      "sample_commits_detail": [
+        {
+          "commit": "c570b9bd95cf94829715b2cd3a8b128e37768a9c",
+          "ts": 1535945583,
+          "lockfile": "package-lock.json",
+          "n_packages": 513,
+          "full_closure_key": "f329603cd09a797825201bee",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "c2cf0d97334bc97673053aaa381ae2cc3982a0f6",
+          "ts": 1570884246,
+          "lockfile": "package-lock.json",
+          "n_packages": 277,
+          "full_closure_key": "812428850228258f5a4d648c",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "47a438f14fcd878758c319773d76c4dbd55fbe4a",
+          "ts": 1573218665,
+          "lockfile": "package-lock.json",
+          "n_packages": 285,
+          "full_closure_key": "af7ab3ca4b19d312be2bb2b3",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "92f08b4cdece761ba27abd87f33e624ecb16c284",
+          "ts": 1573791198,
+          "lockfile": "package-lock.json",
+          "n_packages": 285,
+          "full_closure_key": "af7ab3ca4b19d312be2bb2b3",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "cceffcbec987ba640b98285503e1267336626f22",
+          "ts": 1581734214,
+          "lockfile": "package-lock.json",
+          "n_packages": 254,
+          "full_closure_key": "92820afd8744a00f57862282",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "e3d60b17c0497a08ecb166eae799eb5cf6d9e7f5",
+          "ts": 1584000535,
+          "lockfile": "package-lock.json",
+          "n_packages": 373,
+          "full_closure_key": "78704d919d3315fa759a8409",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "b47af3a31dd770a731563476089b97852a1117cb",
+          "ts": 1602004154,
+          "lockfile": "package-lock.json",
+          "n_packages": 364,
+          "full_closure_key": "72acb6070c2bdba0060f8aa7",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "4ccb9d223786a7f1e58eb563dfc4bfd672b737db",
+          "ts": 1609584179,
+          "lockfile": "package-lock.json",
+          "n_packages": 413,
+          "full_closure_key": "54965ff514f5544e7f399b09",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "ff75ee91591e6c977cf0ceb716e73adb34c090f2",
+          "ts": 1616832280,
+          "lockfile": "package-lock.json",
+          "n_packages": 536,
+          "full_closure_key": "e01c2dbe6af03f705d21e4dd",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "c4002a6004dd88070b8dac7740020c9f169f27e9",
+          "ts": 1620851065,
+          "lockfile": "package-lock.json",
+          "n_packages": 540,
+          "full_closure_key": "015660f90098fd2b4808ee0b",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "a67f135409f902619005e0dd8e015ccb374b8ae1",
+          "ts": 1629800232,
+          "lockfile": "package-lock.json",
+          "n_packages": 534,
+          "full_closure_key": "1093b6c694fca5cafaacd440",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "7f6a0990feec2946225147ab2a4fbcaf69dcb359",
+          "ts": 1632257992,
+          "lockfile": "package-lock.json",
+          "n_packages": 537,
+          "full_closure_key": "c79ba3efe05f878971c66823",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "8abf54b18078206ab4aac148ed956456d0d6bff7",
+          "ts": 1638965996,
+          "lockfile": "package-lock.json",
+          "n_packages": 515,
+          "full_closure_key": "4f066809a3e7c9357a7d518c",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "30f34a310375c2a7ad58effa5474cdbf5375c595",
+          "ts": 1645865654,
+          "lockfile": "package-lock.json",
+          "n_packages": 522,
+          "full_closure_key": "fd90f15a2edcf97c997d0e0f",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "8921bfaee413e809cb2d27f0aec917408d690a0f",
+          "ts": 1648146891,
+          "lockfile": "package-lock.json",
+          "n_packages": 579,
+          "full_closure_key": "b45350106aca30b4b9a403d4",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "1e0cdd9c6304dac238e9d6891652c1ce81f38580",
+          "ts": 1648266754,
+          "lockfile": "package-lock.json",
+          "n_packages": 579,
+          "full_closure_key": "b45350106aca30b4b9a403d4",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "31730c1e8825c4318009fe5eaa9ce8bf9d49cfb2",
+          "ts": 1654755631,
+          "lockfile": "package-lock.json",
+          "n_packages": 569,
+          "full_closure_key": "0ecc90ef5ea4dc3405c5119e",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "9e5512f067e3a0de8d4069217d20903c1725edf7",
+          "ts": 1659946125,
+          "lockfile": "package-lock.json",
+          "n_packages": 602,
+          "full_closure_key": "22dd1ba93a1db4faae8d46a8",
+          "n_sub_roots": 0
+        }
+      ]
+    },
+    "coder/code-server": {
+      "repo": "coder/code-server",
+      "audit_s": 1.98,
+      "total_tasks": 14,
+      "total_unique_commits_in_dataset": 14,
+      "valid_unique_commits_in_git": 14,
+      "sampled_unique_commits": 14,
+      "unique_full_closures": 13,
+      "unique_lock_only": 12,
+      "unique_commit_exact_dep_root_hit_rate": 0.0769,
+      "unique_commit_lock_only_hit_rate": 0.1538,
+      "task_level_exact_hit_rate": 0.0769,
+      "misses_with_prior": 12,
+      "safe_incremental_eligible_rate": 0.75,
+      "safe_incremental_j35_rate": 0.75,
+      "safe_incremental_j70_rate": 0.6667,
+      "safe_incremental_j90_rate": 0.5,
+      "miss_jaccard_all_dist": {
+        "count": 12,
+        "min": 0.4118,
+        "p25": 0.6837,
+        "median": 0.9038,
+        "mean": 0.8338,
+        "p75": 0.9326,
+        "max": 1.0
+      },
+      "miss_jaccard_safe_dist": {
+        "count": 9,
+        "min": 0.5699,
+        "p25": 0.8418,
+        "median": 0.9218,
+        "mean": 0.8789,
+        "p75": 0.9326,
+        "max": 0.9911
+      },
+      "guard_blocks": {
+        "pm_cfg+lifecycle": 3
+      },
+      "avg_sub_roots_per_commit": 0.57,
+      "sub_root_exact_hit_rate": 0.0,
+      "sub_root_eval_count": 6,
+      "lockfile_types": {
+        "yarn.lock": 14
+      },
+      "median_packages": 671,
+      "max_packages": 1181,
+      "has_workspaces_frac": 0.0,
+      "has_build_script_frac": 1.0,
+      "sample_commits_detail": [
+        {
+          "commit": "f8d8ad38c166d74332fb71adbce5f08c14bfc7e3",
+          "ts": 1620140668,
+          "lockfile": "yarn.lock",
+          "n_packages": 1154,
+          "full_closure_key": "ca097b4a7897ec1819788845",
+          "n_sub_roots": 1
+        },
+        {
+          "commit": "8e21eb51b318ff375477743460f1f62043aecc80",
+          "ts": 1620922005,
+          "lockfile": "yarn.lock",
+          "n_packages": 1181,
+          "full_closure_key": "4846cf7dbb5f8fcd720b1f22",
+          "n_sub_roots": 1
+        },
+        {
+          "commit": "605c3c63670c4f9ba94064e04a642a344f149a66",
+          "ts": 1636479027,
+          "lockfile": "yarn.lock",
+          "n_packages": 670,
+          "full_closure_key": "1cf0619ca1cf7777b7f18b8e",
+          "n_sub_roots": 1
+        },
+        {
+          "commit": "9e583fa562322bfba95ec06c0537d112f51d61eb",
+          "ts": 1639159295,
+          "lockfile": "yarn.lock",
+          "n_packages": 671,
+          "full_closure_key": "6cddef7d8d7aaf98e9ed531a",
+          "n_sub_roots": 1
+        },
+        {
+          "commit": "7695de2831b774a63ca3d8947bb8b3154799b81d",
+          "ts": 1641319504,
+          "lockfile": "yarn.lock",
+          "n_packages": 675,
+          "full_closure_key": "d6c1b27612a837b61fb28fc3",
+          "n_sub_roots": 1
+        },
+        {
+          "commit": "3d999986b28fc01148650fc1122d321e16950ea2",
+          "ts": 1641330145,
+          "lockfile": "yarn.lock",
+          "n_packages": 675,
+          "full_closure_key": "1dcacacb048eb42a0cfb2a64",
+          "n_sub_roots": 1
+        },
+        {
+          "commit": "78658f1cf48a5e019a82cde937cfa8feed8b986b",
+          "ts": 1646260598,
+          "lockfile": "yarn.lock",
+          "n_packages": 672,
+          "full_closure_key": "3cb81bf336d2d4c017ac3473",
+          "n_sub_roots": 1
+        },
+        {
+          "commit": "77296c7187998408a7cfc793974494262aa4a634",
+          "ts": 1647017352,
+          "lockfile": "yarn.lock",
+          "n_packages": 672,
+          "full_closure_key": "3cb81bf336d2d4c017ac3473",
+          "n_sub_roots": 1
+        },
+        {
+          "commit": "71a127a62befeff1d55efe70be8f182e01cb29b6",
+          "ts": 1665699415,
+          "lockfile": "yarn.lock",
+          "n_packages": 515,
+          "full_closure_key": "407d0c5b99d215ee8badf3b0",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "ca182b9fb51e2b1683d6e154ba5086fc7e8c3238",
+          "ts": 1666973719,
+          "lockfile": "yarn.lock",
+          "n_packages": 529,
+          "full_closure_key": "9a0a4692776b41106fc6b1fd",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "a44bd71043d5550f751ff6d06d6ea16ac2742118",
+          "ts": 1680199258,
+          "lockfile": "yarn.lock",
+          "n_packages": 537,
+          "full_closure_key": "ba370999afc995d246bbcec9",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "74af05dfbe0d5085ad2d1b71685cac4638372657",
+          "ts": 1684530869,
+          "lockfile": "yarn.lock",
+          "n_packages": 551,
+          "full_closure_key": "c550fe888a463f1f0100b752",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "5d3c9edce436d11d51aa1e586c11eaa49d626dc2",
+          "ts": 1686951501,
+          "lockfile": "yarn.lock",
+          "n_packages": 538,
+          "full_closure_key": "515afd3e7d4bd1e9da7c58f7",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "913fc3086678a9f265bdcb8ebbc68c1c199c33a7",
+          "ts": 1693426234,
+          "lockfile": "yarn.lock",
+          "n_packages": 545,
+          "full_closure_key": "06e76e12439f0cb664182c8b",
+          "n_sub_roots": 0
+        }
+      ]
+    },
+    "axios/axios": {
+      "repo": "axios/axios",
+      "audit_s": 1.63,
+      "total_tasks": 4,
+      "total_unique_commits_in_dataset": 4,
+      "valid_unique_commits_in_git": 4,
+      "sampled_unique_commits": 4,
+      "unique_full_closures": 4,
+      "unique_lock_only": 4,
+      "unique_commit_exact_dep_root_hit_rate": 0.0,
+      "unique_commit_lock_only_hit_rate": 0.0,
+      "task_level_exact_hit_rate": 0.0,
+      "misses_with_prior": 3,
+      "safe_incremental_eligible_rate": 0.6667,
+      "safe_incremental_j35_rate": 0.6667,
+      "safe_incremental_j70_rate": 0.6667,
+      "safe_incremental_j90_rate": 0.6667,
+      "miss_jaccard_all_dist": {
+        "count": 3,
+        "min": 0.7401,
+        "p25": 0.7401,
+        "median": 0.9994,
+        "mean": 0.9132,
+        "p75": 0.9994,
+        "max": 1.0
+      },
+      "miss_jaccard_safe_dist": {
+        "count": 2,
+        "min": 0.9994,
+        "p25": 0.9994,
+        "median": 0.9994,
+        "mean": 0.9997,
+        "p75": 0.9994,
+        "max": 1.0
+      },
+      "guard_blocks": {
+        "lifecycle": 1
+      },
+      "avg_sub_roots_per_commit": 0.0,
+      "sub_root_exact_hit_rate": null,
+      "sub_root_eval_count": 0,
+      "lockfile_types": {
+        "package-lock.json": 4
+      },
+      "median_packages": 1623,
+      "max_packages": 1623,
+      "has_workspaces_frac": 0.0,
+      "has_build_script_frac": 1.0,
+      "sample_commits_detail": [
+        {
+          "commit": "85740c3e7a1fa48346dfcbd4497f463ccb1c1b05",
+          "ts": 1665687915,
+          "lockfile": "package-lock.json",
+          "n_packages": 1276,
+          "full_closure_key": "2a41d7b3395dec7af8ef9f61",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "7fbfbbeff69904cd64e8ac62da8969a1e633ee23",
+          "ts": 1675184092,
+          "lockfile": "package-lock.json",
+          "n_packages": 1623,
+          "full_closure_key": "a3f1a36ed1d2ab3f8c695223",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "0abc70564746496eb211bbd951041b4655aec268",
+          "ts": 1681924171,
+          "lockfile": "package-lock.json",
+          "n_packages": 1623,
+          "full_closure_key": "bc60336d650366a215dfba47",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "bc9af51b1886d1b3529617702f2a21a6c0ed5d92",
+          "ts": 1695599070,
+          "lockfile": "package-lock.json",
+          "n_packages": 1622,
+          "full_closure_key": "f9518344dfe809fdab23796a",
+          "n_sub_roots": 0
+        }
+      ]
+    },
+    "expressjs/express": {
+      "repo": "expressjs/express",
+      "audit_s": 1.65,
+      "total_tasks": 4,
+      "total_unique_commits_in_dataset": 4,
+      "valid_unique_commits_in_git": 4,
+      "sampled_unique_commits": 4,
+      "unique_full_closures": 3,
+      "unique_lock_only": 3,
+      "unique_commit_exact_dep_root_hit_rate": 0.3333,
+      "unique_commit_lock_only_hit_rate": 0.3333,
+      "task_level_exact_hit_rate": 0.3333,
+      "misses_with_prior": 2,
+      "safe_incremental_eligible_rate": 1.0,
+      "safe_incremental_j35_rate": 0.5,
+      "safe_incremental_j70_rate": 0.0,
+      "safe_incremental_j90_rate": 0.0,
+      "miss_jaccard_all_dist": {
+        "count": 2,
+        "min": 0.2179,
+        "p25": 0.2179,
+        "median": 0.2179,
+        "mean": 0.3959,
+        "p75": 0.2179,
+        "max": 0.5738
+      },
+      "miss_jaccard_safe_dist": {
+        "count": 2,
+        "min": 0.2179,
+        "p25": 0.2179,
+        "median": 0.2179,
+        "mean": 0.3959,
+        "p75": 0.2179,
+        "max": 0.5738
+      },
+      "guard_blocks": {},
+      "avg_sub_roots_per_commit": 0.0,
+      "sub_root_exact_hit_rate": null,
+      "sub_root_eval_count": 0,
+      "lockfile_types": {
+        "none": 4
+      },
+      "median_packages": 48,
+      "max_packages": 48,
+      "has_workspaces_frac": 0.0,
+      "has_build_script_frac": 0.0,
+      "sample_commits_detail": [
+        {
+          "commit": "3ed5090ca91f6a387e66370d57ead94d886275e1",
+          "ts": 1520876324,
+          "lockfile": null,
+          "n_packages": 48,
+          "full_closure_key": "ce043be5d843b59245a7a520",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "dc538f6e810bd462c98ee7e6aae24c64d4b1da93",
+          "ts": 1539229845,
+          "lockfile": null,
+          "n_packages": 48,
+          "full_closure_key": "19ff47884e4afa5d27fa4ce3",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "8da51108e7bb501344c537d3f1f846a7477ae329",
+          "ts": 1540663489,
+          "lockfile": null,
+          "n_packages": 48,
+          "full_closure_key": "19ff47884e4afa5d27fa4ce3",
+          "n_sub_roots": 0
+        },
+        {
+          "commit": "a1fa90fcea7d8e844e1c9938ad095d62669c3abd",
+          "ts": 1710971568,
+          "lockfile": null,
+          "n_packages": 47,
+          "full_closure_key": "bcd87bfc8805a470bf2a3956",
+          "n_sub_roots": 0
+        }
+      ]
+    }
+  }
+}
