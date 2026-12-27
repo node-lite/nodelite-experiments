@@ -121,15 +121,77 @@ def _copy_tree_reflink(src: Path, dst: Path) -> None:
         shutil.copytree(src, dst, symlinks=True, dirs_exist_ok=True)
 
 
-def _validate_merged_node_modules(merged_nm: Path, spec: ResourceSpec) -> tuple[bool, str]:
+def _parse_pnpm_lock_direct_versions(lock_file: Path) -> dict[str, dict[str, str]]:
+    """Parse importer -> {pkg_name: expected_version} from pnpm-lock.yaml (v6/v9 format)."""
+    result: dict[str, dict[str, str]] = {}
+    if not lock_file.is_file():
+        return result
+    try:
+        lines = lock_file.read_text(encoding="utf-8", errors="replace").splitlines()
+    except Exception:
+        return result
+    in_importers = False
+    cur_imp: str | None = None
+    in_dep_sec = False
+    cur_pkg: str | None = None
+    for ln in lines:
+        if not ln or ln.lstrip().startswith("#"):
+            continue
+        indent = len(ln) - len(ln.lstrip(" "))
+        stripped = ln.strip()
+        if indent == 0:
+            in_importers = (stripped == "importers:")
+            cur_imp = None
+            in_dep_sec = False
+            cur_pkg = None
+            continue
+        if not in_importers:
+            continue
+        if indent == 2 and stripped.endswith(":"):
+            cur_imp = stripped[:-1].strip("'\"")
+            result.setdefault(cur_imp, {})
+            in_dep_sec = False
+            cur_pkg = None
+        elif cur_imp is not None and indent == 4 and stripped.endswith(":"):
+            sec = stripped[:-1].strip("'\"")
+            in_dep_sec = sec in ("dependencies", "devDependencies", "optionalDependencies")
+            cur_pkg = None
+        elif cur_imp is not None and in_dep_sec:
+            if indent == 6 and stripped.endswith(":"):
+                cur_pkg = stripped[:-1].strip("'\"")
+            elif indent == 6 and ":" in stripped:
+                # pnpm v6 inline style: pkg: 1.2.3
+                k, v = stripped.split(":", 1)
+                k = k.strip("'\" ")
+                v = v.strip("'\" ")
+                if k and v and not v.startswith(("link:", "workspace:", "file:")):
+                    v_clean = v.split("(")[0].strip()
+                    if v_clean and v_clean[0].isdigit():
+                        result[cur_imp][k] = v_clean
+                cur_pkg = None
+            elif cur_pkg is not None and indent == 8 and stripped.startswith("version:"):
+                v = stripped.split(":", 1)[1].strip().strip("'\"")
+                if v and not v.startswith(("link:", "workspace:", "file:")):
+                    v_clean = v.split("(")[0].strip()
+                    if v_clean and v_clean[0].isdigit():
+                        result[cur_imp][cur_pkg] = v_clean
+    return result
+
+
+def _validate_merged_node_modules(
+    merged_nm: Path,
+    spec: ResourceSpec,
+    ws_root_dir: Path | None = None,
+) -> tuple[bool, str]:
     """Validate merged node_modules view against target Commit B lockfile (Rev. 3.1 Section 2.4).
 
     Checks:
       1. node_modules exists and is non-empty (when lockfile has packages).
-      2. Every top-level / lockfile package present in package-lock.json or package.json
-         has matching package.json version on disk (no missing, mismatched, or broken symlinks).
-      3. No orphan packages left over from parent commit that are absent from target lockfile
-         (when package-lock.json v2/v3 is present).
+      2. For package-lock.json v2/v3: exact package versions on disk + zero orphan packages.
+      3. For pnpm: .modules.yaml presence, zero broken symlinks in root & workspace node_modules,
+         all root & workspace direct dependencies resolve cleanly, and pnpm-lock.yaml importer
+         versions match resolved package.json versions on disk.
+      4. For yarn/other: all declared direct dependencies in package.json exist cleanly with no broken symlinks.
     """
     if not merged_nm.is_dir():
         return False, "merged_node_modules_missing"
@@ -137,7 +199,7 @@ def _validate_merged_node_modules(merged_nm: Path, spec: ResourceSpec) -> tuple[
     src_root = spec.source_path
     if src_root is None:
         return True, "ok_no_source"
-    root_dir = src_root if spec.dep_root == "." else (src_root / spec.dep_root)
+    root_dir = ws_root_dir if ws_root_dir is not None else (src_root if spec.dep_root == "." else (src_root / spec.dep_root))
     lock_file = spec.extra_lockfile_path if spec.extra_lockfile_path else (root_dir / "package-lock.json")
     if lock_file is not None and lock_file.is_file() and lock_file.name == "package-lock.json":
         try:
@@ -185,7 +247,88 @@ def _validate_merged_node_modules(merged_nm: Path, spec: ResourceSpec) -> tuple[
                         return False, f"orphan_pkg:{name}"
             return True, "ok_lockfile_v2_verified"
 
-    # For yarn/pnpm: verify all declared direct dependencies in package.json exist cleanly
+    def _check_broken_symlinks_in_nm(nm_dir: Path) -> tuple[bool, str]:
+        if not nm_dir.is_dir():
+            return True, "ok"
+        for entry in nm_dir.iterdir():
+            name = entry.name
+            if name == ".bin":
+                if entry.is_dir():
+                    for b in entry.iterdir():
+                        if b.is_symlink() and not b.exists():
+                            return False, f"broken_bin_symlink:{b}"
+                continue
+            if name.startswith("."):
+                continue
+            if name.startswith("@") and entry.is_dir() and not entry.is_symlink():
+                for sub in entry.iterdir():
+                    if sub.is_symlink() and not sub.exists():
+                        return False, f"broken_symlink:{nm_dir}/{name}/{sub.name}"
+            else:
+                if entry.is_symlink() and not entry.exists():
+                    return False, f"broken_symlink:{nm_dir}/{name}"
+        return True, "ok"
+
+    # Strict pnpm merged-view validation (including workspace sub-packages & pnpm-lock.yaml versions)
+    if spec.pm_name == "pnpm":
+        if not (merged_nm / ".modules.yaml").is_file():
+            return False, "pnpm_modules_yaml_missing"
+        ok_sym, sym_reason = _check_broken_symlinks_in_nm(merged_nm)
+        if not ok_sym:
+            return False, sym_reason
+
+        pnpm_lock = root_dir / "pnpm-lock.yaml"
+        imp_versions = _parse_pnpm_lock_direct_versions(pnpm_lock) if pnpm_lock.is_file() else {}
+
+        # Validate root and every workspace importer
+        importers_to_check: list[tuple[str, Path, Path]] = [(".", root_dir, merged_nm)]
+        for imp_rel in sorted(imp_versions.keys()):
+            if imp_rel == ".":
+                continue
+            imp_dir = root_dir / imp_rel
+            if imp_dir.is_dir() and (imp_dir / "package.json").is_file():
+                importers_to_check.append((imp_rel, imp_dir, imp_dir / "node_modules"))
+
+        for imp_rel, imp_dir, imp_nm in importers_to_check:
+            ok_s, r_s = _check_broken_symlinks_in_nm(imp_nm)
+            if not ok_s:
+                return False, r_s
+            pj_f = imp_dir / "package.json"
+            if pj_f.is_file():
+                try:
+                    pdata = json.loads(pj_f.read_text(encoding="utf-8", errors="replace"))
+                    direct = {}
+                    for sec in ("dependencies", "devDependencies"):
+                        for k, v in (pdata.get(sec) or {}).items():
+                            direct[k] = str(v)
+                    for pkg, req_spec in direct.items():
+                        pkg_dir = imp_nm / pkg
+                        if not pkg_dir.exists():
+                            # Workspace sub-packages may hoist to root merged_nm
+                            if not (merged_nm / pkg).exists():
+                                return False, f"pnpm_missing_direct:{imp_rel}:{pkg}"
+                            pkg_dir = merged_nm / pkg
+                        if pkg_dir.is_symlink() and not pkg_dir.exists():
+                            return False, f"pnpm_broken_direct:{imp_rel}:{pkg}"
+                        pkg_pj = pkg_dir / "package.json"
+                        if not pkg_pj.is_file():
+                            return False, f"pnpm_missing_pkg_json:{imp_rel}:{pkg}"
+                        exp_v = imp_versions.get(imp_rel, {}).get(pkg)
+                        if exp_v and not req_spec.startswith(("workspace:", "link:", "file:")):
+                            try:
+                                act_v = str(json.loads(pkg_pj.read_text(encoding="utf-8", errors="replace")).get("version", ""))
+                            except Exception:
+                                return False, f"pnpm_corrupt_pkg_json:{imp_rel}:{pkg}"
+                            if act_v != exp_v:
+                                return False, f"pnpm_version_mismatch:{imp_rel}:{pkg}:expected={exp_v},actual={act_v}"
+                except Exception as e:
+                    return False, f"pnpm_manifest_check_error:{imp_rel}:{e}"
+        return True, "ok_pnpm_verified"
+
+    # For yarn/other: verify no broken symlinks and all declared direct dependencies in package.json exist cleanly
+    ok_sym, sym_reason = _check_broken_symlinks_in_nm(merged_nm)
+    if not ok_sym:
+        return False, sym_reason
     pj_root = root_dir / "package.json"
     if pj_root.is_file():
         try:
@@ -805,6 +948,7 @@ class P2Pipeline:
                     parent_stack=parent_stack,
                     is_incremental=was_incremental,
                     cancel_event=cancel_event,
+                    parent_id=parent_id,
                 )
 
                 # If incremental build failed validation, clean staging & fallback to fresh build!
@@ -824,6 +968,7 @@ class P2Pipeline:
                         parent_stack=[],
                         is_incremental=False,
                         cancel_event=cancel_event,
+                        parent_id=None,
                     )
                     if not valid:
                         raise RuntimeError(f"Fresh fallback build failed validation for {node_id}")
@@ -1048,10 +1193,451 @@ class P2Pipeline:
         parent_stack: list[Path],
         is_incremental: bool,
         cancel_event: threading.Event,
+        parent_id: Optional[str] = None,
     ) -> tuple[Path, bool]:
         if self.custom_builder is not None:
             return self.custom_builder(spec, stage_work, parent_stack, is_incremental, cancel_event)
-        return self._real_js_builder(spec, stage_work, parent_stack, is_incremental, cancel_event)
+        lang = (spec.language or "javascript").lower()
+        if lang == "python":
+            return self._real_python_builder(spec, stage_work, parent_stack, is_incremental, cancel_event, parent_id=parent_id)
+        if lang in ("c", "cpp"):
+            return self._real_c_cpp_builder(spec, stage_work, parent_stack, is_incremental, cancel_event, parent_id=parent_id)
+        return self._real_js_builder(spec, stage_work, parent_stack, is_incremental, cancel_event, parent_id=parent_id)
+
+    def _run_in_testbed(
+        self,
+        ws: Path,
+        cmd: str,
+        env: dict[str, str],
+        timeout: int = 600,
+        subdir: str = ".",
+    ) -> subprocess.CompletedProcess:
+        """Run build command inside private /testbed mount namespace on Linux root for 100% path relocatability."""
+        use_tb = os.geteuid() == 0 and shutil.which("unshare") is not None
+        if use_tb:
+            Path("/testbed").mkdir(parents=True, exist_ok=True)
+            cd_target = "/testbed" if subdir == "." else f"/testbed/{subdir}"
+            script = (
+                'mount --make-rprivate / && mount --rbind "$1" /testbed && '
+                'cd "$2" && exec sh -c "$3"'
+            )
+            return subprocess.run(
+                ["unshare", "--mount", "--pid", "--fork", "--mount-proc", "sh", "-c", script, "_", str(ws), cd_target, cmd],
+                env=env,
+                capture_output=True,
+                text=True,
+                timeout=timeout,
+            )
+        run_cwd = ws if subdir == "." else (ws / subdir)
+        return subprocess.run(
+            ["sh", "-c", cmd],
+            cwd=str(run_cwd),
+            env=env,
+            capture_output=True,
+            text=True,
+            timeout=timeout,
+        )
+
+    @staticmethod
+    def _make_venv_relocatable(venv_dir: Path) -> None:
+        """Rewrite absolute python shebangs in .venv/bin/* to portable #!/usr/bin/env python3."""
+        bin_dir = venv_dir / "bin"
+        if not bin_dir.is_dir():
+            return
+        for entry in bin_dir.iterdir():
+            if not entry.is_file() or entry.is_symlink():
+                continue
+            try:
+                raw = entry.read_bytes()
+                if not raw.startswith(b"#!"):
+                    continue
+                nl = raw.find(b"\n")
+                if nl < 0:
+                    continue
+                first_line = raw[:nl].decode("utf-8", errors="replace")
+                if "python" in first_line and ("/staging/" in first_line or "/.venv/" in first_line or "/testbed/" in first_line):
+                    entry.write_bytes(b"#!/usr/bin/env python3" + raw[nl:])
+            except OSError:
+                pass
+
+    def _python_build_env(self, spec: ResourceSpec, home_dir: Path, ws_effective: Path) -> dict[str, str]:
+        env = dict(os.environ)
+        for k in ("PYTHONPATH", "VIRTUAL_ENV", "CONDA_PREFIX"):
+            env.pop(k, None)
+        tc = self.cfg.toolchain_root
+        cache_root = self.cfg.pm_cache_root  # type: ignore[assignment]
+        home_dir.mkdir(parents=True, exist_ok=True)
+        (home_dir / "tmp").mkdir(parents=True, exist_ok=True)
+        cache_root.mkdir(parents=True, exist_ok=True)
+        venv_bin = ws_effective / ".venv/bin"
+        path_parts = [str(venv_bin), "/usr/local/bin", "/data/nodelite/venv/bin", "/usr/bin", "/bin"]
+        env.update(
+            {
+                "PATH": ":".join(path_parts),
+                "HOME": str(home_dir),
+                "TMPDIR": str(home_dir / "tmp"),
+                "XDG_CACHE_HOME": str(home_dir / "xdg-cache"),
+                "UV_PYTHON_INSTALL_DIR": str(tc / "python"),
+                "UV_CACHE_DIR": str(cache_root / "uv"),
+                "PIP_CACHE_DIR": str(cache_root / "pip"),
+                "VIRTUAL_ENV": str(ws_effective / ".venv"),
+                "TZ": "UTC",
+                "LC_ALL": "C.UTF-8",
+                "CI": "1",
+                "NO_COLOR": "1",
+                "TERM": "dumb",
+                "PYTHONDONTWRITEBYTECODE": "1",
+            }
+        )
+        if self.cfg.use_ccache and shutil.which("ccache") is not None:
+            cc_dir = cache_root / "ccache"
+            cc_dir.mkdir(parents=True, exist_ok=True)
+            env.update(
+                {
+                    "CC": "ccache gcc",
+                    "CXX": "ccache g++",
+                    "CCACHE_DIR": str(cc_dir),
+                    "CCACHE_MAXSIZE": self.cfg.ccache_max_size,
+                    "CCACHE_BASEDIR": "/testbed",
+                    "CCACHE_NOHASHDIR": "1",
+                }
+            )
+        return env
+
+    def _real_python_builder(
+        self,
+        spec: ResourceSpec,
+        stage_work: Path,
+        parent_stack: list[Path],
+        is_incremental: bool,
+        cancel_event: threading.Event,
+        parent_id: Optional[str] = None,
+    ) -> tuple[Path, bool]:
+        """Real Linux Python .venv (DEP_ROOT) and C/Cython native extension (BUILD_ARTIFACT) builder."""
+        assert spec.source_path is not None, f"Missing source_path for {spec.node_id}"
+        ws = stage_work / "ws"
+        home = stage_work / "home"
+        _copy_tree_reflink(spec.source_path, ws)
+        use_tb = os.geteuid() == 0 and shutil.which("unshare") is not None
+        eff_ws = Path("/testbed") if use_tb else ws
+        env = self._python_build_env(spec, home, eff_ws)
+        py_ver = str(spec.metadata.get("python_version") or spec.node_version or "3.10")
+
+        # Case 1: B7 Whole-Tree View
+        if spec.is_whole_tree:
+            for r in spec.metadata.get("roots", []):
+                dr = r.get("dependency_root", ".")
+                venv_cmd = f"uv venv .venv --python {py_ver}"
+                proc = self._run_in_testbed(ws, venv_cmd, env, timeout=180, subdir=dr)
+                if proc.returncode != 0:
+                    raise RuntimeError(f"Python whole-tree uv venv failed: {proc.stderr[-800:]}")
+                for cmd in list(r.get("install_commands", [])) + list(r.get("build_commands", [])):
+                    proc = self._run_in_testbed(ws, cmd, env, timeout=900, subdir=dr)
+                    if proc.returncode != 0:
+                        raise RuntimeError(f"Python whole-tree cmd failed ({cmd}): rc={proc.returncode}\n{proc.stderr[-800:]}")
+                rd = ws if dr == "." else (ws / dr)
+                self._make_venv_relocatable(rd / ".venv")
+            out_dir = stage_work / "publish_whole_tree"
+            _copy_tree_independent(ws, out_dir)
+            return out_dir, True
+
+        root_dir = ws if spec.dep_root == "." else (ws / spec.dep_root)
+        sub = spec.target_subpath or ".venv"
+
+        # Case 2: BUILD_ARTIFACT (C/Cython native extensions built atop mounted .venv)
+        if spec.kind == NodeKind.BUILD_ARTIFACT:
+            dep_nid = spec.metadata["dep_node_id"]
+            dep_stack = self.rg.get_mount_stack(dep_nid)
+            venv_target = root_dir / ".venv"
+            venv_target.mkdir(parents=True, exist_ok=True)
+            v_up = stage_work / "py_ba_up"
+            v_wk = stage_work / "py_ba_wk"
+            v_up.mkdir(parents=True, exist_ok=True)
+            v_wk.mkdir(parents=True, exist_ok=True)
+            lowers = ":".join(str(p) for p in dep_stack)
+
+            before_files: dict[str, tuple[int, int]] = {}
+            for f in root_dir.rglob("*"):
+                if any(x in f.parts for x in (".venv", ".git", "__pycache__")):
+                    continue
+                if f.is_file() and not f.is_symlink():
+                    st = f.lstat()
+                    before_files[str(f.relative_to(ws))] = (st.st_size, st.st_mtime_ns)
+
+            mounted = False
+            try:
+                subprocess.run(
+                    ["mount", "-t", "overlay", "overlay", "-o", f"lowerdir={lowers},upperdir={v_up},workdir={v_wk}", str(venv_target)],
+                    check=True,
+                    capture_output=True,
+                )
+                mounted = True
+                for cmd in spec.install_cmd:
+                    proc = self._run_in_testbed(ws, cmd, env, timeout=900, subdir=spec.dep_root)
+                    if proc.returncode != 0:
+                        raise RuntimeError(f"Python BUILD_ARTIFACT failed ({cmd}): rc={proc.returncode}\n{proc.stderr[-800:]}")
+            finally:
+                if mounted:
+                    subprocess.run(["umount", str(venv_target)], capture_output=True)
+                    subprocess.run(["umount", "-l", str(venv_target)], capture_output=True)
+
+            out_dir = stage_work / "publish_artifact"
+            out_dir.mkdir(parents=True, exist_ok=True)
+            # Capture newly created/modified build artifacts (exclude transient build/temp.* and __pycache__)
+            for f in root_dir.rglob("*"):
+                rel_parts = f.relative_to(root_dir).parts
+                if any(x in rel_parts for x in (".venv", ".git", "__pycache__", ".pytest_cache")):
+                    continue
+                if len(rel_parts) >= 2 and rel_parts[0] == "build" and rel_parts[1].startswith(("temp.", "bdist.")):
+                    continue
+                if f.is_file() or f.is_symlink():
+                    rel = str(f.relative_to(ws))
+                    st = f.lstat()
+                    prev = before_files.get(rel)
+                    if prev is None or prev != (st.st_size, st.st_mtime_ns):
+                        dst = out_dir / rel
+                        dst.parent.mkdir(parents=True, exist_ok=True)
+                        if f.is_symlink():
+                            os.symlink(os.readlink(f), dst)
+                        else:
+                            shutil.copy2(f, dst)
+            return out_dir, True
+
+        # Case 3: DEP_ROOT (.venv) — Incremental OverlayFS or Clean Fresh Build
+        venv_target = root_dir / sub
+        if is_incremental and parent_stack and os.geteuid() == 0:
+            venv_target.mkdir(parents=True, exist_ok=True)
+            delta_up = stage_work / "delta_upper"
+            delta_wk = stage_work / "delta_work"
+            delta_up.mkdir(parents=True, exist_ok=True)
+            delta_wk.mkdir(parents=True, exist_ok=True)
+            lowers = ":".join(str(p) for p in parent_stack)
+            mounted = False
+            try:
+                subprocess.run(
+                    ["mount", "-t", "overlay", "overlay", "-o", f"lowerdir={lowers},upperdir={delta_up},workdir={delta_wk}", str(venv_target)],
+                    check=True,
+                    capture_output=True,
+                )
+                mounted = True
+                for cmd in spec.install_cmd:
+                    proc = self._run_in_testbed(ws, cmd, env, timeout=600, subdir=spec.dep_root)
+                    if proc.returncode != 0:
+                        return delta_up, False
+                # Validate merged .venv is functional
+                chk = self._run_in_testbed(ws, ".venv/bin/python -c 'import sys; print(sys.version_info[:2])'", env, timeout=30, subdir=spec.dep_root)
+                if chk.returncode != 0:
+                    return delta_up, False
+                self._make_venv_relocatable(venv_target)
+            finally:
+                if mounted:
+                    subprocess.run(["umount", str(venv_target)], capture_output=True)
+                    subprocess.run(["umount", "-l", str(venv_target)], capture_output=True)
+            out_delta = stage_work / "publish_delta"
+            _copy_tree_independent(delta_up, out_delta)
+            return out_delta, True
+
+        # Fresh clean .venv build
+        proc_v = self._run_in_testbed(ws, f"uv venv {sub} --python {py_ver}", env, timeout=180, subdir=spec.dep_root)
+        if proc_v.returncode != 0:
+            raise RuntimeError(f"uv venv failed: {proc_v.stderr[-800:]}")
+        for cmd in spec.install_cmd:
+            proc = self._run_in_testbed(ws, cmd, env, timeout=600, subdir=spec.dep_root)
+            if proc.returncode != 0:
+                raise RuntimeError(f"Python DEP_ROOT build failed ({cmd}): rc={proc.returncode}\n{proc.stderr[-800:]}")
+        self._make_venv_relocatable(venv_target)
+        out_venv = stage_work / "publish_dep_root"
+        if venv_target.is_dir():
+            _copy_tree_independent(venv_target, out_venv)
+            shutil.rmtree(venv_target, ignore_errors=True)
+        else:
+            out_venv.mkdir(parents=True, exist_ok=True)
+        return out_venv, True
+
+    def _c_cpp_build_env(self, home_dir: Path) -> dict[str, str]:
+        env = dict(os.environ)
+        cache_root = self.cfg.pm_cache_root  # type: ignore[assignment]
+        home_dir.mkdir(parents=True, exist_ok=True)
+        (home_dir / "tmp").mkdir(parents=True, exist_ok=True)
+        cache_root.mkdir(parents=True, exist_ok=True)
+        env.update(
+            {
+                "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "HOME": str(home_dir),
+                "TMPDIR": str(home_dir / "tmp"),
+                "TZ": "UTC",
+                "LC_ALL": "C.UTF-8",
+                "CI": "1",
+                "NO_COLOR": "1",
+                "TERM": "dumb",
+            }
+        )
+        if self.cfg.use_ccache and shutil.which("ccache") is not None:
+            cc_dir = cache_root / "ccache"
+            cc_dir.mkdir(parents=True, exist_ok=True)
+            env.update(
+                {
+                    "CC": "ccache gcc",
+                    "CXX": "ccache g++",
+                    "CCACHE_DIR": str(cc_dir),
+                    "CCACHE_MAXSIZE": self.cfg.ccache_max_size,
+                    "CCACHE_BASEDIR": "/testbed",
+                    "CCACHE_NOHASHDIR": "1",
+                }
+            )
+        else:
+            env["CC"] = "gcc"
+            env["CXX"] = "g++"
+        return env
+
+    @staticmethod
+    def _max_dir_mtime(path: Path) -> float:
+        max_m = 0.0
+        for p in path.rglob("*"):
+            try:
+                m = p.lstat().st_mtime
+                if m > max_m:
+                    max_m = m
+            except OSError:
+                pass
+        return max_m if max_m > 0.0 else time.time()
+
+    def _real_c_cpp_builder(
+        self,
+        spec: ResourceSpec,
+        stage_work: Path,
+        parent_stack: list[Path],
+        is_incremental: bool,
+        cancel_event: threading.Event,
+        parent_id: Optional[str] = None,
+    ) -> tuple[Path, bool]:
+        """Real Linux C/C++ CMake/Ninja/Make builder with fair ccache and mtime-exact OverlayFS incremental rebuilds."""
+        assert spec.source_path is not None, f"Missing source_path for {spec.node_id}"
+        ws = stage_work / "ws"
+        home = stage_work / "home"
+        _copy_tree_reflink(spec.source_path, ws)
+        env = self._c_cpp_build_env(home)
+
+        # Case 1: B7 Whole-Tree View
+        if spec.is_whole_tree:
+            for r in spec.metadata.get("roots", []):
+                dr = r.get("dependency_root", ".")
+                for cmd in list(r.get("install_commands", [])) + list(r.get("build_commands", [])):
+                    proc = self._run_in_testbed(ws, cmd, env, timeout=900, subdir=dr)
+                    if proc.returncode != 0:
+                        raise RuntimeError(f"C/C++ whole-tree cmd failed ({cmd}): rc={proc.returncode}\n{proc.stderr[-800:]}")
+            out_dir = stage_work / "publish_whole_tree"
+            _copy_tree_independent(ws, out_dir)
+            return out_dir, True
+
+        root_dir = ws if spec.dep_root == "." else (ws / spec.dep_root)
+        sub = spec.target_subpath or "build"
+
+        # Case 2: BUILD_ARTIFACT (optional separate test binaries built atop mounted build/)
+        if spec.kind == NodeKind.BUILD_ARTIFACT:
+            dep_nid = spec.metadata["dep_node_id"]
+            dep_spec = self.rg.get_spec(dep_nid)
+            dep_sub = dep_spec.target_subpath or "build"
+            dep_stack = self.rg.get_mount_stack(dep_nid)
+            b_target = root_dir / dep_sub
+            b_target.mkdir(parents=True, exist_ok=True)
+            b_up = stage_work / "cc_ba_up"
+            b_wk = stage_work / "cc_ba_wk"
+            b_up.mkdir(parents=True, exist_ok=True)
+            b_wk.mkdir(parents=True, exist_ok=True)
+            lowers = ":".join(str(p) for p in dep_stack)
+            mounted = False
+            try:
+                subprocess.run(
+                    ["mount", "-t", "overlay", "overlay", "-o", f"lowerdir={lowers},upperdir={b_up},workdir={b_wk}", str(b_target)],
+                    check=True,
+                    capture_output=True,
+                )
+                mounted = True
+                for cmd in spec.install_cmd:
+                    proc = self._run_in_testbed(ws, cmd, env, timeout=900, subdir=spec.dep_root)
+                    if proc.returncode != 0:
+                        raise RuntimeError(f"C/C++ BUILD_ARTIFACT failed ({cmd}): rc={proc.returncode}\n{proc.stderr[-800:]}")
+            finally:
+                if mounted:
+                    subprocess.run(["umount", str(b_target)], capture_output=True)
+                    subprocess.run(["umount", "-l", str(b_target)], capture_output=True)
+            out_dir = stage_work / "publish_artifact"
+            out_dir.mkdir(parents=True, exist_ok=True)
+            # Store newly built files under relative path `<dep_sub>/...` so restore places them cleanly
+            dst_sub = out_dir / ("" if spec.dep_root == "." else spec.dep_root) / dep_sub
+            _copy_tree_independent(b_up, dst_sub)
+            return out_dir, True
+
+        # Case 3: DEP_ROOT (build/) — Incremental OverlayFS with mtime-exact Ninja soundness or Clean Fresh Build
+        b_target = root_dir / sub
+        if is_incremental and parent_stack and parent_id is not None and os.geteuid() == 0:
+            parent_spec = self.rg.get_spec(parent_id)
+            p_map = {x.split("@", 1)[0]: x.split("@", 1)[1] for x in parent_spec.lockfile_packages if "@" in x}
+            t_map = {x.split("@", 1)[0]: x.split("@", 1)[1] for x in spec.lockfile_packages if "@" in x}
+            inc_cmds = list(spec.metadata.get("incremental_commands") or [])
+            # If file set changed and no reconfigure command is provided, fall back safely to clean fresh build
+            if set(p_map.keys()) != set(t_map.keys()) and not any("cmake -S" in c or "cmake .." in c for c in inc_cmds):
+                return stage_work / "empty_fallback", False
+
+            parent_ref_mtime = self._max_dir_mtime(parent_stack[0])
+            old_ts = parent_ref_mtime - 10.0
+            new_ts = max(time.time(), parent_ref_mtime + 2.0)
+
+            # Sound mtime alignment: untouched files < parent objects, changed files > parent objects!
+            for rel, thash in t_map.items():
+                fp = root_dir / rel
+                if not fp.is_file():
+                    continue
+                try:
+                    if p_map.get(rel) == thash:
+                        cur_m = fp.lstat().st_mtime
+                        if cur_m >= old_ts:
+                            os.utime(fp, (old_ts, old_ts))
+                    else:
+                        os.utime(fp, (new_ts, new_ts))
+                except OSError:
+                    pass
+
+            b_target.mkdir(parents=True, exist_ok=True)
+            delta_up = stage_work / "delta_upper"
+            delta_wk = stage_work / "delta_work"
+            delta_up.mkdir(parents=True, exist_ok=True)
+            delta_wk.mkdir(parents=True, exist_ok=True)
+            lowers = ":".join(str(p) for p in parent_stack)
+            mounted = False
+            try:
+                subprocess.run(
+                    ["mount", "-t", "overlay", "overlay", "-o", f"lowerdir={lowers},upperdir={delta_up},workdir={delta_wk}", str(b_target)],
+                    check=True,
+                    capture_output=True,
+                )
+                mounted = True
+                run_cmds = inc_cmds if inc_cmds else list(spec.install_cmd)
+                for cmd in run_cmds:
+                    proc = self._run_in_testbed(ws, cmd, env, timeout=900, subdir=spec.dep_root)
+                    if proc.returncode != 0:
+                        return delta_up, False
+            finally:
+                if mounted:
+                    subprocess.run(["umount", str(b_target)], capture_output=True)
+                    subprocess.run(["umount", "-l", str(b_target)], capture_output=True)
+            out_delta = stage_work / "publish_delta"
+            _copy_tree_independent(delta_up, out_delta)
+            return out_delta, True
+
+        # Fresh clean C/C++ build
+        for cmd in spec.install_cmd:
+            proc = self._run_in_testbed(ws, cmd, env, timeout=900, subdir=spec.dep_root)
+            if proc.returncode != 0:
+                raise RuntimeError(f"C/C++ DEP_ROOT build failed ({cmd}): rc={proc.returncode}\n{proc.stderr[-800:]}")
+        out_b = stage_work / "publish_dep_root"
+        if b_target.is_dir():
+            _copy_tree_independent(b_target, out_b)
+            shutil.rmtree(b_target, ignore_errors=True)
+        else:
+            out_b.mkdir(parents=True, exist_ok=True)
+        return out_b, True
 
     def _real_js_builder(
         self,
@@ -1060,6 +1646,7 @@ class P2Pipeline:
         parent_stack: list[Path],
         is_incremental: bool,
         cancel_event: threading.Event,
+        parent_id: Optional[str] = None,
     ) -> tuple[Path, bool]:
         """Real Linux JS/TS dependency & build-artifact layer builder."""
         assert spec.source_path is not None, f"Missing source_path for {spec.node_id}"
@@ -1091,10 +1678,10 @@ class P2Pipeline:
                         shutil.copy2(src_lk, dst_lk)
                         with (rd / ".npmrc").open("a", encoding="utf-8") as nf:
                             nf.write("\npackage-lock=true\n")
-                for cmd in r.get("install_commands", []):
+                for cmd in list(r.get("install_commands", [])) + list(r.get("build_commands", [])):
                     proc = subprocess.run(
                         ["sh", "-c", cmd],
-                        cwd=str(ws),
+                        cwd=str(rd if cmd in r.get("build_commands", []) else ws),
                         env=env,
                         capture_output=True,
                         text=True,
@@ -1120,6 +1707,10 @@ class P2Pipeline:
         if spec.kind == NodeKind.BUILD_ARTIFACT:
             dep_nid = spec.metadata["dep_node_id"]
             dep_stack = self.rg.get_mount_stack(dep_nid)
+            # Restore DEP_ROOT's extra side-files (e.g. pnpm workspace packages/*/node_modules) BEFORE snapshotting!
+            dep_extra = self.extra_layers_dir / dep_nid
+            if dep_extra.is_dir():
+                shutil.copytree(dep_extra, ws, symlinks=True, dirs_exist_ok=True)
             nm_target = root_dir / "node_modules"
             nm_target.mkdir(parents=True, exist_ok=True)
             nm_up = stage_work / "ba_nm_up"
@@ -1188,7 +1779,30 @@ class P2Pipeline:
 
         # --- Case 3: DEP_ROOT (Incremental OverlayFS or Clean Fresh Build) ---
         nm_target = root_dir / "node_modules"
+        exclude_meta = {
+            "package-lock.json", "pnpm-lock.yaml", "yarn.lock", "bun.lock", "bun.lockb",
+            ".npmrc", ".yarnrc", ".yarnrc.yml", "package.json",
+        }
         if is_incremental and parent_stack and os.geteuid() == 0:
+            # Snapshot non-nm workspace files BEFORE applying parent's layers_extra so publish_extra
+            # captures the complete updated workspace sub-node_modules state (e.g. pnpm monorepo symlinks)!
+            inc_before_snap: dict[str, tuple[int, int]] = {}
+            for f in root_dir.rglob("*"):
+                if ".git" in f.parts or (f.is_relative_to(nm_target) if nm_target.exists() else False):
+                    continue
+                if f.is_file() or f.is_symlink():
+                    try:
+                        st = f.lstat()
+                        inc_before_snap[str(f.relative_to(ws))] = (st.st_size, st.st_mtime_ns)
+                    except OSError:
+                        pass
+
+            # Restore parent's extra side-files (e.g. workspace packages/*/node_modules) into staging ws
+            if parent_id is not None:
+                p_extra = self.extra_layers_dir / parent_id
+                if p_extra.is_dir():
+                    shutil.copytree(p_extra, ws, symlinks=True, dirs_exist_ok=True)
+
             nm_target.mkdir(parents=True, exist_ok=True)
             delta_up = stage_work / "delta_upper"
             delta_wk = stage_work / "delta_work"
@@ -1226,8 +1840,8 @@ class P2Pipeline:
                     if proc.returncode != 0:
                         return delta_up, False
 
-                # Validate full merged view before unmounting!
-                ok_val, _reason = _validate_merged_node_modules(nm_target, spec)
+                # Validate full merged view (including pnpm workspace sub-node_modules & versions) BEFORE unmounting!
+                ok_val, _reason = _validate_merged_node_modules(nm_target, spec, ws_root_dir=root_dir)
                 if not ok_val:
                     return delta_up, False
             finally:
@@ -1235,15 +1849,37 @@ class P2Pipeline:
                     subprocess.run(["umount", str(nm_target)], capture_output=True)
                     subprocess.run(["umount", "-l", str(nm_target)], capture_output=True)
 
+            # Capture any workspace sub-node_modules / extra files created or updated outside root node_modules
+            extra_out = stage_work / "publish_extra"
+            extra_count = 0
+            for f in root_dir.rglob("*"):
+                if ".git" in f.parts or (f.is_relative_to(nm_target) if nm_target.exists() else False):
+                    continue
+                if f.is_file() or f.is_symlink():
+                    rel = str(f.relative_to(ws))
+                    if f.name in exclude_meta:
+                        continue
+                    try:
+                        st = f.lstat()
+                    except OSError:
+                        continue
+                    prev = inc_before_snap.get(rel)
+                    if prev is None or prev != (st.st_size, st.st_mtime_ns):
+                        dst = extra_out / rel
+                        dst.parent.mkdir(parents=True, exist_ok=True)
+                        if f.is_symlink():
+                            os.symlink(os.readlink(f), dst)
+                        else:
+                            shutil.copy2(f, dst)
+                        extra_count += 1
+            if extra_count == 0 and extra_out.exists():
+                shutil.rmtree(extra_out, ignore_errors=True)
+
             out_delta = stage_work / "publish_delta"
             _copy_tree_independent(delta_up, out_delta)
             return out_delta, True
 
         # Fresh clean DEP_ROOT build (also capture install-time extra files e.g. Yarn Berry .pnp.cjs / workspace sub-nm)
-        exclude_meta = {
-            "package-lock.json", "pnpm-lock.yaml", "yarn.lock", "bun.lock", "bun.lockb",
-            ".npmrc", ".yarnrc", ".yarnrc.yml", "package.json",
-        }
         before_snap: dict[str, tuple[int, int]] = {}
         for f in root_dir.rglob("*"):
             if ".git" in f.parts or (f.is_relative_to(nm_target) if nm_target.exists() else False):

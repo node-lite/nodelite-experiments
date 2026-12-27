@@ -286,6 +286,11 @@ class CostDB:
         if self.cfg.enable_rg_incremental and spec.supports_incremental:
             cands = rg.find_candidate_parents(node_id, resident_override=available_set)
             if cands:
+                if not self.cfg.enable_costdb_parent_select:
+                    pid, j = cands[0]
+                    pnode = rg.get_node(pid)
+                    depth = (pnode.overlay_depth + 1) if pnode is not None else 1
+                    return (self.predict_delta_ms(spec, j) + self.cfg.depth_penalty_ms * depth) / 1000.0
                 best_ms = fresh_ms
                 for pid, j in cands[:4]:
                     pnode = rg.get_node(pid)
@@ -595,6 +600,11 @@ class CostDB:
         cands = rg.find_candidate_parents(target_node_id)
         if not cands:
             return None
+
+        # Independent ablation toggle: without CostDB parent selection, greedily pick
+        # the highest-Jaccard resident candidate (already sorted descending by Jaccard).
+        if not self.cfg.enable_costdb_parent_select:
+            return cands[0]
 
         fresh_cost = self.predict_fresh_ms(spec)
         depth_pen = min(self.cfg.depth_penalty_ms, 0.05 * fresh_cost)

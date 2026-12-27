@@ -15,9 +15,15 @@ from ..resource_graph import ResourceGraph
 from .base import SandboxBackend, SandboxHandle
 
 
-def build_sandbox_env(plan: ProfilePlan, cfg: NodeLiteConfig, home_dir: Path) -> dict[str, str]:
+def build_sandbox_env(
+    plan: ProfilePlan,
+    cfg: NodeLiteConfig,
+    home_dir: Path,
+    workspace_dir: Path | None = None,
+    effective_ws: Path | None = None,
+) -> dict[str, str]:
     env = dict(os.environ)
-    for k in ("YARN_NPM_REGISTRY_SERVER", "NPM_CONFIG_REGISTRY", "npm_config_registry", "NODE_PATH", "PYTHONPATH"):
+    for k in ("YARN_NPM_REGISTRY_SERVER", "NPM_CONFIG_REGISTRY", "npm_config_registry", "NODE_PATH", "PYTHONPATH", "VIRTUAL_ENV"):
         env.pop(k, None)
 
     tc = cfg.toolchain_root
@@ -36,6 +42,11 @@ def build_sandbox_env(plan: ProfilePlan, cfg: NodeLiteConfig, home_dir: Path) ->
     }
     major = str(plan.node_version).lstrip("v").split(".")[0]
     path_parts: list[str] = []
+
+    eff_ws = effective_ws or workspace_dir
+    if plan.language == "python" and eff_ws is not None:
+        path_parts.append(str(eff_ws / ".venv/bin"))
+
     pm = plan.package_manager
     pmv = plan.package_manager_version
     if pm == "yarn" or "yarn" in pm:
@@ -74,6 +85,7 @@ def build_sandbox_env(plan: ProfilePlan, cfg: NodeLiteConfig, home_dir: Path) ->
             "PNPM_HOME": str(pm_cache / "pnpm"),
             "pnpm_config_store_dir": str(pm_cache / "pnpm-store"),
             "BUN_INSTALL_CACHE_DIR": str(pm_cache / "bun"),
+            "UV_PYTHON_INSTALL_DIR": str(tc / "python"),
             # Mandatory determinism invariants (Rev. 3.1 Section 1.3 #5)
             "TZ": "UTC",
             "LC_ALL": "C.UTF-8",
@@ -82,6 +94,26 @@ def build_sandbox_env(plan: ProfilePlan, cfg: NodeLiteConfig, home_dir: Path) ->
             "TERM": "dumb",
         }
     )
+
+    if plan.language == "python" and eff_ws is not None:
+        env["VIRTUAL_ENV"] = str(eff_ws / ".venv")
+        py_paths: list[str] = []
+        if workspace_dir is not None and (workspace_dir / "src").is_dir():
+            py_paths.append(str(eff_ws / "src"))
+        py_paths.append(str(eff_ws))
+        env["PYTHONPATH"] = ":".join(py_paths)
+        env["PYTHONDONTWRITEBYTECODE"] = "1"
+
+    if plan.language in ("c", "cpp", "python") and cfg.use_ccache and shutil.which("ccache") is not None:
+        ccache_dir = (cfg.pm_cache_root or pm_cache) / "ccache"
+        ccache_dir.mkdir(parents=True, exist_ok=True)
+        env["CC"] = "ccache gcc"
+        env["CXX"] = "ccache g++"
+        env["CCACHE_DIR"] = str(ccache_dir)
+        env["CCACHE_MAXSIZE"] = cfg.ccache_max_size
+        env["CCACHE_BASEDIR"] = "/testbed"
+        env["CCACHE_NOHASHDIR"] = "1"
+
     return env
 
 
@@ -98,7 +130,7 @@ def _ensure_git_and_exclude(ws: Path) -> None:
     excl = ws / ".git/info/exclude"
     excl.parent.mkdir(parents=True, exist_ok=True)
     cur = excl.read_text(errors="ignore") if excl.exists() else ""
-    lines_to_add = [pat for pat in ("node_modules/", "**/node_modules/") if pat not in cur]
+    lines_to_add = [pat for pat in ("node_modules/", "**/node_modules/", ".venv/", "build/") if pat not in cur]
     if lines_to_add:
         with excl.open("a", encoding="utf-8") as f:
             if cur and not cur.endswith("\n"):
@@ -181,7 +213,8 @@ class PrivilegedOverlayBackend(SandboxBackend):
                     if spec.kind == NodeKind.DEP_ROOT:
                         stack = self.rg.get_mount_stack(nid)
                         root_dir = ws if spec.dep_root == "." else (ws / spec.dep_root)
-                        nm_target = root_dir / "node_modules"
+                        sub = spec.target_subpath or "node_modules"
+                        nm_target = root_dir if sub == "." else (root_dir / sub)
                         nm_target.mkdir(parents=True, exist_ok=True)
                         slug = f"dep_{idx}_{spec.dep_root.replace('/', '__').replace('.', 'root')}"
                         upper = ov_state / slug / "upper"
@@ -254,13 +287,42 @@ class PrivilegedOverlayBackend(SandboxBackend):
 
     def exec(self, handle: SandboxHandle, cmd: str, timeout: int = 120) -> ExecResult:
         t0 = time.perf_counter()
-        env = build_sandbox_env(handle.plan, self.cfg, handle.home_dir)
         use_unshare = os.geteuid() == 0 and shutil.which("unshare") is not None
-        argv = ["unshare", "--pid", "--fork", "--mount-proc", "sh", "-c", cmd] if use_unshare else ["sh", "-c", cmd]
+        use_testbed = use_unshare and handle.plan.language in ("python", "c", "cpp")
+        eff_ws = Path("/testbed") if use_testbed else handle.workspace_dir
+        env = build_sandbox_env(
+            handle.plan,
+            self.cfg,
+            handle.home_dir,
+            workspace_dir=handle.workspace_dir,
+            effective_ws=eff_ws,
+        )
+        if use_testbed:
+            Path("/testbed").mkdir(parents=True, exist_ok=True)
+            argv = [
+                "unshare",
+                "--mount",
+                "--pid",
+                "--fork",
+                "--mount-proc",
+                "sh",
+                "-c",
+                'mount --make-rprivate / && mount --rbind "$1" /testbed && cd /testbed && exec sh -c "$2"',
+                "_",
+                str(handle.workspace_dir),
+                cmd,
+            ]
+            run_cwd = None
+        elif use_unshare:
+            argv = ["unshare", "--pid", "--fork", "--mount-proc", "sh", "-c", cmd]
+            run_cwd = str(handle.workspace_dir)
+        else:
+            argv = ["sh", "-c", cmd]
+            run_cwd = str(handle.workspace_dir)
         try:
             proc = subprocess.run(
                 argv,
-                cwd=str(handle.workspace_dir),
+                cwd=run_cwd,
                 env=env,
                 capture_output=True,
                 text=True,

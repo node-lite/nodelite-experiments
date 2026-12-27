@@ -43,7 +43,9 @@ class _MockSandboxBackend(SandboxBackend):
         for nid in plan.ordered_node_ids:
             stack = self.rg.get_mount_stack(nid)
             spec = self.rg.get_spec(nid)
-            target = ws if spec.is_whole_tree else (ws / ("" if spec.dep_root == "." else spec.dep_root) / "node_modules")
+            sub = spec.target_subpath or "node_modules"
+            base_dir = ws if (spec.is_whole_tree or spec.dep_root == ".") else (ws / spec.dep_root)
+            target = ws if (spec.is_whole_tree or sub == ".") else (base_dir / sub)
             target.mkdir(parents=True, exist_ok=True)
             for layer in reversed(stack):
                 if layer.is_dir():

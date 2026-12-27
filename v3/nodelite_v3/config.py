@@ -20,8 +20,12 @@ class NodeLiteConfig:
     enable_rg_exact: bool = True          # Resource Graph exact sub-object (DEP_ROOT / BUILD_ARTIFACT) reuse
     enable_rg_incremental: bool = True    # Resource Graph multi-layer OverlayFS incremental delta
     npm_incremental_compat: bool = False  # Controlled incremental compat for npm ci (default False)
+    enable_costdb_parent_select: bool = True  # CostDB cost-optimal parent selection (False = highest Jaccard)
     enable_costdb_dispatch: bool = True   # CostDB receding-horizon Makespan dispatch (False = first-need)
     eviction_policy: str = "f11_e"        # "lru" | "gdsf" | "f11_e"
+    # C/C++ fair compiler cache settings (shared identically across B7 and NodeLite)
+    use_ccache: bool = True
+    ccache_max_size: str = "2G"
 
     # Configurable engineering thresholds (never hardcoded as universal optima)
     max_overlay_depth: int = 2
@@ -136,8 +140,18 @@ class NodeLiteConfig:
                 enable_p2=True,
                 enable_rg_exact=True,
                 enable_rg_incremental=True,
+                enable_costdb_parent_select=False,
                 enable_costdb_dispatch=False,
                 eviction_policy="lru",
+            ),
+            "P2+RG+GDSF": dict(
+                use_whole_tree_view=False,
+                enable_p2=True,
+                enable_rg_exact=True,
+                enable_rg_incremental=True,
+                enable_costdb_parent_select=False,
+                enable_costdb_dispatch=False,
+                eviction_policy="gdsf",
             ),
             "F01": dict(
                 use_whole_tree_view=False,

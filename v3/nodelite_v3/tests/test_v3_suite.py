@@ -841,6 +841,211 @@ class TestNodeLiteV3AcceptanceSuite(unittest.TestCase):
         finally:
             eng32.close()
 
+    # ------------------------------------------------------------------
+    # Test 11: Independent CostDB Parent-Selection Toggle
+    # ------------------------------------------------------------------
+    def test_11_independent_costdb_parent_select_toggle(self) -> None:
+        MB = 1024 * 1024
+        base_pkgs = {f"p{i}": "1.0" for i in range(10)}
+        target_pkgs = dict(base_pkgs)
+        target_pkgs["p0"] = "2.0"
+        target_pkgs["p1"] = "2.0"
+        target_pkgs["p2"] = "2.0"
+        target_pkgs["p3"] = "2.0"  # Jaccard = 6/14 = 0.428 >= 0.35, but fresh build is fast -> CostDB rejects!
+
+        for toggle_val, expect_parent in ((False, True), (True, False)):
+            cfg = NodeLiteConfig.preset(
+                "F11-E",
+                self.tmp / f"store_t11_{toggle_val}",
+                256 * MB,
+                backend_mode="mock",
+                bg_workers=0,
+                enable_rg_incremental=True,
+                enable_costdb_parent_select=toggle_val,
+                parent_min_jaccard=0.35,
+                incremental_gain_margin=0.40,  # strict gain margin so CostDB prefers fresh when J=0.43
+            )
+            rg = ResourceGraph(cfg)
+            cdb = CostDB(cfg)
+            p_spec = ResourceSpec(
+                "dep_parent", NodeKind.DEP_ROOT, "org/t11", ".", "js:20:linux:yarn:1", "fp_p",
+                "cfg", "lc", "loc", frozenset(f"{k}@{v}" for k, v in base_pkgs.items()),
+                ("yarn install",), True, pm_name="yarn",
+            )
+            t_spec = ResourceSpec(
+                "dep_target", NodeKind.DEP_ROOT, "org/t11", ".", "js:20:linux:yarn:1", "fp_t",
+                "cfg", "lc", "loc", frozenset(f"{k}@{v}" for k, v in target_pkgs.items()),
+                ("yarn install",), True, pm_name="yarn",
+            )
+            rg.register_spec(p_spec)
+            rg.register_spec(t_spec)
+            rg.mark_ready("dep_parent", self.tmp / "p", 10 * MB, 10 * MB)
+            cdb.observe("org/t11", ".", "warm_cache_build", "yarn", 10000.0)
+
+            sel = cdb.select_build_parent(rg, "dep_target")
+            if expect_parent:
+                self.assertIsNotNone(sel)
+                self.assertEqual(sel[0], "dep_parent")
+            else:
+                self.assertIsNone(sel)
+
+    # ------------------------------------------------------------------
+    # Test 12: Strict pnpm Merged-View Validation (Broken Symlink & Version Mismatch)
+    # ------------------------------------------------------------------
+    def test_12_pnpm_validation_catches_mismatch_and_broken_symlink(self) -> None:
+        from nodelite_v3.pipeline_p2 import _validate_merged_node_modules
+
+        repo = self.tmp / "pnpm_repo"
+        (repo / "packages/app").mkdir(parents=True)
+        (repo / "package.json").write_text(json.dumps({"name": "root", "devDependencies": {"vitest": "1.2.0"}}))
+        (repo / "packages/app/package.json").write_text(json.dumps({"name": "app", "dependencies": {"magic-string": "0.30.5"}}))
+        (repo / "pnpm-lock.yaml").write_text(
+            "lockfileVersion: '9.0'\nimporters:\n  '.':\n    devDependencies:\n      vitest:\n        version: 1.2.0\n  packages/app:\n    dependencies:\n      magic-string:\n        version: 0.30.5\n"
+        )
+        nm = repo / "node_modules"
+        (nm / "vitest").mkdir(parents=True)
+        (nm / "vitest/package.json").write_text(json.dumps({"name": "vitest", "version": "1.2.0"}))
+        (repo / "packages/app/node_modules/magic-string").mkdir(parents=True)
+        (repo / "packages/app/node_modules/magic-string/package.json").write_text(json.dumps({"name": "magic-string", "version": "0.30.5"}))
+
+        spec = ResourceSpec(
+            "dep_pnpm", NodeKind.DEP_ROOT, "org/pnpm", ".", "js:20", "fp", "c", "l", "d",
+            frozenset(), ("pnpm install",), True, pm_name="pnpm", source_path=repo,
+        )
+        # Missing .modules.yaml -> MUST fail
+        ok, reason = _validate_merged_node_modules(nm, spec, ws_root_dir=repo)
+        self.assertFalse(ok)
+        self.assertIn("modules_yaml", reason)
+
+        # Add .modules.yaml -> MUST pass
+        (nm / ".modules.yaml").write_text("hoistPattern:\n  - '*'\n")
+        ok, reason = _validate_merged_node_modules(nm, spec, ws_root_dir=repo)
+        self.assertTrue(ok, reason)
+
+        # Version mismatch in workspace sub-package -> MUST fail
+        (repo / "packages/app/node_modules/magic-string/package.json").write_text(json.dumps({"name": "magic-string", "version": "0.30.0"}))
+        ok, reason = _validate_merged_node_modules(nm, spec, ws_root_dir=repo)
+        self.assertFalse(ok)
+        self.assertIn("version_mismatch", reason)
+
+        # Fix version, add broken symlink -> MUST fail
+        (repo / "packages/app/node_modules/magic-string/package.json").write_text(json.dumps({"name": "magic-string", "version": "0.30.5"}))
+        os.symlink("/nonexistent/target", nm / "broken-dep")
+        ok, reason = _validate_merged_node_modules(nm, spec, ws_root_dir=repo)
+        self.assertFalse(ok)
+        self.assertIn("broken_symlink", reason)
+
+    # ------------------------------------------------------------------
+    # Test 13: Python Fingerprinting (.venv DEP_ROOT & Native-Ext BUILD_ARTIFACT)
+    # ------------------------------------------------------------------
+    def test_13_python_polyglot_fingerprinting_and_mount(self) -> None:
+        s_a = self.tmp / "py_a"
+        s_b = self.tmp / "py_b"
+        s_c = self.tmp / "py_c"
+        for d, desc, py_body, c_body in [
+            (s_a, "v1", "def f(): return 1\n", "int add(int a){return a+1;}\n"),
+            (s_b, "v2 metadata only", "def f(): return 2\n", "int add(int a){return a+1;}\n"),
+            (s_c, "v2 metadata only", "def f(): return 2\n", "int add(int a){return a+2;}\n"),
+        ]:
+            (d / "pkg").mkdir(parents=True)
+            (d / "pyproject.toml").write_text(
+                f'[build-system]\nrequires = ["setuptools", "cython"]\n[project]\nname = "demo"\ndescription = "{desc}"\ndependencies = ["numpy>=1.24"]\n'
+            )
+            (d / "pkg/mod.py").write_text(py_body)
+            (d / "pkg/fast.c").write_text(c_body)
+
+        def mk_prof(tag: str) -> dict:
+            return {
+                "profile_id": f"org/pydemo@{tag}",
+                "owner": "org",
+                "repo": "pydemo",
+                "commit": tag,
+                "language": "python",
+                "python_version": "3.10",
+                "package_manager": "uv",
+                "roots": [{
+                    "dependency_root": ".",
+                    "install_commands": ["uv pip install numpy cython pytest"],
+                    "build_commands": ["python setup.py build_ext --inplace"],
+                }],
+            }
+
+        cfg = NodeLiteConfig.preset("F11-E", self.tmp / "store_t13", 256 * 1024 * 1024, backend_mode="mock", bg_workers=0)
+        plan_a, specs_a = build_profile_specs(mk_prof("a"), s_a, cfg)
+        plan_b, specs_b = build_profile_specs(mk_prof("b"), s_b, cfg)
+        plan_c, specs_c = build_profile_specs(mk_prof("c"), s_c, cfg)
+
+        self.assertEqual(specs_a[0].target_subpath, ".venv")
+        self.assertEqual(specs_a[1].kind, NodeKind.BUILD_ARTIFACT)
+        # Pure .py + metadata description change between a & b -> EXACT hit on BOTH .venv AND native BUILD_ARTIFACT!
+        self.assertEqual(plan_a.ordered_node_ids[0], plan_b.ordered_node_ids[0])
+        self.assertEqual(plan_a.ordered_node_ids[1], plan_b.ordered_node_ids[1])
+        # .c source change between b & c -> .venv STILL exact hit, BUILD_ARTIFACT invalidates!
+        self.assertEqual(plan_b.ordered_node_ids[0], plan_c.ordered_node_ids[0])
+        self.assertNotEqual(plan_b.ordered_node_ids[1], plan_c.ordered_node_ids[1])
+
+    # ------------------------------------------------------------------
+    # Test 14: C/C++ Fingerprinting (build/ DEP_ROOT, Jaccard & CoW Isolation)
+    # ------------------------------------------------------------------
+    def test_14_cpp_polyglot_fingerprinting_and_cow_mount(self) -> None:
+        s1 = self.tmp / "cpp_1"
+        s2 = self.tmp / "cpp_2"
+        for d, val in ((s1, 1), (s2, 2)):
+            (d / "src").mkdir(parents=True)
+            (d / "CMakeLists.txt").write_text("cmake_minimum_required(VERSION 3.20)\nproject(demo)\n")
+            for i in range(9):
+                (d / f"src/u{i}.cpp").write_text(f"int u{i}() {{ return {i}; }}\n")
+            (d / "src/changed.cpp").write_text(f"int chg() {{ return {val}; }}\n")
+
+        def mk_prof(tag: str) -> dict:
+            return {
+                "profile_id": f"org/cppdemo@{tag}",
+                "owner": "org",
+                "repo": "cppdemo",
+                "commit": tag,
+                "language": "cpp",
+                "compiler_version": "gcc-13",
+                "package_manager": "cmake-ninja",
+                "roots": [{
+                    "dependency_root": ".",
+                    "target_subpath": "build",
+                    "install_commands": ["cmake -S . -B build -G Ninja && cmake --build build"],
+                    "incremental_commands": ["cmake --build build"],
+                }],
+            }
+
+        backend_mode = "overlay_priv" if self.is_linux_root else "mock"
+        cfg = NodeLiteConfig.preset("F11-E", self.tmp / "store_t14", 256 * 1024 * 1024, backend_mode=backend_mode, bg_workers=0)
+
+        def mock_cc_builder(spec, stage_work, parent_stack, is_inc, cancel_ev):
+            out = stage_work / "build_out"
+            out.mkdir(parents=True, exist_ok=True)
+            (out / "libdemo.a").write_text(f"ARCHIVE_{spec.commit}")
+            return out, True
+
+        eng = NodeLiteEngine(cfg, custom_builder=mock_cc_builder)
+        try:
+            p1 = eng.resolve_profile(mk_prof("c1"), s1)
+            p2 = eng.resolve_profile(mk_prof("c2"), s2)
+            self.assertEqual(eng.rg.get_spec(p1.ordered_node_ids[0]).target_subpath, "build")
+            h1, _, _ = eng.acquire_sandbox(p1)
+            eng.release_sandbox(h1.sandbox_id)
+
+            # 9/10 files unchanged -> Jaccard = 9/11 = 0.818 >= 0.35 -> c1 MUST be candidate parent for c2!
+            cands = eng.rg.find_candidate_parents(p2.ordered_node_ids[0])
+            self.assertEqual(len(cands), 1)
+            self.assertEqual(cands[0][0], p1.ordered_node_ids[0])
+            self.assertGreater(cands[0][1], 0.80)
+
+            h2, _, _ = eng.acquire_sandbox(p2)
+            # Verify mounted at build/libdemo.a and isolated from lowerdir
+            er = eng.exec_in_sandbox(h2, "test -f build/libdemo.a && echo DIRTY > build/libdemo.a")
+            self.assertEqual(er.rc, 0, er.stderr)
+            eng.release_sandbox(h2.sandbox_id)
+            self.assertEqual(_overlay_count(), 0)
+        finally:
+            eng.close()
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

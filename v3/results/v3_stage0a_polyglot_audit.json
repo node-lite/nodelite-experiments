@@ -1,0 +1,2090 @@
+{
+  "generated_at": "2026-12-27T10:55:47Z",
+  "elapsed_s": 85.47,
+  "python_aggregate": {
+    "n_repos": 16,
+    "total_transitions": 427,
+    "exact_dep_root_hits": 128,
+    "exact_dep_root_hit_rate": 0.2998,
+    "n_native_ext_repos": 4,
+    "native_ext_transitions": 144,
+    "exact_native_ext_hits": 56,
+    "exact_native_ext_hit_rate": 0.3889
+  },
+  "c_cpp_aggregate": {
+    "n_repos": 7,
+    "total_transitions": 220,
+    "exact_build_cfg_hits": 45,
+    "exact_build_cfg_hit_rate": 0.2045,
+    "exact_public_headers_hits": 23,
+    "exact_public_headers_hit_rate": 0.1045,
+    "mean_of_repo_median_unchanged_src_ratio": 0.7489
+  },
+  "python_audits": [
+    {
+      "repo": "django/django",
+      "lang": "python",
+      "dataset": "SWE-bench_Verified",
+      "audit_s": 8.23,
+      "total_tasks": 231,
+      "unique_commits_in_dataset": 230,
+      "sampled_unique_commits": 60,
+      "unique_dep_closures": 32,
+      "exact_dep_root_hit_rate": 0.4746,
+      "has_native_extensions": false,
+      "median_native_ext_files": 0,
+      "exact_native_ext_hit_rate": null,
+      "recent_commits": [
+        {
+          "commit": "2480554dc4ada4ecf3f6a08e318735a2e50783f3",
+          "ts": 1661413293,
+          "dep_key": "accd2f6cc6aa",
+          "native_key": "",
+          "n_native_files": 0,
+          "n_dep_files": 5
+        },
+        {
+          "commit": "19e6efa50b603af325e7f62058364f278596758f",
+          "ts": 1664450414,
+          "dep_key": "159cc6cf5a4c",
+          "native_key": "",
+          "n_native_files": 0,
+          "n_dep_files": 5
+        },
+        {
+          "commit": "d559cb02da30f74debbb1fc3a46de0df134d2d80",
+          "ts": 1666852863,
+          "dep_key": "e0c691c046ad",
+          "native_key": "",
+          "n_native_files": 0,
+          "n_dep_files": 5
+        },
+        {
+          "commit": "7d5329852f19c6ae78c6f6f3d3e41835377bf295",
+          "ts": 1669123583,
+          "dep_key": "e0c691c046ad",
+          "native_key": "",
+          "n_native_files": 0,
+          "n_dep_files": 5
+        },
+        {
+          "commit": "e3a4cee081cf60650b8824f0646383b79cb110e7",
+          "ts": 1674450521,
+          "dep_key": "55a5b5108960",
+          "native_key": "",
+          "n_native_files": 0,
+          "n_dep_files": 5
+        },
+        {
+          "commit": "bd366ca2aeffa869b7dbc0b0aa01caea75e6dc31",
+          "ts": 1675676468,
+          "dep_key": "55a5b5108960",
+          "native_key": "",
+          "n_native_files": 0,
+          "n_dep_files": 5
+        },
+        {
+          "commit": "55bcbd8d172b689811fae17cde2f09218dd74e9c",
+          "ts": 1677819610,
+          "dep_key": "775008017f3e",
+          "native_key": "",
+          "n_native_files": 0,
+          "n_dep_files": 5
+        },
+        {
+          "commit": "02c356f2f3945b8075735d485c3cf48cad991011",
+          "ts": 1679428313,
+          "dep_key": "599c17b1127f",
+          "native_key": "",
+          "n_native_files": 0,
+          "n_dep_files": 5
+        },
+        {
+          "commit": "98f6ada0e2058d67d91fb6c16482411ec2ca0967",
+          "ts": 1684727249,
+          "dep_key": "599c17b1127f",
+          "native_key": "",
+          "n_native_files": 0,
+          "n_dep_files": 5
+        },
+        {
+          "commit": "953f29f700a60fc09b08b2c2270c12c447490c6a",
+          "ts": 1688097788,
+          "dep_key": "84d52877badd",
+          "native_key": "",
+          "n_native_files": 0,
+          "n_dep_files": 5
+        }
+      ]
+    },
+    {
+      "repo": "sympy/sympy",
+      "lang": "python",
+      "dataset": "SWE-bench_Verified",
+      "audit_s": 5.33,
+      "total_tasks": 75,
+      "unique_commits_in_dataset": 75,
+      "sampled_unique_commits": 60,
+      "unique_dep_closures": 36,
+      "exact_dep_root_hit_rate": 0.4068,
+      "has_native_extensions": false,
+      "median_native_ext_files": 0,
+      "exact_native_ext_hit_rate": null,
+      "recent_commits": [
+        {
+          "commit": "3ff4717b6aef6086e78f01cdfa06f64ae23aed7e",
+          "ts": 1639940300,
+          "dep_key": "a1a9b6879d75",
+          "native_key": "",
+          "n_native_files": 0,
+          "n_dep_files": 4
+        },
+        {
+          "commit": "c4e836cdf73fc6aa7bab6a86719a0f08861ffb1d",
+          "ts": 1643215194,
+          "dep_key": "73c44cc1b444",
+          "native_key": "",
+          "n_native_files": 0,
+          "n_dep_files": 4
+        },
+        {
+          "commit": "10de1a18a0efac0b19b611e40c928250dda688bf",
+          "ts": 1650693876,
+          "dep_key": "6893ce010080",
+          "native_key": "",
+          "n_native_files": 0,
+          "n_dep_files": 4
+        },
+        {
+          "commit": "832c24fec1046eaa544a4cab4c69e3af3e651759",
+          "ts": 1653148856,
+          "dep_key": "cd2c18e409fa",
+          "native_key": "",
+          "n_native_files": 0,
+          "n_dep_files": 4
+        },
+        {
+          "commit": "39de9a2698ad4bb90681c0fdb70b30a78233145f",
+          "ts": 1658509196,
+          "dep_key": "4998d84317e7",
+          "native_key": "",
+          "n_native_files": 0,
+          "n_dep_files": 3
+        },
+        {
+          "commit": "88664e6e0b781d0a8b5347896af74b555e92891e",
+          "ts": 1661010903,
+          "dep_key": "4998d84317e7",
+          "native_key": "",
+          "n_native_files": 0,
+          "n_dep_files": 3
+        },
+        {
+          "commit": "e8c22f6eac7314be8d92590bfff92ced79ee03e2",
+          "ts": 1667505812,
+          "dep_key": "4998d84317e7",
+          "native_key": "",
+          "n_native_files": 0,
+          "n_dep_files": 3
+        },
+        {
+          "commit": "809c53c077485ca48a206cee78340389cb83b7f1",
+          "ts": 1672361288,
+          "dep_key": "b55779d5e040",
+          "native_key": "",
+          "n_native_files": 0,
+          "n_dep_files": 3
+        },
+        {
+          "commit": "193e3825645d93c73e31cdceb6d742cc6919624d",
+          "ts": 1673924945,
+          "dep_key": "b55779d5e040",
+          "native_key": "",
+          "n_native_files": 0,
+          "n_dep_files": 3
+        },
+        {
+          "commit": "b1cb676cf92dd1a48365b731979833375b188bf2",
+          "ts": 1674294527,
+          "dep_key": "b55779d5e040",
+          "native_key": "",
+          "n_native_files": 0,
+          "n_dep_files": 3
+        }
+      ]
+    },
+    {
+      "repo": "sphinx-doc/sphinx",
+      "lang": "python",
+      "dataset": "SWE-bench_Verified",
+      "audit_s": 3.5,
+      "total_tasks": 44,
+      "unique_commits_in_dataset": 44,
+      "sampled_unique_commits": 44,
+      "unique_dep_closures": 21,
+      "exact_dep_root_hit_rate": 0.5349,
+      "has_native_extensions": false,
+      "median_native_ext_files": 2,
+      "exact_native_ext_hit_rate": null,
+      "recent_commits": [
+        {
+          "commit": "f050a7775dfc9000f55d023d36d925a8d02ccfa8",
+          "ts": 1633758511,
+          "dep_key": "ea0e6ef3542a",
+          "native_key": "c991a684ceb1",
+          "n_native_files": 2,
+          "n_dep_files": 6
+        },
+        {
+          "commit": "81a4fd973d4cfcb25d01a7b0be62cdb28f82406d",
+          "ts": 1633759963,
+          "dep_key": "ea0e6ef3542a",
+          "native_key": "c991a684ceb1",
+          "n_native_files": 2,
+          "n_dep_files": 6
+        },
+        {
+          "commit": "31eba1a76dd485dc633cae48227b46879eda5df4",
+          "ts": 1648913605,
+          "dep_key": "122906f8c668",
+          "native_key": "c991a684ceb1",
+          "n_native_files": 2,
+          "n_dep_files": 6
+        },
+        {
+          "commit": "f1061c012e214f16fd8790dec3c283d787e3daa8",
+          "ts": 1651998543,
+          "dep_key": "dd3a836324db",
+          "native_key": "2e271a06ee6a",
+          "n_native_files": 3,
+          "n_dep_files": 6
+        },
+        {
+          "commit": "36367765fe780f962bba861bf368a765380bbc68",
+          "ts": 1652584384,
+          "dep_key": "dd3a836324db",
+          "native_key": "2e271a06ee6a",
+          "n_native_files": 3,
+          "n_dep_files": 6
+        },
+        {
+          "commit": "cab2d93076d0cca7c53fac885f927dde3e2a5fec",
+          "ts": 1653214944,
+          "dep_key": "dd3a836324db",
+          "native_key": "2e271a06ee6a",
+          "n_native_files": 3,
+          "n_dep_files": 6
+        },
+        {
+          "commit": "f35d2a6cc726f97d0e859ca7a0e1729f7da8a6c8",
+          "ts": 1662696528,
+          "dep_key": "40adb3f8299f",
+          "native_key": "2e271a06ee6a",
+          "n_native_files": 3,
+          "n_dep_files": 6
+        },
+        {
+          "commit": "71db08c05197545944949d5aa76cd340e7143627",
+          "ts": 1690119069,
+          "dep_key": "26093b90ed50",
+          "native_key": "2e271a06ee6a",
+          "n_native_files": 3,
+          "n_dep_files": 1
+        },
+        {
+          "commit": "ac2b7599d212af7d04649959ce6926c63c3133fa",
+          "ts": 1691443230,
+          "dep_key": "e6c0b1addeb9",
+          "native_key": "2e271a06ee6a",
+          "n_native_files": 3,
+          "n_dep_files": 1
+        },
+        {
+          "commit": "6cb783c0024a873722952a67ebb9f41771c8eb6d",
+          "ts": 1691968694,
+          "dep_key": "d7d78ce55a6b",
+          "native_key": "2e271a06ee6a",
+          "n_native_files": 3,
+          "n_dep_files": 1
+        }
+      ]
+    },
+    {
+      "repo": "matplotlib/matplotlib",
+      "lang": "python",
+      "dataset": "SWE-bench_Verified",
+      "audit_s": 8.96,
+      "total_tasks": 34,
+      "unique_commits_in_dataset": 34,
+      "sampled_unique_commits": 34,
+      "unique_dep_closures": 24,
+      "exact_dep_root_hit_rate": 0.303,
+      "has_native_extensions": true,
+      "median_native_ext_files": 220,
+      "exact_native_ext_hit_rate": 0.303,
+      "recent_commits": [
+        {
+          "commit": "430fb1db88843300fb4baae3edc499bbfe073b0c",
+          "ts": 1677266790,
+          "dep_key": "ed07f0262547",
+          "native_key": "8a041b4a46c4",
+          "n_native_files": 220,
+          "n_dep_files": 10
+        },
+        {
+          "commit": "66ba515e671638971bd11a34cff12c107a437e0b",
+          "ts": 1677518357,
+          "dep_key": "ed07f0262547",
+          "native_key": "8a041b4a46c4",
+          "n_native_files": 220,
+          "n_dep_files": 10
+        },
+        {
+          "commit": "7fdf772201e4c9bafbc16dfac23b5472d6a53fa2",
+          "ts": 1682419037,
+          "dep_key": "cbd47b9f1447",
+          "native_key": "bdf33f44d826",
+          "n_native_files": 220,
+          "n_dep_files": 11
+        },
+        {
+          "commit": "26224d96066b5c60882296c551f54ca7732c0af0",
+          "ts": 1685687980,
+          "dep_key": "3a569561d40c",
+          "native_key": "d359b9c331fb",
+          "n_native_files": 220,
+          "n_dep_files": 11
+        },
+        {
+          "commit": "5ca694b38d861c0e24cd8743753427dda839b90b",
+          "ts": 1686586672,
+          "dep_key": "8237ee154de8",
+          "native_key": "4d8ff536cd17",
+          "n_native_files": 220,
+          "n_dep_files": 11
+        },
+        {
+          "commit": "1d0d255b79e84dfc9f2123c5eb85a842d342f72b",
+          "ts": 1687543234,
+          "dep_key": "4fd3bbd1c628",
+          "native_key": "39a4584ea722",
+          "n_native_files": 220,
+          "n_dep_files": 11
+        },
+        {
+          "commit": "f0f133943d3e4f1e2e665291fe1c8f658a84cc09",
+          "ts": 1687980725,
+          "dep_key": "4cbf93602aa5",
+          "native_key": "98a466217664",
+          "n_native_files": 220,
+          "n_dep_files": 11
+        },
+        {
+          "commit": "fa68f46289adf4a8a4bc7ba97ded8258ec9d079c",
+          "ts": 1689094275,
+          "dep_key": "4cbf93602aa5",
+          "native_key": "a1faeda24407",
+          "n_native_files": 220,
+          "n_dep_files": 11
+        },
+        {
+          "commit": "2aee6ccd7c7e1f8d282c1e7579f4ee546b838542",
+          "ts": 1689753447,
+          "dep_key": "4cbf93602aa5",
+          "native_key": "a1faeda24407",
+          "n_native_files": 220,
+          "n_dep_files": 11
+        },
+        {
+          "commit": "3dd06a46750d174f821df5377996f493f1af4ebb",
+          "ts": 1691395697,
+          "dep_key": "96ec28c6aedd",
+          "native_key": "b2452a389c02",
+          "n_native_files": 220,
+          "n_dep_files": 11
+        }
+      ]
+    },
+    {
+      "repo": "scikit-learn/scikit-learn",
+      "lang": "python",
+      "dataset": "SWE-bench_Verified",
+      "audit_s": 3.81,
+      "total_tasks": 32,
+      "unique_commits_in_dataset": 32,
+      "sampled_unique_commits": 32,
+      "unique_dep_closures": 24,
+      "exact_dep_root_hit_rate": 0.2581,
+      "has_native_extensions": true,
+      "median_native_ext_files": 92,
+      "exact_native_ext_hit_rate": 0.1935,
+      "recent_commits": [
+        {
+          "commit": "06632c0d185128a53c57ccc73b25b6408e90bb89",
+          "ts": 1568402396,
+          "dep_key": "775084e0e760",
+          "native_key": "c0a7159bbf5c",
+          "n_native_files": 78,
+          "n_dep_files": 22
+        },
+        {
+          "commit": "af8a6e592a1a15d92d77011856d5aa0ec4db4c6c",
+          "ts": 1569727171,
+          "dep_key": "d34e3c2aa3a3",
+          "native_key": "1f7362cde554",
+          "n_native_files": 78,
+          "n_dep_files": 21
+        },
+        {
+          "commit": "fdbaa58acbead5a254f2e6d597dc1ab3b947f4c6",
+          "ts": 1570462501,
+          "dep_key": "798fcf033124",
+          "native_key": "b1d87e08b6b0",
+          "n_native_files": 78,
+          "n_dep_files": 21
+        },
+        {
+          "commit": "f7eea978097085a6781a0e92fc14ba7712a52d75",
+          "ts": 1673647527,
+          "dep_key": "1be2742ffc0e",
+          "native_key": "561a00031a87",
+          "n_native_files": 93,
+          "n_dep_files": 5
+        },
+        {
+          "commit": "f9a1cf072da9d7375d6c2163f68a6038b13b310f",
+          "ts": 1675968764,
+          "dep_key": "f9b3f2ea4e38",
+          "native_key": "e3342f862d36",
+          "n_native_files": 93,
+          "n_dep_files": 5
+        },
+        {
+          "commit": "2c867b8f822eb7a684f0d5c4359e4426e1c9cfe0",
+          "ts": 1677758469,
+          "dep_key": "c45c2ef025d7",
+          "native_key": "cd213c65227c",
+          "n_native_files": 91,
+          "n_dep_files": 5
+        },
+        {
+          "commit": "e3d1f9ac39e4bf0f31430e779acc50fb05fe1b64",
+          "ts": 1679412211,
+          "dep_key": "c8402b436c5d",
+          "native_key": "c44506a6ae2a",
+          "n_native_files": 92,
+          "n_dep_files": 5
+        },
+        {
+          "commit": "10dbc142bd17ccf7bd38eec2ac04b52ce0d1009e",
+          "ts": 1679950288,
+          "dep_key": "1e1b68975666",
+          "native_key": "eeee27da86c2",
+          "n_native_files": 92,
+          "n_dep_files": 5
+        },
+        {
+          "commit": "e886ce4e1444c61b865e7839c9cff5464ee20ace",
+          "ts": 1681741538,
+          "dep_key": "59c5b083ba1c",
+          "native_key": "a776a850deaf",
+          "n_native_files": 92,
+          "n_dep_files": 5
+        },
+        {
+          "commit": "586f4318ffcdfbd9a1093f35ad43e81983740b66",
+          "ts": 1686142353,
+          "dep_key": "d4c185543e0a",
+          "native_key": "68fa1e865268",
+          "n_native_files": 97,
+          "n_dep_files": 5
+        }
+      ]
+    },
+    {
+      "repo": "astropy/astropy",
+      "lang": "python",
+      "dataset": "SWE-bench_Verified",
+      "audit_s": 4.43,
+      "total_tasks": 22,
+      "unique_commits_in_dataset": 22,
+      "sampled_unique_commits": 22,
+      "unique_dep_closures": 21,
+      "exact_dep_root_hit_rate": 0.0476,
+      "has_native_extensions": true,
+      "median_native_ext_files": 219,
+      "exact_native_ext_hit_rate": 0.2857,
+      "recent_commits": [
+        {
+          "commit": "1a4462d72eb03f30dc83a879b1dd57aac8b2c18b",
+          "ts": 1670262467,
+          "dep_key": "27e5de5f4996",
+          "native_key": "70aa94d123e5",
+          "n_native_files": 226,
+          "n_dep_files": 3
+        },
+        {
+          "commit": "5250b2442501e6c671c6b380536f1edb352602d1",
+          "ts": 1671027425,
+          "dep_key": "397432624880",
+          "native_key": "0cea1eba48a1",
+          "n_native_files": 226,
+          "n_dep_files": 3
+        },
+        {
+          "commit": "a5917978be39d13cd90b517e1de4e7a539ffaa48",
+          "ts": 1671165393,
+          "dep_key": "70fbf94f1b8c",
+          "native_key": "c5ff92679af1",
+          "n_native_files": 226,
+          "n_dep_files": 3
+        },
+        {
+          "commit": "cdb66059a2feb44ee49021874605ba90801f9986",
+          "ts": 1674510133,
+          "dep_key": "d95dd9bef12b",
+          "native_key": "a04e952d2be4",
+          "n_native_files": 141,
+          "n_dep_files": 3
+        },
+        {
+          "commit": "fa4e8d1cd279acf9b24560813c8652494ccd5922",
+          "ts": 1675711817,
+          "dep_key": "efb18256b535",
+          "native_key": "9a30f86a503a",
+          "n_native_files": 141,
+          "n_dep_files": 3
+        },
+        {
+          "commit": "a3f4ae6cd24d5ecdf49f213d77b3513dd509a06c",
+          "ts": 1678298193,
+          "dep_key": "33e6f921e016",
+          "native_key": "b61bbc8f7ed8",
+          "n_native_files": 141,
+          "n_dep_files": 3
+        },
+        {
+          "commit": "c0a24c1dc957a3b565294213f435fefb2ec99714",
+          "ts": 1678902039,
+          "dep_key": "73f1e5b36cbf",
+          "native_key": "b61bbc8f7ed8",
+          "n_native_files": 141,
+          "n_dep_files": 3
+        },
+        {
+          "commit": "7269fa3e33e8d02485a647da91a5a2a60a06af61",
+          "ts": 1681833384,
+          "dep_key": "a692f5471efa",
+          "native_key": "b61bbc8f7ed8",
+          "n_native_files": 141,
+          "n_dep_files": 3
+        },
+        {
+          "commit": "80c3854a5f4f4a6ab86c03d9db7854767fcd83c1",
+          "ts": 1681921856,
+          "dep_key": "f19061c09c16",
+          "native_key": "f5215d09781c",
+          "n_native_files": 141,
+          "n_dep_files": 3
+        },
+        {
+          "commit": "b16c7d12ccbc7b2d20364b89fb44285bcbfede54",
+          "ts": 1687882464,
+          "dep_key": "be8e16e59a6c",
+          "native_key": "f5215d09781c",
+          "n_native_files": 141,
+          "n_dep_files": 3
+        }
+      ]
+    },
+    {
+      "repo": "pydata/xarray",
+      "lang": "python",
+      "dataset": "SWE-bench_Verified",
+      "audit_s": 2.69,
+      "total_tasks": 22,
+      "unique_commits_in_dataset": 22,
+      "sampled_unique_commits": 22,
+      "unique_dep_closures": 20,
+      "exact_dep_root_hit_rate": 0.0952,
+      "has_native_extensions": false,
+      "median_native_ext_files": 0,
+      "exact_native_ext_hit_rate": null,
+      "recent_commits": [
+        {
+          "commit": "d3b6aa6d8b997df115a53c001d00222a0f92f63a",
+          "ts": 1642549152,
+          "dep_key": "ca64a5b4863f",
+          "native_key": "",
+          "n_native_files": 0,
+          "n_dep_files": 6
+        },
+        {
+          "commit": "851dadeb0338403e5021c3fbe80cbc9127ee672d",
+          "ts": 1649536059,
+          "dep_key": "16b8abd43fe9",
+          "native_key": "",
+          "n_native_files": 0,
+          "n_dep_files": 6
+        },
+        {
+          "commit": "6bb2b855498b5c68d7cca8cceb710365d58e6048",
+          "ts": 1652306766,
+          "dep_key": "7624efa72efe",
+          "native_key": "",
+          "n_native_files": 0,
+          "n_dep_files": 6
+        },
+        {
+          "commit": "cc183652bf6e1273e985e1c4b3cba79c896c1193",
+          "ts": 1656154850,
+          "dep_key": "48e84d8acde2",
+          "native_key": "",
+          "n_native_files": 0,
+          "n_dep_files": 6
+        },
+        {
+          "commit": "7cc6cc991e586a6158bb656b8001234ccda25407",
+          "ts": 1657651591,
+          "dep_key": "473de97e0b99",
+          "native_key": "",
+          "n_native_files": 0,
+          "n_dep_files": 6
+        },
+        {
+          "commit": "c4e40d991c28be51de9ac560ce895ac7f9b14924",
+          "ts": 1660980640,
+          "dep_key": "473de97e0b99",
+          "native_key": "",
+          "n_native_files": 0,
+          "n_dep_files": 6
+        },
+        {
+          "commit": "45c0a114e2b7b27b83c9618bc05b36afac82183c",
+          "ts": 1664271220,
+          "dep_key": "949deeec312d",
+          "native_key": "",
+          "n_native_files": 0,
+          "n_dep_files": 6
+        },
+        {
+          "commit": "51d37d1be95547059251076b3fadaa317750aab3",
+          "ts": 1666975471,
+          "dep_key": "8c8b8a4eb7a7",
+          "native_key": "",
+          "n_native_files": 0,
+          "n_dep_files": 6
+        },
+        {
+          "commit": "3aa75c8d00a4a2d4acf10d80f76b937cadb666b7",
+          "ts": 1669707439,
+          "dep_key": "eaa7f0f9dae8",
+          "native_key": "",
+          "n_native_files": 0,
+          "n_dep_files": 6
+        },
+        {
+          "commit": "41fef6f1352be994cd90056d47440fe9aa4c068f",
+          "ts": 1671476301,
+          "dep_key": "68df4e1cba6a",
+          "native_key": "",
+          "n_native_files": 0,
+          "n_dep_files": 6
+        }
+      ]
+    },
+    {
+      "repo": "pytest-dev/pytest",
+      "lang": "python",
+      "dataset": "SWE-bench_Verified",
+      "audit_s": 2.42,
+      "total_tasks": 19,
+      "unique_commits_in_dataset": 19,
+      "sampled_unique_commits": 19,
+      "unique_dep_closures": 15,
+      "exact_dep_root_hit_rate": 0.2222,
+      "has_native_extensions": false,
+      "median_native_ext_files": 0,
+      "exact_native_ext_hit_rate": null,
+      "recent_commits": [
+        {
+          "commit": "19ad5889353c7f5f2b65cc2acd346b7a9e95dfcd",
+          "ts": 1591355416,
+          "dep_key": "11d080399007",
+          "native_key": "",
+          "n_native_files": 0,
+          "n_dep_files": 5
+        },
+        {
+          "commit": "e6e300e729dd33956e5448d8be9a0b1540b4e53a",
+          "ts": 1593356527,
+          "dep_key": "50f5446c0cca",
+          "native_key": "",
+          "n_native_files": 0,
+          "n_dep_files": 5
+        },
+        {
+          "commit": "7f7a36478abe7dd1fa993b115d22606aa0e35e88",
+          "ts": 1594663907,
+          "dep_key": "2080d50d7f35",
+          "native_key": "",
+          "n_native_files": 0,
+          "n_dep_files": 5
+        },
+        {
+          "commit": "41d211c24a6781843b174379d6d6538f5c17adb9",
+          "ts": 1595255079,
+          "dep_key": "589a41fb6f2e",
+          "native_key": "",
+          "n_native_files": 0,
+          "n_dep_files": 5
+        },
+        {
+          "commit": "422685d0bdc110547535036c1ff398b5e1c44145",
+          "ts": 1596015621,
+          "dep_key": "589a41fb6f2e",
+          "native_key": "",
+          "n_native_files": 0,
+          "n_dep_files": 5
+        },
+        {
+          "commit": "a7e38c5c61928033a2dc1915cbee8caa8544a4d0",
+          "ts": 1604140691,
+          "dep_key": "76cecbf81dcb",
+          "native_key": "",
+          "n_native_files": 0,
+          "n_dep_files": 6
+        },
+        {
+          "commit": "6e7dc8bac831cd8cf7a53b08efa366bd84f0c0fe",
+          "ts": 1614875659,
+          "dep_key": "09ce7de8e383",
+          "native_key": "",
+          "n_native_files": 0,
+          "n_dep_files": 6
+        },
+        {
+          "commit": "aa55975c7d3f6c9f6d7f68accc41bb7cadf0eb9a",
+          "ts": 1656031659,
+          "dep_key": "7d3b56948e60",
+          "native_key": "",
+          "n_native_files": 0,
+          "n_dep_files": 6
+        },
+        {
+          "commit": "da9a2b584eb7a6c7e924b2621ed0ddaeca0a7bea",
+          "ts": 1656334718,
+          "dep_key": "fea165f29dce",
+          "native_key": "",
+          "n_native_files": 0,
+          "n_dep_files": 6
+        },
+        {
+          "commit": "3c1534944cbd34e8a41bc9e76818018fadefc9a1",
+          "ts": 1665183888,
+          "dep_key": "ae7fe93957ff",
+          "native_key": "",
+          "n_native_files": 0,
+          "n_dep_files": 5
+        }
+      ]
+    },
+    {
+      "repo": "pylint-dev/pylint",
+      "lang": "python",
+      "dataset": "SWE-bench_Verified",
+      "audit_s": 2.23,
+      "total_tasks": 10,
+      "unique_commits_in_dataset": 10,
+      "sampled_unique_commits": 10,
+      "unique_dep_closures": 9,
+      "exact_dep_root_hit_rate": 0.1111,
+      "has_native_extensions": false,
+      "median_native_ext_files": 0,
+      "exact_native_ext_hit_rate": null,
+      "recent_commits": [
+        {
+          "commit": "99589b08de8c5a2c6cc61e13a37420a868c80599",
+          "ts": 1624342746,
+          "dep_key": "5e619c5559fa",
+          "native_key": "",
+          "n_native_files": 0,
+          "n_dep_files": 6
+        },
+        {
+          "commit": "1e55ae64624d28c5fe8b63ad7979880ee2e6ef3f",
+          "ts": 1624732570,
+          "dep_key": "5e619c5559fa",
+          "native_key": "",
+          "n_native_files": 0,
+          "n_dep_files": 6
+        },
+        {
+          "commit": "1d1619ef913b99b06647d2030bddff4800abdf63",
+          "ts": 1627499470,
+          "dep_key": "e9847d60840c",
+          "native_key": "",
+          "n_native_files": 0,
+          "n_dep_files": 6
+        },
+        {
+          "commit": "40cc2ffd7887959157aaf469e09585ec2be7f528",
+          "ts": 1630902201,
+          "dep_key": "018e7df5735a",
+          "native_key": "",
+          "n_native_files": 0,
+          "n_dep_files": 6
+        },
+        {
+          "commit": "754b487f4d892e3d4872b6fc7468a71db4e31c13",
+          "ts": 1650300948,
+          "dep_key": "10a8b30ca2ee",
+          "native_key": "",
+          "n_native_files": 0,
+          "n_dep_files": 6
+        },
+        {
+          "commit": "273a8b25620467c1e5686aa8d2a1dbb8c02c78d0",
+          "ts": 1652121845,
+          "dep_key": "43813a9e563f",
+          "native_key": "",
+          "n_native_files": 0,
+          "n_dep_files": 9
+        },
+        {
+          "commit": "ca80f03a43bc39e4cc2c67dc99817b3c9f13b8a6",
+          "ts": 1654967148,
+          "dep_key": "5dbe401e9fbb",
+          "native_key": "",
+          "n_native_files": 0,
+          "n_dep_files": 11
+        },
+        {
+          "commit": "3c5eca2ded3dd2b59ebaf23eb289453b5d2930f0",
+          "ts": 1656357609,
+          "dep_key": "8e0758314130",
+          "native_key": "",
+          "n_native_files": 0,
+          "n_dep_files": 11
+        },
+        {
+          "commit": "684a1d6aa0a6791e20078bc524f97c8906332390",
+          "ts": 1660017564,
+          "dep_key": "6bc49e612119",
+          "native_key": "",
+          "n_native_files": 0,
+          "n_dep_files": 12
+        },
+        {
+          "commit": "1f8c4d9eb185c16a2c1d881c054f015e1c2eb334",
+          "ts": 1690637641,
+          "dep_key": "627458cb3da7",
+          "native_key": "",
+          "n_native_files": 0,
+          "n_dep_files": 11
+        }
+      ]
+    },
+    {
+      "repo": "psf/requests",
+      "lang": "python",
+      "dataset": "SWE-bench_Verified",
+      "audit_s": 0.96,
+      "total_tasks": 8,
+      "unique_commits_in_dataset": 8,
+      "sampled_unique_commits": 8,
+      "unique_dep_closures": 8,
+      "exact_dep_root_hit_rate": 0.0,
+      "has_native_extensions": false,
+      "median_native_ext_files": 0,
+      "exact_native_ext_hit_rate": null,
+      "recent_commits": [
+        {
+          "commit": "22623bd8c265b78b161542663ee980738441c307",
+          "ts": 1359050424,
+          "dep_key": "6d6c496cab11",
+          "native_key": "",
+          "n_native_files": 0,
+          "n_dep_files": 2
+        },
+        {
+          "commit": "1ba83c47ce7b177efe90d5f51f7760680f72eda0",
+          "ts": 1383531381,
+          "dep_key": "2e6b220d8eb4",
+          "native_key": "",
+          "n_native_files": 0,
+          "n_dep_files": 2
+        },
+        {
+          "commit": "847735553aeda6e6633f2b32e14ba14ba86887a4",
+          "ts": 1385573020,
+          "dep_key": "b29c3c45539d",
+          "native_key": "",
+          "n_native_files": 0,
+          "n_dep_files": 4
+        },
+        {
+          "commit": "3c88e520da24ae6f736929a750876e7654accc3d",
+          "ts": 1392325417,
+          "dep_key": "3f8506d075e5",
+          "native_key": "",
+          "n_native_files": 0,
+          "n_dep_files": 4
+        },
+        {
+          "commit": "091991be0da19de9108dbe5e3752917fea3d7fdc",
+          "ts": 1414369966,
+          "dep_key": "9e953f3d93da",
+          "native_key": "",
+          "n_native_files": 0,
+          "n_dep_files": 4
+        },
+        {
+          "commit": "5f7a3a74aab1625c2bb65f643197ee885e3da576",
+          "ts": 1450193367,
+          "dep_key": "c0b8229f646a",
+          "native_key": "",
+          "n_native_files": 0,
+          "n_dep_files": 4
+        },
+        {
+          "commit": "39d0fdd9096f7dceccbc8f82e1eda7dd64717a8e",
+          "ts": 1638701530,
+          "dep_key": "8893ebd31fd3",
+          "native_key": "",
+          "n_native_files": 0,
+          "n_dep_files": 4
+        },
+        {
+          "commit": "0192aac24123735b3eaf9b08df46429bb770c283",
+          "ts": 1641221950,
+          "dep_key": "6ca0cc71ce9e",
+          "native_key": "",
+          "n_native_files": 0,
+          "n_dep_files": 4
+        }
+      ]
+    },
+    {
+      "repo": "mwaskom/seaborn",
+      "lang": "python",
+      "dataset": "SWE-bench_Verified",
+      "audit_s": 0.9,
+      "total_tasks": 2,
+      "unique_commits_in_dataset": 2,
+      "sampled_unique_commits": 2,
+      "unique_dep_closures": 2,
+      "exact_dep_root_hit_rate": 0.0,
+      "has_native_extensions": false,
+      "median_native_ext_files": 0,
+      "exact_native_ext_hit_rate": null,
+      "recent_commits": [
+        {
+          "commit": "54cab15bdacfaa05a88fbc5502a5b322d99f148e",
+          "ts": 1665358298,
+          "dep_key": "ad8946eea67c",
+          "native_key": "",
+          "n_native_files": 0,
+          "n_dep_files": 2
+        },
+        {
+          "commit": "22cdfb0c93f8ec78492d87edb810f10cb7f57a31",
+          "ts": 1670688399,
+          "dep_key": "08863f1614b5",
+          "native_key": "",
+          "n_native_files": 0,
+          "n_dep_files": 2
+        }
+      ]
+    },
+    {
+      "repo": "pallets/flask",
+      "lang": "python",
+      "dataset": "SWE-bench_Verified",
+      "audit_s": 0.92,
+      "total_tasks": 1,
+      "unique_commits_in_dataset": 1,
+      "sampled_unique_commits": 1,
+      "unique_dep_closures": 1,
+      "exact_dep_root_hit_rate": 0.0,
+      "has_native_extensions": false,
+      "median_native_ext_files": 0,
+      "exact_native_ext_hit_rate": null,
+      "recent_commits": [
+        {
+          "commit": "7ee9ceb71e868944a46e1ff00b506772a53a4f1d",
+          "ts": 1678551788,
+          "dep_key": "48f014839249",
+          "native_key": "",
+          "n_native_files": 0,
+          "n_dep_files": 11
+        }
+      ]
+    },
+    {
+      "repo": "huggingface/transformers",
+      "lang": "python",
+      "dataset": "SWE-PolyBench",
+      "audit_s": 9.86,
+      "total_tasks": 126,
+      "unique_commits_in_dataset": 125,
+      "sampled_unique_commits": 60,
+      "unique_dep_closures": 54,
+      "exact_dep_root_hit_rate": 0.1017,
+      "has_native_extensions": true,
+      "median_native_ext_files": 12,
+      "exact_native_ext_hit_rate": 0.5763,
+      "recent_commits": [
+        {
+          "commit": "fadb053379b3ef24c4ec8e6d7d58555af21f58db",
+          "ts": 1711039053,
+          "dep_key": "8ec149e7dff5",
+          "native_key": "1932f8308e60",
+          "n_native_files": 21,
+          "n_dep_files": 71
+        },
+        {
+          "commit": "17b06e2c6650de162e7954babf6224c1975c2852",
+          "ts": 1712152485,
+          "dep_key": "8ec149e7dff5",
+          "native_key": "1932f8308e60",
+          "n_native_files": 21,
+          "n_dep_files": 71
+        },
+        {
+          "commit": "a3aabc702e1c49243e7b48f22d88362d50e786c5",
+          "ts": 1714416446,
+          "dep_key": "a50e70a725ea",
+          "native_key": "1932f8308e60",
+          "n_native_files": 21,
+          "n_dep_files": 71
+        },
+        {
+          "commit": "c681b58b06f6fb8b5c331f380548af3b4b33f881",
+          "ts": 1714590897,
+          "dep_key": "9026855a7cd3",
+          "native_key": "1932f8308e60",
+          "n_native_files": 21,
+          "n_dep_files": 71
+        },
+        {
+          "commit": "481a95781404e48b1c80940be17e8279dec82fe8",
+          "ts": 1715967526,
+          "dep_key": "1885ec1faf14",
+          "native_key": "1932f8308e60",
+          "n_native_files": 21,
+          "n_dep_files": 72
+        },
+        {
+          "commit": "6739e1d261f80caec34b8c8ac7a030907a4f75a2",
+          "ts": 1716470530,
+          "dep_key": "7dffbbde587b",
+          "native_key": "1932f8308e60",
+          "n_native_files": 21,
+          "n_dep_files": 72
+        },
+        {
+          "commit": "a564d10afe1a78c31934f0492422700f61a0ffc0",
+          "ts": 1716916027,
+          "dep_key": "7dffbbde587b",
+          "native_key": "663cb0e25de4",
+          "n_native_files": 21,
+          "n_dep_files": 72
+        },
+        {
+          "commit": "c73ee1333dc4dc63a71cb6180d0f35fdf4b44958",
+          "ts": 1717458743,
+          "dep_key": "cb6e438ce973",
+          "native_key": "663cb0e25de4",
+          "n_native_files": 21,
+          "n_dep_files": 73
+        },
+        {
+          "commit": "eed9ed679878ada2f6d2eefccdbda368cabc88b1",
+          "ts": 1718393495,
+          "dep_key": "cf7650c39902",
+          "native_key": "663cb0e25de4",
+          "n_native_files": 21,
+          "n_dep_files": 73
+        },
+        {
+          "commit": "1f9f57ab4c8c30964360a2ba697c339f6d31f03f",
+          "ts": 1719424008,
+          "dep_key": "fc9d1833d1b7",
+          "native_key": "663cb0e25de4",
+          "n_native_files": 21,
+          "n_dep_files": 73
+        }
+      ]
+    },
+    {
+      "repo": "keras-team/keras",
+      "lang": "python",
+      "dataset": "SWE-PolyBench",
+      "audit_s": 2.07,
+      "total_tasks": 38,
+      "unique_commits_in_dataset": 37,
+      "sampled_unique_commits": 37,
+      "unique_dep_closures": 20,
+      "exact_dep_root_hit_rate": 0.4722,
+      "has_native_extensions": false,
+      "median_native_ext_files": 0,
+      "exact_native_ext_hit_rate": null,
+      "recent_commits": [
+        {
+          "commit": "f6cf6a0e77dd504cfc35dd499dd8694b0b80b4ae",
+          "ts": 1718597239,
+          "dep_key": "b201492b8186",
+          "native_key": "",
+          "n_native_files": 0,
+          "n_dep_files": 8
+        },
+        {
+          "commit": "596d5ba420dd2865d576db2c5f860d9d77db8054",
+          "ts": 1719018628,
+          "dep_key": "b201492b8186",
+          "native_key": "",
+          "n_native_files": 0,
+          "n_dep_files": 8
+        },
+        {
+          "commit": "f0bae912201bbd265a3485ccf4f490be2fc675c7",
+          "ts": 1719291481,
+          "dep_key": "b201492b8186",
+          "native_key": "",
+          "n_native_files": 0,
+          "n_dep_files": 8
+        },
+        {
+          "commit": "a2e9a5252d2eab389bd19d359e6e7325a8232c79",
+          "ts": 1719413384,
+          "dep_key": "b201492b8186",
+          "native_key": "",
+          "n_native_files": 0,
+          "n_dep_files": 8
+        },
+        {
+          "commit": "bba7b1a0d6cbee94b04f70514228fca9c1d165ae",
+          "ts": 1719510137,
+          "dep_key": "b201492b8186",
+          "native_key": "",
+          "n_native_files": 0,
+          "n_dep_files": 8
+        },
+        {
+          "commit": "309f2c9c8959222e59d537b447c087a65c8b8998",
+          "ts": 1719598513,
+          "dep_key": "b201492b8186",
+          "native_key": "",
+          "n_native_files": 0,
+          "n_dep_files": 8
+        },
+        {
+          "commit": "ca9519bf182650cd464d6825de451471b3243627",
+          "ts": 1720042280,
+          "dep_key": "b201492b8186",
+          "native_key": "",
+          "n_native_files": 0,
+          "n_dep_files": 8
+        },
+        {
+          "commit": "10a008fac10e2eb7dd343c128cbf2e0f971fa993",
+          "ts": 1720649877,
+          "dep_key": "90aba589c0ae",
+          "native_key": "",
+          "n_native_files": 0,
+          "n_dep_files": 8
+        },
+        {
+          "commit": "576daec845cbc83cebb040e018ba9fdae1902738",
+          "ts": 1721021234,
+          "dep_key": "721d117ffa2c",
+          "native_key": "",
+          "n_native_files": 0,
+          "n_dep_files": 8
+        },
+        {
+          "commit": "0ed820f5649bcb27531d73cfc023763712fc8bf9",
+          "ts": 1721327792,
+          "dep_key": "721d117ffa2c",
+          "native_key": "",
+          "n_native_files": 0,
+          "n_dep_files": 8
+        }
+      ]
+    },
+    {
+      "repo": "langchain-ai/langchain",
+      "lang": "python",
+      "dataset": "SWE-PolyBench",
+      "audit_s": 5.54,
+      "total_tasks": 22,
+      "unique_commits_in_dataset": 22,
+      "sampled_unique_commits": 22,
+      "unique_dep_closures": 20,
+      "exact_dep_root_hit_rate": 0.0952,
+      "has_native_extensions": false,
+      "median_native_ext_files": 0,
+      "exact_native_ext_hit_rate": null,
+      "recent_commits": [
+        {
+          "commit": "d0d89d39efb5f292f72e70973f3b70c4ca095047",
+          "ts": 1685934290,
+          "dep_key": "a49d8c300ef7",
+          "native_key": "",
+          "n_native_files": 0,
+          "n_dep_files": 3
+        },
+        {
+          "commit": "1300a4bc8cf5ebd30c77668473e178bfb24b6679",
+          "ts": 1687220334,
+          "dep_key": "d4f0c9cd80a3",
+          "native_key": "",
+          "n_native_files": 0,
+          "n_dep_files": 3
+        },
+        {
+          "commit": "10adec5f1bc1babbd7f5cbea8290d8b1e62554ba",
+          "ts": 1687274755,
+          "dep_key": "2c84b133cdfe",
+          "native_key": "",
+          "n_native_files": 0,
+          "n_dep_files": 3
+        },
+        {
+          "commit": "ba622764cb7ccf4667878289f959857348ef8c19",
+          "ts": 1687783569,
+          "dep_key": "b46d122b68c6",
+          "native_key": "",
+          "n_native_files": 0,
+          "n_dep_files": 3
+        },
+        {
+          "commit": "a673a51efa3e03aaa7c8c7e0004dc5ff9c536f2e",
+          "ts": 1689239586,
+          "dep_key": "45a8a8143494",
+          "native_key": "",
+          "n_native_files": 0,
+          "n_dep_files": 3
+        },
+        {
+          "commit": "7bdfc43766e72e4b67512bd85119b1c797035b86",
+          "ts": 1701885943,
+          "dep_key": "cc56505f621f",
+          "native_key": "",
+          "n_native_files": 0,
+          "n_dep_files": 169
+        },
+        {
+          "commit": "239dd7c0c03d0430c55c2c41cf56cf0dd537199b",
+          "ts": 1711608777,
+          "dep_key": "5bd0e3e76366",
+          "native_key": "",
+          "n_native_files": 0,
+          "n_dep_files": 249
+        },
+        {
+          "commit": "5fc7bb01e9d6398452d0a7b4a50ce234408ca99c",
+          "ts": 1712282462,
+          "dep_key": "8613f8b0537c",
+          "native_key": "",
+          "n_native_files": 0,
+          "n_dep_files": 251
+        },
+        {
+          "commit": "ebd24bb5d64078d7567eca4da0297260eb33dc31",
+          "ts": 1712284593,
+          "dep_key": "8613f8b0537c",
+          "native_key": "",
+          "n_native_files": 0,
+          "n_dep_files": 251
+        },
+        {
+          "commit": "df49404794d8f78c50020942497220154ec205ce",
+          "ts": 1714662326,
+          "dep_key": "d1f56d976c85",
+          "native_key": "",
+          "n_native_files": 0,
+          "n_dep_files": 254
+        }
+      ]
+    },
+    {
+      "repo": "yt-dlp/yt-dlp",
+      "lang": "python",
+      "dataset": "SWE-PolyBench",
+      "audit_s": 2.03,
+      "total_tasks": 10,
+      "unique_commits_in_dataset": 10,
+      "sampled_unique_commits": 10,
+      "unique_dep_closures": 8,
+      "exact_dep_root_hit_rate": 0.2222,
+      "has_native_extensions": false,
+      "median_native_ext_files": 0,
+      "exact_native_ext_hit_rate": null,
+      "recent_commits": [
+        {
+          "commit": "afac4caa7db30804bebac33e53c3cb0237958224",
+          "ts": 1651462826,
+          "dep_key": "40bf54b4d982",
+          "native_key": "",
+          "n_native_files": 0,
+          "n_dep_files": 3
+        },
+        {
+          "commit": "565a4c594499eb4f2c218e12f8ad1cea3362aedd",
+          "ts": 1659322045,
+          "dep_key": "2eb6c89ada2d",
+          "native_key": "",
+          "n_native_files": 0,
+          "n_dep_files": 3
+        },
+        {
+          "commit": "bfd973ece3369c593b5e82a88cc16de80088a73e",
+          "ts": 1659382696,
+          "dep_key": "2eb6c89ada2d",
+          "native_key": "",
+          "n_native_files": 0,
+          "n_dep_files": 3
+        },
+        {
+          "commit": "07a1250e0e90515ff8142161536f9dafa6eaba1b",
+          "ts": 1662209904,
+          "dep_key": "e50a29feb848",
+          "native_key": "",
+          "n_native_files": 0,
+          "n_dep_files": 3
+        },
+        {
+          "commit": "2c98d998181c81ee49908be03c031204fd66d03d",
+          "ts": 1665433861,
+          "dep_key": "8c182300f6f5",
+          "native_key": "",
+          "n_native_files": 0,
+          "n_dep_files": 3
+        },
+        {
+          "commit": "f079514957401f49db30ec4cd25f8c8246b0c1de",
+          "ts": 1672741789,
+          "dep_key": "344711b5c983",
+          "native_key": "",
+          "n_native_files": 0,
+          "n_dep_files": 4
+        },
+        {
+          "commit": "95e82347b398d8bb160767cdd975edecd62cbabd",
+          "ts": 1704769912,
+          "dep_key": "5d694004d89d",
+          "native_key": "",
+          "n_native_files": 0,
+          "n_dep_files": 4
+        },
+        {
+          "commit": "e897bd8292a41999cf51dba91b390db5643c72db",
+          "ts": 1716751641,
+          "dep_key": "beecf5e6d724",
+          "native_key": "",
+          "n_native_files": 0,
+          "n_dep_files": 3
+        },
+        {
+          "commit": "39bc699d2e6e39b26af028cc09a7b1d460d00e31",
+          "ts": 1720388102,
+          "dep_key": "dd32109f663f",
+          "native_key": "",
+          "n_native_files": 0,
+          "n_dep_files": 2
+        },
+        {
+          "commit": "6c056ea7aeb03660281653a9668547f2548f194f",
+          "ts": 1720475186,
+          "dep_key": "dd32109f663f",
+          "native_key": "",
+          "n_native_files": 0,
+          "n_dep_files": 2
+        }
+      ]
+    }
+  ],
+  "c_cpp_audits": [
+    {
+      "repo": "ponylang/ponyc",
+      "lang": "c",
+      "dataset": "Multi-SWE-bench",
+      "audit_s": 2.0,
+      "total_tasks": 82,
+      "unique_commits_in_dataset": 81,
+      "sampled_unique_commits": 60,
+      "unique_build_cfgs": 38,
+      "exact_build_cfg_hit_rate": 0.3729,
+      "exact_public_headers_hit_rate": 0.2373,
+      "median_unchanged_src_ratio": 0.8776,
+      "mean_unchanged_src_ratio": 0.8221,
+      "median_src_files": 146,
+      "recent_commits": [
+        {
+          "commit": "c3b03ecdce07da8e0f867fd784a9e4aac9e45659",
+          "ts": 1648915536,
+          "bcfg_key": "5a1a1c476490",
+          "hdr_key": "a376b2a11564",
+          "n_src_files": 145,
+          "n_hdr_files": 132
+        },
+        {
+          "commit": "7b07d4d3545632369b4ea5106770cbb57b74a6dc",
+          "ts": 1654610860,
+          "bcfg_key": "c64016ee07d6",
+          "hdr_key": "4be549b52c1e",
+          "n_src_files": 145,
+          "n_hdr_files": 132
+        },
+        {
+          "commit": "9f75e9eefcc118e65439bd609218cb9aace84ae6",
+          "ts": 1669781243,
+          "bcfg_key": "300eade6d002",
+          "hdr_key": "564ec3bc22c3",
+          "n_src_files": 147,
+          "n_hdr_files": 134
+        },
+        {
+          "commit": "d9a01b50be50dcc4570cfceaa675aefc0225002a",
+          "ts": 1672312062,
+          "bcfg_key": "881c4b1121f0",
+          "hdr_key": "c33a0294c8bb",
+          "n_src_files": 147,
+          "n_hdr_files": 134
+        },
+        {
+          "commit": "c026193ed8e70bad5ba6fdc2f0da23879ddec9ce",
+          "ts": 1672857415,
+          "bcfg_key": "881c4b1121f0",
+          "hdr_key": "c33a0294c8bb",
+          "n_src_files": 147,
+          "n_hdr_files": 134
+        },
+        {
+          "commit": "e86d34aef1fd6abff7d8e777817f09be36509668",
+          "ts": 1696374678,
+          "bcfg_key": "b2c9a5f89767",
+          "hdr_key": "881ee227257d",
+          "n_src_files": 148,
+          "n_hdr_files": 134
+        },
+        {
+          "commit": "be1000c459a714e164c52b677c492fc9af385ffe",
+          "ts": 1711831623,
+          "bcfg_key": "6518a2a70a3d",
+          "hdr_key": "881ee227257d",
+          "n_src_files": 148,
+          "n_hdr_files": 134
+        },
+        {
+          "commit": "cb2f814b6c182f7d469d5007aa52885cf24fad34",
+          "ts": 1713311807,
+          "bcfg_key": "6518a2a70a3d",
+          "hdr_key": "881ee227257d",
+          "n_src_files": 148,
+          "n_hdr_files": 134
+        },
+        {
+          "commit": "e5398b7ab793e2b11f930aa375b9212887614b03",
+          "ts": 1737302260,
+          "bcfg_key": "d9f62e5358a0",
+          "hdr_key": "868ab281e93e",
+          "n_src_files": 148,
+          "n_hdr_files": 135
+        },
+        {
+          "commit": "ff61416da46dd4a0712d330c59c25d6e8fbf36af",
+          "ts": 1737345844,
+          "bcfg_key": "d9f62e5358a0",
+          "hdr_key": "868ab281e93e",
+          "n_src_files": 148,
+          "n_hdr_files": 135
+        }
+      ]
+    },
+    {
+      "repo": "facebook/zstd",
+      "lang": "c",
+      "dataset": "Multi-SWE-bench",
+      "audit_s": 1.31,
+      "total_tasks": 29,
+      "unique_commits_in_dataset": 29,
+      "sampled_unique_commits": 29,
+      "unique_build_cfgs": 25,
+      "exact_build_cfg_hit_rate": 0.1429,
+      "exact_public_headers_hit_rate": 0.0714,
+      "median_unchanged_src_ratio": 0.6562,
+      "mean_unchanged_src_ratio": 0.6088,
+      "median_src_files": 74,
+      "recent_commits": [
+        {
+          "commit": "a505463710aa34bccafd268c44064c129cdfb3e2",
+          "ts": 1566498675,
+          "bcfg_key": "6582f3331e94",
+          "hdr_key": "fa6035e06b33",
+          "n_src_files": 81,
+          "n_hdr_files": 78
+        },
+        {
+          "commit": "919d1d8e93809327687ec34502cf4cf50573598e",
+          "ts": 1571698437,
+          "bcfg_key": "7630a2a50d43",
+          "hdr_key": "ba2bb2d77ee2",
+          "n_src_files": 80,
+          "n_hdr_files": 79
+        },
+        {
+          "commit": "6b4a3e019f8eeb3423065f7b24d790358e8cbc59",
+          "ts": 1587669416,
+          "bcfg_key": "0353fa9627aa",
+          "hdr_key": "498cd59d1015",
+          "n_src_files": 78,
+          "n_hdr_files": 77
+        },
+        {
+          "commit": "e7d2391e9a75154657183b049b69a7a2effa9724",
+          "ts": 1589248501,
+          "bcfg_key": "dec123506424",
+          "hdr_key": "457083e27264",
+          "n_src_files": 78,
+          "n_hdr_files": 77
+        },
+        {
+          "commit": "e8560525763fc2cc87943e7437573db960141be4",
+          "ts": 1609802598,
+          "bcfg_key": "23e67b410eeb",
+          "hdr_key": "f1144b476e6e",
+          "n_src_files": 66,
+          "n_hdr_files": 73
+        },
+        {
+          "commit": "d0dcc9d775789af73f44accb318579465ccdada4",
+          "ts": 1659646274,
+          "bcfg_key": "70a18dd03fbf",
+          "hdr_key": "c57855ffc2b7",
+          "n_src_files": 70,
+          "n_hdr_files": 82
+        },
+        {
+          "commit": "58508398f4121f2a84092ac771db0f2b0fbb3b1a",
+          "ts": 1671221061,
+          "bcfg_key": "e626259c52dc",
+          "hdr_key": "e879093f448a",
+          "n_src_files": 72,
+          "n_hdr_files": 82
+        },
+        {
+          "commit": "64963dcbd6162c52ba9273bb55d78c7a442b12f4",
+          "ts": 1674232979,
+          "bcfg_key": "56b1c3f070b6",
+          "hdr_key": "26fa74501ace",
+          "n_src_files": 74,
+          "n_hdr_files": 84
+        },
+        {
+          "commit": "988ce61a0c019d7fc58575954636b9ff8d147845",
+          "ts": 1678154712,
+          "bcfg_key": "b3e33995f38a",
+          "hdr_key": "15bacc8d0a16",
+          "n_src_files": 74,
+          "n_hdr_files": 85
+        },
+        {
+          "commit": "372fddf4e6a6db6776b745f31c02a7c8c8dfc83f",
+          "ts": 1710027242,
+          "bcfg_key": "32f2a203836c",
+          "hdr_key": "0f94ca40d6a9",
+          "n_src_files": 75,
+          "n_hdr_files": 86
+        }
+      ]
+    },
+    {
+      "repo": "jqlang/jq",
+      "lang": "c",
+      "dataset": "Multi-SWE-bench",
+      "audit_s": 1.06,
+      "total_tasks": 17,
+      "unique_commits_in_dataset": 16,
+      "sampled_unique_commits": 16,
+      "unique_build_cfgs": 13,
+      "exact_build_cfg_hit_rate": 0.2,
+      "exact_public_headers_hit_rate": 0.4,
+      "median_unchanged_src_ratio": 0.85,
+      "mean_unchanged_src_ratio": 0.7867,
+      "median_src_files": 40,
+      "recent_commits": [
+        {
+          "commit": "0b558f6ed498717546406b5367483b976578a9b2",
+          "ts": 1689720809,
+          "bcfg_key": "f29f7737ad1c",
+          "hdr_key": "c25f4e5a5adf",
+          "n_src_files": 40,
+          "n_hdr_files": 32
+        },
+        {
+          "commit": "a29ac81de117a6bad625bc4ff75bbb395a58f7d6",
+          "ts": 1690298461,
+          "bcfg_key": "fb7e3003aab4",
+          "hdr_key": "19d9f9e1d5db",
+          "n_src_files": 40,
+          "n_hdr_files": 32
+        },
+        {
+          "commit": "f94a9d463ffb3422861a0da140470dbf5ce76632",
+          "ts": 1691188732,
+          "bcfg_key": "8b92f9700223",
+          "hdr_key": "bb9f499a0c05",
+          "n_src_files": 40,
+          "n_hdr_files": 32
+        },
+        {
+          "commit": "f31c180e8f38c085c4366a91f9bfffc2dd7c2bc2",
+          "ts": 1691891196,
+          "bcfg_key": "6b37362dbc53",
+          "hdr_key": "98c41749f555",
+          "n_src_files": 40,
+          "n_hdr_files": 32
+        },
+        {
+          "commit": "4cf1408e0bbac8fc714b051fe420921905128efd",
+          "ts": 1691933994,
+          "bcfg_key": "08e125e0d28c",
+          "hdr_key": "b201671d1ab5",
+          "n_src_files": 40,
+          "n_hdr_files": 32
+        },
+        {
+          "commit": "70807e2b1b3643019f3283b94d61998b9b35ee0e",
+          "ts": 1692824359,
+          "bcfg_key": "e6ed1447458f",
+          "hdr_key": "b201671d1ab5",
+          "n_src_files": 40,
+          "n_hdr_files": 32
+        },
+        {
+          "commit": "7f547827e47b5ade563a293329deb4226496d72f",
+          "ts": 1696366092,
+          "bcfg_key": "44422cbcac91",
+          "hdr_key": "b201671d1ab5",
+          "n_src_files": 40,
+          "n_hdr_files": 32
+        },
+        {
+          "commit": "0b5ae30f19d71ca6cc7b5867f3c988c570ecd579",
+          "ts": 1724155344,
+          "bcfg_key": "4c0fda1b9b9a",
+          "hdr_key": "a248b8a94fde",
+          "n_src_files": 40,
+          "n_hdr_files": 32
+        },
+        {
+          "commit": "37f4cd2648faa2a4c78c3d4caf5d61cb491c7d22",
+          "ts": 1724723983,
+          "bcfg_key": "c15211d35553",
+          "hdr_key": "a248b8a94fde",
+          "n_src_files": 40,
+          "n_hdr_files": 32
+        },
+        {
+          "commit": "31dac287cce2d15357c3b78a90009007e9c21493",
+          "ts": 1737846511,
+          "bcfg_key": "9fd1c137d937",
+          "hdr_key": "06c4bc87003a",
+          "n_src_files": 40,
+          "n_hdr_files": 32
+        }
+      ]
+    },
+    {
+      "repo": "nlohmann/json",
+      "lang": "cpp",
+      "dataset": "Multi-SWE-bench",
+      "audit_s": 1.95,
+      "total_tasks": 55,
+      "unique_commits_in_dataset": 52,
+      "sampled_unique_commits": 52,
+      "unique_build_cfgs": 50,
+      "exact_build_cfg_hit_rate": 0.0392,
+      "exact_public_headers_hit_rate": 0.0,
+      "median_unchanged_src_ratio": 1.0,
+      "mean_unchanged_src_ratio": 0.9259,
+      "median_src_files": 1,
+      "recent_commits": [
+        {
+          "commit": "f6acdbec2c99670cf932d83cd797f08662e0b564",
+          "ts": 1655400872,
+          "bcfg_key": "8cc3b0c77cb6",
+          "hdr_key": "b9139dd99b6d",
+          "n_src_files": 1,
+          "n_hdr_files": 43
+        },
+        {
+          "commit": "954b10ad3baa5d92bb9cd5bb93c7258433cd2bb2",
+          "ts": 1656157119,
+          "bcfg_key": "45497814e0d2",
+          "hdr_key": "e13e130f8743",
+          "n_src_files": 1,
+          "n_hdr_files": 43
+        },
+        {
+          "commit": "2d48a4d9c5e8f0a5ce914922eb2a45dc0ec93ee3",
+          "ts": 1658602480,
+          "bcfg_key": "5d6c78326ca1",
+          "hdr_key": "546b437fa651",
+          "n_src_files": 1,
+          "n_hdr_files": 43
+        },
+        {
+          "commit": "d1d79b930d7c10b76f03db0c30392527e5230995",
+          "ts": 1659097717,
+          "bcfg_key": "59007a8dd733",
+          "hdr_key": "981b00b6ecb3",
+          "n_src_files": 1,
+          "n_hdr_files": 43
+        },
+        {
+          "commit": "d3e347bd2d5bdb52f3d376440a760bbef866f2b9",
+          "ts": 1659269158,
+          "bcfg_key": "934019197e09",
+          "hdr_key": "68fb25913241",
+          "n_src_files": 1,
+          "n_hdr_files": 45
+        },
+        {
+          "commit": "e839f58a2ac1bfe966ebf17a1971167e17b6921d",
+          "ts": 1659683548,
+          "bcfg_key": "04fad1289179",
+          "hdr_key": "cfea05c0bb63",
+          "n_src_files": 1,
+          "n_hdr_files": 45
+        },
+        {
+          "commit": "7b6cf5918bc9a4b85d1e3fb9ff65348d6dce5d10",
+          "ts": 1659721899,
+          "bcfg_key": "31150f13f934",
+          "hdr_key": "0fa6048e0d2a",
+          "n_src_files": 1,
+          "n_hdr_files": 45
+        },
+        {
+          "commit": "ee32bfc1c263900d5c31cf8a8c5429048719e42a",
+          "ts": 1732479240,
+          "bcfg_key": "f260f6396668",
+          "hdr_key": "674a3ef54638",
+          "n_src_files": 1,
+          "n_hdr_files": 47
+        },
+        {
+          "commit": "1b9a9d1f2122e73b69f5d62d0ce3ebda8cd41ff0",
+          "ts": 1732898322,
+          "bcfg_key": "cf0d5f144524",
+          "hdr_key": "9a08b97b1960",
+          "n_src_files": 1,
+          "n_hdr_files": 47
+        },
+        {
+          "commit": "e6cafa573aac6ed9227f752a5371c0b3f436307d",
+          "ts": 1733902303,
+          "bcfg_key": "ccc6826e4930",
+          "hdr_key": "e8a4f4d37d05",
+          "n_src_files": 1,
+          "n_hdr_files": 47
+        }
+      ]
+    },
+    {
+      "repo": "fmtlib/fmt",
+      "lang": "cpp",
+      "dataset": "Multi-SWE-bench",
+      "audit_s": 1.2,
+      "total_tasks": 41,
+      "unique_commits_in_dataset": 38,
+      "sampled_unique_commits": 38,
+      "unique_build_cfgs": 28,
+      "exact_build_cfg_hit_rate": 0.2703,
+      "exact_public_headers_hit_rate": 0.0,
+      "median_unchanged_src_ratio": 0.5,
+      "mean_unchanged_src_ratio": 0.5541,
+      "median_src_files": 3,
+      "recent_commits": [
+        {
+          "commit": "f5750892436a667fe622e5ecc8a02c15a5d9bc88",
+          "ts": 1701449562,
+          "bcfg_key": "76efa99161b8",
+          "hdr_key": "68e536572e3a",
+          "n_src_files": 3,
+          "n_hdr_files": 13
+        },
+        {
+          "commit": "274ba2645bdae12f6f0c7d7ca24659c4af670548",
+          "ts": 1702226993,
+          "bcfg_key": "50cd5b20459b",
+          "hdr_key": "a06af7dbc7d4",
+          "n_src_files": 3,
+          "n_hdr_files": 13
+        },
+        {
+          "commit": "0147e08225db261f5689fc17a986ede7f1db56f0",
+          "ts": 1705635753,
+          "bcfg_key": "06c3afa2ac98",
+          "hdr_key": "599013c9cf68",
+          "n_src_files": 3,
+          "n_hdr_files": 14
+        },
+        {
+          "commit": "2caf1b3b91f6d56f420cec8bf752f9af26aa51af",
+          "ts": 1705852974,
+          "bcfg_key": "06c3afa2ac98",
+          "hdr_key": "ea9a27b51600",
+          "n_src_files": 3,
+          "n_hdr_files": 14
+        },
+        {
+          "commit": "0166f455f6681144a18553d2ea0cda8946bff019",
+          "ts": 1708366779,
+          "bcfg_key": "ab5a75fa296a",
+          "hdr_key": "fc3e16aab38a",
+          "n_src_files": 3,
+          "n_hdr_files": 14
+        },
+        {
+          "commit": "3b5f3de3b57505c7f1a60ee40ef3448c623b1326",
+          "ts": 1711675406,
+          "bcfg_key": "27b9cff7959e",
+          "hdr_key": "eb00183b3871",
+          "n_src_files": 3,
+          "n_hdr_files": 14
+        },
+        {
+          "commit": "ccea338070c795fd966a4dc08b19268b6fbad5ef",
+          "ts": 1720477197,
+          "bcfg_key": "f4efaa76431b",
+          "hdr_key": "171003c0c53a",
+          "n_src_files": 3,
+          "n_hdr_files": 14
+        },
+        {
+          "commit": "1408f1824d6a23643e178ee6e46478fb550a0963",
+          "ts": 1720894307,
+          "bcfg_key": "f4efaa76431b",
+          "hdr_key": "c519f8ce06aa",
+          "n_src_files": 3,
+          "n_hdr_files": 14
+        },
+        {
+          "commit": "e3ddede6c4ee818825c4e5a6dfa1d384860c27d9",
+          "ts": 1735317676,
+          "bcfg_key": "39be10de9056",
+          "hdr_key": "651bfb9611b6",
+          "n_src_files": 3,
+          "n_hdr_files": 14
+        },
+        {
+          "commit": "01914f0389ef6ff151c289670f6910e059d5063f",
+          "ts": 1736702291,
+          "bcfg_key": "555a443fc776",
+          "hdr_key": "cfa3bb9d4b21",
+          "n_src_files": 3,
+          "n_hdr_files": 14
+        }
+      ]
+    },
+    {
+      "repo": "simdjson/simdjson",
+      "lang": "cpp",
+      "dataset": "Multi-SWE-bench",
+      "audit_s": 1.28,
+      "total_tasks": 20,
+      "unique_commits_in_dataset": 20,
+      "sampled_unique_commits": 20,
+      "unique_build_cfgs": 18,
+      "exact_build_cfg_hit_rate": 0.1053,
+      "exact_public_headers_hit_rate": 0.0,
+      "median_unchanged_src_ratio": 0.7419,
+      "mean_unchanged_src_ratio": 0.6138,
+      "median_src_files": 33,
+      "recent_commits": [
+        {
+          "commit": "6cd04aa858f2d92105c0fbd65cdafb96428db002",
+          "ts": 1624024760,
+          "bcfg_key": "2270caa2babd",
+          "hdr_key": "6acd0462a961",
+          "n_src_files": 35,
+          "n_hdr_files": 230
+        },
+        {
+          "commit": "47a62db55936e29e1966a26a9aadb5f28237ae37",
+          "ts": 1627054346,
+          "bcfg_key": "32d2ec77330f",
+          "hdr_key": "b15216f71ada",
+          "n_src_files": 35,
+          "n_hdr_files": 238
+        },
+        {
+          "commit": "35158257c6e79d908723f1a7023362a718579c4f",
+          "ts": 1630074361,
+          "bcfg_key": "2d0d43e4d634",
+          "hdr_key": "36fb7622e5a3",
+          "n_src_files": 35,
+          "n_hdr_files": 238
+        },
+        {
+          "commit": "cebe3fb299a4ea6787a11d8700a9933cc838bcfb",
+          "ts": 1630196370,
+          "bcfg_key": "565eca14c0d4",
+          "hdr_key": "88d5c2ca8319",
+          "n_src_files": 35,
+          "n_hdr_files": 238
+        },
+        {
+          "commit": "d4ac1b51d0aeb2d4f792136fe7792de709006afa",
+          "ts": 1664335367,
+          "bcfg_key": "a06d48e881d9",
+          "hdr_key": "24dacbe654d1",
+          "n_src_files": 37,
+          "n_hdr_files": 255
+        },
+        {
+          "commit": "5809e51ae405d763700ec19083009a2a1cdbfdbc",
+          "ts": 1664554396,
+          "bcfg_key": "a06d48e881d9",
+          "hdr_key": "17d7c90824b4",
+          "n_src_files": 37,
+          "n_hdr_files": 255
+        },
+        {
+          "commit": "74bb7b2533af3f063d0794fe3962fb5226c27751",
+          "ts": 1685970276,
+          "bcfg_key": "bedcf6acfc0a",
+          "hdr_key": "f3968bf04ee0",
+          "n_src_files": 37,
+          "n_hdr_files": 255
+        },
+        {
+          "commit": "c5c43e9c7ff613bf01ca14b9b9083d38a6efd5fc",
+          "ts": 1688694539,
+          "bcfg_key": "d4bdab630bc1",
+          "hdr_key": "829bc4b29ccc",
+          "n_src_files": 37,
+          "n_hdr_files": 255
+        },
+        {
+          "commit": "e1c6a778f8800787bd6846de3f42485f39f558bb",
+          "ts": 1710091553,
+          "bcfg_key": "ad9e4ed9c550",
+          "hdr_key": "9d5d17a63adc",
+          "n_src_files": 31,
+          "n_hdr_files": 295
+        },
+        {
+          "commit": "bf7834179c1f8fc523c9fd73d29b46348ae1d576",
+          "ts": 1715123743,
+          "bcfg_key": "af198ac0f09f",
+          "hdr_key": "cc2d6508254b",
+          "n_src_files": 33,
+          "n_hdr_files": 319
+        }
+      ]
+    },
+    {
+      "repo": "catchorg/Catch2",
+      "lang": "cpp",
+      "dataset": "Multi-SWE-bench",
+      "audit_s": 1.12,
+      "total_tasks": 12,
+      "unique_commits_in_dataset": 12,
+      "sampled_unique_commits": 12,
+      "unique_build_cfgs": 10,
+      "exact_build_cfg_hit_rate": 0.1818,
+      "exact_public_headers_hit_rate": 0.0909,
+      "median_unchanged_src_ratio": 0.6164,
+      "mean_unchanged_src_ratio": 0.5757,
+      "median_src_files": 117,
+      "recent_commits": [
+        {
+          "commit": "979bbf03bb00bc55ca09783791b5091a2247df68",
+          "ts": 1556387558,
+          "bcfg_key": "0be48c9c9468",
+          "hdr_key": "9bc87e4feba6",
+          "n_src_files": 120,
+          "n_hdr_files": 109
+        },
+        {
+          "commit": "9c741fe96073ed620ffc032afbed1f3c789d2b68",
+          "ts": 1556730764,
+          "bcfg_key": "0be48c9c9468",
+          "hdr_key": "9bc87e4feba6",
+          "n_src_files": 120,
+          "n_hdr_files": 109
+        },
+        {
+          "commit": "bd703dd74be7fd2413eb0c01662a491bcebea430",
+          "ts": 1558613962,
+          "bcfg_key": "0be48c9c9468",
+          "hdr_key": "52d64634dc9d",
+          "n_src_files": 120,
+          "n_hdr_files": 109
+        },
+        {
+          "commit": "00347f1e79260e76d5072cca5b3636868397dda5",
+          "ts": 1558903620,
+          "bcfg_key": "ec11bf648b92",
+          "hdr_key": "d2aad30ab4c3",
+          "n_src_files": 120,
+          "n_hdr_files": 109
+        },
+        {
+          "commit": "2cb5210caf35bf8fc29ade2e5570cc0f37537951",
+          "ts": 1619817988,
+          "bcfg_key": "3f762f709605",
+          "hdr_key": "329167a3e00c",
+          "n_src_files": 73,
+          "n_hdr_files": 149
+        },
+        {
+          "commit": "65c9a1d31a338f28ef93cd61c475efc40f6cc42e",
+          "ts": 1623089103,
+          "bcfg_key": "18ea46a1aaba",
+          "hdr_key": "286fecd3ded1",
+          "n_src_files": 73,
+          "n_hdr_files": 148
+        },
+        {
+          "commit": "85c9544fa4c9625b9656d9bd765e54f8e639287f",
+          "ts": 1631297283,
+          "bcfg_key": "24acd58cc3c0",
+          "hdr_key": "4ad989d31865",
+          "n_src_files": 131,
+          "n_hdr_files": 131
+        },
+        {
+          "commit": "1a8a793178d50b74b0f9a0adb3eec937b61039a9",
+          "ts": 1648465813,
+          "bcfg_key": "f424f7802068",
+          "hdr_key": "53ec7f6f01e4",
+          "n_src_files": 77,
+          "n_hdr_files": 155
+        },
+        {
+          "commit": "4acc51828f7f93f3b2058a63f54d112af4034503",
+          "ts": 1689779083,
+          "bcfg_key": "1dcbe1589f20",
+          "hdr_key": "3a71e0fa685a",
+          "n_src_files": 111,
+          "n_hdr_files": 173
+        },
+        {
+          "commit": "7ce35799767de7b9c6ba836c72e479c5f70219a3",
+          "ts": 1711530231,
+          "bcfg_key": "ac2afbac89bd",
+          "hdr_key": "12a1dd732605",
+          "n_src_files": 114,
+          "n_hdr_files": 179
+        }
+      ]
+    }
+  ]
+}

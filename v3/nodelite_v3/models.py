@@ -48,6 +48,7 @@ class ResourceSpec:
     pm_name: str = "npm"
     pm_version: str = ""
     node_version: str = "18"
+    language: str = "javascript"
     has_build_step: bool = False
     target_subpath: str = "node_modules"   # mount target relative to dep_root (or "." for whole_tree / artifact)
     is_whole_tree: bool = False
@@ -85,6 +86,8 @@ class ProfilePlan:
     source_path: Path
     ordered_node_ids: tuple[str, ...]  # Topologically ordered required nodes
     node_version: str = "18"
+    language: str = "javascript"
+    python_version: str = "3.10"
     package_manager: str = "npm"
     package_manager_version: str = ""
     test_runner: str = "mocha"

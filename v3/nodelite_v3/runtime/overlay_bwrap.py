@@ -50,7 +50,8 @@ class RootlessBwrapBackend(SandboxBackend):
                 if spec.kind == NodeKind.DEP_ROOT:
                     stack = self.rg.get_mount_stack(nid)
                     root_dir = ws if spec.dep_root == "." else (ws / spec.dep_root)
-                    nm_target = root_dir / "node_modules"
+                    sub = spec.target_subpath or "node_modules"
+                    nm_target = root_dir if sub == "." else (root_dir / sub)
                     nm_target.mkdir(parents=True, exist_ok=True)
                     slug = f"dep_{idx}"
                     upper = ov_state / slug / "upper"
@@ -83,7 +84,13 @@ class RootlessBwrapBackend(SandboxBackend):
 
     def exec(self, handle: SandboxHandle, cmd: str, timeout: int = 120) -> ExecResult:
         t0 = time.perf_counter()
-        env = build_sandbox_env(handle.plan, self.cfg, handle.home_dir)
+        env = build_sandbox_env(
+            handle.plan,
+            self.cfg,
+            handle.home_dir,
+            workspace_dir=handle.workspace_dir,
+            effective_ws=handle.workspace_dir,
+        )
         argv = [
             "bwrap",
             "--unshare-pid",
