@@ -22,7 +22,8 @@ class NodeLiteConfig:
     npm_incremental_compat: bool = False  # Controlled incremental compat for npm ci (default False)
     enable_costdb_parent_select: bool = True  # CostDB cost-optimal parent selection (False = highest Jaccard)
     enable_costdb_dispatch: bool = True   # CostDB receding-horizon Makespan dispatch (False = first-need)
-    eviction_policy: str = "f11_e"        # "lru" | "gdsf" | "f11_e"
+    eviction_policy: str = "f11_e"        # "lru" | "gdsf" | "w_gdsf" | "f11_e"
+    transactional_evict_precheck: bool = True  # All-or-nothing eviction feasibility check (False = negative ablation)
     # C/C++ fair compiler cache settings (shared identically across B7 and NodeLite)
     use_ccache: bool = True
     ccache_max_size: str = "2G"
@@ -69,7 +70,7 @@ class NodeLiteConfig:
         else:
             self.sqlite_path = self.store_root / "costdb.sqlite"
 
-        if self.eviction_policy not in ("lru", "gdsf", "f11_e"):
+        if self.eviction_policy not in ("lru", "gdsf", "w_gdsf", "f11_e"):
             raise ValueError(f"Unsupported eviction_policy: {self.eviction_policy}")
         if self.backend_mode not in ("overlay_priv", "overlay_bwrap", "thin_docker", "mock"):
             raise ValueError(f"Unsupported backend_mode: {self.backend_mode}")
@@ -135,7 +136,7 @@ class NodeLiteConfig:
                 enable_costdb_dispatch=False,
                 eviction_policy="lru",
             ),
-            "P2+RG+LRU": dict(
+            "P2+RG-MAXJ+LRU": dict(
                 use_whole_tree_view=False,
                 enable_p2=True,
                 enable_rg_exact=True,
@@ -144,14 +145,41 @@ class NodeLiteConfig:
                 enable_costdb_dispatch=False,
                 eviction_policy="lru",
             ),
+            "P2+RG+LRU": dict(
+                use_whole_tree_view=False,
+                enable_p2=True,
+                enable_rg_exact=True,
+                enable_rg_incremental=True,
+                enable_costdb_parent_select=True,
+                enable_costdb_dispatch=False,
+                eviction_policy="lru",
+            ),
             "P2+RG+GDSF": dict(
                 use_whole_tree_view=False,
                 enable_p2=True,
                 enable_rg_exact=True,
                 enable_rg_incremental=True,
-                enable_costdb_parent_select=False,
+                enable_costdb_parent_select=True,
                 enable_costdb_dispatch=False,
                 eviction_policy="gdsf",
+            ),
+            "P2+RG+W-GDSF": dict(
+                use_whole_tree_view=False,
+                enable_p2=True,
+                enable_rg_exact=True,
+                enable_rg_incremental=True,
+                enable_costdb_parent_select=True,
+                enable_costdb_dispatch=False,
+                eviction_policy="w_gdsf",
+            ),
+            "NODELITE-V3": dict(
+                use_whole_tree_view=False,
+                enable_p2=True,
+                enable_rg_exact=True,
+                enable_rg_incremental=True,
+                enable_costdb_parent_select=True,
+                enable_costdb_dispatch=False,
+                eviction_policy="f11_e",
             ),
             "F01": dict(
                 use_whole_tree_view=False,

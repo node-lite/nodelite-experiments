@@ -1,0 +1,978 @@
+{
+  "generated_at": "2026-12-27T11:48:02Z",
+  "elapsed_s": 206.11,
+  "repos": [
+    {
+      "repo": "astropy/astropy",
+      "language": "python",
+      "source_dataset": "SWE-bench_Verified",
+      "verified_commits": 4,
+      "all_equivalent": true,
+      "b7_total_build_s": 55.73,
+      "nodelite_rg_total_build_s": 39.92,
+      "speedup_rg_vs_b7": 1.4,
+      "b7_total_allocated_mb": 669.29,
+      "rg_total_allocated_mb": 167.64,
+      "storage_ratio_rg_vs_b7": 0.25,
+      "commits": [
+        {
+          "commit": "a3f4ae6cd24d5ecdf49f213d77b3513dd509a06c",
+          "profile_id": "astropy/astropy@a3f4ae6c",
+          "b7_clean": {
+            "build_ms": 14025.1,
+            "attach_ms": 5.3,
+            "test_ms": 6831.2,
+            "rc": 0,
+            "allocated_bytes": 175484928,
+            "stderr_tail": ""
+          },
+          "nodelite_rg": {
+            "node_ids": [
+              "dep_b99d061594b054693f94b970",
+              "art_74420ebd62d04c04a34c5f4b"
+            ],
+            "node_sizes_mb": {
+              "dep_b99d061594b054693f94b970": 86.07,
+              "art_74420ebd62d04c04a34c5f4b": 27.19
+            },
+            "full_cache_hit": false,
+            "nodes_built": 2,
+            "inc_nodes_built": 0,
+            "build_ms": 14011.3,
+            "attach_ms": 170.7,
+            "test_ms": 6929.2,
+            "rc": 0,
+            "equivalent": true,
+            "stderr_tail": ""
+          }
+        },
+        {
+          "commit": "c0a24c1dc957a3b565294213f435fefb2ec99714",
+          "profile_id": "astropy/astropy@c0a24c1d",
+          "b7_clean": {
+            "build_ms": 14023.0,
+            "attach_ms": 5.3,
+            "test_ms": 6882.3,
+            "rc": 0,
+            "allocated_bytes": 175521792,
+            "stderr_tail": ""
+          },
+          "nodelite_rg": {
+            "node_ids": [
+              "dep_b99d061594b054693f94b970",
+              "art_74420ebd62d04c04a34c5f4b"
+            ],
+            "node_sizes_mb": {
+              "dep_b99d061594b054693f94b970": 86.07,
+              "art_74420ebd62d04c04a34c5f4b": 27.19
+            },
+            "full_cache_hit": true,
+            "nodes_built": 0,
+            "inc_nodes_built": 0,
+            "build_ms": 0.0,
+            "attach_ms": 94.6,
+            "test_ms": 7080.5,
+            "rc": 0,
+            "equivalent": true,
+            "stderr_tail": ""
+          }
+        },
+        {
+          "commit": "80c3854a5f4f4a6ab86c03d9db7854767fcd83c1",
+          "profile_id": "astropy/astropy@80c3854a",
+          "b7_clean": {
+            "build_ms": 13917.7,
+            "attach_ms": 5.4,
+            "test_ms": 6866.1,
+            "rc": 0,
+            "allocated_bytes": 175624192,
+            "stderr_tail": ""
+          },
+          "nodelite_rg": {
+            "node_ids": [
+              "dep_54d4ed471cebf661a2558bdb",
+              "art_a4c8ecc0d5afbf3bf55e482f"
+            ],
+            "node_sizes_mb": {
+              "dep_54d4ed471cebf661a2558bdb": 0.0,
+              "art_a4c8ecc0d5afbf3bf55e482f": 27.19
+            },
+            "full_cache_hit": false,
+            "nodes_built": 2,
+            "inc_nodes_built": 1,
+            "build_ms": 13150.8,
+            "attach_ms": 167.0,
+            "test_ms": 6971.9,
+            "rc": 0,
+            "equivalent": true,
+            "stderr_tail": ""
+          }
+        },
+        {
+          "commit": "b16c7d12ccbc7b2d20364b89fb44285bcbfede54",
+          "profile_id": "astropy/astropy@b16c7d12",
+          "b7_clean": {
+            "build_ms": 13768.7,
+            "attach_ms": 5.2,
+            "test_ms": 6813.4,
+            "rc": 0,
+            "allocated_bytes": 175169536,
+            "stderr_tail": ""
+          },
+          "nodelite_rg": {
+            "node_ids": [
+              "dep_89c4e77e3ba5fd3775af19e0",
+              "art_e5d1c4e2492b5ab3aeeb9797"
+            ],
+            "node_sizes_mb": {
+              "dep_89c4e77e3ba5fd3775af19e0": 0.0,
+              "art_e5d1c4e2492b5ab3aeeb9797": 27.19
+            },
+            "full_cache_hit": false,
+            "nodes_built": 2,
+            "inc_nodes_built": 1,
+            "build_ms": 12753.4,
+            "attach_ms": 169.1,
+            "test_ms": 6982.1,
+            "rc": 0,
+            "equivalent": true,
+            "stderr_tail": ""
+          }
+        }
+      ],
+      "verified_profiles": [
+        {
+          "profile_id": "astropy/astropy@a3f4ae6c",
+          "safe_profile_id": "astropy__astropy.a3f4ae6c",
+          "owner": "astropy",
+          "repo": "astropy",
+          "repo_family": "astropy/astropy",
+          "source_dataset": "SWE-bench_Verified",
+          "commit": "a3f4ae6cd24d5ecdf49f213d77b3513dd509a06c",
+          "language": "python",
+          "python_version": "3.10",
+          "package_manager": "uv",
+          "package_manager_version": "0.14",
+          "roots": [
+            {
+              "dependency_root": ".",
+              "package_manager": "uv",
+              "target_subpath": ".venv",
+              "install_commands": [
+                "uv pip install --python .venv/bin/python numpy==1.25.2 pyerfa==2.0.0.3 PyYAML==6.0.1 packaging==23.2 cython==0.29.36 setuptools==68.2.2 extension-helpers==1.0.0 setuptools-scm==7.1.0 pytest==7.4.3 pytest-astropy==0.10.0 hypothesis==6.88.1"
+              ],
+              "build_commands": [
+                "SETUPTOOLS_SCM_PRETEND_VERSION=5.3.dev0 .venv/bin/python setup.py build_ext --inplace && SETUPTOOLS_SCM_PRETEND_VERSION=5.3.dev0 .venv/bin/python setup.py egg_info"
+              ],
+              "extra_pip_packages": [
+                "numpy==1.25.2",
+                "pyerfa==2.0.0.3",
+                "PyYAML==6.0.1",
+                "packaging==23.2",
+                "cython==0.29.36",
+                "setuptools==68.2.2",
+                "extension-helpers==1.0.0",
+                "setuptools-scm==7.1.0",
+                "pytest==7.4.3",
+                "pytest-astropy==0.10.0",
+                "hypothesis==6.88.1"
+              ],
+              "supports_incremental": true
+            }
+          ],
+          "test_runner": "pytest",
+          "test_cmd": ".venv/bin/python -m pytest astropy/table/tests/test_bst.py astropy/io/ascii/tests/test_c_reader.py -q --no-header -o addopts='' -W ignore",
+          "source_dir": "/data/nodelite/wmulti_polyglot/sources/astropy__astropy.a3f4ae6c",
+          "clean_build_ms": 14025.1,
+          "rg_build_ms": 14011.3,
+          "test_ms": 6929.2,
+          "b7_allocated_bytes": 175484928,
+          "rg_node_ids": [
+            "dep_b99d061594b054693f94b970",
+            "art_74420ebd62d04c04a34c5f4b"
+          ],
+          "rg_node_sizes_mb": {
+            "dep_b99d061594b054693f94b970": 86.07,
+            "art_74420ebd62d04c04a34c5f4b": 27.19
+          }
+        },
+        {
+          "profile_id": "astropy/astropy@c0a24c1d",
+          "safe_profile_id": "astropy__astropy.c0a24c1d",
+          "owner": "astropy",
+          "repo": "astropy",
+          "repo_family": "astropy/astropy",
+          "source_dataset": "SWE-bench_Verified",
+          "commit": "c0a24c1dc957a3b565294213f435fefb2ec99714",
+          "language": "python",
+          "python_version": "3.10",
+          "package_manager": "uv",
+          "package_manager_version": "0.14",
+          "roots": [
+            {
+              "dependency_root": ".",
+              "package_manager": "uv",
+              "target_subpath": ".venv",
+              "install_commands": [
+                "uv pip install --python .venv/bin/python numpy==1.25.2 pyerfa==2.0.0.3 PyYAML==6.0.1 packaging==23.2 cython==0.29.36 setuptools==68.2.2 extension-helpers==1.0.0 setuptools-scm==7.1.0 pytest==7.4.3 pytest-astropy==0.10.0 hypothesis==6.88.1"
+              ],
+              "build_commands": [
+                "SETUPTOOLS_SCM_PRETEND_VERSION=5.3.dev0 .venv/bin/python setup.py build_ext --inplace && SETUPTOOLS_SCM_PRETEND_VERSION=5.3.dev0 .venv/bin/python setup.py egg_info"
+              ],
+              "extra_pip_packages": [
+                "numpy==1.25.2",
+                "pyerfa==2.0.0.3",
+                "PyYAML==6.0.1",
+                "packaging==23.2",
+                "cython==0.29.36",
+                "setuptools==68.2.2",
+                "extension-helpers==1.0.0",
+                "setuptools-scm==7.1.0",
+                "pytest==7.4.3",
+                "pytest-astropy==0.10.0",
+                "hypothesis==6.88.1"
+              ],
+              "supports_incremental": true
+            }
+          ],
+          "test_runner": "pytest",
+          "test_cmd": ".venv/bin/python -m pytest astropy/table/tests/test_bst.py astropy/io/ascii/tests/test_c_reader.py -q --no-header -o addopts='' -W ignore",
+          "source_dir": "/data/nodelite/wmulti_polyglot/sources/astropy__astropy.c0a24c1d",
+          "clean_build_ms": 14023.0,
+          "rg_build_ms": 0.0,
+          "test_ms": 7080.5,
+          "b7_allocated_bytes": 175521792,
+          "rg_node_ids": [
+            "dep_b99d061594b054693f94b970",
+            "art_74420ebd62d04c04a34c5f4b"
+          ],
+          "rg_node_sizes_mb": {
+            "dep_b99d061594b054693f94b970": 86.07,
+            "art_74420ebd62d04c04a34c5f4b": 27.19
+          }
+        },
+        {
+          "profile_id": "astropy/astropy@80c3854a",
+          "safe_profile_id": "astropy__astropy.80c3854a",
+          "owner": "astropy",
+          "repo": "astropy",
+          "repo_family": "astropy/astropy",
+          "source_dataset": "SWE-bench_Verified",
+          "commit": "80c3854a5f4f4a6ab86c03d9db7854767fcd83c1",
+          "language": "python",
+          "python_version": "3.10",
+          "package_manager": "uv",
+          "package_manager_version": "0.14",
+          "roots": [
+            {
+              "dependency_root": ".",
+              "package_manager": "uv",
+              "target_subpath": ".venv",
+              "install_commands": [
+                "uv pip install --python .venv/bin/python numpy==1.25.2 pyerfa==2.0.0.3 PyYAML==6.0.1 packaging==23.2 cython==0.29.36 setuptools==68.2.2 extension-helpers==1.0.0 setuptools-scm==7.1.0 pytest==7.4.3 pytest-astropy==0.10.0 hypothesis==6.88.1"
+              ],
+              "build_commands": [
+                "SETUPTOOLS_SCM_PRETEND_VERSION=5.3.dev0 .venv/bin/python setup.py build_ext --inplace && SETUPTOOLS_SCM_PRETEND_VERSION=5.3.dev0 .venv/bin/python setup.py egg_info"
+              ],
+              "extra_pip_packages": [
+                "numpy==1.25.2",
+                "pyerfa==2.0.0.3",
+                "PyYAML==6.0.1",
+                "packaging==23.2",
+                "cython==0.29.36",
+                "setuptools==68.2.2",
+                "extension-helpers==1.0.0",
+                "setuptools-scm==7.1.0",
+                "pytest==7.4.3",
+                "pytest-astropy==0.10.0",
+                "hypothesis==6.88.1"
+              ],
+              "supports_incremental": true
+            }
+          ],
+          "test_runner": "pytest",
+          "test_cmd": ".venv/bin/python -m pytest astropy/table/tests/test_bst.py astropy/io/ascii/tests/test_c_reader.py -q --no-header -o addopts='' -W ignore",
+          "source_dir": "/data/nodelite/wmulti_polyglot/sources/astropy__astropy.80c3854a",
+          "clean_build_ms": 13917.7,
+          "rg_build_ms": 13150.8,
+          "test_ms": 6971.9,
+          "b7_allocated_bytes": 175624192,
+          "rg_node_ids": [
+            "dep_54d4ed471cebf661a2558bdb",
+            "art_a4c8ecc0d5afbf3bf55e482f"
+          ],
+          "rg_node_sizes_mb": {
+            "dep_54d4ed471cebf661a2558bdb": 0.0,
+            "art_a4c8ecc0d5afbf3bf55e482f": 27.19
+          }
+        },
+        {
+          "profile_id": "astropy/astropy@b16c7d12",
+          "safe_profile_id": "astropy__astropy.b16c7d12",
+          "owner": "astropy",
+          "repo": "astropy",
+          "repo_family": "astropy/astropy",
+          "source_dataset": "SWE-bench_Verified",
+          "commit": "b16c7d12ccbc7b2d20364b89fb44285bcbfede54",
+          "language": "python",
+          "python_version": "3.10",
+          "package_manager": "uv",
+          "package_manager_version": "0.14",
+          "roots": [
+            {
+              "dependency_root": ".",
+              "package_manager": "uv",
+              "target_subpath": ".venv",
+              "install_commands": [
+                "uv pip install --python .venv/bin/python numpy==1.25.2 pyerfa==2.0.0.3 PyYAML==6.0.1 packaging==23.2 cython==0.29.36 setuptools==68.2.2 extension-helpers==1.0.0 setuptools-scm==7.1.0 pytest==7.4.3 pytest-astropy==0.10.0 hypothesis==6.88.1"
+              ],
+              "build_commands": [
+                "SETUPTOOLS_SCM_PRETEND_VERSION=5.3.dev0 .venv/bin/python setup.py build_ext --inplace && SETUPTOOLS_SCM_PRETEND_VERSION=5.3.dev0 .venv/bin/python setup.py egg_info"
+              ],
+              "extra_pip_packages": [
+                "numpy==1.25.2",
+                "pyerfa==2.0.0.3",
+                "PyYAML==6.0.1",
+                "packaging==23.2",
+                "cython==0.29.36",
+                "setuptools==68.2.2",
+                "extension-helpers==1.0.0",
+                "setuptools-scm==7.1.0",
+                "pytest==7.4.3",
+                "pytest-astropy==0.10.0",
+                "hypothesis==6.88.1"
+              ],
+              "supports_incremental": true
+            }
+          ],
+          "test_runner": "pytest",
+          "test_cmd": ".venv/bin/python -m pytest astropy/table/tests/test_bst.py astropy/io/ascii/tests/test_c_reader.py -q --no-header -o addopts='' -W ignore",
+          "source_dir": "/data/nodelite/wmulti_polyglot/sources/astropy__astropy.b16c7d12",
+          "clean_build_ms": 13768.7,
+          "rg_build_ms": 12753.4,
+          "test_ms": 6982.1,
+          "b7_allocated_bytes": 175169536,
+          "rg_node_ids": [
+            "dep_89c4e77e3ba5fd3775af19e0",
+            "art_e5d1c4e2492b5ab3aeeb9797"
+          ],
+          "rg_node_sizes_mb": {
+            "dep_89c4e77e3ba5fd3775af19e0": 0.0,
+            "art_e5d1c4e2492b5ab3aeeb9797": 27.19
+          }
+        }
+      ]
+    },
+    {
+      "repo": "django/django",
+      "language": "python",
+      "source_dataset": "SWE-bench_Verified",
+      "verified_commits": 4,
+      "all_equivalent": true,
+      "b7_total_build_s": 12.82,
+      "nodelite_rg_total_build_s": 2.15,
+      "speedup_rg_vs_b7": 5.97,
+      "b7_total_allocated_mb": 292.4,
+      "rg_total_allocated_mb": 17.55,
+      "storage_ratio_rg_vs_b7": 0.06,
+      "commits": [
+        {
+          "commit": "e3a4cee081cf60650b8824f0646383b79cb110e7",
+          "profile_id": "django/django@e3a4cee0",
+          "b7_clean": {
+            "build_ms": 3131.0,
+            "attach_ms": 5.4,
+            "test_ms": 1342.0,
+            "rc": 0,
+            "allocated_bytes": 76345344,
+            "stderr_tail": ""
+          },
+          "nodelite_rg": {
+            "node_ids": [
+              "dep_202c56a7d8dd407a717f5d53"
+            ],
+            "node_sizes_mb": {
+              "dep_202c56a7d8dd407a717f5d53": 17.55
+            },
+            "full_cache_hit": false,
+            "nodes_built": 1,
+            "inc_nodes_built": 0,
+            "build_ms": 1216.7,
+            "attach_ms": 411.3,
+            "test_ms": 1407.8,
+            "rc": 0,
+            "equivalent": true,
+            "stderr_tail": ""
+          }
+        },
+        {
+          "commit": "bd366ca2aeffa869b7dbc0b0aa01caea75e6dc31",
+          "profile_id": "django/django@bd366ca2",
+          "b7_clean": {
+            "build_ms": 3121.0,
+            "attach_ms": 29.7,
+            "test_ms": 1345.4,
+            "rc": 0,
+            "allocated_bytes": 76390400,
+            "stderr_tail": ""
+          },
+          "nodelite_rg": {
+            "node_ids": [
+              "dep_202c56a7d8dd407a717f5d53"
+            ],
+            "node_sizes_mb": {
+              "dep_202c56a7d8dd407a717f5d53": 17.55
+            },
+            "full_cache_hit": true,
+            "nodes_built": 0,
+            "inc_nodes_built": 0,
+            "build_ms": 0.0,
+            "attach_ms": 370.1,
+            "test_ms": 1422.0,
+            "rc": 0,
+            "equivalent": true,
+            "stderr_tail": ""
+          }
+        },
+        {
+          "commit": "02c356f2f3945b8075735d485c3cf48cad991011",
+          "profile_id": "django/django@02c356f2",
+          "b7_clean": {
+            "build_ms": 3192.9,
+            "attach_ms": 5.9,
+            "test_ms": 1341.5,
+            "rc": 0,
+            "allocated_bytes": 76562432,
+            "stderr_tail": ""
+          },
+          "nodelite_rg": {
+            "node_ids": [
+              "dep_9ce590b54116cef8a3e8ff9d"
+            ],
+            "node_sizes_mb": {
+              "dep_9ce590b54116cef8a3e8ff9d": 0.0
+            },
+            "full_cache_hit": false,
+            "nodes_built": 1,
+            "inc_nodes_built": 1,
+            "build_ms": 930.3,
+            "attach_ms": 371.1,
+            "test_ms": 1436.3,
+            "rc": 0,
+            "equivalent": true,
+            "stderr_tail": ""
+          }
+        },
+        {
+          "commit": "98f6ada0e2058d67d91fb6c16482411ec2ca0967",
+          "profile_id": "django/django@98f6ada0",
+          "b7_clean": {
+            "build_ms": 3377.2,
+            "attach_ms": 5.1,
+            "test_ms": 1341.6,
+            "rc": 0,
+            "allocated_bytes": 77307904,
+            "stderr_tail": ""
+          },
+          "nodelite_rg": {
+            "node_ids": [
+              "dep_9ce590b54116cef8a3e8ff9d"
+            ],
+            "node_sizes_mb": {
+              "dep_9ce590b54116cef8a3e8ff9d": 0.0
+            },
+            "full_cache_hit": true,
+            "nodes_built": 0,
+            "inc_nodes_built": 0,
+            "build_ms": 0.0,
+            "attach_ms": 370.1,
+            "test_ms": 1492.5,
+            "rc": 0,
+            "equivalent": true,
+            "stderr_tail": ""
+          }
+        }
+      ],
+      "verified_profiles": [
+        {
+          "profile_id": "django/django@e3a4cee0",
+          "safe_profile_id": "django__django.e3a4cee0",
+          "owner": "django",
+          "repo": "django",
+          "repo_family": "django/django",
+          "source_dataset": "SWE-bench_Verified",
+          "commit": "e3a4cee081cf60650b8824f0646383b79cb110e7",
+          "language": "python",
+          "python_version": "3.10",
+          "package_manager": "uv",
+          "package_manager_version": "0.14",
+          "roots": [
+            {
+              "dependency_root": ".",
+              "package_manager": "uv",
+              "target_subpath": ".venv",
+              "install_commands": [
+                "uv pip install --python .venv/bin/python asgiref==3.7.2 sqlparse==0.4.4 pytz==2023.3.post1 jinja2==3.1.2 Pillow==10.1.0 PyYAML==6.0.1 tblib==2.0.0"
+              ],
+              "build_commands": [],
+              "extra_pip_packages": [
+                "asgiref==3.7.2",
+                "sqlparse==0.4.4",
+                "pytz==2023.3.post1",
+                "jinja2==3.1.2",
+                "Pillow==10.1.0",
+                "PyYAML==6.0.1",
+                "tblib==2.0.0"
+              ],
+              "supports_incremental": true
+            }
+          ],
+          "test_runner": "django-unittest",
+          "test_cmd": ".venv/bin/python tests/runtests.py utils_tests.test_dateformat --parallel=1 -v 1",
+          "source_dir": "/data/nodelite/wmulti_polyglot/sources/django__django.e3a4cee0",
+          "clean_build_ms": 3131.0,
+          "rg_build_ms": 1216.7,
+          "test_ms": 1407.8,
+          "b7_allocated_bytes": 76345344,
+          "rg_node_ids": [
+            "dep_202c56a7d8dd407a717f5d53"
+          ],
+          "rg_node_sizes_mb": {
+            "dep_202c56a7d8dd407a717f5d53": 17.55
+          }
+        },
+        {
+          "profile_id": "django/django@bd366ca2",
+          "safe_profile_id": "django__django.bd366ca2",
+          "owner": "django",
+          "repo": "django",
+          "repo_family": "django/django",
+          "source_dataset": "SWE-bench_Verified",
+          "commit": "bd366ca2aeffa869b7dbc0b0aa01caea75e6dc31",
+          "language": "python",
+          "python_version": "3.10",
+          "package_manager": "uv",
+          "package_manager_version": "0.14",
+          "roots": [
+            {
+              "dependency_root": ".",
+              "package_manager": "uv",
+              "target_subpath": ".venv",
+              "install_commands": [
+                "uv pip install --python .venv/bin/python asgiref==3.7.2 sqlparse==0.4.4 pytz==2023.3.post1 jinja2==3.1.2 Pillow==10.1.0 PyYAML==6.0.1 tblib==2.0.0"
+              ],
+              "build_commands": [],
+              "extra_pip_packages": [
+                "asgiref==3.7.2",
+                "sqlparse==0.4.4",
+                "pytz==2023.3.post1",
+                "jinja2==3.1.2",
+                "Pillow==10.1.0",
+                "PyYAML==6.0.1",
+                "tblib==2.0.0"
+              ],
+              "supports_incremental": true
+            }
+          ],
+          "test_runner": "django-unittest",
+          "test_cmd": ".venv/bin/python tests/runtests.py utils_tests.test_dateformat --parallel=1 -v 1",
+          "source_dir": "/data/nodelite/wmulti_polyglot/sources/django__django.bd366ca2",
+          "clean_build_ms": 3121.0,
+          "rg_build_ms": 0.0,
+          "test_ms": 1422.0,
+          "b7_allocated_bytes": 76390400,
+          "rg_node_ids": [
+            "dep_202c56a7d8dd407a717f5d53"
+          ],
+          "rg_node_sizes_mb": {
+            "dep_202c56a7d8dd407a717f5d53": 17.55
+          }
+        },
+        {
+          "profile_id": "django/django@02c356f2",
+          "safe_profile_id": "django__django.02c356f2",
+          "owner": "django",
+          "repo": "django",
+          "repo_family": "django/django",
+          "source_dataset": "SWE-bench_Verified",
+          "commit": "02c356f2f3945b8075735d485c3cf48cad991011",
+          "language": "python",
+          "python_version": "3.10",
+          "package_manager": "uv",
+          "package_manager_version": "0.14",
+          "roots": [
+            {
+              "dependency_root": ".",
+              "package_manager": "uv",
+              "target_subpath": ".venv",
+              "install_commands": [
+                "uv pip install --python .venv/bin/python asgiref==3.7.2 sqlparse==0.4.4 pytz==2023.3.post1 jinja2==3.1.2 Pillow==10.1.0 PyYAML==6.0.1 tblib==2.0.0"
+              ],
+              "build_commands": [],
+              "extra_pip_packages": [
+                "asgiref==3.7.2",
+                "sqlparse==0.4.4",
+                "pytz==2023.3.post1",
+                "jinja2==3.1.2",
+                "Pillow==10.1.0",
+                "PyYAML==6.0.1",
+                "tblib==2.0.0"
+              ],
+              "supports_incremental": true
+            }
+          ],
+          "test_runner": "django-unittest",
+          "test_cmd": ".venv/bin/python tests/runtests.py utils_tests.test_dateformat --parallel=1 -v 1",
+          "source_dir": "/data/nodelite/wmulti_polyglot/sources/django__django.02c356f2",
+          "clean_build_ms": 3192.9,
+          "rg_build_ms": 930.3,
+          "test_ms": 1436.3,
+          "b7_allocated_bytes": 76562432,
+          "rg_node_ids": [
+            "dep_9ce590b54116cef8a3e8ff9d"
+          ],
+          "rg_node_sizes_mb": {
+            "dep_9ce590b54116cef8a3e8ff9d": 0.0
+          }
+        },
+        {
+          "profile_id": "django/django@98f6ada0",
+          "safe_profile_id": "django__django.98f6ada0",
+          "owner": "django",
+          "repo": "django",
+          "repo_family": "django/django",
+          "source_dataset": "SWE-bench_Verified",
+          "commit": "98f6ada0e2058d67d91fb6c16482411ec2ca0967",
+          "language": "python",
+          "python_version": "3.10",
+          "package_manager": "uv",
+          "package_manager_version": "0.14",
+          "roots": [
+            {
+              "dependency_root": ".",
+              "package_manager": "uv",
+              "target_subpath": ".venv",
+              "install_commands": [
+                "uv pip install --python .venv/bin/python asgiref==3.7.2 sqlparse==0.4.4 pytz==2023.3.post1 jinja2==3.1.2 Pillow==10.1.0 PyYAML==6.0.1 tblib==2.0.0"
+              ],
+              "build_commands": [],
+              "extra_pip_packages": [
+                "asgiref==3.7.2",
+                "sqlparse==0.4.4",
+                "pytz==2023.3.post1",
+                "jinja2==3.1.2",
+                "Pillow==10.1.0",
+                "PyYAML==6.0.1",
+                "tblib==2.0.0"
+              ],
+              "supports_incremental": true
+            }
+          ],
+          "test_runner": "django-unittest",
+          "test_cmd": ".venv/bin/python tests/runtests.py utils_tests.test_dateformat --parallel=1 -v 1",
+          "source_dir": "/data/nodelite/wmulti_polyglot/sources/django__django.98f6ada0",
+          "clean_build_ms": 3377.2,
+          "rg_build_ms": 0.0,
+          "test_ms": 1492.5,
+          "b7_allocated_bytes": 77307904,
+          "rg_node_ids": [
+            "dep_9ce590b54116cef8a3e8ff9d"
+          ],
+          "rg_node_sizes_mb": {
+            "dep_9ce590b54116cef8a3e8ff9d": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "repo": "pytest-dev/pytest",
+      "language": "python",
+      "source_dataset": "SWE-bench_Verified",
+      "verified_commits": 3,
+      "all_equivalent": true,
+      "b7_total_build_s": 7.38,
+      "nodelite_rg_total_build_s": 4.41,
+      "speedup_rg_vs_b7": 1.67,
+      "b7_total_allocated_mb": 48.19,
+      "rg_total_allocated_mb": 9.95,
+      "storage_ratio_rg_vs_b7": 0.206,
+      "commits": [
+        {
+          "commit": "aa55975c7d3f6c9f6d7f68accc41bb7cadf0eb9a",
+          "profile_id": "pytest-dev/pytest@aa55975c",
+          "b7_clean": {
+            "build_ms": 2492.8,
+            "attach_ms": 5.0,
+            "test_ms": 797.4,
+            "rc": 0,
+            "allocated_bytes": 16805888,
+            "stderr_tail": ""
+          },
+          "nodelite_rg": {
+            "node_ids": [
+              "dep_444abf99dcd66fc8eac06316",
+              "art_21a143fc0cdb99e6c04449bc"
+            ],
+            "node_sizes_mb": {
+              "dep_444abf99dcd66fc8eac06316": 9.94,
+              "art_21a143fc0cdb99e6c04449bc": 0.0
+            },
+            "full_cache_hit": false,
+            "nodes_built": 2,
+            "inc_nodes_built": 0,
+            "build_ms": 2439.4,
+            "attach_ms": 32.5,
+            "test_ms": 811.6,
+            "rc": 0,
+            "equivalent": true,
+            "stderr_tail": ""
+          }
+        },
+        {
+          "commit": "da9a2b584eb7a6c7e924b2621ed0ddaeca0a7bea",
+          "profile_id": "pytest-dev/pytest@da9a2b58",
+          "b7_clean": {
+            "build_ms": 2457.9,
+            "attach_ms": 5.2,
+            "test_ms": 801.3,
+            "rc": 0,
+            "allocated_bytes": 16818176,
+            "stderr_tail": ""
+          },
+          "nodelite_rg": {
+            "node_ids": [
+              "dep_444abf99dcd66fc8eac06316",
+              "art_21a143fc0cdb99e6c04449bc"
+            ],
+            "node_sizes_mb": {
+              "dep_444abf99dcd66fc8eac06316": 9.94,
+              "art_21a143fc0cdb99e6c04449bc": 0.0
+            },
+            "full_cache_hit": true,
+            "nodes_built": 0,
+            "inc_nodes_built": 0,
+            "build_ms": 0.0,
+            "attach_ms": 31.7,
+            "test_ms": 818.7,
+            "rc": 0,
+            "equivalent": true,
+            "stderr_tail": ""
+          }
+        },
+        {
+          "commit": "3c1534944cbd34e8a41bc9e76818018fadefc9a1",
+          "profile_id": "pytest-dev/pytest@3c153494",
+          "b7_clean": {
+            "build_ms": 2434.1,
+            "attach_ms": 5.0,
+            "test_ms": 805.6,
+            "rc": 0,
+            "allocated_bytes": 16904192,
+            "stderr_tail": ""
+          },
+          "nodelite_rg": {
+            "node_ids": [
+              "dep_8f7b223b32caea1484536fe8",
+              "art_06e531a4973e18c99238483f"
+            ],
+            "node_sizes_mb": {
+              "dep_8f7b223b32caea1484536fe8": 0.0,
+              "art_06e531a4973e18c99238483f": 0.0
+            },
+            "full_cache_hit": false,
+            "nodes_built": 2,
+            "inc_nodes_built": 1,
+            "build_ms": 1970.2,
+            "attach_ms": 33.1,
+            "test_ms": 829.8,
+            "rc": 0,
+            "equivalent": true,
+            "stderr_tail": ""
+          }
+        },
+        {
+          "commit": "6e7dc8bac831cd8cf7a53b08efa366bd84f0c0fe",
+          "profile_id": "pytest-dev/pytest@6e7dc8ba",
+          "b7_clean": {
+            "build_ms": 2413.9,
+            "attach_ms": 5.1,
+            "test_ms": 628.8,
+            "rc": 1,
+            "allocated_bytes": 16392192,
+            "stderr_tail": " determine_setup\n    rootdir, inipath, inicfg = locate_config([ancestor])\n  File \"/testbed/src/_pytest/config/findpaths.py\", line 104, in locate_config\n    ini_config = load_config_dict_from_file(p)\n  File \"/testbed/src/_pytest/config/findpaths.py\", line 67, in load_config_dict_from_file\n    import toml\nModuleNotFoundError: No module named 'toml'\n\n"
+          }
+        }
+      ],
+      "verified_profiles": [
+        {
+          "profile_id": "pytest-dev/pytest@aa55975c",
+          "safe_profile_id": "pytest-dev__pytest.aa55975c",
+          "owner": "pytest-dev",
+          "repo": "pytest",
+          "repo_family": "pytest-dev/pytest",
+          "source_dataset": "SWE-bench_Verified",
+          "commit": "aa55975c7d3f6c9f6d7f68accc41bb7cadf0eb9a",
+          "language": "python",
+          "python_version": "3.10",
+          "package_manager": "uv",
+          "package_manager_version": "0.14",
+          "roots": [
+            {
+              "dependency_root": ".",
+              "package_manager": "uv",
+              "target_subpath": ".venv",
+              "install_commands": [
+                "uv pip install --python .venv/bin/python attrs==23.1.0 iniconfig==2.0.0 packaging==23.2 pluggy==1.3.0 py==1.11.0 tomli==2.0.1 exceptiongroup==1.1.3 setuptools==68.2.2 wheel==0.41.3 setuptools-scm==7.1.0 hypothesis==6.88.1 xmlschema==2.5.0"
+              ],
+              "build_commands": [
+                "SETUPTOOLS_SCM_PRETEND_VERSION=7.2.0 uv pip install --python .venv/bin/python --no-deps --no-build-isolation -e ."
+              ],
+              "extra_pip_packages": [
+                "attrs==23.1.0",
+                "iniconfig==2.0.0",
+                "packaging==23.2",
+                "pluggy==1.3.0",
+                "py==1.11.0",
+                "tomli==2.0.1",
+                "exceptiongroup==1.1.3",
+                "setuptools==68.2.2",
+                "wheel==0.41.3",
+                "setuptools-scm==7.1.0",
+                "hypothesis==6.88.1",
+                "xmlschema==2.5.0"
+              ],
+              "supports_incremental": true
+            }
+          ],
+          "test_runner": "pytest",
+          "test_cmd": ".venv/bin/python -m pytest testing/test_mark_expression.py -q",
+          "source_dir": "/data/nodelite/wmulti_polyglot/sources/pytest-dev__pytest.aa55975c",
+          "clean_build_ms": 2492.8,
+          "rg_build_ms": 2439.4,
+          "test_ms": 811.6,
+          "b7_allocated_bytes": 16805888,
+          "rg_node_ids": [
+            "dep_444abf99dcd66fc8eac06316",
+            "art_21a143fc0cdb99e6c04449bc"
+          ],
+          "rg_node_sizes_mb": {
+            "dep_444abf99dcd66fc8eac06316": 9.94,
+            "art_21a143fc0cdb99e6c04449bc": 0.0
+          }
+        },
+        {
+          "profile_id": "pytest-dev/pytest@da9a2b58",
+          "safe_profile_id": "pytest-dev__pytest.da9a2b58",
+          "owner": "pytest-dev",
+          "repo": "pytest",
+          "repo_family": "pytest-dev/pytest",
+          "source_dataset": "SWE-bench_Verified",
+          "commit": "da9a2b584eb7a6c7e924b2621ed0ddaeca0a7bea",
+          "language": "python",
+          "python_version": "3.10",
+          "package_manager": "uv",
+          "package_manager_version": "0.14",
+          "roots": [
+            {
+              "dependency_root": ".",
+              "package_manager": "uv",
+              "target_subpath": ".venv",
+              "install_commands": [
+                "uv pip install --python .venv/bin/python attrs==23.1.0 iniconfig==2.0.0 packaging==23.2 pluggy==1.3.0 py==1.11.0 tomli==2.0.1 exceptiongroup==1.1.3 setuptools==68.2.2 wheel==0.41.3 setuptools-scm==7.1.0 hypothesis==6.88.1 xmlschema==2.5.0"
+              ],
+              "build_commands": [
+                "SETUPTOOLS_SCM_PRETEND_VERSION=7.2.0 uv pip install --python .venv/bin/python --no-deps --no-build-isolation -e ."
+              ],
+              "extra_pip_packages": [
+                "attrs==23.1.0",
+                "iniconfig==2.0.0",
+                "packaging==23.2",
+                "pluggy==1.3.0",
+                "py==1.11.0",
+                "tomli==2.0.1",
+                "exceptiongroup==1.1.3",
+                "setuptools==68.2.2",
+                "wheel==0.41.3",
+                "setuptools-scm==7.1.0",
+                "hypothesis==6.88.1",
+                "xmlschema==2.5.0"
+              ],
+              "supports_incremental": true
+            }
+          ],
+          "test_runner": "pytest",
+          "test_cmd": ".venv/bin/python -m pytest testing/test_mark_expression.py -q",
+          "source_dir": "/data/nodelite/wmulti_polyglot/sources/pytest-dev__pytest.da9a2b58",
+          "clean_build_ms": 2457.9,
+          "rg_build_ms": 0.0,
+          "test_ms": 818.7,
+          "b7_allocated_bytes": 16818176,
+          "rg_node_ids": [
+            "dep_444abf99dcd66fc8eac06316",
+            "art_21a143fc0cdb99e6c04449bc"
+          ],
+          "rg_node_sizes_mb": {
+            "dep_444abf99dcd66fc8eac06316": 9.94,
+            "art_21a143fc0cdb99e6c04449bc": 0.0
+          }
+        },
+        {
+          "profile_id": "pytest-dev/pytest@3c153494",
+          "safe_profile_id": "pytest-dev__pytest.3c153494",
+          "owner": "pytest-dev",
+          "repo": "pytest",
+          "repo_family": "pytest-dev/pytest",
+          "source_dataset": "SWE-bench_Verified",
+          "commit": "3c1534944cbd34e8a41bc9e76818018fadefc9a1",
+          "language": "python",
+          "python_version": "3.10",
+          "package_manager": "uv",
+          "package_manager_version": "0.14",
+          "roots": [
+            {
+              "dependency_root": ".",
+              "package_manager": "uv",
+              "target_subpath": ".venv",
+              "install_commands": [
+                "uv pip install --python .venv/bin/python attrs==23.1.0 iniconfig==2.0.0 packaging==23.2 pluggy==1.3.0 py==1.11.0 tomli==2.0.1 exceptiongroup==1.1.3 setuptools==68.2.2 wheel==0.41.3 setuptools-scm==7.1.0 hypothesis==6.88.1 xmlschema==2.5.0"
+              ],
+              "build_commands": [
+                "SETUPTOOLS_SCM_PRETEND_VERSION=7.2.0 uv pip install --python .venv/bin/python --no-deps --no-build-isolation -e ."
+              ],
+              "extra_pip_packages": [
+                "attrs==23.1.0",
+                "iniconfig==2.0.0",
+                "packaging==23.2",
+                "pluggy==1.3.0",
+                "py==1.11.0",
+                "tomli==2.0.1",
+                "exceptiongroup==1.1.3",
+                "setuptools==68.2.2",
+                "wheel==0.41.3",
+                "setuptools-scm==7.1.0",
+                "hypothesis==6.88.1",
+                "xmlschema==2.5.0"
+              ],
+              "supports_incremental": true
+            }
+          ],
+          "test_runner": "pytest",
+          "test_cmd": ".venv/bin/python -m pytest testing/test_mark_expression.py -q",
+          "source_dir": "/data/nodelite/wmulti_polyglot/sources/pytest-dev__pytest.3c153494",
+          "clean_build_ms": 2434.1,
+          "rg_build_ms": 1970.2,
+          "test_ms": 829.8,
+          "b7_allocated_bytes": 16904192,
+          "rg_node_ids": [
+            "dep_8f7b223b32caea1484536fe8",
+            "art_06e531a4973e18c99238483f"
+          ],
+          "rg_node_sizes_mb": {
+            "dep_8f7b223b32caea1484536fe8": 0.0,
+            "art_06e531a4973e18c99238483f": 0.0
+          }
+        }
+      ]
+    }
+  ]
+}

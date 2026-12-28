@@ -1,505 +1,593 @@
-# NodeLite V3（ICML 2027）完整实验设计与零上下文执行手册
+# NodeLite V3（ICML 2027）完整实验设计与零上下文执行手册（Rev. 4 定稿）
 
-> **文档用途**：本文件是 **NodeLite V3** 投稿 ICML 2027 的**唯一权威实验执行规范**，完整定义 **Exp. 1 – Exp. 6** 全部六大实验。
-> **阅读与使用约定**：
-> 1. 每一项实验均**首先给出可直接填数入论文的标准表格模板**（明确纵轴/横轴、单位、聚合统计口径、脚注规范；已实测且符合最终协议的锚点数据标注 `✅`，开发诊断数据标注 `🔧 Dev`，待跑数据标注 `[TODO]`）。
-> 2. 紧随表格之后给出**零上下文可执行操作手册**（精确机器、路径、配置开关、数据集、命令行、输出 JSON Schema、验证门禁与防坑条目），任何无历史对话上下文的 Coding Agent 均可直接按步骤复现并填表。
-> 3. **科学诚实铁律**：严禁编造或跨实验推算任何数字；严禁将开发调参种子 `seed=2027` 混入正式留出测试主表（正式测试统一使用冻结后的留出种子 **`2028, 2029, 2030`**）；严禁隐藏任何负面消融或适用边界结果。
+> **文档定位**：本文件是 **NodeLite V3** 投稿 ICML 2027 的**唯一权威实验执行规范（Rev. 4）**，已完整修复全部 **6 项已复现实现缺陷**（① 硬预算发布守卫、② `pnpm-workspace.yaml` 子包失效、③ 自动压平不污染 CostDB 全量构建统计、④ JS `postinstall` 间接引用脚本闭包、⑤ Python 递归 `-r/-c` requirements/constraints 闭包、⑥ C/C++ 模板/代码生成输入与 `build/cmake` 源码脚本目录保留），展开全部子表逐行格位，补齐三档缓存预算公式与 C++ `Max-Jaccard` 对照，锁定 **`veRL + vLLM + FSDP + LoRA (BF16, r=32, α=64, dropout=0, use_kl_loss=True)`** 训练配方，并覆盖 **Exp. 1 – Exp. 6** 全部六大实验。
+> **阅读与使用铁律**：
+> 1. 每一项实验均**先给出可直接填数入论文的标准表格模板**（全部展开至逐行格位，无压缩合并行；经原始 JSON 复算核验的历史锚点标注 `✅`，开发诊断数据标注 `🔧 Dev`，待冻结版实测标注 `□`，不适用或不可比较标注 `—`）。
+> 2. 紧随表格之后给出**零上下文可执行手册**（精确到真实代码函数名、配置字段、上游仓库构建路径、评分协议、交接文件 Schema 与验证断言）。
+> 3. **工程验收与科学假设严格分离**：工程门禁仅检验数据完整、硬预算守约、正确记账、无崩溃与无残留；任何性能胜负、节省幅度或模型质量均由实测数据客观判定。
+> 4. **两步冻结与三层数据分离**：历史数据（`legacy`）、开发数据（`seed=2027`）与冻结留出测试数据（**`seeds = 2028, 2029, 2030`**）物理隔离；首次读取任何留出种子结果后严禁再改算法、超参或题目清单。
 
 ---
 
-## 0. 零上下文启动指南：定位、资产索引与执行排期
+## 0. 零上下文启动指南：定位、总表、算力预算与资产字典
 
-### 0.1 论文核心定位与三大贡献
-- **论文定位**：**以 JS/TS 生态作为深度核心评估主线，以 Python 与 C/C++ 作为跨语言泛化验证**（不对三种语言机械重复完整 20 格矩阵）。
-- **核心研究问题**：*在有限物理存储与计算资源下，面对大量具有跨版本依赖重叠的 Coding Agent RL 环境任务，如何通过跨版本资源图复用、关键路径感知缓存管理与流水线提前准备，联合最小化环境等待与 GPU 空闲成本？*
-- **三大紧耦合组件（默认主线配置：`enable_p2=True, enable_rg_exact=True, enable_rg_incremental=True, enable_costdb_parent_select=True, enable_costdb_dispatch=False, eviction_policy="f11_e"`）**：
-  1. **P2（Pipelined Environment Preparation）**：有界后台工位（`k=2`）提前准备未来可见窗口内的环境、Single-Flight 去重与原子空间账本（`SpaceLedger`），将无法避免的构建时间与 Agent 执行重叠。
-  2. **Resource Graph（Cross-Version Resource Reuse）**：内容寻址只读 OverlayFS 分层 DAG（`DEP_ROOT` / `BUILD_ARTIFACT` / 有界 `INCREMENTAL_DELTA`，`max_overlay_depth <= 2`、`compaction_ratio = 0.60`）与完整输入闭包指纹（锁文件 + manifest + `.npmrc`/PM 配置 + 生命周期脚本及本地引用脚本 + workspace/local deps + 运行时 ABI），在跨 Commit 间安全复用依赖与构建产物。
-  3. **CostDB（`F11-E` Graph- & Pipeline-Aware Cache Management）**：零离线采样开销的在线被动 EWMA 成本模型 + 反事实并发 Makespan 仿真驱逐（`F11-E`）+ 最低预测成本父层选择。*(注：无容量约束的 CostDB 跨步派发 `enable_costdb_dispatch=True` 在紧预算下会产生反噬，已明确收敛为负面消融对照，不再作为默认配置。)*
+### 0.1 论文定位、三大贡献与三大审稿人 Kill-Tests
+- **论文定位**：**以 JS/TS 生态作为深度核心评估主线，以 Python 与 C/C++ 作为跨语言泛化验证**。
+- **默认主线配置（`NodeLite-V3`）**：`use_whole_tree_view=False, enable_p2=True, enable_rg_exact=True, enable_rg_incremental=True, enable_costdb_parent_select=True, enable_costdb_dispatch=False, eviction_policy="f11_e", transactional_evict_precheck=True`。
+  1. **P2（Pipelined Environment Preparation）**：有界后台工位（`k=2`）提前准备未来可见窗口内的环境、Single-Flight 去重与原子空间账本（`SpaceLedger`）。
+  2. **Resource Graph（Cross-Version Resource Reuse）**：内容寻址只读 OverlayFS 分层 DAG（`DEP_ROOT` / `BUILD_ARTIFACT` / 有界 `INCREMENTAL_DELTA`，`max_overlay_depth=2`、`compaction_ratio=0.60`）与完整输入闭包指纹（JS：锁文件 + manifest + `.npmrc`/PM 配置 + 生命周期脚本及静态递归引用的本地脚本/动态脚本保守隔离 + `package.json` 与 `pnpm-workspace.yaml` 全部工作区成员；Python：从实际安装命令出发递归解析 `-r/-c`、本地 `-e` 与 `--find-links`；C/C++：配置/模板/代码生成/源码全闭包并区分源码内 `build/cmake` 与构建输出目录；加运行时 ABI）。
+  3. **CostDB（`F11-E` Graph- & Pipeline-Aware Cache Management）**：在线被动 EWMA 成本模型（压平后的增量构建端到端耗时与验证失败回退惩罚严格归入 `delta_build`、绝不污染 `warm_cache_build` 与 `_node_build_ms`，且采用样本数经验贝叶斯收缩权重 $w_{\text{obs}} = n/(n+0.5)$ 自主识别并拒绝 `fmt`/`zstd` 等头文件级联慢增量）+ 反事实并发 Makespan 仿真驱逐（`F11-E`）+ 最低预测成本父层选择。*(无容量约束跨步派发 `enable_costdb_dispatch=True` 仅作为 Exp. 3 负面消融对照。)*
+- **必须正面回答的三大审稿人 Kill-Tests**：
+  1. **Kill-Test #1（同窗口公平归因与容量×并发解耦）**：给简单启发式策略 **`Window-aware GDSF (W-GDSF)`** 完全相同的未来可见窗口 $W$ 后，`F11-E` 是否仍胜出？且在 **3 档容量 × 2 档并发（72 格）** 下表现如何？
+  2. **Kill-Test #2（去 `audiobookshelf` 跨仓泛化与跨语言泛化）**：在留出种子 `2028/2029/2030` 去掉 `audiobookshelf` 后，以及 Python（对齐官方 SWE-MiniSandbox）与 C/C++（同等磁盘预算 `ccache`）上是否仍稳定有效？
+  3. **Kill-Test #3（3 模型 × 3 种子端到端 RL GPU-Hours 收益）**：在 **`veRL + vLLM + FSDP + LoRA (BF16, r=32, α=64, dropout=0)`** 统一配方下，跨 3 个模型（Qwen 4B / Qwen 7B / 非 Qwen Llama 8B）× 3 个种子（`2028/2029/2030`）× 80 steps 的多 Commit 有界缓存在线 RL 中（主模型含第 5 组 `P2+RG+W-GDSF`），最终节省多少分配 `GPU-h` 并保持独立 Docker 评测 `Pass@1` 非劣？
 
-### 0.2 必须正面回答的三大审稿人 Kill-Tests（优先级排序）
-1. **Kill-Test #1（CostDB 独立归因）**：把同样的未来任务可见窗口 $W$ 给简单启发式策略 **`Window-aware GDSF (W-GDSF)`** 后，`F11-E` 关键路径反事实仿真是否仍能稳定胜出？且在 **容量 × 并发（2×3）** 交叉控制矩阵下表现如何？
-2. **Kill-Test #2（跨仓泛化与去单一仓库依赖）**：在留出种子 `2028/2029/2030` 与多构建产物负载下，**去掉 `audiobookshelf` 后**，`NodeLite V3` 与 `CostDB F11-E` 是否仍能对强基线保持稳定正向收益？且能否泛化到 Python（对比官方 MiniSandbox）与 C/C++（对比同等磁盘预算 `ccache`）？
-3. **Kill-Test #3（端到端 RL GPU 小时收益）**：在**多 Commit + 有界物理缓存**的真实在线 GRPO RL 训练中，CPU 侧环境加速最终能将 GPU 空闲占比降低多少、每 GPU-hour 有效轨迹提升多少、总 GPU-hours 节省多少，且官方 Docker 独立评测的训练质量（`Pass@1` / Reward）不掉点？
+### 0.2 六大实验总览、19 张具名表（21 表块）与运行规模总预算
 
-### 0.3 六大实验总览与论文图表映射
+| 实验 | 对应论文具名表格 | 核心研究问题（RQ） | 优先级 | 执行机器 | 规模与预估必做 GPU 卡时（LoRA BF16，8×L40S 基准，以 2-step 联调实测校准） | 当前状态 |
+|---|---|---|---|---|---|---|
+| **Exp. 1** | **Table 1A**（36 仓候选切换审计）<br>**Table 1B-Static**（14 行物理占盘）<br>**Table 1B-Dynamic**（5 行运行时开销） | RQ1：跨版本候选机会多大？真实物理块占盘与运行时 CPU/RAM/I/O 开销如何？ | P1 | `119.8.164.136` | `0 GPU-h`（纯 CPU） | 1A 已复算 ✅；1B 64 仓旧数系 `du -sb` 须用 `measure_dir_usage()` 重扫 |
+| **Exp. 2** | **Table 2A**（面板 A 9 行 + 面板 B 7 行）<br>**Table 2A-sub**（去 `audiobookshelf` 4 行）<br>**Table 2B**（2×3 共 72 格矩阵）<br>**Table 2C**（Python 5 行 + C++ 5 行） | RQ2：在多 Commit 有界物理缓存下，NodeLite V3 相对外部与同构强基线加速多少？ | **P0** | `119.8.164.136` | `0 GPU-h`（纯 CPU，`150` 独立运行） | 冻结清单与驱动后跑 `2028/2029/2030` |
+| **Exp. 3** | **Table 3A**（W30 32 GiB 无容量压力边界）<br>**Table 3B**（9 行单因子链含 `M1a`）<br>**Table 3B-LOO**（3 行去项消融）<br>**Table 3C**（18 行负面与敏感性） | RQ3：P2、拆层、RG 精确/增量、CostDB 父层选择、W-GDSF 与 `F11-E` 各自净贡献是多少？ | **P0** | `119.8.164.136` | `0 GPU-h`（纯 CPU，去重后新增 `54` 运行；Exp. 2+3 合计 **`204`** 运行） | 3A 已复核 ✅；3B/3C 待冻结后跑 `2028/2029/2030` |
+| **Exp. 4** | **Table 4A**（25 行纯 CPU 高并发）<br>**Table 4B**（20 行叠层微基准）<br>**Table 4C（必做）**（15 行 RL 5-step 单变量压测 × 3 种子） | RQ4：高并发（至 `N=256`）、无 root 集群、叠层深度与真实 RL 并发压力下扩展性如何？ | **P0** | `119.8.164.136` + `cluster-4090` + GPU 节点 | **`90–120 GPU-h`** *(Table 4C 45 组×5 steps 必做；4A/4B 为 0)* | 4A 已有 20 行历史 ✅；补 5 行 + 4B + **必做 4C** |
+| **Exp. 5** | **Table 5A**（附录双面板：A100 4 行 + L40S 2 行）<br>**Table 5B（必做）**（12 行：3 模型 × 3 种子 × 80 steps） | RQ5：在多模型多种子真实在线 RL 中，节省多少分配 `GPU-h` 并保持独立评测 `Pass@1` 非劣？ | **P0** | GPU 节点 + 隔离 CPU 执行服 | **`1,150–1,560 GPU-h`** *(LoRA BF16 27 组×80 steps + 30 次留出集推理)* | 5A 已复算 ✅；5B 为核心必做主实验 |
+| **Exp. 6** | **Table 6A**（8 行：历史 2 + 三语言 3 + **3 模型分列**）<br>**Table 6A-Fallback**（4 行自动回退分面）<br>**Table 6B**（13 行可观察对抗与隔离断言） | RQ6：与干净/Docker 是否语义等价？异常增量能否自动回退？是否零写污染、零越界？ | **P0** | `119.8.164.136` + `cluster-4090` | `0 额外 GPU-h` *(复用 Exp. 5 全部 1,800 个留出集补丁机会)* | 6A 历史 2 行已纠偏 ✅；补正/负例、回退与对抗注入 |
+| **总计（必做）** | **19 张具名表（21 个表块）** | 覆盖全部 RQ1–RQ6 与三大 Kill-Tests | — | 1 台 32c CPU 机 + 8 卡 GPU 节点（多 GPU 并行须独立 CPU 隔离） | **合计约 `1,240–1,680 GPU-h`** *(单台 8×L40S 约 6.46–8.75 天；须以 2-step 联调实测重估排期)* | 核心 6 项代码 Bug 已在本地修完并过 23/23 + 3/3×3 + 7/7×3 + 3/3×2 |
 
-| 实验 | 对应论文图表 | 核心研究问题（RQ） | 优先级 | 执行机器 | 当前状态 |
-|---|---|---|---|---|---|
-| **Exp. 1** | **Table 1A**（三语言 36 仓复用审计）<br>**Table 1B**（物理存储与系统开销） | RQ1：跨版本复用机会有多大？真实物理存储压缩与 CPU/RAM/I/O/网络开销如何？ | P1 | `119.8.164.136` | Table 1A 三语言已完 ✅；Table 1B 已完 JS/TS 64 仓与 `Wmulti`，补 Polyglot + 资源开销 |
-| **Exp. 2** | **Table 2A**（JS/TS 主表 + **去 `audiobookshelf` 子表**）<br>**Table 2B**（容量×并发 2×3 交叉控制）<br>**Table 2C**（Python & C/C++ 跨语言泛化） | RQ2：在多 Commit 有界物理缓存下，NodeLite V3 相对 Docker / MiniSandbox(-style) / B7+P2+GDSF / P2+RG+W-GDSF 加速多少？ | **P0** | `119.8.164.136` | 仅有 Dev Seed `2027` 探索数据；冻结后补全 `2028/2029/2030` 全部主表 |
-| **Exp. 3** | **Table 3A**（单版本 W30 收益边界）<br>**Table 3B**（多版本组件精细消融）<br>**Table 3C**（负面消融与超参敏感性） | RQ3：P2、RG 精确/增量复用、CostDB 父层选择、CostDB `F11-E` 驱逐各自的独立净贡献是多少？ | **P0** | `119.8.164.136` | Table 3A 已完 ✅；Table 3B/3C 待冻结后在 `2028/2029/2030` 补全 |
-| **Exp. 4** | **Table 4A**（高并发扩展与无 Root `bwrap`）<br>**Table 4B**（OverlayFS 叠层深度微基准） | RQ4：高并发（至 `N=256`）与无 root 共享 GPU 集群下扩展性如何？多层叠层延迟代价多大？ | P1 | `119.8.164.136` + `cluster-4090` | Table 4A JS/TS 已完 ✅；补 Python `N=64`（官方 MiniSandbox）与 Table 4B |
-| **Exp. 5** | **Table 5A**（单版本预装 RL 边界）<br>**Table 5B**（多 Commit 有界缓存真实 RL） | RQ5：接入真实在线 Coding Agent RL 后，能节省多少 GPU-hours 并保持同等训练质量？ | **P0** | GPU 集群 + `119.8.164.136`:443 | Table 5A 已完 ✅；Table 5B 为核心必补主实验 |
-| **Exp. 6** | **Table 6A**（三语言语义等价与自动回退）<br>**Table 6B**（对抗失效注入与隔离审计） | RQ6：与干净/Docker 环境是否语义等价？异常增量能否自动回退？是否零写污染、零缓存超限？ | **P0** | `119.8.164.136` + `cluster-4090` | 已有 65 Patch + 240 审计 + 5/5 隔离 + 14/14 契约 ✅；补三语言全量等价与对抗注入 |
+### 0.3 硬件拓扑与代码/数据路径字典（严禁写入任何明文密码或 Token）
 
-### 0.4 硬件拓扑与代码/数据绝对路径索引（严禁写入任何明文密码）
-
-> **安全说明**：所有远端连接统一使用本地已配置免密登录的 SSH 别名或密钥，**任何脚本、日志与文档中严禁出现明文密码或 Token**。
-
-| 节点角色 | SSH 连接目标 | 硬件规格 | 存储与环境路径 | 用途 |
+| 节点角色 | SSH 连接目标 | 硬件规格 | 数据与工具链根路径 | 约束与用途 |
 |---|---|---|---|---|
-| **主 CPU 沙箱执行机** | `root@119.8.164.136` | 32 vCPU / 62 GiB RAM / 2 TB XFS (`reflink=1, ftype=1`) | `/data/nodelite/`（1.8 TB 可用）；venv `/data/nodelite/venv/bin/python`；Node 18/20/22 + yarn/pnpm/npm/bun 位于 `/data/nodelite/toolchain/`；Docker 可用；支持 root 内核 OverlayFS + `unshare` | Exp. 1–4、Exp. 6 主机；Exp. 5 的远程 HTTPS 环境执行服（`:443`） |
-| **无 Root GPU 节点 A** | `cluster-4090`（`147.8.181.249`） | 4×RTX 4090 / 64 vCPU / 247 GiB RAM / NVMe | `/mnt/data/users/xingkun`；无 root；`bubblewrap 0.11.1` 支持 `--overlay-src/--overlay`；可达 `119.8.164.136:443` | Exp. 4 无 root `bwrap` 复核；Exp. 5 RL 调试 |
-| **大显存 GPU 节点 B** | `cluster-a100`（`147.8.181.136`） | 8×A100-80GB | 根分区 `/` 紧张，**禁止向 `/` 或 `/dev/shm` 持久化大文件**；可达 `119.8.164.136:443` | Exp. 5 正式多 Commit RL 训练（首选之一） |
-| **大算力 GPU 节点 C** | `cluster-5090`（`147.8.181.250`） | 8×RTX 5090 / 384 vCPU | `/mnt/Data`；可达 `119.8.164.136:443` | Exp. 5 正式多 Commit RL 训练（首选之一） |
+| **主 CPU 沙箱执行机** | `root@119.8.164.136` | 32 vCPU / 62 GiB RAM / 2 TB XFS (`reflink=1, ftype=1`) | `/data/nodelite/`；venv `/data/nodelite/venv/bin/python`；Node 18/20/22 + yarn/pnpm/npm/bun 在 `/data/nodelite/toolchain/`；Docker 可用 | Exp. 1–4、Exp. 6 主机；Exp. 4C/5B 远程 HTTPS 执行服（`:443`） |
+| **无 Root 集群 A** | `cluster-4090` (`147.8.181.249`) | 4×RTX 4090 / 64 vCPU / 247 GiB RAM / NVMe | `/mnt/data/users/xingkun`；无 root；`bubblewrap 0.11.1` (`--overlay-src/--overlay`) | Exp. 4A `bwrap` `N=256` 正式落盘、Exp. 6 无 root 隔离复核、2-step RL 联调 |
+| **GPU 训练节点 B** | 老白 `8×L40S` / `cluster-a100` (`147.8.181.136`) / `cluster-5090` (`147.8.181.250`) | 8×L40S 或 8×A100-80GB 或 8×RTX 5090 | `cluster-a100` **严禁向 `/` 或 `/dev/shm` 存大文件**；`cluster-5090` 用 `/mnt/Data` | Exp. 4C & Exp. 5B；若两台 GPU 并行，**严禁共享同一个未隔离的执行服**，必须按作业分配独立 `store_root`、`costdb.sqlite`、监听端口与 CPU 核配额（或两台独立 CPU 机） |
 
-**核心本地/远端/Git 资产位置**：
-- **本地工作区**：`/Users/xingkunyin/Documents/GitHub/pl/project 01 进行中/[ICML 2027] 网页 Agent RL 系统/`
-  - 架构规格书：`NodeLite-V3-Architecture-Spec-CN.md`（Rev. 3.1）
-  - 评测数据集清单：`NodeLite-V3-Evaluation-Datasets-CN.md`（方案 B）
-  - 阶段 0/1 报告：`STAGE0_STAGE1_REPORT_CN.md`
-  - V3 核心源码：`nodelite_v3/`（含 `config.py`、`models.py`、`storage_meter.py`、`fingerprinting.py`、`resource_graph.py`、`costdb.py`、`pipeline_p2.py`、`engine.py`、`server.py`、`parsers.py`、`runtime/{base,overlay_priv,overlay_bwrap,thin_docker}.py`、`tests/test_v3_suite.py`）
-  - 已有阶段 0/1 结果与脚本：`v3_stage0_stage1_artifacts/{results,scripts,figures}/`
-  - 历史 Exp. 1/3/5 资产：`ICML 2027 Paper/exp_results/`
-- **执行机目录（`119.8.164.136`）**：
-  - 代码根目录：`/data/nodelite/nodelite_v3/`
-  - SWE-smith 源码与 W30 清单：`/data/nodelite/sources/`、`/data/nodelite/repos/experiment_result/20261127-CTDP-p6-fresh-state/input/`
-  - Stage 0A 审计数据集缓存：`/data/nodelite/datasets/v3_audit/`
-  - `Wmulti` JS/TS 25 Commit 源码与共享 PM 缓存：`/data/nodelite/wmulti/`（`wmulti_catalog.json`、`shared_pm_cache/`）
-  - 正式 ICML 结果统一输出目录（新建）：`/data/nodelite/results/icml2027_final/`
-- **GitHub 归档仓库**：`https://github.com/node-lite/nodelite-experiments`（`main` 分支 `v3/` 目录）
-
-**当前代码已就绪状态（切勿重复造轮子）**：
-- `nodelite_v3/` **已完成**：`enable_costdb_parent_select` 独立开关（`test_11`）、严格 `pnpm` 合并视图与断链/版本校验（`test_12`）、Python 多语言闭包指纹与可重定位 `venv` + 原生扩展构建器（`test_13`）、C/C++ 闭包指纹与有界 `ccache` 公平构建器（`test_14`）。
-- Stage 0A 三语言跨 Commit 静态审计 **已完成 36 仓 / 1,205 次切换**：JS/TS 13 仓（`v3_stage0a_multicommit_audit.json`）+ Python 16 仓与 C/C++ 7 仓（`v3_stage0a_polyglot_audit.json`）。
+**真实代码模块与接口速查（`nodelite_v3/`）**：
+- `config.py`：`NodeLiteConfig`（已含 `eviction_policy ∈ ("lru","gdsf","w_gdsf","f11_e")`、`transactional_evict_precheck: bool = True`）及 `.preset()`（含新增 `"P2+RG-MaxJ+LRU"`、`"P2+RG+W-GDSF"`、`"NodeLite-V3"`；固定 `P2+RG+LRU / P2+RG+GDSF / P2+RG+W-GDSF / NodeLite-V3` 均为 `enable_costdb_parent_select=True, enable_costdb_dispatch=False`）。
+- `storage_meter.py`：导出 `measure_dir_usage(path)` → `DirUsage(allocated_bytes, logical_bytes, n_files, n_unique_inodes)` *(字段名为 `.n_files`，非 `.file_count`)*、`statvfs_free_bytes(path)`、`statvfs_used_bytes(path)`。
+- `fingerprinting.py`：`build_profile_specs()` —— **仅通过 `roots[].build_commands` 生成 `BUILD_ARTIFACT`**；已支持解析 `pnpm-workspace.yaml` 与 `package.json` 的正/负向 `!` 工作区 glob 并哈希全部子包 `package.json`；已支持 JS 生命周期脚本静态 BFS 递归追踪（`require`/`import`/`export from`/`readFile[Sync]`/`patch-package`/`.sh` 及动态调用保守全树隔离 + `supports_incremental=False`）、Python 从实际安装命令递归解析 `-r/-c`/本地 `-e`/`--find-links`（防环，缺失/远程引用保守回退）、以及 C/C++ 模板/代码生成全输入闭包（包含 `.in` 与源码内 `build/cmake` 脚本目录，仅排除纯文档/媒体与真实构建输出目录）。
+- `costdb.py`：`CostDB`（已实现 `w_gdsf`、反事实仿真计时 `sim_calls / sim_total_s`、经验贝叶斯增量预测收缩 $w_{\text{obs}} = n/(n+0.5)$，并确保 `delta_build` 绝不污染 `warm_cache_build` 与 `_node_build_ms`）。
+- `pipeline_p2.py`：`SpaceLedger`（已实现 `lock_wait_s`、`transactional_evict_precheck` 与硬预算原子发布守卫，绝不允许超过 `B_max` 发布）+ `P2Pipeline`（已将自动压平归入 `delta_build` 端到端成本，并在校验失败回退全量时向 `warm_cache_build` 记真全量耗时、向 `delta_build` 记全流程失败惩罚）。
+- `engine.py`：`NodeLiteEngine.run_task_stream(tasks, exec_fn=..., window_size=16)`（`window_size` 为入参）。
+- `server.py`：当前仅含 `/health`、`/window/register`、`/batch/{create,exec,close}`，须在 Phase 0 补齐 5 后端并发 `/batch/eval` 与作业级隔离。
+- `tests/test_v3_suite.py`：**23 项自动化验收测试**（含 `test_15` W-GDSF 反向 $H$、`test_16` 事务预检开关、`test_17` 硬预算后置拒绝、`test_18` `pnpm-workspace.yaml` 子包失效、`test_19` 自动压平 CostDB 隔离与验证失败回退计时/内存预测、`test_20` CostDB 自主拒绝慢压平增量 vs Max-Jaccard 盲选对照、`test_21` JS 生命周期间接引用脚本闭包、`test_22` Python 递归 `-r/-c` requirements 与 extras、`test_23` C/C++ `config.h.in` 模板输入与 `build/cmake` 源码目录保留）。
 
 ---
 
-## 1. Phase 0：冻结算法前必做的 4 项代码补丁与冻结门禁
+## 1. Phase 0：代码修补现状、剩余工程项与两步冻结门禁
 
-> **强制铁律**：以下 4 项补丁必须全部在跑任何留出测试种子（`2028, 2029, 2030`）**之前**完成并验证通过；一旦通过门禁并打标签 `v3-icml-frozen`，**严禁再根据 `2028/2029/2030` 的表现修改任何启发式阈值或算法逻辑**（`beta_work=0.20`、`max_overlay_depth=2`、`compaction_ratio=0.60`、`parent_min_jaccard=0.35` 等保持冻结）。
+### 1.1 已完成并本地验证通过的核心代码修复（同步至执行机并 push GitHub 后即复验冻结）
+1. **已修复 Bug #1（硬缓存上限原子发布守卫）**：`pipeline_p2.py` 的 `_reconcile_post_build_budget()` 与最终发布锁严格校验 `ready + other_res + actual_bytes <= B_max`；单任务自身必需层超过 `B_max` 或并发等待超时均直接抛 `BudgetExceededError` 并清理暂存、绝不越界发布（已通过 `test_17` + GPT `check_nodelite_rev2.py` 连续 3 轮 `7/7 PASS` + 并发 `36+36 MiB` 持锁/释放验证）。
+2. **已修复 Bug #2（`pnpm-workspace.yaml` 子包依赖失效）**：`fingerprinting.py` 新增 `_parse_pnpm_workspace_globs()` 与 `_expand_workspace_manifests()`，支持正/负 `!` glob 展开并纳入 `local_deps_hash` 与 `DEP_ROOT`（已通过 `test_18` + `check_nodelite_rev2.py` `pnpm_yaml` & `package_json_workspaces_control`）。
+3. **已修复 Bug #3（自动压平与失败回退的 CostDB 成本归属）**：`pipeline_p2.py` 与 `costdb.py` 将触发自动压平的增量构建端到端耗时归入 `action_kind = "delta_build"`（不污染 `warm_cache_build` 的内存 EWMA、SQLite 表、`_node_build_ms` 与 `predict_fresh_ms`，同时更新真实压平占盘 `_node_alloc_bytes`）；验证失败回退全量时向 `warm_cache_build` 仅记重置后的真全量耗时并向 `delta_build` 追加失败总惩罚；`predict_delta_ms` 采用样本数收缩 $w_{\text{obs}} = n/(n+0.5)$（已通过 `test_19`（含验证失败回退计时、内存预测与物理占盘更新断言）、`test_20` 与 GPT 原版 `check_nodelite_compaction.py` 默认与 `--cost-parent` 双模式各 **`3/3 PASS`**）。
+4. **已修复 Bug #4（JS 生命周期间接引用脚本闭包）**：`fingerprinting.py` 新增 `_resolve_js_local_target()` 与 `_trace_js_lifecycle_closure()`，从 `postinstall`/`prepare` 等生命周期命令出发静态 BFS 追踪 `require('./...')`、`import`、`export ... from`、`readFile[Sync]`、`patch-package`（`patches/`）与 `.sh` 本地脚本；若存在动态 `require(expr)`、`eval`、`new Function`、`child_process` 或无法静态闭合的命令，仅对该类 profile 保守回退全树非文档输入哈希并置 `supports_incremental=False`（无关 `README.md` 在静态闭合场景下不误失效；已通过 `test_21` + GPT `check_nodelite_rev3_inputs.py --case js` 连续 3 轮 `correct=True, same_input_hit=True`）。
+5. **已修复 Bug #5（Python 递归 `-r/-c` requirements 与 constraints 闭包）**：`fingerprinting.py` 新增 `_extract_python_cli_req_files()` 与 `_parse_python_req_files_recursive()`，从实际 `install_commands` 出发解析 `-r/--requirement/-c/--constraint/--find-links`，按引用文件相对路径防环递归哈希全部嵌套文件、本地 `-e` manifest 与本地 wheel；遇缺失或远程 include 时安全回退并置 `supports_incremental=False`（已通过 `test_22` + GPT `check_nodelite_rev3_inputs.py --case py` 连续 3 轮 `correct=True, same_input_hit=True`）。
+6. **已修复 Bug #6（C/C++ 模板/代码生成输入与 `build/cmake` 源码目录保留）**：`fingerprinting.py` 升级 `_collect_c_cpp_closure(..., build_output_dir=...)`，将 `.in` 模板、代码生成脚本与全部非文档/非媒体仓库输入纳入构建配置键，且显式保留源码仓库中检入的 `build/cmake`、`build/meson` 等构建脚本目录（如 `zstd`），仅排除实际 `target_subpath` 编译输出目录与纯文档（已通过 `test_23` + GPT `check_nodelite_rev3_inputs.py --case cpp` 连续 3 轮 `correct=True, same_input_hit=True`）。
+7. **已实现 Phase 0 算法开关与基线**：`eviction_policy="w_gdsf"`（`test_15` 含反向 $H$ 断言）、`transactional_evict_precheck`（`test_16`）与 `"P2+RG-MaxJ+LRU"` / `"P2+RG+W-GDSF"` / `"NodeLite-V3"` 预设。
 
-### Patch 1：实现 `Window-aware GDSF`（`eviction_policy="w_gdsf"`）强基线
-- **目标**：消除审稿人“F11-E 只是因为能看到未来窗口 $W$ 才赢 GDSF”的质疑，给简单启发式 GDSF 提供与 `F11-E` **完全相同的未来可见窗口 $W$**。
-- **修改文件**：
-  1. `nodelite_v3/config.py`：
-     - 将 `eviction_policy` 合法枚举扩展为 `("lru", "gdsf", "w_gdsf", "f11_e")`。
-     - 在 `NodeLiteConfig.preset()` 中新增 `"P2+RG+W-GDSF"`（`use_whole_tree_view=False, enable_p2=True, enable_rg_exact=True, enable_rg_incremental=True, enable_costdb_parent_select=True, enable_costdb_dispatch=False, eviction_policy="w_gdsf"`）与 `"NodeLite-V3"`（同上仅 `eviction_policy="f11_e"`）。
-  2. `nodelite_v3/costdb.py`（`select_eviction_set` 方法中 `if policy == "gdsf":` 之后新增 `if policy == "w_gdsf":` 分支）：
-     - 构造当前窗口需求集合 $U_W = \bigcup_{t \in W} \text{ordered\_node\_ids}(t)$。
-     - 将物理封闭可驱逐候选集 $\mathcal{C}_{\text{evict}}$ 分为两层：
-       - **第 0 优先级（窗口外）**：$\mathcal{C}_{\text{out}} = \{S \in \mathcal{C}_{\text{evict}} \mid S \cap U_W = \emptyset\}$。
-       - **第 1 优先级（窗口内）**：$\mathcal{C}_{\text{in}} = \{S \in \mathcal{C}_{\text{evict}} \mid S \cap U_W \neq \emptyset\}$。
-     - 若 $\mathcal{C}_{\text{out}}$ 非空，仅在 $\mathcal{C}_{\text{out}}$ 中按标准 GDSF 优先级 $H(S)$ 最小者驱逐（更新老化时钟 $L \leftarrow \max(L, H(S^*))$）；仅当所有可驱逐候选均命中窗口时，才在 $\mathcal{C}_{\text{in}}$ 中按标准 GDSF $H(S)$ 最小者驱逐（或同 $H$ 时按最远窗口首次使用位置 tie-break）。
-  3. `nodelite_v3/tests/test_v3_suite.py`：新增 `test_15_w_gdsf_eviction`，验证：
-     - 场景 1：窗口外低成本对象必须先于窗口内对象被 `w_gdsf` 驱逐；
-     - 场景 2：当窗口内存在两个对象 $A$（大重建时间但可被 P2 后台几乎完全掩盖）和 $B$（重建时间略短但处于临界路径无法被 P2 掩盖）时，`w_gdsf` 与 `f11_e` 做出可区分的决策。
+### 1.2 冻结代码前尚须在执行机完成的 3 项剩余工程补丁
+- **剩余项 A：新增 `nodelite_v3/telemetry.py`（严格区分口径）**：
+  - `HostResourceMonitor`：记录 `cpu_user_s`、`cpu_sys_s`、`peak_rss_mib`、进程 `/proc/<pid>/io` 读写字节（与设备 I/O 区分；对 Docker 另通过 cgroup `io.stat` / `docker stats` 明确 daemon 代执行归属），绝不把整机 `/proc/net/dev` 差值归给单实验。
+  - **三层独立磁盘峰值**：① `peak_ledger_committed_bytes` = `max_t(ready + reserved)`；② `peak_store_plus_staging_bytes` = `max_t(measure_dir_usage(layers + layers_extra + staging))`（**明确排除 `rollouts/`、`pm_cache/` 与 `costdb.sqlite`**，仅统计本次运行的缓存与构建暂存！）；③ `peak_scratch_bytes` = `max_t(measure_dir_usage(rollouts))`。另单独采样 GPU 端 1s `pynvml` 设备利用率产出 `nvml_gpu_idle_pct`。
+- **剩余项 B：升级 `nodelite_v3/server.py` 为 5 后端作业隔离并发执行服**：
+  - 启动参数：`--job-id <id> --port <p> --store-root <isolated_dir> --backend {docker, tarball_js, b7_p2_gdsf, p2_rg_w_gdsf, nodelite_v3} --budget-bytes <B> --fg-concurrency <F> --pm-cache-snapshot <path>`。
+  - 路由：`GET /health`、`POST /window/register`（固定接收当前步 + 下一步共 2 个 Step 清单）、`POST /batch/eval`（内部 `ThreadPoolExecutor` 并发执行，强制还原 buggy 状态 → 应用 `pred_patch` → 命中构建输入时在私有 `upperdir` 内隔离重编 → 执行目标与回归测试 → 清理，幂等 `rollout_id` 去重，显式状态码枚举 `PASS | FAIL | PATCH_APPLY_ERR | INVALID_SCOPE_PATCH | BUILD_ERR | TEST_NOT_FOUND | TIMEOUT | INFRA_EXC`）、`GET /metrics`。
+- **剩余项 C：编写 `scripts/icml_build_catalogs.py` 与统一跑数驱动**（按第 3.2 节上游真实构建路径构建冻结清单）。
 
-### Patch 2：修复 `dayjs@de14682f` 跨零点漂移 + 核验 `svelte@b0374f88` 运行时回退 + 强制落盘失败日志
-- **修改项**：
-  1. 在 `/data/nodelite/wmulti/wmulti_catalog.json` 及 `stage1_build_wmulti.py` 中，将 `iamkun/dayjs` 全部 4 个 Commit 的测试命令由依赖当前系统时钟日期边界的 `test/display.test.js` 替换为无日期边界依赖的确定性单测 `./node_modules/.bin/jest 'test/parse.test.js' --ci --runInBand --silent`（或 `test/manipulate.test.js`），并确保执行环境始终注入 `TZ=UTC`、`LC_ALL=C.UTF-8`。
-  2. 所有评测脚本的 `_exec()` 回调中：当 `er.rc != 0` 时，必须把**完整 `stdout` + `stderr`（至少最后 4,000 字符）与退出码、耗时、节点堆栈**写入独立失败日志文件 `failures/<run_tag>_<task_id>.log`，严禁只截断 250 字符丢弃根因。
-  3. 在 `119.8.164.136` 上使用已加强的 `_validate_merged_node_modules`（`pipeline_p2.py:274-330`）实测 `sveltejs/svelte@b0374f88`（先加载同仓旧 `pnpm` 父层，再构建 `b0374f88`）：验证其增量后自动被校验拦截、触发 `fresh_fallbacks >= 1` 并以干净构建通过单测 `rc == 0`（若仍未拦截，补充对 `.pnpm` 存储中关键包解析目标的校验直至 `rc == 0`）。
-
-### Patch 3：补齐宿主系统开销遥测与构建期峰值物理磁盘校验
-- **新增模块**：`nodelite_v3/telemetry.py`（约 120 行，依赖标准库 + `resource` + `/proc` + `os.statvfs`）：
-  - **进程与子进程资源监控器 `HostResourceMonitor`**（按 0.5s 后台采样线程 + `resource.getrusage(RUSAGE_CHILDREN)`）：
-    - `cpu_user_s`、`cpu_sys_s`（含全部子进程）
-    - `peak_rss_mb`（汇总主进程 + 子进程树 `/proc/<pid>/status` `VmRSS` 峰值）
-    - `disk_read_gb`、`disk_write_gb`（统计主进程及子进程 `/proc/<pid>/io` 的 `read_bytes` / `write_bytes` 或 `rchar/wchar`；若为独立容器则读 cgroup `io.stat`）
-    - `net_rx_mb`、`net_tx_mb`（采样 `/proc/net/dev` 在非回环网卡上的增量，验证热缓存场景下网络几乎为零，冷构建场景记录真实下载流量）
-    - `f11e_sim_calls`、`f11e_sim_total_ms`、`ledger_lock_wait_ms`（在 `CostDB.select_eviction_set` 与 `SpaceLedger.reserve_and_evict` 中记录 `time.perf_counter()`，用于量化并发锁竞争与仿真开销！）
-  - **真实构建期峰值磁盘校验**：在 `SpaceLedger` 构建 `staging_dir` 期间和压缩扁平化前，周期采样 `statvfs(store_root).f_bavail * f_frsize` 与 `staging_dir` 实际 `allocated_bytes`（`st_blocks * 512`），记录 `peak_staging_plus_store_bytes` 与 `statvfs_min_free_bytes`，写入输出 JSON。
-
-### Patch 4：同步代码、全量验收门禁与算法冻结
-在 `119.8.164.136` 上执行：
+### 1.3 两步冻结与强制门禁命令（程序化断言测试集 + 零残留安全计数）
 ```bash
-# 1. 从本地同步补丁后的 nodelite_v3 至执行机（在本地终端执行）
-rsync -avz --delete \
-  "/Users/xingkunyin/Documents/GitHub/pl/project 01 进行中/[ICML 2027] 网页 Agent RL 系统/nodelite_v3/" \
-  root@119.8.164.136:/data/nodelite/nodelite_v3/
+# Step A：代码冻结门禁（119.8.164.136 独立检出目录，归档 SHA、diff、后端与原始日志）
+set -euo pipefail
+REPO_DIR=/data/nodelite/work_icml2027/v3
+JOB_ROLLOUT_PREFIX="/rollouts/"   # 共用主机时替换为具体作业路径前缀，如 /data/nodelite/jobs/freeze/rollouts/
+cd "$REPO_DIR"
+git rev-parse HEAD > freeze_git_sha.txt
+git diff --stat > freeze_git_diff_stat.txt
 
-# 2. 在 119.8.164.136 上运行完整 15 项自动化验收测试（零警告、零残留挂载）
-ssh -o ServerAliveInterval=30 root@119.8.164.136 '
-  cd /data/nodelite &&
-  /data/nodelite/venv/bin/python -W error::ResourceWarning -m unittest nodelite_v3/tests/test_v3_suite.py -v &&
-  echo "LEFTOVER_MOUNTS=$(grep " overlay " /proc/mounts | grep "/rollouts/" | wc -l)"
-'
+# 1) 程序化校验全部 23 项必选单测 ID、0 fail、0 error、0 skip，并记录实际执行的沙箱后端分支
+/data/nodelite/venv/bin/python -W error::ResourceWarning - <<'PY'
+import json, os, shutil, subprocess, unittest
+from pathlib import Path
+
+is_linux_root = (os.name == "posix" and hasattr(os, "geteuid") and os.geteuid() == 0 and Path("/proc/mounts").exists())
+has_bwrap_overlay = False
+if shutil.which("bwrap") is not None:
+    r = subprocess.run(["bwrap", "--help"], capture_output=True, text=True)
+    has_bwrap_overlay = "--overlay-src" in (r.stdout + r.stderr)
+cow_backends = ["overlay_priv"] if is_linux_root else ["mock"]
+if has_bwrap_overlay and Path("/proc/mounts").exists():
+    cow_backends.append("overlay_bwrap")
+
+suite = unittest.defaultTestLoader.loadTestsFromName("nodelite_v3.tests.test_v3_suite")
+discovered = sorted(t.id().rsplit(".", 1)[-1] for g in suite for t in g)
+required = [f"test_{i:02d}_" for i in range(1, 24)]
+missing = [p for p in required if not any(name.startswith(p) for name in discovered)]
+assert not missing, f"Missing required tests: {missing}"
+res = unittest.TextTestRunner(verbosity=2).run(suite)
+report = {
+    "test_01_cow_backends_executed": cow_backends,
+    "unit_suite_default_backend": "mock",
+    "discovered_count": len(discovered),
+    "discovered_ids": discovered,
+    "tests_run": res.testsRun,
+    "failures": len(res.failures),
+    "errors": len(res.errors),
+    "skipped": len(res.skipped),
+}
+print("UNIT_FREEZE_REPORT=" + json.dumps(report, ensure_ascii=False))
+assert res.testsRun >= 23 and res.wasSuccessful() and len(res.skipped) == 0, report
+PY
+
+# 2) 全部外部回归脚本：rev3 输入闭包 (3/3) + rev2 硬预算/pnpm (7/7) + 压平双模式 (各 3/3)
+/data/nodelite/venv/bin/python /data/nodelite/work_icml2027/scripts/check_nodelite_rev3_inputs.py "$REPO_DIR"
+/data/nodelite/venv/bin/python /data/nodelite/work_icml2027/scripts/check_nodelite_rev2.py "$REPO_DIR"
+/data/nodelite/venv/bin/python /data/nodelite/work_icml2027/scripts/check_nodelite_compaction.py "$REPO_DIR"
+/data/nodelite/venv/bin/python /data/nodelite/work_icml2027/scripts/check_nodelite_compaction.py "$REPO_DIR" --cost-parent
+
+# 3) 当前挂载命名空间零残留检查（awk 在 0 匹配时退出码仍为 0，不会在 pipefail 下误失败）
+LEFTOVER_MOUNTS=$(awk -v p="$JOB_ROLLOUT_PREFIX" '$3=="overlay" && index($2, p) > 0 {n++} END {print n+0}' /proc/mounts)
+echo "LEFTOVER_MOUNTS=$LEFTOVER_MOUNTS"
+test "$LEFTOVER_MOUNTS" -eq 0
 ```
-**冻结通过条件**：`15/15 OK`、`0 ResourceWarning`、`LEFTOVER_MOUNTS=0`；在 `cluster-4090` 上额外运行 `test_01_cow_write_isolation`（`backend_mode="overlay_bwrap"`）通过；随后将代码提交并打 Tag `v3-icml-frozen`。
+- 同时在 `cluster-4090` 复核 `test_01_cow_write_isolation`（真 `bwrap`）、并在 `119.8.164.136` 跑通 Python 真 `venv`+C 扩展编译与 C/C++ 真 `ccache` 构建冒烟（分别记录特权 `overlay_priv`、`bwrap` 与 `mock` 各自执行的测试分支）→ 归档 `freeze_git_sha.txt` / 差异 / 原始日志并打 Tag **`v3-icml-code-frozen`**。
+- **Step B（数据与驱动冻结 `v3-icml-data-frozen`）**：生成并冻结全部 6 类交接件（`manifest.json`/`catalog.json`、`runs.jsonl`/`streams/`、`preflight.json`、`run.json`/`tasks.jsonl`/`events.jsonl`、`rl_steps.jsonl`/`eval_pairs.jsonl`、`tables/`/`checks.json`），在 Dev 种子 `2027` 完成最小试交接闭环（就绪命中 + 真实构建 + 驱逐 + 预算拒绝 + 正负例 + 受控回退 + 2-step RL 联调产表），并先跑完 Exp. 6 新清单基础等价性后再解锁留出测试种子 **`2028, 2029, 2030`**。
 
 ---
 
-## 2. Exp. 1（RQ1）：跨版本复用机会、物理存储压缩与系统资源开销
+## 2. Exp. 1（RQ1）：跨版本候选切换审计、常驻物理占盘与运行时开销
 
-### 2.1 可直接放入论文的表格模板
+### 2.1 可直接放入论文的表格模板（全部展开）
 
-#### Table 1A：三语言真实基准跨 Commit 复用机会静态审计总表（36 仓，1,205 次切换）
+#### Table 1A：三语言公开多 Commit 基准静态候选切换审计（36 仓，1,205 次候选切换，已复算 ✅）
 
-| 语言生态 | 基准数据集 | 审计仓库数 | 抽样唯一 Commit | 跨 Commit 切换次数 | 精确 `DEP_ROOT` / 构建配置命中率 | 未命中安全增量率 (`J≥0.35` / `J≥0.70`) | 子根 / 原生扩展 / 未改源码复用特征 |
-|---|---|---:|---:|---:|---:|---:|---|
-| **JS / TS**（主线） | Multi-SWE-bench + SWE-PolyBench | `13` ✅ | `571` ✅ | `558` ✅ | **`19.5%`** (109/558) ✅ | **`75.1%` / `65.0%`** ✅ (`39.6%` `J≥0.90`) | Monorepo 子根精确命中：`vuejs` `51.4%`、`vscode` `48.9%`、`prettier` `37.4%` ✅ |
-| **Python**（泛化） | SWE-bench Verified (12) + SWE-PolyBench (4) | `16` ✅ | `443` ✅ | `427` ✅ | **`30.0%`** (128/427) ✅ | `[TODO]` *(可选：pip 依赖包 Jaccard)* | 4 个含 C/Cython 扩展仓（144 次切换）原生扩展闭包精确命中 **`38.9%`** ✅ |
-| **C / C++**（泛化） | Multi-SWE-bench (C 3 仓 + C++ 4 仓) | `7` ✅ | `227` ✅ | `220` ✅ | **`20.5%`** (45/220) ✅ *(构建配置)* | `—` *(源码级增量编译)* | 公共头文件不变率 `10.5%`；跨 Commit 源文件未改中位比例 **`74.9%`** ✅ |
-| **三语言合计** | **3 大公开 SWE 多 Commit 基准** | **`36`** ✅ | **`1,241`** ✅ | **`1,205`** ✅ | **`23.4%`** (282/1,205) ✅ | — | **全生态均存在大量可被 DAG 捕获的跨版本复用机会** |
+| Ecosystem | Benchmark Sources | Repos | Sampled Commits | Candidate Transitions (`After First`) | Static Key | Repeated Keys / Eligible |
+|---|---|---:|---:|---:|---|---:|
+| **JS / TS**（主线） | Multi-SWE-bench + SWE-PolyBench | `13` ✅ | `571` ✅ | `558` ✅ | Dependency closure | **`109 / 558 (19.5%)`** ✅ |
+| **Python**（泛化） | SWE-bench Verified (12) + SWE-PolyBench (4) | `16` ✅ | `443` ✅ | `427` ✅ | Dependency closure | **`128 / 427 (30.0%)`** ✅ |
+| **C / C++**（泛化） | Multi-SWE-bench (C 3 + C++ 4) | `7` ✅ | `227` ✅ | `220` ✅ | Build configuration | **`45 / 220 (20.5%)`** ✅ |
+| **Total (Scale)** | **Three SWE Benchmarks** | **`36`** ✅ | **`1,241`** ✅ | **`1,205`** ✅ | `—` | `—` |
 
-> *表注*：每仓按 Commit 时间均匀抽样最多 80（JS/TS）或 60（Python/C++）个唯一 Commit；严格按完整输入闭包（含 `.npmrc`/PM 配置、生命周期脚本、本地依赖或 `pyproject.toml`/构建脚本）判定精确命中。代表性单仓明细（如 `dayjs 89.6%`、`sphinx 53.5%`、`django 47.5%`、`zstd 65.6%` 未改源码）放附录 Table A1。
+> *表注*：`1,205 = 1,241 − 36` 为排除每仓首次提交后的静态可检查候选切换次数（统计静态键与本仓任一更早样本重复的机会，不代表全部自动等价复用）。因三种生态静态键语义不同，Total 行仅汇总规模。补充静态候选特征见附录 Table A1：JS/TS 449 次未精确命中的静态增量候选为 `337 (J≥0.35)` / `292 (J≥0.70)` / `178 (J≥0.90)`，Monorepo 子根命中 `vuejs 51.4%`、`vscode 48.9%`、`prettier 37.4%`；Python 4 个原生扩展仓（144 次）原生扩展输入键重复为 `56/144 (38.9%)`，但复用完整编译产物需同时匹配 `.venv` 依赖键——按旧版静态键的联合重复理论上限仅 `<= 23/144 (15.97%)`，最终联合命中率须按新版归一化依赖指纹重算；C/C++ 公共头文件键重复 `23/220 (10.5%)`，各仓未改源码比例中位数的算术平均为 `74.9%`。
 
-#### Table 1B：物理存储压缩与系统资源开销对比表（严格按唯一 inode `st_blocks × 512` 计量）
+#### Table 1B-Static：常驻物理存储占用对比（14 独立行，严格按唯一 inode `st_blocks × 512` 实测）
 
-| 评测工作集 | 方法 | 环境数 / 任务数 | 物理占盘 (`GB`, `st_blocks×512`) | 每任务均摊 (`MB/task`) | 相对 Docker 节省 | 总 CPU 核时 (`CPU-s`, user+sys) | 峰值内存 (`GiB`, RSS) | 磁盘写流量 (`GB`, `write_bytes`) | 网络流量 (`MB`, 热缓存) |
+| Workload | Method | Profiles | Tasks | Source (`GB`) | Toolchain (`GB`) | Env Cache (`GB`) | Total Allocated (`GB`) ↓ | `MB / task` ↓ | Saving vs Docker (`%`) ↑ |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| **SWE-smith JS/TS**（单 Commit 全量大盘） | Docker (`overlay2`) | 64 / 11,105 | `104.09` ✅ *(虚拟 `124.49`)* | `9.37` ✅ | `0.0%` | `[TODO]` | `[TODO]` | `[TODO]` | `—` |
-| **SWE-smith JS/TS** | `MiniSandbox-style` (Tarball) | 64 / 11,105 | `15.62` ✅ *(tar `11.42`)* | `1.41` ✅ | `-85.0%` ✅ | `[TODO]` | `[TODO]` | `[TODO]` *(解压写放大)* | `—` |
-| **SWE-smith JS/TS** | **NodeLite (Prepared View)** | 64 / 11,105 | **`48.50`** ✅ | **`4.37`** ✅ | **`-53.4%`** ✅ | `[TODO]` | `[TODO]` | `[TODO]` | `—` |
-| **`Wmulti-JS+Build`**（多 Commit 主集） | Docker (One2One / 独立镜像) | `[TODO: ~28]` / 84 | `[TODO]` | `[TODO]` | `0.0%` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` |
-| **`Wmulti-JS+Build`** | `MiniSandbox-style` (逐 Commit tar) | `[TODO: ~28]` / 84 | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` |
-| **`Wmulti-JS+Build`** | `B7`（整仓视图，无 RG 拆层） | 25 / 75 *(初版)* → `[TODO]` | `8.46` ✅ *(初版 25c)* → `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` |
-| **`Wmulti-JS+Build`** | **NodeLite V3 (RG 分层 DAG)** | 25 / 75 *(初版)* → `[TODO]` | **`3.70`** ✅ *(初版 25c, `2.29×`)* → `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` |
-| **`Wmulti-Python`**（SWE-bench Verified） | Docker / MiniSandbox(官方) / **NodeLite V3** | 8 / 24 | `[TODO]` / `[TODO]` / `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` |
-| **`Wmulti-C/C++`**（Multi-SWE-bench） | Docker / B7+`ccache` / **NodeLite V3+`ccache`** | 8 / 24 | `[TODO]` / `[TODO]` / `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` |
+| **SWE-smith JS/TS (64 仓)** | `Docker` (`overlay2` 实测) | `64` | `11,105` | `—` | `—` | `□` | `□` | `□` | `0.0%` |
+| **SWE-smith JS/TS (64 仓)** | `Tarball-JS` (`MiniSandbox-style`) | `64` | `11,105` | `□` | `□` | `□` | `□` | `□` | `□` |
+| **SWE-smith JS/TS (64 仓)** | **`NodeLite (Prepared View)`** | `64` | `11,105` | `□` | `□` | `□` | **`□`** | **`□`** | **`□`** |
+| **`Wmulti-JS+Build`** | `Docker` (per-commit images) | `29` | `87` | `—` | `—` | `□` | `□` | `□` | `0.0%` |
+| **`Wmulti-JS+Build`** | `Tarball-JS` (`MiniSandbox-style`) | `29` | `87` | `□` | `□` | `□` | `□` | `□` | `□` |
+| **`Wmulti-JS+Build`** | `B7` (整仓单层视图) | `29` | `87` | `□` | `□` | `□` | `□` | `□` | `□` |
+| **`Wmulti-JS+Build`** | **`NodeLite V3 (RG DAG)`** | `29` | `87` | `□` | `□` | `□` | **`□`** | **`□`** | **`□`** |
+| **`Wmulti-Python`** | `Docker` (per-commit images) | `8` | `24` | `—` | `—` | `□` | `□` | `□` | `0.0%` |
+| **`Wmulti-Python`** | `MiniSandbox` (官方实现) | `8` | `24` | `□` | `□` | `□` | `□` | `□` | `□` |
+| **`Wmulti-Python`** | `B7` (整仓单层视图) | `8` | `24` | `□` | `□` | `□` | `□` | `□` | `□` |
+| **`Wmulti-Python`** | **`NodeLite V3 (RG DAG)`** | `8` | `24` | `□` | `□` | `□` | **`□`** | **`□`** | **`□`** |
+| **`Wmulti-C/C++`** | `Docker + ccache` (`2G`) | `8` | `24` | `—` | `—` | `□` | `□` | `□` | `0.0%` |
+| **`Wmulti-C/C++`** | `B7 + ccache` (`2G`) | `8` | `24` | `□` | `□` | `□` | `□` | `□` | `□` |
+| **`Wmulti-C/C++`** | **`NodeLite V3 + ccache`** (`2G`) | `8` | `24` | `□` | `□` | `□` | **`□`** | **`□`** | **`□`** |
 
-> *表注*：物理存储严禁使用 `du -sb`（表观大小），全部通过 `nodelite_v3/storage_meter.py` 按 `(st_dev, st_ino)` 去重求和 `st_blocks * 512`；Docker 占盘按 `docker system df -v` + `/var/lib/docker/overlay2` 实际占盘核验；`SWE-smith` 64 仓 `node_modules` 文件数分布：中位数 `43,447`、均值 `72,829`、最大 `250,086`（来自 `exp1_storage_64.json`）。
+> *表注*：`Saving vs Docker (%) = 100 × (1 − Method / Docker)`。严格以 `storage_meter.measure_dir_usage().allocated_bytes`（共享单一 `(st_dev, st_ino)` 去重集）计量；XFS reflink 若跨 inode 共享块则以独占文件系统/配额差值校准。历史 64 仓 `exp1_storage_64.json`（`104.09 / 15.62 / 48.50 GB`）系 `du -sb` 表观大小，仅作附录备注，本表全部重扫真实物理块。
+
+#### Table 1B-Dynamic：有界缓存运行期动态峰值与宿主开销（`Wmulti-JS+Build`，`B_med`，`F=1`，留出种子 `2028/2029/2030` 均值 ± 样本标准差）
+
+| Method | Budget `B` (`GB`) | Peak Ledger (`GB`) | Peak Store+Staging (`GB`) | Peak Scratch (`GB`) | CPU Time (`CPU-s`, 含 daemon 归属) | Peak RSS (`GiB`) | Process Read / Write (`GB`) | Lock / Sim (`s`, 分列) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `Docker`, LRU | `□` | `—` | `□` | `□` | `□` | `□` | `□ / □` | `—` |
+| `Tarball-JS`, LRU | `□` | `—` | `□` | `□` | `□` | `□` | `□ / □` | `—` |
+| `B7 + P2`, GDSF | `□` | `□` | `□` | `□` | `□` | `□` | `□ / □` | `□ / —` |
+| `P2 + RG`, W-GDSF | `□` | `□` | `□` | `□` | `□` | `□` | `□ / □` | `□ / —` |
+| **`NodeLite V3`, F11-E** | `□` | **`□`** | **`□`** | **`□`** | **`□`** | **`□`** | **`□ / □`** | **`□ / □`** |
 
 ### 2.2 零上下文执行手册（Exp. 1）
-
-1. **复用已有审计结果（无需重跑 Table 1A）**：
-   - JS/TS 13 仓原始 JSON：本地 `v3_stage0_stage1_artifacts/results/v3_stage0a_multicommit_audit.json`（远端 `/data/nodelite/results/v3_stage0a_multicommit_audit.json`）。
-   - Python 16 仓 + C/C++ 7 仓原始 JSON：本地 `v3_stage0_stage1_artifacts/results/v3_stage0a_polyglot_audit.json`。
-   - SWE-smith 64 仓存储原始 JSON：本地 `ICML 2027 Paper/exp_results/exp1_storage_64.json`。
-2. **补测 `Wmulti-JS+Build`、`Wmulti-Python`、`Wmulti-C/C++` 的物理存储与宿主系统资源开销**：
-   - 先完成 Exp. 2 的 `Wmulti-JS+Build`（约 28 个 Commit）、`Wmulti-Python`（8 个 Commit）与 `Wmulti-C/C++`（8 个 Commit）Catalog 构建（见第 3.2 节）。
-   - 在 `119.8.164.136` 编写并运行 `/data/nodelite/scripts/icml_exp1_storage_and_overhead.py`：
-     - 对每个工作集，分别在干净目录测量：
-       1. `Docker`：为该工作集每个唯一 Commit 构建/实例化独立镜像并统计 `/var/lib/docker/overlay2` 增量物理占盘（或基于共享基础镜像的实测增量层总和，须同时报告共享基础层后的实际占盘与虚拟总和）；
-       2. `MiniSandbox-style`（JS/TS）或 **官方 MiniSandbox**（Python）：统计压缩包 + 运行时临时解压目录占盘；
-       3. `B7`（`use_whole_tree_view=True`）与 `NodeLite V3 RG`（`use_whole_tree_view=False, enable_rg_exact=True, enable_rg_incremental=True`）：用 `storage_meter.measure_tree_bytes()` 计算唯一 inode 物理字节 `allocated_bytes`（并在有界缓存运行 Exp. 2 时通过 `HostResourceMonitor` 同步采集 `cpu_user_s`、`cpu_sys_s`、`peak_rss_mb`、`disk_read_gb`、`disk_write_gb`、`net_rx_mb`、`net_tx_mb`）。
-   - **输出路径**：`/data/nodelite/results/icml2027_final/exp1_storage_overhead.json`。
-   - **验收门禁**：
-     - 每次测量后检查 `allocated_bytes` 与 `statvfs` 实际已用磁盘差值误差 `< 5%`；
-     - `Wmulti-JS+Build` 上 `RG` 物理工作集显著低于 `B7`（预期 `<= 50%`），且所有方法退出后 `LEFTOVER_MOUNTS == 0`。
+- Table 1A 直接复算自 `v3/results/v3_stage0a_multicommit_audit.json` 与 `v3_stage0a_polyglot_audit.json`；Table 1B-Static 编写 `/data/nodelite/scripts/icml_exp1_static_storage.py` 从 `docker info --format '{{.DockerRootDir}}'` 读取真实 Docker 根并重扫 64 仓与 3 套多版本冻结目录（排除 `rollouts/`、`pm_cache/` 与 `costdb.sqlite`）；Table 1B-Dynamic 由 Exp. 2 正式驱动的 `HostResourceMonitor`（对 Docker 结合 cgroup `cpu.stat`/`io.stat` 统计 daemon 开销）自动汇总输出至 `/data/nodelite/results/icml2027_final/exp1_storage_overhead.json`。
 
 ---
 
-## 3. Exp. 2（RQ2，P0 核心主实验）：多版本有界物理缓存主对比、容量×并发交叉控制与跨语言泛化
+## 3. Exp. 2（RQ2，P0 核心主实验）：多版本有界缓存主对比、去单仓泛化、2×3 交叉控制与跨语言泛化
 
 ### 3.1 可直接放入论文的表格模板
 
-#### Table 2A：JS/TS 多 Commit 有界物理缓存主实验（`Wmulti-JS+Build`，留出种子 `2028/2029/2030` 均值 ± 标准差）
+#### Table 2A：JS/TS 多 Commit 有界物理缓存主表（`Wmulti-JS+Build`，`29 commits × 3 epochs = 87 tasks`，留出种子 `2028/2029/2030` 均值 ± 样本标准差）
 
-> **工作负载说明**：包含 7 个真实 JS/TS 仓库约 **28–29 个已验通历史 Commit**（`audiobookshelf` 4c + `vuejs/core` 6c **[启用 `pnpm run build` 生成 `BUILD_ARTIFACT`]** + `sveltejs/svelte` 4–5c **[启用 `pnpm run build` 生成 `BUILD_ARTIFACT`]** + `axios` 3c + `dayjs` 4c [修复确定性单测] + `github-readme-stats` 4c + **未参与调参的新增 `yarn` 仓库 `prettier/prettier` 3–4c**）；每个种子遍历 3 个随机打乱 Epoch（~84–87 次真实任务执行），所有方法共享相同热本地 PM 缓存、冷启动在线 CostDB、相同硬物理缓存上限 `B_max`。
+**面板 A：中等物理缓存预算（`B_med`, `F = 1`，全 9 种方法正面对比）**
 
-| 方法 | 预算档位 | 端到端总耗时 (`s`) ↓ | 前台环境等待 (`s`) ↓ | TTFE (`s`) ↓ | 缓存命中率 (`%`) ↑ | 总构建数 (增量数) | 物理驱逐量 (`GB`) ↓ | 相对 `B7+P2+GDSF` 加速 ↑ | 相对 `P2+RG+W-GDSF` 耗时变化 ↓ |
-|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| `Docker` (One2One / 缓存受限) | `B_med` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | — |
-| `MiniSandbox-style` (Tarball + LRU) | `B_med` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | — |
-| `B7-OD + LRU` (无 P2) | `B_med` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | — |
-| `B7 + P2 + LRU` | `B_med` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | — |
-| `B7 + P2 + GDSF` *(整仓强基线)* | `B_med` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `1.00×` | — |
-| `P2 + RG + LRU` | `B_med` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | — |
-| `P2 + RG + GDSF` | `B_med` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | — |
-| `P2 + RG + W-GDSF` *(同窗口强基线)* | `B_med` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `0.0%` |
-| **`NodeLite V3 (P2 + RG + F11-E)`** | `B_med` | **`[TODO]`** | **`[TODO]`** | **`[TODO]`** | **`[TODO]`** | **`[TODO]`** | **`[TODO]`** | **`[TODO]`** | **`[TODO]`** |
-| `B7 + P2 + GDSF` | `B_tight` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `1.00×` | — |
-| `P2 + RG + LRU` | `B_tight` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | — |
-| `P2 + RG + GDSF` | `B_tight` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | — |
-| `P2 + RG + W-GDSF` | `B_tight` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `0.0%` |
-| **`NodeLite V3 (P2 + RG + F11-E)`** | `B_tight` | **`[TODO]`** | **`[TODO]`** | **`[TODO]`** | **`[TODO]`** | **`[TODO]`** | **`[TODO]`** | **`[TODO]`** | **`[TODO]`** |
+| Method | Valid Paired Seeds | Completed / `N` | Wall (`s`) ↓ | `Σ wait` (`s`) ↓ | TTFE (`s`) ↓ | Ready (`%`) ↑ | Ledger Peak / `B` *(worst)* | Store+Staging Peak / `B` *(worst)* | `×` vs `B7-G` ↑ | `Δ` vs `W-G` (`%`) ↓ |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `Docker`, LRU | `□ / 3` | `□ / 87` | `□` | `□` | `□` | `□` | `—` | `□` | `□` | `—` |
+| `Tarball-JS` (`MiniSandbox-style`), LRU | `□ / 3` | `□ / 87` | `□` | `□` | `□` | `□` | `—` | `□` | `□` | `—` |
+| `B7` on-demand (`B7-OD`), LRU | `□ / 3` | `□ / 87` | `□` | `□` | `□` | `□` | `□` | `□` | `□` | `—` |
+| `B7 + P2`, LRU | `□ / 3` | `□ / 87` | `□` | `□` | `□` | `□` | `□` | `□` | `□` | `—` |
+| `B7 + P2`, GDSF (`B7-G`) | `□ / 3` | `□ / 87` | `□` | `□` | `□` | `□` | `□` | `□` | `1.00×` | `—` |
+| `P2 + RG`, LRU | `□ / 3` | `□ / 87` | `□` | `□` | `□` | `□` | `□` | `□` | `□` | `—` |
+| `P2 + RG`, GDSF (`RG-G`) | `□ / 3` | `□ / 87` | `□` | `□` | `□` | `□` | `□` | `□` | `□` | `—` |
+| `P2 + RG`, W-GDSF (`W-G`) | `□ / 3` | `□ / 87` | `□` | `□` | `□` | `□` | `□` | `□` | `□` | `0.0%` |
+| **`NodeLite V3`, F11-E** | **`□ / 3`** | **`□ / 87`** | **`□`** | **`□`** | **`□`** | **`□`** | **`□`** | **`□`** | **`□`** | **`□`** |
 
-> *Dev 探索参考锚点（`seed=2027`，原始 25 Commit 未加 `vuejs/svelte` 构建产物与 `prettier`，**不计入主表均值**）*：在 `B_med=3.14 GB` 下，`B7+P2+GDSF = 1145.28s`、`P2+RG+LRU = 685.10s`、`P2+RG+GDSF = 567.52s`、`NodeLite V3 (P2+RG+F11-E) = 474.93s`（**`2.41×`** vs `B7+P2+GDSF`，**`-16.3%`** vs `P2+RG+GDSF`）；在 `B_tight=1.66 GB` 下，`B7+P2+GDSF = 1275.60s`、`P2+RG+GDSF = 970.09s`、`NodeLite V3 = 954.39s`（**`1.34×`**）。
+**面板 B：紧物理缓存压力分面（`B_tight`, `F = 1`，7 种方法）**
 
-#### Table 2A-sub（Kill-Test #2 必报子表）：**去掉 `audiobookshelf` 后** 的跨仓泛化汇总（留出种子 `2028/2029/2030`，`B_med`）
+| Method | Valid Paired Seeds | Completed / `N` | Wall (`s`) ↓ | `Σ wait` (`s`) ↓ | TTFE (`s`) ↓ | Ready (`%`) ↑ | Ledger Peak / `B` *(worst)* | Store+Staging Peak / `B` *(worst)* | `×` vs `B7-G` ↑ | `Δ` vs `W-G` (`%`) ↓ |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `Docker`, LRU | `□ / 3` | `□ / 87` | `□` | `□` | `□` | `□` | `—` | `□` | `□` | `—` |
+| `Tarball-JS` (`MiniSandbox-style`), LRU | `□ / 3` | `□ / 87` | `□` | `□` | `□` | `□` | `—` | `□` | `□` | `—` |
+| `B7 + P2`, GDSF (`B7-G`) | `□ / 3` | `□ / 87` | `□` | `□` | `□` | `□` | `□` | `□` | `1.00×` | `—` |
+| `P2 + RG`, LRU | `□ / 3` | `□ / 87` | `□` | `□` | `□` | `□` | `□` | `□` | `□` | `—` |
+| `P2 + RG`, GDSF (`RG-G`) | `□ / 3` | `□ / 87` | `□` | `□` | `□` | `□` | `□` | `□` | `□` | `—` |
+| `P2 + RG`, W-GDSF (`W-G`) | `□ / 3` | `□ / 87` | `□` | `□` | `□` | `□` | `□` | `□` | `□` | `0.0%` |
+| **`NodeLite V3`, F11-E** | **`□ / 3`** | **`□ / 87`** | **`□`** | **`□`** | **`□`** | **`□`** | **`□`** | **`□`** | **`□`** | **`□`** |
 
-| 评估切分 | `B7 + P2 + GDSF` 前台等待 (`s`) | `P2 + RG + GDSF` 前台等待 (`s`) | `P2 + RG + W-GDSF` 前台等待 (`s`) | `NodeLite V3 (F11-E)` 前台等待 (`s`) | `F11-E` 相对 `GDSF` 降幅 | `F11-E` 相对 `W-GDSF` 降幅 |
-|---|---:|---:|---:|---:|---:|---:|
-| **全量 7 仓（含 `audiobookshelf`）** | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` |
-| **仅非 `audiobookshelf`（6 仓：含 `vuejs`+build、`svelte`+build、`prettier` 等）** | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` |
-| **独立验证：完全不含 `audiobookshelf` 的 6 仓独立流跑数** *(无干扰复核)* | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` |
+> *表注*：`Wall` 从首个窗口登记前至最后一次前台清理完成；`TTFE` 为从任务流开始至首个任务开始执行单测（含该任务首次等待与挂载，等待与挂载在附表分列；所有外部基线统一此事件边界）。`Ledger Peak / B` = `max_t(ready + reserved) / B`（硬约束 `<= 1.00`）；`Store+Staging Peak / B` = `max_t(layers + layers_extra + staging) / B`（观测峰值，不含 `rollouts/pm_cache/sqlite`）。仅对双方均 `87/87` 有效完成且未超对象账本硬上限的同种子配对计算 `×` 与 `Δ`，主结果要求 `3/3` 有效配对（任一单后端失败/超限如实标出且不影响其他有效配对）。
 
-#### Table 2B（Kill-Test #1 必报矩阵）：容量 × 并发 2×3 交叉控制矩阵（留出种子 `2028/2029/2030`）
+#### Table 2A-sub（Kill-Test #2 必报子表）：去掉 `audiobookshelf` 后的跨仓泛化汇总（留出种子 `2028/2029/2030`，`F=1`）
 
-| 物理缓存预算 `B_max` | 前台并发 `F` | `B7 + P2 + GDSF` 总耗时 (`s`) | `P2 + RG + GDSF` 总耗时 (`s`) | `P2 + RG + W-GDSF` 总耗时 (`s`) | `NodeLite V3 (F11-E)` 总耗时 (`s`) | `F11-E` 相对 `GDSF` | `F11-E` 相对 `W-GDSF` | `F11-E` 锁等待 / 仿真开销 (`s`) |
+| Workload Slice | Budget `B` (`GB`) | Tasks | `B7-G` wait (`s`) | `RG-G` wait (`s`) | `W-G` wait (`s`) | **`V3` wait (`s`)** | Wait Saving vs `W-G` (`%`) ↑ | Wall Saving vs `W-G` (`%`) ↑ |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| `B_tight` (~45% RG WS) | `F = 1` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` |
-| `B_tight` (~45% RG WS) | `F = 4` | `N/A (OOB)`* | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` |
-| `B_conc` (~64% RG WS) | `F = 1` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` |
-| `B_conc` (~64% RG WS) | `F = 4` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` |
-| `B_med` (~85% RG WS) | `F = 1` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` |
-| `B_med` (~85% RG WS) | `F = 4` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` |
+| **All 7 repos**（全量主表） | `B_med` (`□`) | `87` | `□` | `□` | `□` | **`□`** | `□` | `□` |
+| **Other 6 repos（全量日志事后切片）** | `Same` | `75` | `□` | `□` | `□` | **`□`** | `□` | `—` |
+| **Other 6 repos（独立冷启重跑 · 同字节预算）** *(主分析)* | `B_med` (`□`) | `75` | `□` | `□` | `□` | **`□`** | `□` | **`□`** |
+| **Other 6 repos（独立冷启重跑 · `0.85×RG_no_abs` 预算）** *(敏感性)* | `B_med_no_abs` (`□`) | `75` | `□` | `□` | `□` | **`□`** | `□` | **`□`** |
 
-> *表注*：`N/A (OOB)` 表示在 `B_tight` 且 `F=4` 并发同时 Pin 住 4 个最大单 Commit 整仓视图时，`B7` 的最小活跃工作集（如 4 × 536 MB = 2.14 GB）超过 `B_tight` 导致必然死锁/超限，而 `RG` 因跨 Commit 共享只读层可在同预算下正常跑通；这也是 RG 在高并发紧预算下的结构性优势。同时记录 `ledger_lock_wait_ms` 与 `f11e_sim_total_ms`，直接诊断 `F=4` 下任何性能差异的根因。
+> *表注*：独立 6 仓任务流严格由全量 29 仓流剔除 4 个 `audiobookshelf` 提交后**保持原有相对到达顺序**生成（共 `25 × 3 = 75` 任务），附录另报 6 仓逐仓等待差。
 
-#### Table 2C：跨语言泛化对比（Python & C/C++，留出种子 `2028/2029/2030`，`F = 1`、`B_med`）
+#### Table 2B（Kill-Test #1 必报矩阵）：容量 × 并发 2×3 交叉控制矩阵（`Wmulti-JS+Build`，72 原始位置）
 
-| 语言生态 | 基准与仓库（真实 Commit 数 × 3 Epoch） | 方法 | 端到端总耗时 (`s`) ↓ | 前台环境等待 (`s`) ↓ | 物理工作集 (`GB`) | 缓存命中率 (`%`) ↑ | 驱逐量 (`GB`) ↓ | 相对强基线加速 ↑ |
-|---|---|---|---:|---:|---:|---:|---:|---:|
-| **Python** | SWE-bench Verified：`scikit-learn` (or `astropy`) 4c + `pytest` (or `django`) 4c（共 8c × 3 = 24 任务） | Docker (One2One) | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` |
-| **Python** | 同上 | **MiniSandbox (官方实现)** | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` |
-| **Python** | 同上 | `B7 + P2 + GDSF` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `1.00×` |
-| **Python** | 同上 | `P2 + RG + W-GDSF` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` |
-| **Python** | 同上 | **`NodeLite V3 (P2 + RG + F11-E)`** | **`[TODO]`** | **`[TODO]`** | **`[TODO]`** | **`[TODO]`** | **`[TODO]`** | **`[TODO]`** |
-| **C / C++** | Multi-SWE-bench：`facebook/zstd` 4c + `fmtlib/fmt` (or `simdjson`) 4c（共 8c × 3 = 24 任务） | Docker (One2One) | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` |
-| **C / C++** | 同上 | `B7 + P2 + GDSF + ccache(同等预算)`* | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `1.00×` |
-| **C / C++** | 同上 | `P2 + RG + W-GDSF + ccache` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` |
-| **C / C++** | 同上 | **`NodeLite V3 (P2 + RG + F11-E) + ccache`** | **`[TODO]`** | **`[TODO]`** | **`[TODO]`** | **`[TODO]`** | **`[TODO]`** | **`[TODO]`** |
+| Budget `B_max` (`GB`) | Concurrency `F` | `B7-G` Wall (`s`) `[OK/3]` | `RG-G` Wall (`s`) `[OK/3]` | `W-G` Wall (`s`) `[OK/3]` | **`V3` Wall (`s`) `[OK/3]`** | `V3` vs `RG-G` (`%`) | `V3` vs `W-G` (`%`) | `V3` Lock / Sim (`s`, 分列) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `B_tight` (`□`) | `1` | `□` | `□` | `□` | **`□`** | `□` | `□` | `□ / □` |
+| `B_tight` (`□`) | `4` | `□` *(全部实测)* | `□` | `□` | **`□`** | `□` | `□` | `□ / □` |
+| `B_conc` (`□`) | `1` | `□` | `□` | `□` | **`□`** | `□` | `□` | `□ / □` |
+| `B_conc` (`□`) | `4` | `□` | `□` | `□` | **`□`** | `□` | `□` | `□ / □` |
+| `B_med` (`□`) | `1` | `□` | `□` | `□` | **`□`** | `□` | `□` | `□ / □` |
+| `B_med` (`□`) | `4` | `□` | `□` | `□` | **`□`** | `□` | `□` | `□ / □` |
 
-> *表注*：C/C++ 对照中，`B7` 与 `NodeLite V3` **必须在总物理磁盘预算 `B_total = B_env + B_ccache` 完全相等的条件下对比**（均启用 `use_ccache=True, ccache_max_size="2G"` 或按比例分配），严禁出现类似早期 `zlib` 关闭对手原生缓存的不公平对照。Python 对照优先直接安装并运行官方 `SWE-MiniSandbox`（参考 arXiv:2602.11210v3），若某功能受环境限制须明确标明差异。
+> *表注*：每格均须实际运行 3 种子，严禁预填 `N/A`；若某组混合成功与超时/拒绝，不得以普通均值掩盖，附表逐格输出每方法每钟状态（`OK / timeout / infeasible / over-budget / incorrect / error`）、完成数与实测峰值并发。与 Table 2A 配置逐字段一致的 24 个 `F=1` 位置直接共享 `run_id`。
 
-### 3.2 零上下文执行手册（Exp. 2）
+#### Table 2C：跨语言泛化对比（Python & C/C++，留出种子 `2028/2029/2030`，`F = 1`，`B_med`）
 
-#### Step 2.1：升级 `Wmulti-JS+Build` Catalog（使 3 个以上仓库具备真实 `BUILD_ARTIFACT` + 加入未见 `yarn` 仓库）
-在 `119.8.164.136` 上基于现有 `/data/nodelite/wmulti/wmulti_catalog.json` 与 `v3_stage0_stage1_artifacts/scripts/stage1_build_wmulti.py` 编写 `/data/nodelite/scripts/icml_build_wmulti_js_plus.py`：
-1. 保留现有 6 个仓库的 25 个 Commit（其中 `dayjs` 4 个 Commit 的 `test_cmd` 改为 `./node_modules/.bin/jest 'test/parse.test.js' --ci --runInBand --silent`）。
-2. 为 `vuejs/core`（6 个 Commit）与 `sveltejs/svelte`（4 个 Commit）在 Profile 中显式配置 `build_artifacts`（例如 `vuejs/core` 构建目标 `packages/shared/dist` 或 `pnpm run build shared reactivity`；`sveltejs/svelte` 构建目标 `packages/svelte/dist` 或 `pnpm --filter svelte build`），确保 `BUILD_ARTIFACT` 成为独立 RG 节点且单测实际依赖构建产物（在 `test_cmd` 前加 `test -d <artifact_dir>` 校验）。
-3. 从 `SWE-PolyBench` 缓存中拉取未参与调参的新仓库 **`prettier/prettier`**（`yarn.lock`）3–4 个真实历史 Commit（含相同 lockfile 精确复用对 + 高重合变更对），验证干净构建 + Jest 确定性单测 + RG 等价性。
-4. 逐一验证全部 ~28–29 个 Commit：干净构建 `rc==0` 且 RG 构建 `rc==0`，实测统计新的 `b7_total_working_set_bytes`、`rg_total_working_set_bytes`、`max_single_b7_bytes`，输出至 `/data/nodelite/wmulti_js_plus/catalog.json`。
-5. 按统一公式固化三个物理预算（记录确切字节数，全部方法共用）：
-   - `B_tight = max(int(1.85 * max_single_b7), int(0.45 * rg_ws))`（保证 `F=1` 下任意单任务不死锁，且对 RG 产生强驱逐压力）
-   - `B_conc = max(int(4.4 * max_single_b7), int(0.64 * rg_ws))`（保证 `F=4` 下 `B7` 与 `RG` 均可合法运行）
-   - `B_med = min(int(0.85 * rg_ws), int(0.65 * b7_ws))`（RG 核心工作集大致可驻留但需精细挑拣，`B7` 持续面临驱逐压力）
+| Ecosystem & Frozen Workload | Method | Completed / `N` | Env `B` / `ccache` (`GB`) | Ledger / Store Peak (`GB`) | Wall (`s`) ↓ | `Σ wait` (`s`) ↓ | Ready (`%`) ↑ | `×` vs `B7-G` ↑ |
+|---|---|---:|---|---:|---:|---:|---:|---:|
+| **Python** (`matplotlib` 4c + `django` 4c = `24 tasks`) | `Docker`, LRU | `□ / 24` | `□ / —` | `— / □` | `□` | `□` | `□` | `□` |
+| **Python** | `MiniSandbox` (官方实现) | `□ / 24` | `□ / —` | `— / □` | `□` | `□` | `□` | `□` |
+| **Python** | `B7 + P2`, GDSF | `□ / 24` | `□ / —` | `□ / □` | `□` | `□` | `□` | `1.00×` |
+| **Python** | `P2 + RG`, W-GDSF | `□ / 24` | `□ / —` | `□ / □` | `□` | `□` | `□` | `□` |
+| **Python** | **`NodeLite V3`, F11-E** | **`□ / 24`** | `□ / —` | **`□ / □`** | **`□`** | **`□`** | **`□`** | **`□`** |
+| **C / C++** (`zstd` 4c + `fmt` 4c = `24 tasks`) | `Docker + ccache`, LRU | `□ / 24` | `□ / 2.0` | `— / □` | `□` | `□` | `□` | `□` |
+| **C / C++** | `B7 + P2`, GDSF + `ccache` | `□ / 24` | `□ / 2.0` | `□ / □` | `□` | `□` | `□` | `1.00×` |
+| **C / C++** | `P2 + RG`, W-GDSF + `ccache` | `□ / 24` | `□ / 2.0` | `□ / □` | `□` | `□` | `□` | `□` |
+| **C / C++** | `P2 + RG (Max-Jaccard)`, F11-E + `ccache` | `□ / 24` | `□ / 2.0` | `□ / □` | `□` | `□` | `□` | `□` |
+| **C / C++** | **`NodeLite V3`, F11-E + `ccache`** | **`□ / 24`** | `□ / 2.0` | **`□ / □`** | **`□`** | **`□`** | **`□`** | **`□`** |
 
-#### Step 2.2：实现 `Docker` 与 `MiniSandbox-style` 基线适配脚本
-- **`Docker` 基线**：对 `Wmulti-JS+Build` 每个唯一 Commit 在缓存缺失时运行容器构建/安装（使用同等本地热 PM 缓存卷挂载，避免网速混杂！），超过 `B_max` 时按 LRU `docker rmi` 驱逐镜像层并核验 `overlay2` 占盘，执行相同 `test_cmd` 并记录每任务 `wait_ms / attach_ms / exec_ms / cleanup_ms`。
-- **`MiniSandbox-style` 基线**：遵循 SWE-MiniSandbox（arXiv:2602.11210v3）原理，将已构建的环境按 Commit 打包为 `.tar.gz` 存于受 `B_max` 约束的缓存目录（带并发解压限流 `Semaphore(min(8, os.cpu_count()))`），每次任务从 tarball 解压至临时工作区执行测试后清理；缓存未命中时构建并压缩入库，满预算时按 LRU 淘汰最旧 tarball。*(注：论文与日志中严格命名为 `MiniSandbox-style`，不冒充官方 Python 实现。)*
+> *表注*：C/C++ 新增 **`P2 + RG (Max-Jaccard), F11-E + ccache`**（仅将 `enable_costdb_parent_select=False`，其余与 `NodeLite V3` 完全一致），用于在同一驱逐策略与同等 `ccache` 配额下直接检验 CostDB 是否自主放弃慢增量构建。
 
-#### Step 2.3：执行 Table 2A、Table 2A-sub 与 Table 2B（严守留出种子 `2028, 2029, 2030`）
-在 `119.8.164.136` 编写 `/data/nodelite/scripts/icml_exp2_js_main.py`（支持 JSON 断点续跑、实时写入、每轮附带 `HostResourceMonitor`）：
-- 任务流生成：沿用 `stage1_bounded_cache_eval.py:generate_stream(profiles, n_epochs=3, seed=seed)`，分别对 **`seed in [2028, 2029, 2030]`** 运行（共 3 个独立种子；`window_size = 16`，`bg_workers = 2`）。
-- 精确 `NodeLiteConfig` 映射（所有模式 `backend_mode="overlay_priv"`、`pm_cache_root` 相同、`sqlite_path` 每次运行清空冷启动）：
-  - `B7-OD+LRU`: `NodeLiteConfig.preset("B7-OD", ...)`
-  - `B7+P2+LRU`: `NodeLiteConfig.preset("B7+P2+LRU", ...)`
-  - `B7+P2+GDSF`: `NodeLiteConfig.preset("B7+P2+GDSF", ...)`
-  - `P2+RG+LRU`: `NodeLiteConfig.preset("P2+RG+LRU", ..., enable_costdb_parent_select=True)` *(注：主表隔离驱逐策略时固定 `enable_costdb_parent_select=True`；父层选择的独立消融放到 Exp. 3 Table 3B！)*
-  - `P2+RG+GDSF`: `NodeLiteConfig.preset("P2+RG+GDSF", ..., enable_costdb_parent_select=True)`
-  - `P2+RG+W-GDSF`: `NodeLiteConfig.preset("P2+RG+W-GDSF", ...)`
-  - `NodeLite V3 (P2+RG+F11-E)`: `NodeLiteConfig.preset("NodeLite-V3", ...)`（即 `enable_costdb_dispatch=False, eviction_policy="f11_e"`）
-- **Table 2A-sub 独立验证**：额外跑一组仅包含 **非 `audiobookshelf` 6 仓** 的独立流（3 种子 `2028/2029/2030`、`B_med_no_abs = 0.85 * rg_ws_no_abs`），同时从全量 7 仓 `per_task` 日志中按 `repo_family != "advplyr/audiobookshelf"` 聚合出按仓库拆分的前台等待表。
-- **Table 2B 2×3 矩阵**：对 `budget in [B_tight, B_conc, B_med]` × `fg_concurrency in [1, 4]` × `seed in [2028, 2029, 2030]` 运行 `P2+RG+GDSF`、`P2+RG+W-GDSF`、`NodeLite V3 (P2+RG+F11-E)`（并在 `budget >= B_conc` 或 `F=1` 时运行 `B7+P2+GDSF`）。
-- **输出路径**：
-  - `/data/nodelite/results/icml2027_final/exp2_table2a_js_main.json`
-  - `/data/nodelite/results/icml2027_final/exp2_table2a_no_audiobookshelf.json`
-  - `/data/nodelite/results/icml2027_final/exp2_table2b_2x3_matrix.json`
-
-#### Step 2.4：构建并执行 Table 2C（Python 与 C/C++ 跨语言泛化）
-1. **Python (`Wmulti-Python`)**：
-   - 从 `v3_stage0a_polyglot_audit.json` 的 `recent_commits` 中筛选 **2 个 SWE-bench Verified 真实仓库**：
-     - 含原生 C/Cython 扩展仓：`scikit-learn/scikit-learn` 或 `astropy/astropy`（选 4 个 2022–2024 年可稳定编译与 `pytest` 通过的历史 Commit，含 `DEP_ROOT` 命中对 + 原生扩展 `.so` `BUILD_ARTIFACT` 复用对）；
-     - 纯 Python 仓：`pytest-dev/pytest` 或 `django/django`（选 4 个真实历史 Commit）。
-   - 使用 `nodelite_v3` 已内置的 Python 适配器（`language="python"`, `_parse_python_dep_closure`, `_real_python_builder`, `_make_venv_relocatable`）验证 8/8 Commit 干净与 RG 等价通过。
-   - 对比 **官方 SWE-MiniSandbox**（克隆官方仓库或按其 `venv` tarball + 并发解压限流原版模块运行）、`Docker`、`B7+P2+GDSF`、`P2+RG+W-GDSF`、`NodeLite V3`，在 `seed in [2028, 2029, 2030]`、`B_med = 0.85 * rg_ws`、`F=1` 下运行 3 Epoch（24 任务/种子）。
-2. **C/C++ (`Wmulti-C/C++`)**：
-   - 从 `v3_stage0a_polyglot_audit.json` 筛选 **`facebook/zstd`**（4 个真实 Commit）+ **`fmtlib/fmt` 或 `simdjson/simdjson`**（4 个真实 Commit），使用 `nodelite_v3` 已内置的 C/C++ 适配器（`language="c"` / `"cpp"`, `_collect_c_cpp_closure`, `_real_c_cpp_builder`）验证 8/8 Commit 编译与测试等价通过。
-   - **公平 `ccache` 预算控制**：`B7+P2+GDSF`、`P2+RG+W-GDSF`、`NodeLite V3` 三者共享完全一致的 `use_ccache=True, ccache_max_size="2G"` 与完全一致的环境层预算 `B_med = 0.85 * rg_ws`（每次运行前清空独立 `CCACHE_DIR`，确保总物理占用上限完全对齐）。
-3. **输出路径**：`/data/nodelite/results/icml2027_final/exp2_table2c_polyglot.json`。
-
-#### Step 2.5：Exp. 2 强制验收门禁
-- 每一组运行的 `tests_passed == n_tasks`（100% 确定性通过，0 个 clock-flaky 失败），`budget_respected == True`（`peak_committed_bytes <= B_max`），`final_active_pins == 0`，`final_reserved_bytes == 0`，`leftover_overlay_mounts == 0`；
-- JSON 中必须保留每个任务的 `per_task` 明细（含 `repo_family`, `commit`, `cache_hit`, `wait_ms`, `attach_ms`, `exec_ms`, `rc`）与 `HostResourceMonitor` 指标，以便事后按仓库/按 Epoch 任意切片统计。
+### 3.2 零上下文执行手册（Exp. 2：三档预算公式、上游构建路径与选样规则）
+0. **Step 2.1：同预算对比三档缓存上限正式推导与冻结规则（按生态分别冻结）**：
+   - 在全部指纹修复合入并冻结最终清单后，对每套工作集（`Wmulti-JS+Build`、`Wmulti-Python`、`Wmulti-C/C++`）**分别**从独立空缓存、充足容量、固定顺序跑满一遍 `B7` 与 `RG`，用 `measure_dir_usage().allocated_bytes`（全量以**字节**计）实测三个基准量：`max_single_b7`（单任务最大整仓占用）、`b7_ws`（B7 全工作集总占用）、`rg_ws`（RG 去重后总占用），按如下正式候选公式计算三档预算并写入 `manifest.json`：
+     ```python
+     B_tight = max(int(1.85 * max_single_b7), int(0.45 * rg_ws))
+     B_conc  = max(int(1.35 * B_tight), int(0.64 * rg_ws))
+     B_med   = min(int(0.85 * rg_ws), int(0.65 * b7_ws))
+     ```
+   - **冻结前四项强制校验**：① 严格递增 `B_tight < B_conc < B_med`；② 单任务可容纳性（确认 `B_tight >= max_single_rg_task`，并如实记录是否 `B_tight >= max_single_b7` 及任何不可行配置）；③ 同一 `(workload, tier)` 下全部后端使用**完全相同的字节数 `B_max`**；④ 若在小规模清单上出现公式冲突（如 `B_conc >= B_med`），必须在开发阶段（解锁留出种子前）预先书面确定替代规则并固化至 `manifest.json`。对象账本峰值 `max_t(ready + reserved)` 与实测占盘峰值 `layers + layers_extra + staging` 始终分列。
+1. **JS/TS `Wmulti-JS+Build`（精确 29 Commit，先验正负例再从空库重放计量与推导预算）**：
+   - **`advplyr/audiobookshelf`（4c，明确标注为自选真实历史提交，非官方 SWE-bench 题）**：保留 Pair-A/B 4 提交，将原 `test -f client/dist/index.html` 升级为实际读取并解析 `client/dist/index.html` 产物内容 + Mocha 单测，并验证删产物负对照失败。
+   - **`vuejs/core`（6c）**：使用保留真实 `HEAD` 提交对象的独立检出（**严禁使用 `git archive` + 空 `git init`**，避免 `scripts/build.js` 的 `git rev-parse HEAD` 报错 128！同时确认构建暂存副本保留 `.git` 或注入目标 SHA）；在 `roots[].build_commands` 配置从仓库根运行的 **`["pnpm run build shared"]`**（6 个提交的 `packages/shared/package.json` 均无 `build` 脚本），单测直接 `require('./packages/shared/dist/shared.cjs.js')` 验证导出功能并做删产物负对照。
+   - **`sveltejs/svelte`（4c + 自然历史反例 `b0374f88` = 5c）**：在 `roots[].build_commands` 配置真实编译器构建，实际产物路径以各提交 Rollup 配置 **`packages/svelte/compiler/index.js`** 为准（对照 `packages/svelte/package.json` 的 `exports` 映射，非 `packages/svelte/dist`！），单测实际调用编译器编译一段固定 `.svelte` 源码并断言编译结果，同时保留原 validator 单测与删产物负对照。*(对 `b0374f88` 按其实际运行分支如实记录，不强行预设必须触发校验失败回退！)*
+   - **`prettier/prettier`（3c，未见 `yarn` 仓库）**：从 `SWE-PolyBench` 历史提交中按提交时间与完整 40 位 SHA 破平局选 3 个提交——其中 2 个必须在修复后解析器下产出**完全一致的 `DEP_ROOT` 节点 ID**（不仅 lockfile 相同），第 3 个明确指定目标父层、通过全部 4 项安全守卫且 `J >= 0.70`，并验证真实安装与 Jest 单测。
+   - **`axios/axios`（3c）**、**`iamkun/dayjs`（4c，固定 `test/parse.test.js`，独立连跑 3 次验真）**、**`github-readme-stats`（4c）**。
+2. **Python `Wmulti-Python`（精确 8 Commit）**：
+   - 原生扩展仓（4c）：**首选 `matplotlib/matplotlib`**（已在审计中确认 2022–2024 直接有 2 对 `(dep_key, native_key)` 联合重复提交）；若改选 `scikit-learn`/`astropy`，须在全量历史提交中筛选；实测真 `venv` + `.so` 扩展编译与加载 + `pytest` 正/负例。
+   - 纯 Python 仓（4c）：**`django/django`**（47.5% 精确重复）或 `pytest-dev/pytest`，写死在冻结 `catalog.json` 中。
+3. **C/C++ `Wmulti-C/C++`（精确 8 Commit，严禁提前手动关闭 `fmt`/`zstd` 增量）**：`facebook/zstd`（4c）+ `fmtlib/fmt`（4c；若含第 3 仓 `simdjson` 则单独建 12c 清单并在 Table 2C 同步注明）；**严禁根据试跑速度手工关掉 `fmt` 或 `zstd` 的 `incremental_commands`**，保持与 `P2 + RG (Max-Jaccard), F11-E + ccache` 对照组完全相同的增量候选条件，让 `CostDB` 与 `Max-Jaccard` 公平竞技；每次父层决策必须落盘记录候选父层集合、预估 `fresh_ms` 与 `delta_ms`、实际执行动作（`fresh`/`incremental`）、是否压平与是否校验回退；**凡论文主张某次 CostDB 拒绝慢增量节省了实际墙钟，必须额外从完全相同的缓存状态配对重放 `incremental` 与 `fresh` 两个动作，以实测差值而非预估差值报告**；**严禁将冷编 `32.6s` vs 命中挂载 `11.3ms` (`2,885×`) 作为 NodeLite 相对 B7 的端到端论文加速比**，只比较同预算同任务流总墙钟。全部 5 行（含 Docker）启用 `ccache_max_size="2G"` 并断言 `ccache -s` 非零调用、校验 `measure_dir_usage(CCACHE_DIR)` 峰值。
+4. **严格公平控制**：逐 Run 复制只读 `pm_cache_snapshot/` 私有副本；Docker 固定基础镜像 digest 与 BuildKit 配额并在驱逐前后核验回收字节；`Tarball-JS` 解压限流固定为 `max_unpack_concurrency = 8` 写入 `manifest.json`。
 
 ---
 
-## 4. Exp. 3（RQ3，P0）：组件精细消融、强基线归因与设计选择敏感性
+## 4. Exp. 3（RQ3，P0）：单版本边界、多版本单因子消融与超参敏感性
 
-### 4.1 可直接放入论文的表格模板
+### 4.1 可直接放入论文的表格模板（全部展开）
 
-#### Table 3A：单版本无限缓存边界消融（W30：8 仓 / 30 任务，统一 V3 引擎，全部已实测 ✅）
+#### Table 3A：单版本 `32 GiB` 无容量压力边界消融（W30：8 仓 / 30 任务，`F=1, W=30`，单次观测，已复核 ✅）
 
-| 消融配置 | `P2` | `RG-Exact` | `CostDB-Dispatch` | 端到端总耗时 (`s`) | 前台等待 (`s`) | Attach (`s`) | 相对 `B7-OD` 加速 | 相对 `F00` 差值 | 结论 |
-|---|:-:|:-:|:-:|---:|---:|---:|---:|---:|---|
-| `B7-OD` | ✗ | ✗ | ✗ | `380.77` ✅ | `246.66` ✅ | `0.54` ✅ | `1.00×` ✅ | — | 基线 |
-| `B7 + P2` | ✓ | ✗ | ✗ | **`222.09`** ✅ | `85.00` ✅ | `0.37` ✅ | **`1.71×`** ✅ | `-5.87s` ✅ | 单版本下 P2 独占全部收益 |
-| `F00`（拆层 + P2） | ✓ | ✗ | ✗ | `227.95` ✅ | `77.87` ✅ | `4.28` ✅ | `1.67×` ✅ | `0.00s` ✅ | 拆层额外 attach 开销 `+3.9s` |
-| `F10`（+RG 精确复用） | ✓ | ✓ | ✗ | `226.13` ✅ | `78.16` ✅ | `4.16` ✅ | `1.68×` ✅ | `-1.82s` ✅ | 单 Commit 无跨版本冗余 |
-| `F01`（+CostDB 派发） | ✓ | ✗ | ✓ | `227.22` ✅ | `86.28` ✅ | `5.50` ✅ | `1.68×` ✅ | `-0.73s` ✅ | 符合 5,040 排列模拟上限 |
-| `F11`（冷 CostDB） | ✓ | ✓ | ✓ | `224.61` ✅ | `82.23` ✅ | `4.93` ✅ | `1.70×` ✅ | `-3.35s` ✅ | 持平 `F00` |
-| `F11-warmCDB`（暖 CostDB） | ✓ | ✓ | ✓ | `225.63` ✅ | `79.49` ✅ | `4.14` ✅ | `1.69×` ✅ | `-2.32s` ✅ | 界定 RG/CostDB 适用边界 |
+| Variant | Layout | `P2` | `Exact` | `Dispatch` | `CostDB` | Wall (`s`) | `Σ wait` (`s`) | Attach (`s`) | Ref. Match |
+|---|---|---:|---:|---:|---|---:|---:|---:|---:|
+| `B7-OD` | Whole | `0` | `0` | `0` | Cold | `380.774` ✅ | `246.665` ✅ | `0.539` ✅ | `28/30` ✅ |
+| `B7 + P2` | Whole | `1` | `0` | `0` | Cold | `222.086` ✅ | `85.001` ✅ | `0.370` ✅ | `28/30` ✅ |
+| `F00` | Split | `1` | `0` | `0` | Cold | `227.952` ✅ | `77.870` ✅ | `4.278` ✅ | `28/30` ✅ |
+| `F10` | Split | `1` | `1` | `0` | Cold | `226.132` ✅ | `78.158` ✅ | `4.155` ✅ | `28/30` ✅ |
+| `F01` | Split | `1` | `0` | `1` | Cold | `227.221` ✅ | `86.276` ✅ | `5.505` ✅ | `28/30` ✅ |
+| `F11` | Split | `1` | `1` | `1` | Cold | `224.605` ✅ | `82.231` ✅ | `4.929` ✅ | `28/30` ✅ |
+| `F11-warm` | Split | `1` | `1` | `1` | Warm | `225.634` ✅ | `79.493` ✅ | `4.136` ✅ | `28/30` ✅ |
 
-#### Table 3B：多版本有界物理缓存组件单因子逐步消融（`Wmulti-JS+Build`，`B_med`，`F=1`，留出种子 `2028/2029/2030` 均值 ± 标准差）
+#### Table 3B：多版本有界缓存单因子逐步消融链（`Wmulti-JS+Build`，`B_med`，`F=1`，留出种子 `2028/2029/2030`，全行 `enable_costdb_dispatch=False`）
 
-| 编号 | 消融变体 | `P2` | `RG-Exact` | `RG-Incr` | `CostDB-Parent` | 驱逐策略 | 总耗时 (`s`) ↓ | 前台等待 (`s`) ↓ | 命中率 (`%`) ↑ | 相对前一行增量变化 |
-|---|---|:-:|:-:|:-:|:-:|---|---:|---:|---:|---:|
-| M0 | `B7-OD + LRU` | ✗ | ✗ | ✗ | ✗ | `LRU` | `[TODO]` | `[TODO]` | `[TODO]` | — |
-| M1 | `+ P2` (`B7+P2+LRU`) | ✓ | ✗ | ✗ | ✗ | `LRU` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` *(隔离 P2 净贡献)* |
-| M2 | `+ RG-Exact` (`P2+RG-Exact+LRU`) | ✓ | ✓ | ✗ | ✗ | `LRU` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` *(隔离 RG 精确复用)* |
-| M3 | `+ RG-Incremental (Max-Jaccard)` | ✓ | ✓ | ✓ | ✗ | `LRU` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` *(隔离 RG 增量叠层)* |
-| M4 | `+ CostDB Parent Selection` | ✓ | ✓ | ✓ | ✓ | `LRU` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` *(隔离 CostDB 父层选择)* |
-| M5 | `Eviction: LRU → GDSF` | ✓ | ✓ | ✓ | ✓ | `GDSF` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` *(历史成本启发式)* |
-| M6 | `Eviction: GDSF → W-GDSF` | ✓ | ✓ | ✓ | ✓ | `W-GDSF` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` *(仅加未来窗口 $W$)* |
-| **M7** | **`Eviction: W-GDSF → F11-E` (Full V3)** | **✓** | **✓** | **✓** | **✓** | **`F11-E`** | **`[TODO]`** | **`[TODO]`** | **`[TODO]`** | **`[TODO]` *(隔离反事实关键路径仿真)*** |
+| ID | Preset / Config | Layout | `P2` | `Exact` | `Incr.` | `Parent` | `Eviction` | Wall (`s`) ↓ | `Σ wait` (`s`) ↓ | Ready (`%`) ↑ | `Δ` Wall vs Prev (`%`) |
+|---|---|---|---:|---:|---:|---|---|---:|---:|---:|---:|
+| `M0` | `B7-OD` | Whole | `0` | `0` | `0` | `—` | `LRU` | `□` | `□` | `□` | `—` |
+| `M1` | `B7+P2+LRU` | Whole | `1` | `0` | `0` | `—` | `LRU` | `□` | `□` | `□` | `□` |
+| **`M1a`** | **`F00` (Split only)** | **Split** | `1` | `0` | `0` | `—` | `LRU` | `□` | `□` | `□` | `□` |
+| `M2` | `F10` (`+RG-Exact`) | Split | `1` | `1` | `0` | `—` | `LRU` | `□` | `□` | `□` | `□` |
+| `M3` | `P2+RG-MaxJ+LRU` *(新增预设)* | Split | `1` | `1` | `1` | `Max-J` | `LRU` | `□` | `□` | `□` | `□` |
+| `M4` | `P2+RG+LRU` | Split | `1` | `1` | `1` | `Cost` | `LRU` | `□` | `□` | `□` | `□` |
+| `M5` | `P2+RG+GDSF` | Split | `1` | `1` | `1` | `Cost` | `GDSF` | `□` | `□` | `□` | `□` |
+| `M6` | `P2+RG+W-GDSF` | Split | `1` | `1` | `1` | `Cost` | `W-GDSF` | `□` | `□` | `□` | `□` |
+| **`M7`** | **`NodeLite-V3` (`F11-E`)** | **Split** | **`1`** | **`1`** | **`1`** | **`Cost`** | **`F11-E`** | **`□`** | **`□`** | **`□`** | **`□`** |
 
-#### Table 3C：关键设计选择、负面消融与超参数敏感性（`Wmulti-JS+Build`，留出种子 `2028/2029/2030`）
+> *表注*：`M6→M7` 反映的是同窗口下以整套 `F11-E` 驱逐准则（含反事实关键路径仿真、后台工作量权重 $\beta_{\text{work}}$ 与窗口外损失）替换 `W-GDSF` 的净变化。
 
-| 消融维度 | 测试取值 / 变体 | 预算 | 总耗时 (`s`) | 前台等待 (`s`) | 命中数 / 总任务 | 驱逐量 (`GB`) | 设计结论 |
-|---|---|---|---:|---:|---:|---:|---|
-| **负面消融 1：跨步派发** | `enable_costdb_dispatch=False` *(默认)* vs `True` | `B_tight` | `[TODO]` *(Dev `954.4s` vs `1331.6s` 🔧)* | `[TODO]` | `[TODO]` | `[TODO]` | 紧预算下无约束跨步派发锁死槽位与预算，反噬严重 |
-| **负面消融 2：事务性驱逐** | 原子可行性预检 `ON` *(默认)* vs `OFF` | `B_tight` | `[TODO]` *(Dev `954.4s` vs `1143.8s` 🔧)* | `[TODO]` | `[TODO]` | `[TODO]` | 非事务驱逐在预取失败回滚前误杀高价值产物 |
-| **敏感性 1：后台工作量权重 $\beta_{\text{work}}$** | `0.00` / `0.10` / **`0.20`** *(默认)* / `0.40` | `B_med` | `[TODO]` / `[TODO]` / `[TODO]` / `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | 验证 $\beta_{\text{work}}$ 消除零成本并行重建幻觉且平台宽广 |
-| **敏感性 2：最大叠层深度 $d_{\max}$** | `1` / **`2`** *(默认)* / `3` | `B_med` | `[TODO]` / `[TODO]` / `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | 权衡增量复用命中率与叠层 copy-up / lookup 成本 |
-| **敏感性 3：扁平化阈值 $\gamma_{\text{compact}}$** | `0.40` / **`0.60`** *(默认)* / `0.80` | `B_med` | `[TODO]` / `[TODO]` / `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | 限制大增量 delta 造成的存储与延迟膨胀 |
-| **敏感性 4：可见窗口大小 $W$** | `4` / `8` / **`16`** *(默认)* / `32` | `B_med` | `[TODO]` / `[TODO]` / `[TODO]` / `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | 验证 `F11-E` 随任务前瞻视野变化的收益曲线 |
+#### Table 3B-LOO：以完整 `NodeLite-V3 (M7)` 为起点的单组件去项消融（`B_med`, `F=1`, 3 种子）
 
-### 4.2 零上下文执行手册（Exp. 3）
-1. **Table 3A 已完结无需重跑**：直接引用 `/data/nodelite/results/v3_stage0b_w30_ablations.json`（本地 `v3_stage0_stage1_artifacts/results/v3_stage0b_w30_ablations.json`）。
-2. **编写并运行 `/data/nodelite/scripts/icml_exp3_ablations.py`**：
-   - 复用 Exp. 2 中 M0、M1、M5、M6、M7 在 `B_med` 上已落盘的 `2028/2029/2030` 结果（**完全相同代码版本、相同 Catalog 与相同种子流即可直接复用，避免浪费机时**）。
-   - 补跑 M2（`enable_rg_exact=True, enable_rg_incremental=False, enable_costdb_parent_select=False, eviction_policy="lru"`）、M3（`enable_rg_exact=True, enable_rg_incremental=True, enable_costdb_parent_select=False, eviction_policy="lru"`）、M4（`enable_rg_exact=True, enable_rg_incremental=True, enable_costdb_parent_select=True, eviction_policy="lru"`）。
-   - 补跑 Table 3C 全部变体：
-     - 跨步派发：`enable_costdb_dispatch=True, eviction_policy="f11_e"` 在 `B_tight`；
-     - 非事务驱逐：通过临时构造参数 `transactional_evict_precheck: bool = True`（可在测试开关里暴露，默认 `True`）在 `B_tight` 对比 `False`；
-     - 四组超参扫描均基于默认 `NodeLite-V3` 每次仅改动单个参数（`bg_work_penalty_beta`、`max_overlay_depth`、`compaction_ratio`、`window_size`）在 `seed in [2028, 2029, 2030]` 运行。
-3. **输出路径**：`/data/nodelite/results/icml2027_final/exp3_ablations_sensitivity.json`。
-4. **验收门禁**：M0→M7 每一行严格只改变一个开关变量；`tests_passed == n_tasks` 且 `budget_respected == True`；检查 `bg_work_penalty_beta` 曲线不存在过拟合尖峰（例如 `0.10 / 0.20 / 0.40` 均稳定优于 `0.00` 与 `GDSF`）。
+| ID | Disabled Component (vs `M7`) | Exact Field Diff vs `NodeLite-V3` | Wall (`s`) ↓ | `Σ wait` (`s`) ↓ | Ready (`%`) ↑ | `Δ` Wall vs `M7` (`%`) |
+|---|---|---|---:|---:|---:|---:|
+| `M7` *(ref.)* | None (Full `NodeLite-V3`) | `—` | `□` | `□` | `□` | `0.0%` |
+| `LOO-P2` | w/o `P2` | `enable_p2=False, bg_workers=0` | `□` | `□` | `□` | `□` |
+| `LOO-Incr` | w/o `RG-Incremental` | `enable_rg_incremental=False` | `□` | `□` | `□` | `□` |
+| `LOO-Parent` | w/o `CostDB Parent Select` | `enable_costdb_parent_select=False` | `□` | `□` | `□` | `□` |
+
+#### Table 3C：设计选择负面消融与四维超参敏感性（18 独立展示行，`F=1`，留出种子 `2028/2029/2030`）
+
+| Dimension | Varied Field & Exact Value | Budget | Valid Seeds | Wall (`s`) ↓ | `Σ wait` (`s`) ↓ | Ready (`%`) ↑ | Evicted (`GB`) ↓ |
+|---|---|---|---:|---:|---:|---:|---:|
+| **Jump-Ahead Dispatch** | `enable_costdb_dispatch = False` *(default, 共享 2A)* | `B_tight` | `□ / 3` | `□` | `□` | `□` | `□` |
+| **Jump-Ahead Dispatch** | `enable_costdb_dispatch = True` | `B_tight` | `□ / 3` | `□` | `□` | `□` | `□` |
+| **Transactional Eviction** | `transactional_evict_precheck = True` *(default, 共享 2A)* | `B_tight` | `□ / 3` | `□` | `□` | `□` | `□` |
+| **Transactional Eviction** | `transactional_evict_precheck = False` *(保留硬预算)* | `B_tight` | `□ / 3` | `□` | `□` | `□` | `□` |
+| **Work Weight $\beta_{\text{work}}$** | `bg_work_penalty_beta = 0.00` | `B_med` | `□ / 3` | `□` | `□` | `□` | `□` |
+| **Work Weight $\beta_{\text{work}}$** | `bg_work_penalty_beta = 0.10` | `B_med` | `□ / 3` | `□` | `□` | `□` | `□` |
+| **Work Weight $\beta_{\text{work}}$** | `bg_work_penalty_beta = 0.20` *(default, 共享 2A)* | `B_med` | `□ / 3` | `□` | `□` | `□` | `□` |
+| **Work Weight $\beta_{\text{work}}$** | `bg_work_penalty_beta = 0.40` | `B_med` | `□ / 3` | `□` | `□` | `□` | `□` |
+| **Overlay Depth $d_{\max}$** | `max_overlay_depth = 1` | `B_med` | `□ / 3` | `□` | `□` | `□` | `□` |
+| **Overlay Depth $d_{\max}$** | `max_overlay_depth = 2` *(default, 共享 2A)* | `B_med` | `□ / 3` | `□` | `□` | `□` | `□` |
+| **Overlay Depth $d_{\max}$** | `max_overlay_depth = 3` | `B_med` | `□ / 3` | `□` | `□` | `□` | `□` |
+| **Compaction Ratio $\gamma$** | `compaction_ratio = 0.40` | `B_med` | `□ / 3` | `□` | `□` | `□` | `□` |
+| **Compaction Ratio $\gamma$** | `compaction_ratio = 0.60` *(default, 共享 2A)* | `B_med` | `□ / 3` | `□` | `□` | `□` | `□` |
+| **Compaction Ratio $\gamma$** | `compaction_ratio = 0.80` | `B_med` | `□ / 3` | `□` | `□` | `□` | `□` |
+| **Visible Window $W$** | `run_task_stream(..., window_size = 4)` | `B_med` | `□ / 3` | `□` | `□` | `□` | `□` |
+| **Visible Window $W$** | `run_task_stream(..., window_size = 8)` | `B_med` | `□ / 3` | `□` | `□` | `□` | `□` |
+| **Visible Window $W$** | `run_task_stream(..., window_size = 16)` *(default, 共享 2A)* | `B_med` | `□ / 3` | `□` | `□` | `□` | `□` |
+| **Visible Window $W$** | `run_task_stream(..., window_size = 32)` | `B_med` | `□ / 3` | `□` | `□` | `□` | `□` |
+
+### 4.2 零上下文执行手册（Exp. 3）与精确 CPU 运行数核算
+- **Exp. 2 + Exp. 3 精确独立运行数 = `204` 次**（`2A: (9+7)×3 = 48`、`2A-sub: 2×4×3 = 24`、`2B: 72 − 24 共享 = 48`、`2C: (5+5)×3 = 30`、`3B+3B-LOO: (3+3)×3 = 18`、`3C: 12 非默认×3 = 36`；尚未计入 Exp. 1/4/6）。
+- 编写 `/data/nodelite/scripts/icml_exp3_ablations.py` 补跑上述 54 个新增位置，输出 `/data/nodelite/results/icml2027_final/exp3_ablations_sensitivity.json`。
 
 ---
 
-## 5. Exp. 4（RQ4，P1）：高并发扩展性、无 Root 集群移植性（`bwrap`）与叠层深度微基准
+## 5. Exp. 4（RQ4，P0）：纯 CPU 高并发、OverlayFS 叠层微基准与 RL 内嵌并发压测
 
-### 5.1 可直接放入论文的表格模板
+### 5.1 可直接放入论文的表格模板（全部展开）
 
-#### Table 4A：高并发沙箱启动与端到端批吞吐对比表
+#### Table 4A：纯 CPU 高并发沙箱批吞吐对比表（25 独立行，明确版本、限流与重复次数）
 
-| 主机与隔离模式 | 并发数 `N` | 方法 | 成功数 | 整批耗时 (`s`) ↓ | 平均准备 (`s`) ↓ | 最大准备 (`s`) ↓ | 平均清理 (`s`) ↓ | 吞吐 (`env/s`) ↑ | 相对基线加速 |
-|---|---:|---|---:|---:|---:|---:|---:|---:|---:|
-| **32c 特权 OverlayFS** (`119.8.164.136`, JS/TS) | 16 | Docker / `MiniSandbox-style` / **NodeLite** | 16/16/16 ✅ | `3.73` / `19.48` / **`3.15`** ✅ | `0.52` / `3.26` / **`0.11`** ✅ | `0.76` / `4.44` / **`0.16`** ✅ | `0.20` / `10.80` / **`0.03`** ✅ | `4.29` / `0.82` / **`5.08`** ✅ | `1.19×` / `6.19×` ✅ |
-| **32c 特权 OverlayFS** (JS/TS) | 32 | Docker / `MiniSandbox-style` / **NodeLite** | 32/32/32 ✅ | `5.62` / `43.88` / **`4.65`** ✅ | `0.99` / `7.37` / **`0.53`** ✅ | `2.00` / `12.30` / **`0.64`** ✅ | `0.25` / `29.17` / **`0.08`** ✅ | `5.70` / `0.73` / **`6.88`** ✅ | `1.21×` / `9.44×` ✅ |
-| **32c 特权 OverlayFS** (JS/TS) | 64 | Docker / `MiniSandbox-style` / **NodeLite** | 64/64/64 ✅ | `11.37` / `84.58` / **`8.11`** ✅ | `3.26` / `18.69` / **`0.53`** ✅ | `8.28` / `34.35` / **`1.29`** ✅ | `0.40` / `53.03` / **`0.11`** ✅ | `5.63` / `0.76` / **`7.89`** ✅ | `1.40×` / `10.42×` ✅ |
-| **32c 特权 OverlayFS** (JS/TS) | 128 | Docker / `MiniSandbox-style` / **NodeLite** | 128/128/128 ✅ | `20.28` / `174.71` / **`16.46`** ✅ | `8.61` / `54.89` / **`1.68`** ✅ | `16.79` / `107.13` / **`4.34`** ✅ | `0.42` / `85.79` / **`1.86`** ✅ | `6.31` / `0.73` / **`7.77`** ✅ | `1.23×` / `10.61×` ✅ |
-| **64c 无 Root `bwrap`** (`cluster-4090`, JS/TS) | 32 | `MiniSandbox-style` / **NodeLite-bwrap** | 32/32 ✅ | `58.61` / **`11.43`** ✅ | `8.13` / **`6.21`** ✅ | `13.73` / **`6.54`** ✅ | `30.00` / **`0.14`** ✅ | `0.55` / **`2.80`** ✅ | **`5.13×`** ✅ |
-| **64c 无 Root `bwrap`** (JS/TS) | 64 | `MiniSandbox-style` / **NodeLite-bwrap** | 64/64 ✅ | `188.41` / **`15.21`** ✅ | `41.32` / **`8.42`** ✅ | `121.60` / **`8.72`** ✅ | `113.36` / **`0.22`** ✅ | `0.34` / **`4.21`** ✅ | **`12.39×`** ✅ |
-| **64c 无 Root `bwrap`** (JS/TS) | 128 | `MiniSandbox-style` / **NodeLite-bwrap** | 128/128 ✅ | `591.52` / **`28.14`** ✅ | `114.08` / **`17.03`** ✅ | `298.91` / **`18.22`** ✅ | `373.20` / **`0.41`** ✅ | `0.22` / **`4.55`** ✅ | **`21.02×`** ✅ |
-| **64c 无 Root `bwrap`** (JS/TS) | 256 | `MiniSandbox-style` / **NodeLite-bwrap** | `[TODO: 复验]` | `EMFILE Crash` / `[TODO]` | `—` / `[TODO]` | `—` / `[TODO]` | `—` / `[TODO]` | `0` / `[TODO]` | `[TODO]` |
-| **32c 特权 OverlayFS** (**Python** 对齐) | 64 | Docker / **MiniSandbox (官方)** / **NodeLite V3** | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` |
+| Host / Workload | Version / Throttle / Reps | `N` | Method | `OK / N` | Wall (`s`) ↓ | Prep Mean / P95 (`s`) | Prep Max (`s`) | Clean Mean (`s`) | `Env / s` ↑ | `×` vs Ref. ↑ |
+|---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|
+| `32c JS` (`119.8.164.136`, 4 profs) | `legacy / tar=16 / 1` | 16 | `Docker` *(ref.)* | `16/16` ✅ | `3.732` ✅ | `0.516 / —` ✅ | `0.760` ✅ | `0.200` ✅ | `4.29` ✅ | `1.00×` |
+| `32c JS` | `legacy / tar=16 / 1` | 16 | `Tarball-JS` | `16/16` ✅ | `19.476` ✅ | `3.262 / —` ✅ | `4.435` ✅ | `10.804` ✅ | `0.82` ✅ | `0.19×` |
+| `32c JS` | `legacy / — / 1` | 16 | `NodeLite` | `16/16` ✅ | `3.148` ✅ | `0.114 / —` ✅ | `0.155` ✅ | `0.032` ✅ | `5.08` ✅ | `1.19×` |
+| `32c JS` | `legacy / tar=16 / 1` | 32 | `Docker` *(ref.)* | `32/32` ✅ | `5.618` ✅ | `0.992 / —` ✅ | `2.001` ✅ | `0.254` ✅ | `5.70` ✅ | `1.00×` |
+| `32c JS` | `legacy / tar=16 / 1` | 32 | `Tarball-JS` | `32/32` ✅ | `43.875` ✅ | `7.369 / —` ✅ | `12.297` ✅ | `29.169` ✅ | `0.73` ✅ | `0.13×` |
+| `32c JS` | `legacy / — / 1` | 32 | `NodeLite` | `32/32` ✅ | `4.648` ✅ | `0.530 / —` ✅ | `0.638` ✅ | `0.075` ✅ | `6.88` ✅ | `1.21×` |
+| `32c JS` | `legacy / tar=16 / 1` | 64 | `Docker` *(ref.)* | `64/64` ✅ | `11.371` ✅ | `3.256 / —` ✅ | `8.281` ✅ | `0.397` ✅ | `5.63` ✅ | `1.00×` |
+| `32c JS` | `legacy / tar=16 / 1` | 64 | `Tarball-JS` | `64/64` ✅ | `84.579` ✅ | `18.688 / —` ✅ | `34.347` ✅ | `53.026` ✅ | `0.76` ✅ | `0.13×` |
+| `32c JS` | `legacy / — / 1` | 64 | `NodeLite` | `64/64` ✅ | `8.114` ✅ | `0.528 / —` ✅ | `1.289` ✅ | `0.110` ✅ | `7.89` ✅ | `1.40×` |
+| `32c JS` | `legacy / tar=16 / 1` | 128 | `Docker` *(ref.)* | `128/128` ✅ | `20.276` ✅ | `8.607 / —` ✅ | `16.788` ✅ | `0.415` ✅ | `6.31` ✅ | `1.00×` |
+| `32c JS` | `legacy / tar=16 / 1` | 128 | `Tarball-JS` | `128/128` ✅ | `174.714` ✅ | `54.892 / —` ✅ | `107.129` ✅ | `85.791` ✅ | `0.73` ✅ | `0.12×` |
+| `32c JS` | `legacy / — / 1` | 128 | `NodeLite` | `128/128` ✅ | `16.464` ✅ | `1.679 / —` ✅ | `4.339` ✅ | `1.855` ✅ | `7.77` ✅ | `1.23×` |
+| `64c JS, rootless` (`cluster-4090`, 2 profs) | `legacy / tar=16 / 1` | 16 | `Tarball-JS` *(ref.)* | `16/16` ✅ | `21.855` ✅ | `6.947 / —` ✅ | `7.172` ✅ | `6.313` ✅ | `0.73` ✅ | `1.00×` |
+| `64c JS, rootless` | `legacy / — / 1` | 16 | `NodeLite-bwrap` | `16/16` ✅ | `5.086` ✅ | `1.017 / —` ✅ | `1.126` ✅ | `0.032` ✅ | `3.15` ✅ | `4.30×` |
+| `64c JS, rootless` | `legacy / tar=16 / 1` | 32 | `Tarball-JS` *(ref.)* | `32/32` ✅ | `58.614` ✅ | `8.128 / —` ✅ | `13.731` ✅ | `29.997` ✅ | `0.55` ✅ | `1.00×` |
+| `64c JS, rootless` | `legacy / — / 1` | 32 | `NodeLite-bwrap` | `32/32` ✅ | `11.432` ✅ | `6.214 / —` ✅ | `6.540` ✅ | `0.137` ✅ | `2.80` ✅ | `5.13×` |
+| `64c JS, rootless` | `legacy / tar=16 / 1` | 64 | `Tarball-JS` *(ref.)* | `64/64` ✅ | `188.405` ✅ | `41.318 / —` ✅ | `121.600` ✅ | `113.358` ✅ | `0.34` ✅ | `1.00×` |
+| `64c JS, rootless` | `legacy / — / 1` | 64 | `NodeLite-bwrap` | `64/64` ✅ | `15.205` ✅ | `8.419 / —` ✅ | `8.721` ✅ | `0.224` ✅ | `4.21` ✅ | `12.39×` |
+| `64c JS, rootless` | `legacy / tar=16 / 1` | 128 | `Tarball-JS` *(ref.)* | `128/128` ✅ | `591.523` ✅ | `114.082 / —` ✅ | `298.913` ✅ | `373.199` ✅ | `0.22` ✅ | `1.00×` |
+| `64c JS, rootless` | `legacy / — / 1` | 128 | `NodeLite-bwrap` | `128/128` ✅ | `28.144` ✅ | `17.026 / —` ✅ | `18.224` ✅ | `0.414` ✅ | `4.55` ✅ | `21.02×` |
+| `64c JS, rootless` | `V3 / tar=16 / 3` | 256 | `Tarball-JS` *(ref.)* | `□ / 256` | `□` | `□ / □` | `□` | `□` | `□` | `□` |
+| `64c JS, rootless` | `V3 / — / 3` | 256 | `NodeLite-bwrap` | `□ / 256` | `□` | `□ / □` | `□` | `□` | `□` | `□` |
+| `32c Python` (`119.8.164.136`, 2 profs) | `V3 / — / 3` | 64 | `Docker` *(ref.)* | `□ / 64` | `□` | `□ / □` | `□` | `□` | `□` | `1.00×` |
+| `32c Python` | `official / — / 3` | 64 | `MiniSandbox (官方)` | `□ / 64` | `□` | `□ / □` | `□` | `□` | `□` | `□` |
+| `32c Python` | `V3 / — / 3` | 64 | `NodeLite V3` | `□ / 64` | `□` | `□ / □` | `□` | `□` | `□` | `□` |
 
-> *表注*：32c 与 64c `N=16..128` 实测数据已直接来自 `ICML 2027 Paper/exp_results/exp3_concurrency_32c.json` 与 `exp3_rootless_bwrap_concurrency.json`。`N=256` 需补落盘正式 JSON 并记录 `ulimit -n` 上限；Python `N=64` 用于在 MiniSandbox 原生主场做同机高并发对齐。
+> *表注*：历史 20 行与 V3 新测 5 行明确通过 `Version / Throttle / Reps` 列分面，不把历史 16–128 与 V3 256 混连成同版本曲线；`N=256` 沿用与历史 `64c` 一致的 `tar=16` 解压信号量与真实可执行就绪探针，并在 `N=128` 顺跑 1 批 V3 锚点交叉核验版本一致性。
 
-#### Table 4B：OverlayFS 叠层深度与自动扁平化微基准（`119.8.164.136`，每格 30 次重复中位数 / P95）
+#### Table 4B：OverlayFS 叠层深度与扁平化微基准（20 独立行：`2 仓 × 冷/热页缓存 × 5 形态`，每格 30 次重复报 P50 / P95）
 
-| 叠层形态（以 `vuejs/core` 与 `axios/axios` 为代表） | OverlayFS `lowerdir` 层数 | 沙箱 `attach` 延迟 (`ms`, P50 / P95) | 遍历 `stat` 延迟 (`ms`, 全 `node_modules`) | 真实单测 `exec` 延迟 (`ms`, P50 / P95) | 增量层物理占盘 (`MB`) | 增量构建相对全量加速 |
-|---|---:|---:|---:|---:|---:|---:|
-| **Depth = 0**（单层干净扁平 `DEP_ROOT`） | 1 | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` *(全量基准)* | `1.00×` |
-| **Depth = 1**（1 层 `INCREMENTAL_DELTA`） | 2 | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` |
-| **Depth = 2**（2 层 `INCREMENTAL_DELTA`，默认上限） | 3 | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` |
-| **Depth = 3**（取消上限对照，仅作微基准） | 4 | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` |
-| **Auto-Compacted → 0**（触发 `depth > 2` 或 `delta > 0.60 × parent` 自动扁平化） | 1 | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` |
+| Repo | Page Cache | Target Form | Actual Depth | `lowerdirs` | Build (`ms`) | Compact (`ms`) | Attach (`ms`, P50/P95) | Walk `stat` (`ms`, P50/P95) | Test `exec` (`ms`, P50/P95) | Delta (`MB`) | Full / Build Ratio |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `vuejs/core` | Cold | `Depth 0` (Flat) | `0` | `1` | `□` | `—` | `□ / □` | `□ / □` | `□ / □` | `□` *(base)* | `1.00×` |
+| `vuejs/core` | Cold | `Depth 1` | `1` | `2` | `□` | `—` | `□ / □` | `□ / □` | `□ / □` | `□` | `□` |
+| `vuejs/core` | Cold | `Depth 2` *(默认上限)* | `2` | `3` | `□` | `—` | `□ / □` | `□ / □` | `□ / □` | `□` | `□` |
+| `vuejs/core` | Cold | `Depth 3` *(取消上限)* | `3` | `4` | `□` | `—` | `□ / □` | `□ / □` | `□ / □` | `□` | `□` |
+| `vuejs/core` | Cold | `Auto-Compacted → 0` | `0` | `1` | `□` | `□` | `□ / □` | `□ / □` | `□ / □` | `□` | `□` |
+| `vuejs/core` | Warm | `Depth 0` (Flat) | `0` | `1` | `□` | `—` | `□ / □` | `□ / □` | `□ / □` | `□` *(base)* | `1.00×` |
+| `vuejs/core` | Warm | `Depth 1` | `1` | `2` | `□` | `—` | `□ / □` | `□ / □` | `□ / □` | `□` | `□` |
+| `vuejs/core` | Warm | `Depth 2` *(默认上限)* | `2` | `3` | `□` | `—` | `□ / □` | `□ / □` | `□ / □` | `□` | `□` |
+| `vuejs/core` | Warm | `Depth 3` *(取消上限)* | `3` | `4` | `□` | `—` | `□ / □` | `□ / □` | `□ / □` | `□` | `□` |
+| `vuejs/core` | Warm | `Auto-Compacted → 0` | `0` | `1` | `□` | `□` | `□ / □` | `□ / □` | `□ / □` | `□` | `□` |
+| `axios/axios` | Cold | `Depth 0` (Flat) | `0` | `1` | `□` | `—` | `□ / □` | `□ / □` | `□ / □` | `□` *(base)* | `1.00×` |
+| `axios/axios` | Cold | `Depth 1` | `1` | `2` | `□` | `—` | `□ / □` | `□ / □` | `□ / □` | `□` | `□` |
+| `axios/axios` | Cold | `Depth 2` *(默认上限)* | `2` | `3` | `□` | `—` | `□ / □` | `□ / □` | `□ / □` | `□` | `□` |
+| `axios/axios` | Cold | `Depth 3` *(取消上限)* | `3` | `4` | `□` | `—` | `□ / □` | `□ / □` | `□ / □` | `□` | `□` |
+| `axios/axios` | Cold | `Auto-Compacted → 0` | `0` | `1` | `□` | `□` | `□ / □` | `□ / □` | `□ / □` | `□` | `□` |
+| `axios/axios` | Warm | `Depth 0` (Flat) | `0` | `1` | `□` | `—` | `□ / □` | `□ / □` | `□ / □` | `□` *(base)* | `1.00×` |
+| `axios/axios` | Warm | `Depth 1` | `1` | `2` | `□` | `—` | `□ / □` | `□ / □` | `□ / □` | `□` | `□` |
+| `axios/axios` | Warm | `Depth 2` *(默认上限)* | `2` | `3` | `□` | `—` | `□ / □` | `□ / □` | `□ / □` | `□` | `□` |
+| `axios/axios` | Warm | `Depth 3` *(取消上限)* | `3` | `4` | `□` | `—` | `□ / □` | `□ / □` | `□ / □` | `□` | `□` |
+| `axios/axios` | Warm | `Auto-Compacted → 0` | `0` | `1` | `□` | `□` | `□ / □` | `□ / □` | `□ / □` | `□` | `□` |
+
+> *表注*：每仓冻结至少 4 个不同真实 `DEP_ROOT` 节点链且逐边验证 4 项安全守卫、实际 `depth` 与压平状态（因主清单 `Wmulti-JS+Build` 保持 29 Commit 且仅含 `axios` 3 个提交，故为 Table 4B 微基准单独增列第 4 个不同 `DEP_ROOT` 的 `axios` 真实历史提交写入 `microbench_depth_catalog.json`，构造 `3` 条合法父边以实测 `Depth=3`），尽量针对同一目标最终提交构造不同深度（排除代码体量差异）；冷缓存下 `Walk` 与 `Test` 分别独立执行 `sync && echo 3 > /proc/sys/vm/drop_caches`。
+
+#### Table 4C（必做，对齐 SWE-MiniSandbox Table 4 单变量设计）：真实 RL 管线内嵌高并发压力测试（15 独立行，固定 `bcs = 16`，扫描 `n ∈ {2, 4, 8}` × 5 后端 × 3 种子 × 前 5 steps）
+
+> **强制执行与去混杂设计**：固定模型 `Qwen/Qwen3-4B-Instruct-2507`（`veRL + vLLM + FSDP + LoRA BF16 r=32 α=64, use_kl_loss=True`）、固定每步题数 **`bcs = 16`**（严格对齐 SWE-MiniSandbox Table 4 单节点固定题数设计，彻底消除题数与每题轨迹数的混杂！）、仅变化每题 rollout 数 `n ∈ {2, 4, 8}` → `Env_n ∈ {32, 64, 128}`；固定冻结预算 **`B_max = B_med`**、前台并发上限 `fg_concurrency = Env_n`（按实际服务线程池封顶并记录在 `manifest.json`）、**冷空缓存初态**（每组作业独占全新空 `store_root`、`costdb.sqlite` 与私有 `pm_cache_snapshot` 副本）、统一计时边界（从 Step 1 首个生成请求发起至 Step 5 优化器/检查点步结束，不含一次性模型权重加载），跑 **前 5 steps × 3 种子（`2028/2029/2030`）**（共 45 组 = 225 steps，预估 **`90–120 GPU-h`**）。
+
+| `Env_n` (`bcs × n`) | Backend | Valid Seeds | Peak Conc. | `Env Prepare` (`s`) ↓ | `Rollout Time` (`s`) ↓ | `Reward / Test` (`s`) ↓ | Step Wall (`s`) ↓ | `Env-Blocked` (`%`) ↓ | `NVML GPU Idle` (`%`) ↓ | `×` vs Docker Prep ↑ |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `32` (`16 × 2`) | `Docker`, LRU | `□ / 3` | `□` | `□` | `□` | `□` | `□` | `□` | `□` | `1.00×` |
+| `32` (`16 × 2`) | `Tarball-JS` (`MiniSandbox-style`) | `□ / 3` | `□` | `□` | `□` | `□` | `□` | `□` | `□` | `□` |
+| `32` (`16 × 2`) | `B7 + P2`, GDSF | `□ / 3` | `□` | `□` | `□` | `□` | `□` | `□` | `□` | `□` |
+| `32` (`16 × 2`) | `P2 + RG`, W-GDSF | `□ / 3` | `□` | `□` | `□` | `□` | `□` | `□` | `□` | `□` |
+| `32` (`16 × 2`) | **`NodeLite V3`, F11-E** | **`□ / 3`** | **`□`** | **`□`** | **`□`** | **`□`** | **`□`** | **`□`** | **`□`** | **`□`** |
+| `64` (`16 × 4`) | `Docker`, LRU | `□ / 3` | `□` | `□` | `□` | `□` | `□` | `□` | `□` | `1.00×` |
+| `64` (`16 × 4`) | `Tarball-JS` (`MiniSandbox-style`) | `□ / 3` | `□` | `□` | `□` | `□` | `□` | `□` | `□` | `□` |
+| `64` (`16 × 4`) | `B7 + P2`, GDSF | `□ / 3` | `□` | `□` | `□` | `□` | `□` | `□` | `□` | `□` |
+| `64` (`16 × 4`) | `P2 + RG`, W-GDSF | `□ / 3` | `□` | `□` | `□` | `□` | `□` | `□` | `□` | `□` |
+| `64` (`16 × 4`) | **`NodeLite V3`, F11-E** | **`□ / 3`** | **`□`** | **`□`** | **`□`** | **`□`** | **`□`** | **`□`** | **`□`** | **`□`** |
+| `128` (`16 × 8`) | `Docker`, LRU | `□ / 3` | `□` | `□` | `□` | `□` | `□` | `□` | `□` | `1.00×` |
+| `128` (`16 × 8`) | `Tarball-JS` (`MiniSandbox-style`) | `□ / 3` | `□` | `□` | `□` | `□` | `□` | `□` | `□` | `□` |
+| `128` (`16 × 8`) | `B7 + P2`, GDSF | `□ / 3` | `□` | `□` | `□` | `□` | `□` | `□` | `□` | `□` |
+| `128` (`16 × 8`) | `P2 + RG`, W-GDSF | `□ / 3` | `□` | `□` | `□` | `□` | `□` | `□` | `□` | `□` |
+| `128` (`16 × 8`) | **`NodeLite V3`, F11-E** | **`□ / 3`** | **`□`** | **`□`** | **`□`** | **`□`** | **`□`** | **`□`** | **`□`** | **`□`** |
 
 ### 5.2 零上下文执行手册（Exp. 4）
-1. **复用已有 JS/TS 并发结果**：`N=16/32/64/128` 数据已在 `ICML 2027 Paper/exp_results/exp3_concurrency_32c.json` 和 `exp3_rootless_bwrap_concurrency.json`。
-2. **补测 `cluster-4090` 无 root `bwrap` `N=256` 正式落盘**：
-   - 在 `cluster-4090`（`/mnt/data/users/xingkun/nodelite_exp4/`）使用 `nodelite_v3` 的 `RootlessBwrapBackend`（确保 `chmod -R u+rwx` 清理已生效）与 `MiniSandbox-style` 在相同 `ulimit -n` 下运行 `N=256`，记录成功数、崩溃错误码（如 `EMFILE`）、`batch_wall_s`、`avg_prep_s`、`avg_clean_s`，写入 `exp4_rootless_n256.json`。
-3. **补测 Python `N=64`（`119.8.164.136`）**：
-   - 选用 `Wmulti-Python` 中 2 个已验通 Commit（1 个纯 Python 如 `pytest`/`django` + 1 个含扩展如 `scikit-learn`/`astropy`），同时并发启动 `N=64` 个沙箱运行真实单测，对比 `Docker`、**官方 MiniSandbox**、`NodeLite V3 (PrivilegedOverlayBackend)`，输出 `exp4_python_n64.json`。
-4. **补测 Table 4B OverlayFS 叠层深度微基准（`119.8.164.136`）**：
-   - 编写 `/data/nodelite/scripts/icml_exp4_overlay_depth_microbench.py`，使用 `vuejs/core`（`pnpm`）与 `axios/axios`（`npm`）的真实历史 Commit 链构建 `depth = 0, 1, 2, 3` 及自动扁平化层；每次测量前 `sync && echo 3 > /proc/sys/vm/drop_caches`（测冷页缓存）以及热页缓存两组，重复 30 次记录 P50/P95 的 `attach_ms`、全目录 `os.walk + lstat` 耗时、`exec_ms` 与唯一 inode 占盘；输出 `exp4_overlay_depth.json`。
-5. **验收门禁**：所有测试完成后 `grep " overlay " /proc/mounts | grep "/rollouts/" | wc -l == 0`；无残留临时目录；`bwrap` 写隔离验证通过。
+- 4A 补测 `cluster-4090` `N=256`（加 `N=128` V3 锚点）与 `119.8.164.136` Python `N=64`（3 批独立重复 + 逐环境 P95）；4B 编写 `icml_exp4_overlay_depth_microbench.py` 跑全 20 格 × 30 次；4C 复用 Exp. 5 `veRL` 管线与 `server.py` 跑完 45 组 5-step 并发压力测试并同步采样每批唯一环境数与排队时长，输出 `/data/nodelite/results/icml2027_final/exp4_*.json`。
 
 ---
 
-## 6. Exp. 5（RQ5，P0，ICML 核心门票）：真实端到端 Coding Agent RL 训练
+## 6. Exp. 5（RQ5，P0 核心门票）：3 模型 × 3 种子多 Commit 在线 GRPO RL 训练
 
 ### 6.1 可直接放入论文的表格模板
 
-#### Table 5A：单版本预装场景收益边界（已有真实 RL 记录，全部已实测 ✅ —— 仅作适用边界说明）
+#### Table 5A（放入附录）：单版本预装场景历史边界（全部已复算 ✅）
 
-| 训练设置与硬件 | 模型 | 步数 / 并发 | 对比方法 | 反馈等待 (`s`) | 整份作业墙钟 (`s`) | 每步沙箱准备 (`s`) | GPU-Hours 节省 | 科学边界说明 |
-|---|---|---:|---|---:|---:|---:|---:|---|
-| SWE-smith 单 Commit 预装 · 8×L40S（老白） | `Qwen3-4B-Instruct` | 10 steps / 同步 | Docker vs NodeLite (V2) | `477.3` vs **`448.4`** (`-6.1%`) ✅ | `4317.8` vs **`4291.6`** ✅ | `<1ms` *(全驻留)* | `0.61%` ✅ | 64 仓单 Commit 全部预装驻留，生成+更新占 87.5%，验证单版本环境非瓶颈 |
-| SWE-smith 单 Commit · 8×A100（早期 GRPO） | `Qwen2.5-Coder-3B` | 12 steps / `N=64` | Docker vs NodeLite | — | — | `8.32` vs **`3.82`** (`2.18×`) ✅ | — | 仅报告批量沙箱准备加速；不作为质量提升证据 |
-| SWE-smith 单 Commit · 8×A100（早期 GRPO） | `Qwen2.5-Coder-7B` | 6 steps / `N=32` | Docker vs NodeLite | — | — | `5.61` vs **`1.92`** (`2.91×`) ✅ | — | 仅报告批量沙箱准备加速 *(不夸大 24 题 `4/24→5/24` 涨点)* |
+**面板 5A-1：早期 A100 自写 GRPO + LoRA (`r=32, α=64`) 单版本记录（`results/exp2_grpo_{3b,7b}_{docker,nodelite}.json`）**
 
-#### Table 5B（Kill-Test #3 核心主表）：多 Commit 有界物理缓存真实在线 GRPO RL 训练对比
+| Model | Backend | Steps × Rollouts | Prep/step (`s`) | Rollout/step (`s`) | Train Wall (`s`) | Timeouts | Final `P@1` | Final `P@4` |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| `Qwen2.5-Coder-3B` | `Docker` | `12 × 64` | `8.323` ✅ | `338.567` ✅ | `4,528.64` ✅ | `18` ✅ | `1/24` ✅ | `3/24` ✅ |
+| `Qwen2.5-Coder-3B` | `NodeLite` | `12 × 64` | `3.817` (`2.18×`) ✅ | `297.067` ✅ | `4,132.37` (`-8.75%`) ✅ | `19` ✅ | `1/24` ✅ | `2/24` ✅ |
+| `Qwen2.5-Coder-7B` | `Docker` | `6 × 32` | `5.607` ✅ | `158.473` ✅ | `1,091.67` ✅ | `0` ✅ | `0/24` ✅ | `3/24` ✅ |
+| `Qwen2.5-Coder-7B` | `NodeLite` | `6 × 32` | `1.924` (`2.91×`) ✅ | `151.719` ✅ | `1,083.60` (`-0.74%`) ✅ | `0` ✅ | `0/24` ✅ | `5/24` ✅ |
 
-> **实验设定**：CPU-GPU 分离架构（GPU 集群跑 `vLLM` Rollout + `GRPO` 策略更新，通过 HTTPS 并发请求 `119.8.164.136:443` 统一环境执行服）；训练集为 **多 Commit 真实任务集**（`Wmulti-JS+Build` 衍生出的多 Commit Buggy 任务池，或联合 `Multi-SWE-bench JS/TS` 可验证任务池，共 $\ge 40$ 个跨多 Commit 任务）；执行服施以**统一硬物理缓存预算 `B_max = B_med`（或紧预算 `B_conc`）**；训练步数 **$\ge 40$ steps**（每步 Rollout 批大小 $B_{\text{batch}} = 32$ 或 $64$，每题 $G = 4$ 或 $8$ 条轨迹），各方法使用完全相同的随机种子、模型初始权重与超参。
+**面板 5A-2：老白 8×L40S 单版本预装 `Qwen3-4B` 历史配对记录（来源：`20261224-白-NodeLite-Highlights-2026-12-23.md`）**
 
-| 方法（仅替换环境执行服后端） | 模型与 GPU | 训练步数 / 每步并发 | 平均步耗时 (`s/step`) ↓ | 分段耗时：`Gen / EnvWait / Update` (`s`) | GPU 空闲占比 (`%`, EnvWait/Step) ↓ | 有效轨迹吞吐 (`Eff. Traj / GPU-h`) ↑ | 总训练 GPU-Hours ↓ | 节省 GPU-Hours (`%`) ↑ | **官方 Docker 独立评测** 留出集 `Pass@1` (`%`) | 最终平均 Reward |
-|---|---|---:|---:|---|---:|---:|---:|---:|---:|---:|
-| `Docker` (缓存受限) | `Qwen2.5-Coder-3B` *(或 `Qwen3-4B`)* · 8×A100/5090 | `40–50` / `32` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `0.0%` | `[TODO]` | `[TODO]` |
-| `MiniSandbox-style` | 同上 | `40–50` / `32` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` |
-| `B7 + P2 + GDSF` | 同上 | `40–50` / `32` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` | `[TODO]` |
-| **`NodeLite V3 (P2 + RG + F11-E)`** | 同上 | `40–50` / `32` | **`[TODO]`** | **`[TODO]`** | **`[TODO]`** | **`[TODO]`** | **`[TODO]`** | **`[TODO]`** | **`[TODO]`** *(持平无掉点)* | **`[TODO]`** |
+| Model / Cluster | Backend | Steps | Feedback Wait (`s`) | Job Wall (`s`) | Est. Allocated `GPU-h` *(按 8 卡整机独占折算)* | Actual Updates |
+|---|---|---:|---:|---:|---:|---:|
+| `Qwen3-4B` / 8×L40S | `Docker` | `10` | `477.32` ✅ | `4,317.84` ✅ | `9.5952` *(估算)* ✅ | `6` ✅ |
+| `Qwen3-4B` / 8×L40S | `NodeLite (V2)` | `10` | `448.36` (`-6.07%`) ✅ | `4,291.60` (`-0.61%`) ✅ | `9.5369` (`-0.61%`, *估算*) ✅ | `6` ✅ |
 
-> *表注*：每步同时记录 `gen_s`（模型推理生成）、`env_wait_s`（含环境准备排队 + 构建 + 挂载 + 沙箱测试执行 + 清理，且单独拆出 `env_prep_wait_s` 与 `test_exec_s`）、`update_s`（logprob/GRPO 反传更新）；**训练后的 Checkpoint 必须在独立未见测试集上全部统一送入官方 Docker 容器评测 `Pass@1`**，消除任何“自测自评”质疑。同时输出 **Fig. 5（双子图）**：(a) 随墙钟时间（GPU-Hours）推进的 Reward 与累计有效轨迹曲线；(b) 随训练步数推进的 Reward 曲线重合度（证明策略动力学等价）。
+> *表注*：5A-2 源自历史项目摘要（该作业独占 8 张 L40S 但生成与训练各占 1 卡，**其实际训练框架与微调方式未从配置文件确认，绝不可将下文新版 `veRL + LoRA` 配方回溯表述为该历史实验事实**）；5A-1 未记录实际分配卡数，故不换算 GPU-h。
 
-### 6.2 零上下文执行手册（Exp. 5）
+#### Table 5B（Kill-Test #3 核心主表，全部必做）：**3 模型跨 2 家族 × 3 种子（`2028/2029/2030`）× 冻结 `80 steps`** 多 Commit 在线 GRPO RL 主对比
 
-#### Step 5.1：构造多 Commit 可评测 RL 任务池（训练集 + 独立留出测试集）
-1. **任务池构建原则**：不能再使用每仓只有 1 个固定 Commit 的原始 SWE-smith 64 仓镜像！必须保证训练过程中每个 Step 采样的任务跨越多仓库的**不同历史 Commit**，从而在真实训练中触发跨 Commit 依赖/构建产物复用与有限缓存驱逐。
-2. **具体构造路径（二选一，优先方案 A）**：
-   - **方案 A（Multi-SWE-bench + `Wmulti-JS+Build` 真实多 Commit 任务池）**：
-     - 直接从 `Wmulti-JS+Build` 的 7 仓 ~28 个已验通历史 Commit 对应的 `Multi-SWE-bench` / `SWE-PolyBench` 原始 Issue（含 `problem_statement`、`base_commit`、`test_patch`、`gold_patch`）及每个 Commit 上由 SWE-smith 风格 AST 故障注入（或真实历史 Bug Commit）生成的确定性任务中，构建 **训练集 $\ge 60$ 题（覆盖全部 ~28 Commit）** + **独立留出测试集 $\ge 30$ 题（优先独立 Commit 或独立函数模块）**。
-     - 每一道题均需先在干净环境通过 `fail-to-pass` 门禁检查（不打补丁测试失败 `rc != 0`，打入 `gold_patch` 后测试通过 `rc == 0`）。
-   - **方案 B（固定轨迹重放预热 + 在线全量 GRPO）**：若先在 `cluster-4090` 调试接口，可先跑 5 步小规模冒烟验证（`N=16`），打通后再在 `cluster-a100` 或 `cluster-5090` 跑正式 40–50 步。
+> **唯一锁定训练配方与运行边界（三模型、全部后端 100% 一致）**：
+> - **训练框架与微调方式**：**`veRL + vLLM + FSDP + LoRA`**，精度 **`BF16`**，**`rank = 32`**，**`alpha = 64`**，**`dropout = 0`**，目标模块 `all-linear`（不做全参数微调）；显式开启 `actor_rollout_ref.actor.use_kl_loss=True`、`kl_loss_coef=0.01`，关闭重复 `algorithm.use_kl_in_reward=False`。
+> - **缓存预算、并发、初态与计时边界**：固定使用冻结 JS 中等预算 **`B_max = B_med`**（5 后端同字节上限）、`fg_concurrency = 64`（`bcs=8 × G=8`）、**冷空缓存初态**（每作业独立空 `store_root` + 空 `costdb.sqlite` + 私有 `pm_cache_snapshot` 副本）；计时边界统一为 **Step 1 首个生成请求发起至 Step 80 优化器与检查点落盘完成**（不含一次性模型权重下载）。
+> - **三模型 × 3 种子 × 80 steps（共 27 个完整训练作业 + 30 次 60 题独立留出评测）**：
+>   1. `Qwen/Qwen3-4B-Instruct-2507`（Qwen 4B）：**5 后端**（`Docker` / `Tarball-JS` / `B7+P2+GDSF` / **`P2+RG+W-GDSF`** / `NodeLite V3`）× 3 种子 = **15 组**；
+>   2. `Qwen/Qwen2.5-Coder-7B-Instruct`（Qwen 7B）：**2 后端**（`Docker` / `NodeLite V3`）× 3 种子 = **6 组**；
+>   3. `deepseek-ai/DeepSeek-R1-Distill-Llama-8B`（Llama 8B 非 Qwen，MIT 免鉴权）：**2 后端**（`Docker` / `NodeLite V3`）× 3 种子 = **6 组**。
 
-#### Step 5.2：在 `119.8.164.136:443` 启动统一多后端 HTTP/HTTPS 执行服
-- 基于现有 `nodelite_v3/server.py` 扩展为支持 4 种后端切换的统一评测服务（命令行参数 `--backend {docker, minisandbox_style, b7_p2_gdsf, nodelite_v3} --budget-bytes <B_max> --fg-concurrency <F>`）：
-  - **关键接口**：
-    - `POST /register_batch_window`：RL Trainer 在每步 `vLLM` 开始生成 Rollout **之前**，把当前 Step（及可选下一 Step 采样列表）的任务元数据 `(task_id, profile_id, repo, commit)` 推送给执行服——**让 P2 在 GPU 生成 Rollout 期间即可启动后台环境准备！**（对于不支持前瞻的 `Docker` / `MiniSandbox-style` 基线，保持标准按需执行；对于 `B7+P2+GDSF` 与 `NodeLite V3`，同等接收同一批次窗口，确保绝对公平！）
-    - `POST /evaluate_batch`：接收模型生成的 `patch` 列表，并发调用 `engine.acquire_sandbox` → `git apply` → `exec_in_sandbox` → `release_sandbox`，返回每条轨迹的 `{task_id, rollout_id, reward, rc, env_wait_ms, attach_ms, exec_ms, cleanup_ms, cache_hit, build_triggered}`。
-    - `GET /metrics`：返回本步累计 `evictions`、`evicted_bytes`、`peak_committed_bytes`、`host_cpu_s`、`host_ram_gb`。
-- **安全与存储规范（GPU 机端）**：
-  - 在 `cluster-a100` 上所有 Checkpoint、日志与 HuggingFace 缓存必须指向大容量数据盘，**严禁写入 `/` 或 `/dev/shm`**；在 `cluster-5090` 上统一写入 `/mnt/Data/nodelite_exp5/`。
+| Model (HF ID / Family) | Backend | Steps / Updates | Train Wall (`s`) ↓ | `Env-Blocked` (`%`) ↓ | `NVML GPU Idle` (`%`) ↓ | Allocated `GPU-h` ↓ | Saved `GPU-h` (`%`) ↑ | `Valid Traj / GPU-h` ↑ | Held-out `P@1` (`%`) | `Δ P@1` vs Docker (`pp`, 95% CI) | Final Reward *(Steps 71–80)* |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|---:|
+| **`Qwen/Qwen3-4B-Instruct-2507`** *(Qwen 4B)* | `Frozen Base` *(eval only)* | `—` | `—` | `—` | `—` | `—` | `—` | `—` | `□` | `—` | `□` |
+| **`Qwen/Qwen3-4B-Instruct-2507`** | `Docker`, LRU | `80 / □` | `□` | `□` | `□` | `□` | `0.0%` | `□` | `□` | `ref.` | `□` |
+| **`Qwen/Qwen3-4B-Instruct-2507`** | `Tarball-JS` (`MiniSandbox-style`) | `80 / □` | `□` | `□` | `□` | `□` | `□` | `□` | `□` | `□` | `□` |
+| **`Qwen/Qwen3-4B-Instruct-2507`** | `B7 + P2`, GDSF | `80 / □` | `□` | `□` | `□` | `□` | `□` | `□` | `□` | `□` | `□` |
+| **`Qwen/Qwen3-4B-Instruct-2507`** | `P2 + RG`, W-GDSF *(第 5 组归因)* | `80 / □` | `□` | `□` | `□` | `□` | `□` | `□` | `□` | `□` | `□` |
+| **`Qwen/Qwen3-4B-Instruct-2507`** | **`NodeLite V3`, F11-E** | **`80 / □`** | **`□`** | **`□`** | **`□`** | **`□`** | **`□`** | **`□`** | **`□`** | **`□`** | **`□`** |
+| **`Qwen/Qwen2.5-Coder-7B-Instruct`** *(Qwen 7B)* | `Frozen Base` *(eval only)* | `—` | `—` | `—` | `—` | `—` | `—` | `—` | `□` | `—` | `□` |
+| **`Qwen/Qwen2.5-Coder-7B-Instruct`** | `Docker`, LRU | `80 / □` | `□` | `□` | `□` | `□` | `0.0%` | `□` | `□` | `ref.` | `□` |
+| **`Qwen/Qwen2.5-Coder-7B-Instruct`** | **`NodeLite V3`, F11-E** | **`80 / □`** | **`□`** | **`□`** | **`□`** | **`□`** | **`□`** | **`□`** | **`□`** | **`□`** | **`□`** |
+| **`deepseek-ai/DeepSeek-R1-Distill-Llama-8B`** *(Llama 8B)* | `Frozen Base` *(eval only)* | `—` | `—` | `—` | `—` | `—` | `—` | `—` | `□` | `—` | `□` |
+| **`deepseek-ai/DeepSeek-R1-Distill-Llama-8B`** | `Docker`, LRU | `80 / □` | `□` | `□` | `□` | `□` | `0.0%` | `□` | `□` | `ref.` | `□` |
+| **`deepseek-ai/DeepSeek-R1-Distill-Llama-8B`** | **`NodeLite V3`, F11-E** | **`80 / □`** | **`□`** | **`□`** | **`□`** | **`□`** | **`□`** | **`□`** | **`□`** | **`□`** | **`□`** |
 
-#### Step 5.3：运行 4 组完整 RL 对照与独立官方 Docker 评测
-1. 固定全部 RL 超参（`seed=2028`、模型 `Qwen2.5-Coder-3B-Instruct` 或 `Qwen3-4B-Instruct`、`lr=1e-6`、`G=4` 或 `8`、KL 系数、max tokens、相同批次采样顺序 `batch_schedule.json`）。
-2. 依次切换 `119.8.164.136:443` 的 4 种后端（每次切换前清空对象缓存库与 `costdb.sqlite`，确保同等冷启动），运行完整 `40–50` 步，逐步落盘 `step_metrics.jsonl` 与最终模型权重。
-3. **统一独立官方评测**：对 4 组训练产出的最终 Checkpoint（以及 Base 模型）在留出测试集上用 `vLLM` 生成确定性解（greedy 或 `Pass@1`），**全部统一在官方 Docker 容器中执行 `test_patch` 判定 `Pass@1`**。
-4. **输出路径**：`/data/nodelite/results/icml2027_final/exp5_rl_multicommit.json` 及 `exp5_rl_curves/*.jsonl`。
-5. **验收门禁**：
-   - 4 组训练均完整跑满预定步数，0 崩溃、0 环境死锁、0 残留 Overlay 挂载；
-   - 逐步日志中 `Gen + EnvWait + Update + Misc ≈ StepWall`（误差 `< 2%`）；
-   - `NodeLite V3` 相对 `Docker` 的官方独立 `Pass@1` 与 Reward 波动在随机等价误差范围内（无系统性掉点），且实测 `EnvWait` 与总 GPU-Hours 降幅真实可复核。
+#### 全篇必做 GPU 卡时预算明细（LoRA BF16 `r=32, α=64` 估算，须在 2-step 联调后按实测步时更新）
+
+| 必做项 | 规模明细（均 3 种子 `2028/2029/2030`） | 运行组数 | 预估单台 8×L40S 墙钟 | 预估 GPU 卡时 (`GPU-h`) |
+|---|---|---:|---:|---:|
+| **Exp. 4C（必做 5-step 并发压测）** | `Qwen3-4B` × 固定 `bcs=16` × `n∈{2,4,8}` × 5 后端 × 3 种子 × 5 steps | `45` 组 | `11–15 h` | **`90–120 GPU-h`** |
+| **Exp. 5B Model 1（主对照 4B）** | `Qwen/Qwen3-4B-Instruct-2507` × **5 后端** × 3 种子 × 80 steps | `15` 组 | `60–82 h` | **`480–655 GPU-h`** |
+| **Exp. 5B Model 2（尺寸扩展 7B）** | `Qwen/Qwen2.5-Coder-7B-Instruct` × 2 后端 × 3 种子 × 80 steps | `6` 组 | `38–52 h` | **`305–415 GPU-h`** |
+| **Exp. 5B Model 3（非 Qwen 8B）** | `deepseek-ai/DeepSeek-R1-Distill-Llama-8B` × 2 后端 × 3 种子 × 80 steps | `6` 组 | `41–55 h` | **`325–440 GPU-h`** |
+| **独立留出集评测推理** | 3 Base + 27 RL Checkpoint = 30 次 × 60 题 `vLLM` 推理（1,800 生成机会） | `30` 次 | `5–6 h` | **`40–50 GPU-h`** |
+| **全篇必做 GPU 合计** | **27 组完整 80-step RL + 45 组 5-step 压测 + 30 次评测推理** | — | **`155–210 h`** *(单台 8×L40S 约 6.46–8.75 天；其中 5B 占 5.99–8.13 天)* | **`1,240–1,680 GPU-h`** |
+
+### 6.2 零上下文执行手册（Exp. 5：统一评分协议与零模糊超参）
+1. **统一任务池与防读旧产物评分协议（必须与 Exp. 6 共用）**：
+   - 冻结 `tasks.jsonl` + `split.json`：**训练集 120 题**（覆盖全部 29 Commit，真实 Issue 与合成 AST 故障分列标注 `origin`）+ **留出测试集 60 题**（优先额外未见 Commit，同 Commit 异模块题严禁标作未见提交泛化）。每题固定 `task_id`、`base_commit`、`bug_patch`（若原提交已含故障则为 `null`）、`test_patch`、受保护测试 ID、目标与回归测试及评分器版本。
+   - **80 steps 抽样映射**：每种子对 120 题做种子化 Epoch 洗牌循环生成 `80 × 8 = 640` 个题位（`5.33` 个 Epoch），冻结在 `batch_schedule_seed_{2028,2029,2030}.json` 中。
+   - **补丁后重编与作用域规则（核心防污染）**：所有 5 种后端在 rollout 私有 `upperdir` 中先还原同一 buggy 状态再应用模型 `pred_patch`，完整覆盖**仅注入 `bug_patch`、模型空补丁、模型改无关文件、依赖声明越界及构建源码修改**五类情形：① 若 `pred_patch` 触及依赖声明（`package.json` / lockfile / `.npmrc` / `pnpm-workspace.yaml`），统一判为 `INVALID_SCOPE_PATCH`（`reward=0.0`，单独分桶计数）；② 以 **`bug_patch` + `test_patch` + `pred_patch` 的合并最终有效改动**统一判断是否触及参与构建的输入文件（如 Vue `packages/shared/src/**`、Svelte `packages/svelte/src/**`、`audiobookshelf` `client/**`），命中时**全部 5 种后端均在私有 `upperdir` 内执行完全一致的隔离重编后再跑测试**（耗时计入 `test_exec_ms`）；③ 对受保护测试强制校验执行到的测试 ID 与非空执行数（`executed_tests > 0`），彻底杜绝读到打补丁前旧产物或空跑误判！
+   - **GPU 训练前强制预检**：使用同一批固定补丁（`unfixed` 含仅 `bug_patch`、`gold_patch`、`specific_wrong_patch`、`empty_patch`、`irrelevant_file_patch`）在全部 5 个后端 **以及独立干净参考构建**上重放，断言全部 6 侧评分 100% 一致且同时满足 `unfixed` 失败、`gold_patch` 通过、`specific_wrong_patch` 失败（防止五个后端共同读到旧产物而一致误判）。
+2. **唯一锁定 `veRL` 配方（写入 `rl_config_frozen.yaml`，每作业归档实际解析后的 `resolved_verl_config.yaml`）**：
+   - 框架：`veRL`（固定 Git SHA，核验所锁版本与下述键名一致）+ `vLLM` + `FSDP` + `LoRA`（`BF16`, `r=32`, `alpha=64`, `dropout=0`, `target_modules=all-linear`）；
+   - 交互与生成：单轮补丁生成（`max_turns=1`，按模型冻结聊天模板与解码参数，同模型各后端完全一致：`temperature=0.8`、`top_p=0.95`、`max_prompt_tokens=8192`、`max_response_tokens=4096`、`request_timeout_s=180`、`max_retries=0`）；
+   - GRPO 更新与 KL 显式生效：`lr=1e-6`、`AdamW`、**`actor_rollout_ref.actor.use_kl_loss=True`**、**`actor_rollout_ref.actor.kl_loss_coef=0.01`**、`actor_rollout_ref.actor.kl_loss_type=low_var_kl`、**`algorithm.use_kl_in_reward=False`**（防止重复扣 KL）；`bcs=8`、`G=8`（`Env_n=64`）、`steps=80`、规则奖励 `r=1.0`（目标测试全过且回归 0 退化）否则 `0.0`；**对全 0 与全 1 两类 `std == 0` 组统一在混合 batch 内置零 advantage 并分别计数 `zero_var_all0_groups` / `zero_var_all1_groups`**，若整批 `0` 个有效组（全为 `std == 0`），**跳过该步 optimizer、LR scheduler 与 KL 更新**（记入 `skipped_zero_var_steps`，不计入 `actual_updates`）；`Final Reward` 固定统计最后 10 步均值（`steps 71–80`）；可见窗口固定推送 `当前步 + 下一步` 共 2 步批次。
+3. **口径、效率归因与 60 题配对统计精度**：
+   - **恢复精确指标公式**：`Allocated GPU-h` = $\sum_k (\text{allocated\_gpus}_k \times \Delta t_k) / 3600$；`Valid Traj` = 按唯一 `rollout_id` 去重且干净终结为二元 `PASS` 或 `FAIL` 的轨迹数（`INVALID_SCOPE_PATCH`、`PATCH_APPLY_ERR`、`BUILD_ERR`、`TEST_NOT_FOUND`、`TIMEOUT`、`INFRA_EXC` 均单列且不计入 `Valid Traj`）；严格分列 `Env-Blocked (%)`（trainer 主循环关键路径非重叠等待占比）与 `NVML GPU Idle (%)`（1s `pynvml` 采样 `<5%` 占比）。
+   - **效率归因与固定补丁重放对照**：除端到端 80-step `GPU-h` 外，逐 step 记录 `valid_groups`、`generated_tokens`、`actual_optimizer_steps`、`timeouts` 与 `infra_exceptions`；并从 `Qwen3-4B` 一个正式种子录制的真实补丁流、任务流与请求到达时序做一组**完全相同补丁与到达时序的 5 后端重放对照**，将纯沙箱加速贡献与随机生成长度/更新步数差异彻底剥离！
+   - **60 题留出集配对估计量与精度声明**：预注册主估计量为 60 题逐题配对 3 种子平均差 $\bar{d}_i = \frac{1}{3}\sum_{s=1}^{3}(y_{i,s}^{\text{NL}} - y_{i,s}^{\text{Docker}})$ 及按仓分层配对 bootstrap 95% CI（严禁对 3 种子平均后的分数值套用二元 McNemar；仅按单种子二元结果分列报告精确 McNemar 统计）；同时显式注明统计检验力边界——即便简化为 60 道独立二元题且 0 个不利分歧，单侧 95% 精确二项上界仍为 $1 - 0.05^{1/60} = 4.87\%$（系对单类不利事件率的示意，不同于配对 `Δ P@1` 区间）；因此保留 60 题作为质量无退化检查，事前登记非劣界 $\delta = 2.0\text{ pp}$，若预定估计量 95% CI 下界 $\le -2.0\text{ pp}$，则如实报告“尚不能在 2 pp 边界内证明非劣”。
+4. **多 GPU 节点并行防冲突**：若两台 8 卡 GPU 机并行，必须为每个训练作业启动独立 `--job-id`、独立 `--store-root`、独立 `costdb.sqlite`、独立端口与绑定 CPU 核（或两台独立 CPU 执行服），严禁共用同一执行服清库干扰。
 
 ---
 
-## 7. Exp. 6（RQ6，P0）：语义等价性、运行时自动回退、对抗失效注入与写隔离安全审计
+## 7. Exp. 6（RQ6，P0）：语义等价性、运行时自动回退与可观察安全审计
 
 ### 7.1 可直接放入论文的表格模板
 
-#### Table 6A：跨语言干净构建 / 官方 Docker vs NodeLite V3 语义等价性与自动回退矩阵
+#### Table 6A：跨语言与跨模型语义等价性矩阵（8 独立行：历史纠偏 2 + 三语言正负例 3 + Exp. 5 三模型分列 3）
 
-| 审计工作集与语言 | 对比基线 | 评测样本数 | 判定一致率 (`%`) | 假阳性 `FP` ↓ | 假阴性 `FN` ↓ | 异常 `Exc` ↓ | 自动安全回退触发与通过率 | 状态 |
-|---|---|---:|---:|---:|---:|---:|---|---|
-| **SWE-smith 真实 LLM Patch (3B + 7B, JS/TS)** | 官方 Docker | `65` (42 + 23) | **`100.0%`** ✅ | **`0`** ✅ | **`0`** ✅ | **`0`** ✅ | `—` | 已完 ✅ |
-| **SWE-smith Buggy + Golden 全量审计 (JS/TS)** | 官方 Docker | `240` (120 + 120) | `97.1%` *(精确失败集)* ✅ | **`0`** ✅ | `4` *(上游非确定性)* ✅ | `32/32` *(双边一致)* ✅ | `—` | 已完 ✅ |
-| **`Wmulti-JS+Build` 全 Commit 等价校验 (JS/TS)** | 干净独立安装 | `[TODO: ~29]` *(含 `svelte@b0374f88`)* | `[TODO]` *(目标 `100%`)* | `[TODO: 0]` | `[TODO: 0]` | `[TODO: 0]` | `svelte@b0374f88` 校验拦截→自动 fresh 回退→`rc=0` `[TODO]` | 待跑 |
-| **`Wmulti-Python` 全 Commit 等价校验 (Python)** | 干净 `venv` / 官方 Docker | `8` | `[TODO]` *(目标 `100%`)* | `[TODO: 0]` | `[TODO: 0]` | `[TODO: 0]` | `[TODO]` | 待跑 |
-| **`Wmulti-C/C++` 全 Commit 等价校验 (C/C++)** | 干净编译 / 官方 Docker | `8` | `[TODO]` *(目标 `100%`)* | `[TODO: 0]` | `[TODO: 0]` | `[TODO: 0]` | `[TODO]` | 待跑 |
+| Audit Set & Scope | Reference | Planned / Gen Opps | Applied & Eval'd (`All N`) | Binary `N` | Ref. / NL Exc. | `FP` ↓ | `FN` ↓ | Agree / Binary `N` | Valid Agree / `All N` | Same Fail Set / `All N` |
+|---|---|---:|---:|---:|---|---:|---:|---:|---:|---:|
+| **Historical LLM Patches** (`3B + 7B`, legacy) | Official Docker | `65` ✅ | `65` ✅ | `57` ✅ | `8 / 8` ✅ | `0` ✅ | `0` ✅ | **`57/57 (100.0%)`** ✅ | `57/65 (87.69%)` ✅ | `—` |
+| **Historical Buggy + Golden** (`SWE-smith`, legacy) | Official Docker | `240` ✅ | `240` ✅ | `208`¹ ✅ | `32 / 32` ✅ | `0` ✅ | `4`² ✅ | `204/208 (98.08%)`¹ ✅ | `204/240 (85.00%)` ✅ | `97.08%` ✅ |
+| **`Wmulti-JS+Build` Pos + Neg** (`29 pos + 29 neg`) | Clean Install | `58` | `□` | `□` | `□ / □` | `□` | `□` | `□` | `□` | `□` |
+| **`Wmulti-Python` Pos + Neg** (`8 pos + 8 neg`) | Clean `venv` / Docker | `16` | `□` | `□` | `□ / □` | `□` | `□` | `□` | `□` | `□` |
+| **`Wmulti-C/C++` Pos + Neg** (`8 pos + 8 neg`) | Clean Compile / Docker | `16` | `□` | `□` | `□ / □` | `□` | `□` | `□` | `□` | `□` |
+| **Exp. 5 Patches · `Qwen/Qwen3-4B-Instruct-2507`** *(1 Base + 15 RL)* | Independent Docker | `960` *(16×60)* | `□` | `□` | `□ / □` | `□` | `□` | `□` | `□` | `□` |
+| **Exp. 5 Patches · `Qwen/Qwen2.5-Coder-7B-Instruct`** *(1 Base + 6 RL)* | Independent Docker | `420` *(7×60)* | `□` | `□` | `□ / □` | `□` | `□` | `□` | `□` | `□` |
+| **Exp. 5 Patches · `DeepSeek-R1-Distill-Llama-8B`** *(1 Base + 6 RL)* | Independent Docker | `420` *(7×60)* | `□` | `□` | `□ / □` | `□` | `□` | `□` | `□` | `□` |
 
-#### Table 6B：对抗式缓存失效注入、并发预算契约与 CoW 写隔离安全审计表
+> *表注*：① `208` 系原归档混淆矩阵条目（`TP=111, TN=93, FP=0, FN=4`）；② 历史 4 例 `FN` 为 3 例 Node 小版本差异 + 1 例时间测试。③ Exp. 5 留出集共 `30 次评测 × 60 题 = 1,800` 个生成机会，按三个模型全量分别报告（不做随意截断；逐层报告 `Planned → Applied → Binary N → Exc`，若去重则另存原始 ID 映射表）；正负各半仅用于构造的 `58 / 16 / 16` 对照，模型补丁按自然分布报告。
 
-| 安全与正确性类别 | 审计测试项 | 注入 / 攻击方式 | 预期系统行为 | 实测结果 |
-|---|---|---|---|---|
-| **CoW 写隔离 (Root)** | `node_modules` 原地篡改隔离 | Rollout A 原地覆盖共享包文件并写哨兵文件 | Rollout B 与只读层哈希 100% 未变，0 哨兵泄漏 *(对比旧硬链接被污染)* | **PASS** ✅ (`test_01` + `exp5_isolation_suite`) |
-| **CoW 写隔离 (Rootless)** | `bwrap --overlay` 无 root 写隔离 | 在 `cluster-4090` 无 root 环境下对 Rollout A 原地写破坏 | Rollout B 未受污染，退出后 `chmod -R u+rwx` 零残留 | **PASS** ✅ (`cluster-4090`) |
-| **对抗失效注入 1** | `.npmrc` / `.yarnrc.yml` 篡改 | 锁文件不变，仅修改 `.npmrc` 配置项 | `pm_configs_hash` 变化，强制缓存失效并重建（绝不误复用） | `[TODO]` *(已有 `test_04`，补真实仓实测)* |
-| **对抗失效注入 2** | `postinstall` 引用的本地脚本内容篡改 | 锁文件与 `package.json` 文本均不变，仅篡改 `scripts/postinstall.js` | `lifecycle_scripts_hash` 捕获脚本内容变化，强制重建 | `[TODO]` *(补真实仓实测)* |
-| **对抗失效注入 3** | Workspace / `file:` 本地依赖修改 | 锁文件不变，仅修改本地子包 `package.json` | `local_deps_hash` 变化，强制重建 | `[TODO]` |
-| **对抗失效注入 4** | `npm ci` 语义保护 | 存在相似父层但安装命令为 `npm ci` 且 `npm_incremental_compat=False` | 强制走全量干净安装（不违背 `npm ci` 语义） | **PASS** ✅ (`test_04`) |
-| **对抗失效注入 5** | Python `pyproject.toml` / C 公共头文件篡改 | 仅修改依赖声明或 `.h` 头文件 | 对应闭包指纹变化，强制失效重建 | `[TODO]` *(已有 `test_13/14`，补真实仓实测)* |
-| **并发与容量契约** | 硬容量原子预留 + 4 步死锁打破 | 并发超额预留 + 父层 Pin 阻塞子层构建 | 全程 `peak_committed_bytes <= B_max`，成功触发取消预取/释放父层回退 | **PASS** ✅ (`test_06/07`) |
-| **物理存储真实性** | 稀疏文件 + 硬链接 + 驱逐 `statvfs` 核验 | 创建稀疏大文件与硬链接并触发驱逐 | 仅按 `st_blocks×512` 计费（不被 `du -sb` 欺骗），驱逐后 `statvfs` 空间真实释放 | **PASS** ✅ (`test_05` + `SpaceLedger`) |
-| **资源无泄漏** | 全量 15 项自动化套件 + 长时运行审计 | `-W error::ResourceWarning` + `/proc/mounts` 核查 | `15/15 PASS`，0 警告，`final_active_pins=0`，`leftover_overlay_mounts=0` | `[TODO]` *(当前 14/14 ✅，补 `test_15` 后复验)* |
+#### Table 6A-Fallback：运行时增量校验与自动安全回退独立分面（4 独立行，区分回退原因）
+
+| Workload / Scenario | Trigger Category | Incr. Attempts | Guard Pre-Reject | Validator Reject | Space-Tight Fallback | Fallback Succeeded | Final Ref. Agree | Extra Wall (`s`) |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| `Wmulti-JS+Build` (自然多 Commit，不含受控破坏) | Natural runtime | `□` | `□` | `□` | `□` | `□` | `□` | `□` |
+| `svelte@b0374f88` (已知历史反例，如实记录实际分支) | Natural counterexample | `□` | `□` | `□` | `□` | `□` | `□` | `□` |
+| **受控合成破坏样本**（强制篡改合并视图版本/断链） | Controlled fault injection | `□` | `0` | `□` | `0` | `□` | `□` | `□` |
+| `Wmulti-Python` / `Wmulti-C/C++` (自然多 Commit) | Natural runtime | `□` | `□` | `□` | `□` | `□` | `□` | `□` |
+
+> *表注*：单独区分 `Guard Pre-Reject`、`Validator Reject` 与 `Space-Tight Fallback` 三类回退分支，避免混计在同一个 `fresh_fallbacks` 计数器内；零分母比率标 `—`。
+
+#### Table 6B：对抗式缓存失效注入、硬预算契约与 CoW 写隔离可观察断言表（13 行，历史与冻结重测分栏）
+
+| Category | Test Item & Backend | Fixture / Real Repo | Trials | Triggered | Expected Met | Observable Assertion *(+ 无关文件阴性对照)* | Evidence Path |
+|---|---|---|---:|---:|---:|---|---|
+| **CoW 隔离 (Root)** | `node_modules` 原地篡改 (`overlay_priv`) | Real `dayjs` + `test_01` | `□` | `□` | `□` | A 写入在 A 可见，B 与只读层 SHA-256 100% 不变，0 哨兵泄漏 | `□` |
+| **CoW 隔离 (Rootless)** | `bwrap --overlay` 篡改 (`cluster-4090`) | Real `dayjs` + `test_01` | `□` | `□` | `□` | B 未受污染，退出后 `chmod -R u+rwx` 0 残留目录 | `□` |
+| **对抗注入 1** | `.npmrc` 篡改 + README 阴性对照 | Real `axios` | `□` | `□` | `□` | 仅改 `.npmrc`→受影响 `DEP_ROOT` 键变并重建一致；改 README 不重建 | `□` |
+| **对抗注入 2a (JS 直接)** | `postinstall` 直接引用脚本篡改 + 阴性对照 | Real repo w/ script | `□` | `□` | `□` | 锁与 `package.json` 不变，仅改 `setup.cjs`→`lifecycle_scripts_hash` 变并重建 | `□` |
+| **对抗注入 2b (JS 间接)** | `postinstall` 间接加载 `helper.cjs` 篡改 + 阴性对照 | `test_21` + `rev3_inputs(--case js)` | `□` | `□` | `□` | 仅改 `setup.cjs` 间接 `require('./helper.cjs')`→`DEP_ROOT` 键变并实跑输出新值（同输入仍命中，改 README 不重建） | `□` |
+| **对抗注入 3** | `pnpm-workspace.yaml` 子包依赖篡改 + 阴性对照 | Real `vuejs/core` + `test_18` | `□` | `□` | `□` | 仅改 `packages/shared/package.json`→`local_deps_hash` 与 `DEP_ROOT` 均变并重建；改 README 不变 | `□` |
+| **策略守卫 4** | `npm ci` 语义保护（策略守卫，非指纹变更） | Real `audiobookshelf` + `test_04` | `□` | `□` | `□` | 相似父层驻留且精确键未命中→`supports_incremental=False` 走全量安装 | `□` |
+| **对抗注入 5a (Py 主清单)** | Python `pyproject.toml`/`setup.cfg` 篡改 + extras 对照 | Real `Wmulti-Python` 仓 + `test_22` | `□` | `□` | `□` | 仅改已安装依赖或已启用 `[docs]` extras→依赖键变并重建；改未安装 `[docs]` 或无关文档不重建 | `□` |
+| **对抗注入 5b (Py 递归)** | Python `requirements.txt` 嵌套 `-r base.txt`/`-c` 篡改 | `test_22` + `rev3_inputs(--case py)` | `□` | `□` | `□` | 仅改 `-r base.txt` 或约束文件→`DEP_ROOT` 键变并实跑导入新包版本（同输入仍命中，环引用不死循环） | `□` |
+| **对抗注入 6a (C++ 头文件)** | C/C++ 公共 `.h` 头文件篡改 + 阴性对照 | Real `facebook/zstd` | `□` | `□` | `□` | 仅改被引用 `.h`→构建键变且重编结果与干净一致；改无关文档不重建 | `□` |
+| **对抗注入 6b (C++ 模板)** | C/C++ `config.h.in` 模板与 `build/cmake` 源码脚本目录 | `test_23` + `rev3_inputs(--case cpp)` | `□` | `□` | `□` | 仅改 `config.h.in` 或 `build/cmake/CMakeLists.txt`→构建键变并编译输出新值（同输入仍命中，改 README 不重建） | `□` |
+| **硬预算与压平契约** | 硬上限防越界 + 压平归属 + CostDB 自主拒慢增量 | `test_06/07/16/17/19/20` + `rev2(7/7)` + `compaction(3/3×2)` | `□` | `□` | `□` | 任意超限必拒发且 `layers/ready/peak <= B_max`；压平与回退归 `delta_build` 不污染全量且 CostDB 自主避慢增量 | `□` |
+| **物理存储与无泄漏** | 稀疏/硬链接 + `statvfs` + 全量 23 项套件 | `test_01..23` + `rev3_inputs(3/3)` | `□` | `□` | `□` | `23/23 PASS`、`-W error::ResourceWarning` 0 警告、`pins=0`、`mounts=0` | `□` |
 
 ### 7.2 零上下文执行手册（Exp. 6）
-1. **复用已有 JS/TS 保真度与隔离记录**：`ICML 2027 Paper/exp_results/exp5_llm_patch_fidelity.json`（65/65）、`exp5_eval_fidelity.json`（240 题）、`exp5_isolation_suite.json`（5/5）。
-2. **编写并运行 `/data/nodelite/scripts/icml_exp6_equivalence_and_adversarial.py`**（在 `119.8.164.136` 运行）：
-   - **Part A（三语言全量等价校验）**：遍历 `Wmulti-JS+Build`（含显式重新纳入测试的 **`sveltejs/svelte@b0374f88`**）、`Wmulti-Python`、`Wmulti-C/C++` 的全部真实 Commit：
-     - 分别执行 ① 干净独立构建 + 单测（参考真值）与 ② `NodeLite V3`（启用精确复用 + 增量叠层 + 自动校验回退）+ 单测；
-     - 比较退出码、测试通过数与关键构建产物文件存在性/摘要；专门记录 `sveltejs/svelte@b0374f88` 的 `validation_failure_reason`、`fresh_fallbacks` 计数与最终 `rc == 0`。
-   - **Part B（真实仓库 5 项对抗式缓存失效注入）**：在真实克隆仓库（`axios`、`audiobookshelf`、`pytest`/`scikit-learn`、`facebook/zstd`）的临时副本上，逐一实施 Table 6B 中的 5 种篡改攻击，断言 `input_fingerprint` 与 `node_id` 严格变化、未命中旧缓存且重新构建后的单测结果与篡改后的干净构建完全一致。
-   - **Part C（全量 15 项契约套件 + `cluster-4090` 无 root 隔离复核）**：运行 `python3 -W error::ResourceWarning -m unittest nodelite_v3/tests/test_v3_suite.py -v` 并保存完整输出。
-3. **输出路径**：`/data/nodelite/results/icml2027_final/exp6_correctness_adversarial.json`。
-4. **验收门禁**：`FP == 0`；全部 5 项对抗注入 100% 触发失效（0 静默误复用）；`svelte@b0374f88` 触发自动回退且最终 `rc == 0`；`15/15` 契约测试与 `LEFTOVER_MOUNTS == 0`。
+- 编写 `/data/nodelite/scripts/icml_exp6_correctness_and_adversarial.py`，在冻结清单前先跑完三语言正/负例等价、Table 6A-Fallback 与 Table 6B 全部 **13 项**（每项对抗注入先证明目标仓确实读取被改文件再测阴性对照；并对正式三语言清单中凡含生命周期脚本、嵌套 requirements 或代码生成模板的真实提交额外补做热缓存复用 vs 独立干净构建配对验证），并在 Exp. 5 完成后把全部 1,800 个三模型留出集补丁送入双侧 `Verify-c` vs `Verify-n` 补齐 Table 6A 后三行，输出 `/data/nodelite/results/icml2027_final/exp6_correctness_adversarial.json`。
 
 ---
 
-## 8. 通用工程防坑清单与论文填表总验收 Checklist
+## 8. 通用防坑清单与实事求是的执行排期
 
-### 8.1 历史上已踩过的高危工程陷阱（执行 Agent 必须严格遵守）
-1. **严禁混淆开发种子与测试种子**：`seed=2027` 曾用于分析 `beta_work=0.20` 与事务性驱逐，**只可作为 Dev/诊断附录**；Exp. 2 与 Exp. 3 论文主表全部使用冻结后的留出种子 **`2028, 2029, 2030`** 报告 `mean ± std`。
-2. **严禁使用 `du -sb`（表观大小）记账**：必须始终用 `nodelite_v3/storage_meter.py`（按 `(st_dev, st_ino)` 去重累加 `st_blocks * 512`），并在驱逐后保留 `statvfs` 核验记录。
-3. **严禁在 `SpaceLedger.lock` 与 `P2._lock` 间引入 AB-BA 死锁**：修改任何代码时严格保持锁序（在 `ledger.lock` 之外快照窗口与槽位，在 `P2._lock` 之外读取 `total_reserved_bytes()`）。
-4. **严禁在 SSH 命令串中自杀**：长命令务必加 `ssh -o ServerAliveInterval=30`；**绝不**把 `pkill -f <script_name>` 写在运行 `<script_name>` 的同一条 `bash -c` 字符串中（会杀掉自己）。
-5. **无 Root `bwrap` 清理陷阱**：`bwrap --overlay` 在 userns 中生成的 `workdir/work` 目录权限为 `000`，删除前必须先执行 `chmod -R u+rwx`（已在 `overlay_bwrap.py` 内置，独立脚本同理）。
-6. **Git 仓库与环境确定性**：沙箱工作区初始化必须使用 `git init -q` 且把 `node_modules/`、`.venv/`、`build/` 写入 `.git/info/exclude`；所有子进程强制注入 `TZ=UTC`、`LC_ALL=C.UTF-8`、`CI=1`、`NO_COLOR=1`。
-7. **大规模 Git 树拉取陷阱**：对 `--filter=blob:none` 浅克隆仓库做批量 blob 读取前，务必先用一次 `git -c fetch.negotiationAlgorithm=noop fetch origin --no-tags --no-write-fetch-head --recurse-submodules=no --filter=blob:none --stdin` 单包预拉取，切勿让 `git cat-file --batch` 逐个触发网络请求。
-8. **GPU 集群磁盘安全**：`cluster-a100` 根分区 `/` 极紧，且 `/dev/shm` 不可放持久化 Checkpoint，所有大文件统一写数据盘并在跑完后核对磁盘余量。
-9. **每次运行结束必须执行残留挂载清零检查**：`grep " overlay " /proc/mounts | grep "/rollouts/" | wc -l` 必须等于 `0`；异常中断后用 `umount -l` 清理干净再续跑。
+### 8.1 高危工程防坑清单
+1. **三层数据严禁混用**：`legacy`、`dev (2027)` 与 `frozen (2028/2029/2030)` 分目录落盘、分栏展示；3 个正式种子为任务排列重复而非 3 个独立数据集，附录保留逐种子原值。
+2. **禁止使用 `du -sb`**：全部物理空间使用 `storage_meter.measure_dir_usage(path).allocated_bytes`（字段 `.n_files`）+ XFS `statvfs` / 配额校准；账本峰值与 `layers+layers_extra+staging` 实测峰值分列，绝不混入 `rollouts` / `pm_cache` / `costdb.sqlite`。
+3. **锁序与硬预算不可违背**：严禁在 `SpaceLedger.lock` 内回调 `P2._lock`；严禁在 `ready + other_res + actual > B_max` 时发布任何节点。
+4. **SSH / 进程 / `bwrap` / Git 安全**：长命令带 `ServerAliveInterval=30`；禁止同命令行 `pkill -f` 自杀；`bwrap` 清理前 `chmod -R u+rwx`；测试脚本用 `set -euo pipefail` 接 `test "$LEFTOVER_MOUNTS" -eq 0`；Vue 等依赖 `git rev-parse HEAD` 的构建仓须用保留 commit 对象的检出，禁用 `git archive` + 空 `git init`；浅克隆批量读 blob 前单包预拉；子进程注入 `TZ=UTC`、`LC_ALL=C.UTF-8`、`CI=1`、`NO_COLOR=1`。
+5. **GPU 集群隔离与磁盘安全**：`cluster-a100` 严禁向 `/` 或 `/dev/shm` 写大文件；多 GPU 节点并行跑 Exp. 4C/5B 时，每作业必须独占隔离的 CPU 执行服实例（独立 `store_root`、`costdb.sqlite`、端口与 CPU 配额）。
 
-### 8.2 推荐执行顺序（最快验证 Kill-Tests）
-1. **Day 1（Phase 0 冻结）**：完成 Patch 1–4（`w_gdsf`、`dayjs` 测试修复、`svelte@b0374f88` 回退复核、资源遥测），通过 `15/15` 测试并打 Tag `v3-icml-frozen`。
-2. **Day 2–3（Kill-Test #1 & #2 先行）**：构建 `Wmulti-JS+Build`（含 `vuejs/svelte` `BUILD_ARTIFACT` + `prettier`），优先跑通 **Exp. 2 Table 2A（含去 `audiobookshelf` 子表）+ Table 2B（2×3 矩阵）** 的首轮测试种子 `2028`——第一时间确认 `F11-E` 能否在留出种子上战胜 `W-GDSF` 且去掉 `audiobookshelf` 后依然有效，随后补满 `2029, 2030` 与 **Exp. 3 Table 3B/3C**。
-3. **Day 4–5（跨语言泛化 + 正确性 + 微基准）**：构建 `Wmulti-Python`（对齐官方 MiniSandbox）与 `Wmulti-C/C++`（公平 `ccache`），一次性跑完 **Exp. 2 Table 2C**、**Exp. 1 Table 1B**、**Exp. 4 Table 4A(补项)/4B**、**Exp. 6 Table 6A/6B**。
-4. **Day 6–9（Kill-Test #3 端到端 RL）**：在 `119.8.164.136:443` 启动多后端 HTTPS 执行服，接入 `cluster-a100` 或 `cluster-5090` 跑完 **Exp. 5 Table 5B**（4 组后端 × 40–50 steps）及统一官方 Docker 独立评测。
-5. **收尾归档**：将 `/data/nodelite/results/icml2027_final/` 全部 JSON、脚本与矢量 PDF 图表同步回本地并 push 至 `https://github.com/node-lite/nodelite-experiments`（提交前全局扫描确保 **0 明文密钥/密码**），最后逐格填入本文全部 `[TODO]` 并直接同步至 `ICML 2027 Paper/nodelite_icml2027.tex`。
+### 8.2 实事求是的端到端执行排期
+1. **阶段 1（Day 1–2：Phase 0 同步与两步冻结）**：同步本地已修复通过 `23/23 + 3/3×3 + 7/7×3 + 3/3×2` 的 `nodelite_v3/` 至 `119.8.164.136` 并推至 GitHub，补齐 `telemetry.py` 与 `server.py` 5 后端并发隔离服务 → 跑程序化冻结门禁并打 **`v3-icml-code-frozen`**；在修复后指纹器下构建并验证三套冻结 Catalog（JS 29c + Python 8c + C++ 8c + `axios` 第 4 提交微基准清单；若含 `wmulti_polyglot_catalog.json` 现有 48c 归档须明确去重与清单版本号并单独列明）、按 Step 2.1 重算冻结三档预算与 RL 180 题池，跑完 `seed=2027` 最小试交接闭环与 Exp. 6 基础等价/对抗测试 → 打 **`v3-icml-data-frozen`**。
+2. **阶段 2（Day 3–6：纯 CPU 全部 204 + Exp. 1/4A/4B 跑满）**：按 `seed=2028 → 2029 → 2030` 跑完 Exp. 2 + Exp. 3 全部 **204 次**独立运行、Exp. 1 14 行物理存储重扫、Exp. 4A 补项（含 `cluster-4090` `N=256`）与 Exp. 4B 20 行叠层微基准。
+3. **阶段 3（Day 7–15：必做 GPU 主战场 Exp. 4C + Exp. 5B，`1,240–1,680 GPU-h`，单台 8×L40S 合计约 `6.46–8.75 天`）**：
+   - 先跑 5 后端 + 独立干净参考的固定补丁评分一致性预检 + `veRL + LoRA` **2-step 联调**，按真实步时校准最终工期；
+   - 跑完 **Exp. 4 Table 4C**（45 组 × 5 steps，`90–120 GPU-h`，单台 8×L40S 约 `0.47–0.63 天`）；
+   - 按 `seed=2028 → 2029 → 2030` 顺序推进 **Exp. 5 Table 5B**（27 组 × 80 steps + 30 次独立 Docker 评测，`1,150–1,560 GPU-h`；**单台 8×L40S 约 `5.99–8.13 天`**，若配两台独立 GPU+CPU 对则缩短至约 `3.0–4.1 天`），补跑 1 组固定补丁/到达时序 5 后端重放对照，并将全部 1,800 个留出集补丁回填 Exp. 6 Table 6A。
+4. **阶段 4（收尾审计与归档）**：从全新空目录运行自动化重建脚本核验全部 **19 张具名表（21 表块）** 可由原始 JSON 100% 追溯生成，全局检查 0 明文密钥/密码后 push 至 `https://github.com/node-lite/nodelite-experiments` 并回填 `ICML 2027 Paper/nodelite_icml2027.tex`。

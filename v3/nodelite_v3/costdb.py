@@ -54,6 +54,9 @@ class CostDB:
         self._start_ts = time.monotonic()
         # GDSF dynamic aging clock L
         self._gdsf_clock_L: float = 0.0
+        # Telemetry counters for simulation overhead
+        self.sim_calls: int = 0
+        self.sim_total_s: float = 0.0
 
         self.db_path: Path = cfg.sqlite_path  # type: ignore[assignment]
         self.db_path.parent.mkdir(parents=True, exist_ok=True)
@@ -175,8 +178,15 @@ class CostDB:
                     entry.avg_copyup_ratio = alpha * float(copyup_ratio) + (1.0 - alpha) * entry.avg_copyup_ratio
                 entry.updated_at = now
 
-            if node_id is not None and action_kind in ("cold_build", "warm_cache_build", "delta_build", "build_artifact"):
-                if action_kind != "delta_build":
+            if node_id is not None and action_kind in (
+                "cold_build",
+                "warm_cache_build",
+                "delta_build",
+                "compacted_delta_build",
+                "build_artifact",
+            ):
+                # Never pollute full-build node timing with incremental or compacted-incremental timings!
+                if action_kind not in ("delta_build", "compacted_delta_build"):
                     self._node_build_ms[node_id] = float(wall_ms)
                 if allocated_bytes > 0:
                     self._node_alloc_bytes[node_id] = int(allocated_bytes)
@@ -239,15 +249,19 @@ class CostDB:
                 (1.0 - max(0.0, min(1.0, jaccard))) * fresh + overhead,
             )
             if k in self._stats:
-                obs = self._stats[k].ewma_ms
-                return max(1.0, 0.5 * obs + 0.5 * prior)
+                entry = self._stats[k]
+                obs = entry.ewma_ms
+                # Sample-count empirical-Bayes shrinkage so real incremental/compaction costs
+                # rapidly outweigh the naive cold-start prior (n=1 -> 0.67, n=2 -> 0.80, n=5 -> 0.91)
+                w_obs = entry.n_samples / (entry.n_samples + 0.5)
+                return max(1.0, w_obs * obs + (1.0 - w_obs) * prior)
             return prior
 
     def predict_alloc_bytes(self, spec: ResourceSpec) -> int:
         with self.lock:
             if spec.node_id in self._node_alloc_bytes:
                 return max(4096, self._node_alloc_bytes[spec.node_id])
-            for ak in ("warm_cache_build", "cold_build", "build_artifact", "delta_build"):
+            for ak in ("warm_cache_build", "cold_build", "build_artifact", "compacted_delta_build", "delta_build"):
                 k = (spec.repo_family, spec.dep_root, ak, spec.pm_name)
                 if k in self._stats and self._stats[k].avg_alloc_bytes > 0:
                     return max(4096, int(self._stats[k].avg_alloc_bytes))
@@ -462,43 +476,76 @@ class CostDB:
                 return (max_ts, len(s), sorted(s)[0])
             return min(candidates, key=_lru_key)
 
-        if policy == "gdsf":
-            # Classic GreedyDual-Size-Frequency with aging clock L
-            scored: list[tuple[float, float, set[str]]] = []
+        if policy in ("gdsf", "w_gdsf"):
+            # Classic GDSF and Window-aware GDSF (same H(S) and aging clock L;
+            # w_gdsf strictly prioritizes evicting closures disjoint from visible window W)
+            first_use_idx: dict[str, int] = {}
+            if policy == "w_gdsf":
+                for tidx, t in enumerate(window_tasks):
+                    for nid in t.plan.ordered_node_ids:
+                        if nid not in first_use_idx:
+                            first_use_idx[nid] = tidx
+
+            def _score_gdsf_closure_locked(s: set[str]) -> tuple[float, float]:
+                reclaim = max(1, rg.reclaimable_bytes(s))
+                max_h = 0.0
+                max_ts = 0.0
+                for nid in s:
+                    n = rg.nodes[nid]
+                    if n.gdsf_priority <= 0.0:
+                        c_s = (n.last_build_ms if n.last_build_ms > 0 else self.predict_fresh_ms(n.spec)) / 1000.0
+                        s_mb = max(0.001, n.allocated_bytes / (1024.0 * 1024.0))
+                        n.gdsf_priority = self._gdsf_clock_L + (max(1, n.access_count) * c_s) / s_mb
+                    if n.gdsf_priority > max_h:
+                        max_h = n.gdsf_priority
+                    if n.last_access_ts > max_ts:
+                        max_ts = n.last_access_ts
+                if len(s) > 1:
+                    total_fc = sum(
+                        max(1, rg.nodes[nid].access_count)
+                        * ((rg.nodes[nid].last_build_ms or self.predict_fresh_ms(rg.nodes[nid].spec)) / 1000.0)
+                        for nid in s
+                    )
+                    h_val = self._gdsf_clock_L + total_fc / max(0.001, reclaim / (1024.0 * 1024.0))
+                else:
+                    h_val = max_h
+                return h_val, max_ts
+
             with self.lock, rg.lock:
+                if policy == "gdsf":
+                    scored: list[tuple[float, float, str, set[str]]] = []
+                    for s in candidates:
+                        h_val, max_ts = _score_gdsf_closure_locked(s)
+                        scored.append((h_val, max_ts, sorted(s)[0], s))
+                    scored.sort(key=lambda x: (x[0], x[1], x[2]))
+                    chosen_h, _, _, chosen_s = scored[0]
+                    self._gdsf_clock_L = max(self._gdsf_clock_L, chosen_h)
+                    return chosen_s
+
+                # policy == "w_gdsf"
+                out_scored: list[tuple[float, float, str, set[str]]] = []
+                in_scored: list[tuple[float, int, float, str, set[str]]] = []
                 for s in candidates:
-                    # Closure priority: average/max H-value weighted by physical bytes
-                    reclaim = max(1, rg.reclaimable_bytes(s))
-                    # Ensure fresh H values for nodes never updated yet
-                    max_h = 0.0
-                    max_ts = 0.0
-                    for nid in s:
-                        n = rg.nodes[nid]
-                        if n.gdsf_priority <= 0.0:
-                            c_s = (n.last_build_ms if n.last_build_ms > 0 else self.predict_fresh_ms(n.spec)) / 1000.0
-                            s_mb = max(0.001, n.allocated_bytes / (1024.0 * 1024.0))
-                            n.gdsf_priority = self._gdsf_clock_L + (max(1, n.access_count) * c_s) / s_mb
-                        if n.gdsf_priority > max_h:
-                            max_h = n.gdsf_priority
-                        if n.last_access_ts > max_ts:
-                            max_ts = n.last_access_ts
-                    # Normalize closure by reclaimable bytes if multi-node
-                    if len(s) > 1:
-                        total_fc = sum(
-                            max(1, rg.nodes[nid].access_count)
-                            * ((rg.nodes[nid].last_build_ms or self.predict_fresh_ms(rg.nodes[nid].spec)) / 1000.0)
-                            for nid in s
-                        )
-                        h_val = self._gdsf_clock_L + total_fc / max(0.001, reclaim / (1024.0 * 1024.0))
+                    h_val, max_ts = _score_gdsf_closure_locked(s)
+                    in_indices = [first_use_idx[nid] for nid in s if nid in first_use_idx]
+                    if not in_indices:
+                        out_scored.append((h_val, max_ts, sorted(s)[0], s))
                     else:
-                        h_val = max_h
-                    scored.append((h_val, max_ts, s))
-                scored.sort(key=lambda x: (x[0], x[1], sorted(x[2])[0]))
-                chosen_h, _, chosen_s = scored[0]
+                        earliest_use = min(in_indices)
+                        # Among in-window items with equal H, evict the one needed farthest in the future
+                        in_scored.append((h_val, -earliest_use, max_ts, sorted(s)[0], s))
+
+                if out_scored:
+                    out_scored.sort(key=lambda x: (x[0], x[1], x[2]))
+                    chosen_h, _, _, chosen_s = out_scored[0]
+                else:
+                    in_scored.sort(key=lambda x: (x[0], x[1], x[2], x[3]))
+                    chosen_h, _, _, _, chosen_s = in_scored[0]
                 self._gdsf_clock_L = max(self._gdsf_clock_L, chosen_h)
                 return chosen_s
 
         # --- F11-E: Graph- + Cost- + P2-Aware Counterfactual Makespan Simulation Eviction ---
+        sim_t0 = time.perf_counter()
         resident = rg.resident_node_ids()
         window_node_set: set[str] = set()
         for t in window_tasks:
@@ -582,6 +629,9 @@ class CostDB:
                 best_key = key
                 best_set = s
 
+        with self.lock:
+            self.sim_calls += 1
+            self.sim_total_s += time.perf_counter() - sim_t0
         return best_set
 
     # --- Decision B: Lowest-Predicted-Cost Parent Selection (Rev. 3.1 Section 3.5) ---

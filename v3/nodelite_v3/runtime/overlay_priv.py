@@ -268,6 +268,13 @@ class PrivilegedOverlayBackend(SandboxBackend):
             raise
 
     def _restore_overlay_files(self, src_root: Path, ws: Path) -> None:
+        # Single fast reflink batch copy instead of spawning a subprocess per file!
+        res = subprocess.run(
+            ["cp", "-a", "--reflink=auto", f"{src_root}/.", str(ws)],
+            capture_output=True,
+        )
+        if res.returncode == 0:
+            return
         for root_str, dirs, files in os.walk(src_root):
             root = Path(root_str)
             rel_dir = root.relative_to(src_root)
@@ -281,9 +288,7 @@ class PrivilegedOverlayBackend(SandboxBackend):
                 if src_f.is_symlink():
                     os.symlink(os.readlink(src_f), dst_f)
                 else:
-                    res = subprocess.run(["cp", "-a", "--reflink=auto", str(src_f), str(dst_f)], capture_output=True)
-                    if res.returncode != 0:
-                        shutil.copy2(src_f, dst_f)
+                    shutil.copy2(src_f, dst_f)
 
     def exec(self, handle: SandboxHandle, cmd: str, timeout: int = 120) -> ExecResult:
         t0 = time.perf_counter()

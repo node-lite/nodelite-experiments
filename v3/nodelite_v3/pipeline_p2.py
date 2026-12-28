@@ -368,6 +368,7 @@ class SpaceLedger:
         self.evicted_bytes_total: int = 0
         self.deadlock_breaks_prefetch_cancel: int = 0
         self.deadlock_breaks_parent_release: int = 0
+        self.lock_wait_s: float = 0.0
         self.statvfs_checks: list[dict] = []
 
     def total_reserved_bytes(self) -> int:
@@ -421,7 +422,9 @@ class SpaceLedger:
             # Snapshot window & slots OUTSIDE ledger.lock to guarantee zero lock-order inversion with P2._lock!
             win_snap = get_window_fn()
             fg_free, bg_free, inflight_ts = get_slots_fn()
+            lw_t0 = time.perf_counter()
             with self.lock:
+                self.lock_wait_s += time.perf_counter() - lw_t0
                 used = self.rg.total_allocated_bytes()
                 reserved = sum(self.reservations.values())
                 if used + reserved + est_bytes <= budget:
@@ -429,19 +432,22 @@ class SpaceLedger:
                     self._update_peak_locked()
                     return
 
-                # Transactional all-or-nothing feasibility pre-check:
+                # Transactional all-or-nothing feasibility pre-check (can be toggled off for Exp. 3 negative ablation):
                 # Never wipe out valuable unpinned cache entries (e.g. 13MB/80s BUILD_ARTIFACTs)
                 # for a reservation that STILL cannot fit even if every unpinned candidate were evicted!
-                all_cands = self.rg.enumerate_evictable_candidates()
-                max_reclaim_union: set[str] = set()
-                for cs in all_cands:
-                    max_reclaim_union.update(cs)
-                max_reclaim_bytes = self.rg.reclaimable_bytes(max_reclaim_union) if max_reclaim_union else 0
+                precheck_infeasible = False
+                if self.cfg.transactional_evict_precheck:
+                    all_cands = self.rg.enumerate_evictable_candidates()
+                    max_reclaim_union: set[str] = set()
+                    for cs in all_cands:
+                        max_reclaim_union.update(cs)
+                    max_reclaim_bytes = self.rg.reclaimable_bytes(max_reclaim_union) if max_reclaim_union else 0
+                    precheck_infeasible = (used - max_reclaim_bytes) + reserved + est_bytes > budget
 
-                if (used - max_reclaim_bytes) + reserved + est_bytes > budget:
+                if precheck_infeasible:
                     need_retry = True
                 else:
-                    # Guaranteed feasible: evict incrementally via CostDB until target_cap / budget is satisfied
+                    # Evict incrementally via CostDB until target_cap / budget is satisfied
                     while used + reserved + est_bytes > target_cap:
                         victim_set = self.costdb.select_eviction_set(
                             rg=self.rg,
@@ -797,7 +803,13 @@ class P2Pipeline:
                         # Trigger P2 background dispatch while foreground builds synchronously (zero global barrier!)
                         self.maybe_dispatch_background()
                         try:
-                            outcome = self._execute_build_single(nid, True, cancel_ev, tx_id)
+                            outcome = self._execute_build_single(
+                                nid,
+                                True,
+                                cancel_ev,
+                                tx_id,
+                                caller_pinned_ids=tuple(pinned_so_far),
+                            )
                             fut_inline.set_result(outcome)
                         except Exception as exc:
                             fut_inline.set_exception(exc)
@@ -827,6 +839,7 @@ class P2Pipeline:
         is_foreground: bool,
         cancel_event: threading.Event,
         tx_id: str,
+        caller_pinned_ids: tuple[str, ...] = (),
     ) -> BuildOutcome:
         """Build a single ResourceNode with SpaceLedger, optional Incremental OverlayFS, validation, compaction & atomic publish."""
         spec = self.rg.get_spec(node_id)
@@ -942,6 +955,9 @@ class P2Pipeline:
                 if cancel_event.is_set() and not is_foreground:
                     raise IncrementalSpaceTightError("Background prefetch cancelled before build")
 
+                attempt_t0 = time.perf_counter()
+                build_t0 = attempt_t0
+                inc_validation_failed = False
                 publish_src, valid = self._run_builder(
                     spec=spec,
                     stage_work=stage_work,
@@ -953,6 +969,7 @@ class P2Pipeline:
 
                 # If incremental build failed validation, clean staging & fallback to fresh build!
                 if was_incremental and not valid:
+                    inc_validation_failed = True
                     fell_back_to_fresh = True
                     was_incremental = False
                     final_parent_id = None
@@ -962,6 +979,8 @@ class P2Pipeline:
                         pinned_parent = None
                     shutil.rmtree(stage_work, ignore_errors=True)
                     stage_work.mkdir(parents=True, exist_ok=True)
+                    # Reset build_t0 so warm_cache_build observes true fresh rebuild duration
+                    build_t0 = time.perf_counter()
                     publish_src, valid = self._run_builder(
                         spec=spec,
                         stage_work=stage_work,
@@ -1001,12 +1020,26 @@ class P2Pipeline:
                         was_incremental = False
                         final_parent_id = None
                         final_depth = 0
+                        # Compacted depth=0 layer no longer physically depends on pinned_parent!
+                        if pinned_parent is not None:
+                            self.rg.unpin([pinned_parent], kind="active")
+                            pinned_parent = None
+                            self.ledger.notify_space_changed()
 
                 total_alloc = usage.allocated_bytes + extra_alloc
                 total_logical = usage.logical_bytes + extra_logical
 
-                # Ensure post-build real allocated_bytes fits within B_max (evict if underestimated)
-                self._reconcile_post_build_budget(tx_id, total_alloc, is_foreground)
+                # Strictly enforce hard budget B_max BEFORE publishing to layers/!
+                # Never publish if ready + other_reservations + total_alloc > B_max.
+                self_required_ids = set(caller_pinned_ids) | set(pinned_logical)
+                if final_parent_id is not None:
+                    self_required_ids.add(final_parent_id)
+                self._reconcile_post_build_budget(
+                    tx_id=tx_id,
+                    actual_bytes=total_alloc,
+                    is_foreground=is_foreground,
+                    self_required_ids=self_required_ids,
+                )
 
                 # Atomic publish via os.replace into store/layers/<node_id>
                 target_dir = self.layers_dir / node_id
@@ -1027,16 +1060,35 @@ class P2Pipeline:
                     os.replace(extra_src, target_extra)
 
                 wall_ms = (time.perf_counter() - t0) * 1000.0
+                obs_build_ms = (time.perf_counter() - build_t0) * 1000.0
+                attempt_total_ms = (time.perf_counter() - attempt_t0) * 1000.0
+                # Attribute end-to-end cost to the decision that produced it:
+                # - Compacted incremental builds (depth=0) originated from an incremental decision ->
+                #   MUST log to "delta_build" so predict_delta_ms() learns true compaction cost
+                #   and NEVER pollutes "warm_cache_build" or _node_build_ms!
                 action_kind = (
                     "build_artifact"
                     if spec.kind == NodeKind.BUILD_ARTIFACT
-                    else ("delta_build" if final_parent_id is not None else "warm_cache_build")
+                    else (
+                        "delta_build"
+                        if (was_compacted or final_parent_id is not None)
+                        else "warm_cache_build"
+                    )
                 )
 
-                # Atomically register READY, release reservation, set prefetch_pin
-                # Foreground builds get a brief 5s grace pin (cleared immediately upon acquire_or_pin_ready)
-                # to prevent immediate thrashing eviction under high concurrency before the caller pins it.
+                # Atomically verify hard budget invariant, register READY, release reservation & set prefetch_pin
                 with self.ledger.lock, self.rg.lock:
+                    other_res = sum(v for k, v in self.ledger.reservations.items() if k != tx_id)
+                    if self.rg.total_allocated_bytes() + other_res + total_alloc > self.cfg.cache_budget_bytes:
+                        shutil.rmtree(target_dir, ignore_errors=True)
+                        if target_extra.exists():
+                            shutil.rmtree(target_extra, ignore_errors=True)
+                        self.ledger.reservations.pop(tx_id, None)
+                        self.ledger.cond.notify_all()
+                        raise BudgetExceededError(
+                            f"Atomic publish blocked: ready({self.rg.total_allocated_bytes()}) + "
+                            f"other_res({other_res}) + actual({total_alloc}) > B_max({self.cfg.cache_budget_bytes})"
+                        )
                     self.rg.mark_ready(
                         node_id=node_id,
                         disk_path=target_dir,
@@ -1045,7 +1097,7 @@ class P2Pipeline:
                         physical_parent_id=final_parent_id,
                         overlay_depth=final_depth,
                         prefetch_pin_s=(5.0 if is_foreground else self.cfg.prefetch_pin_ttl_s),
-                        build_ms=wall_ms,
+                        build_ms=obs_build_ms,
                     )
                     self.ledger.reservations.pop(tx_id, None)
                     self.ledger._update_peak_locked()
@@ -1057,11 +1109,25 @@ class P2Pipeline:
                     dep_root=spec.dep_root,
                     action_kind=action_kind,
                     pm_name=spec.pm_name,
-                    wall_ms=wall_ms,
+                    wall_ms=obs_build_ms,
                     allocated_bytes=total_alloc,
                     copyup_ratio=copyup_ratio,
                     node_id=node_id,
                 )
+                # If an incremental attempt failed validation and fell back to fresh,
+                # ALSO charge the full realized (failed_inc + fresh_fallback) cost to "delta_build"
+                # so CostDB learns to avoid failing incremental decisions without corrupting warm_cache_build!
+                if inc_validation_failed and spec.kind != NodeKind.BUILD_ARTIFACT:
+                    self.costdb.observe(
+                        repo_family=spec.repo_family,
+                        dep_root=spec.dep_root,
+                        action_kind="delta_build",
+                        pm_name=spec.pm_name,
+                        wall_ms=attempt_total_ms,
+                        allocated_bytes=0,
+                        copyup_ratio=1.0,
+                        node_id=None,
+                    )
                 self.costdb.update_gdsf_on_access(self.rg, node_id)
 
                 with self._lock:
@@ -1101,41 +1167,147 @@ class P2Pipeline:
                 self.rg.unpin(pinned_logical, kind="active")
             self.ledger.notify_space_changed()
 
-    def _reconcile_post_build_budget(self, tx_id: str, actual_bytes: int, is_foreground: bool) -> None:
-        """If actual built allocated_bytes exceeded initial reservation, evict to stay within B_max."""
-        if actual_bytes > self.cfg.cache_budget_bytes:
+    def _reconcile_post_build_budget(
+        self,
+        tx_id: str,
+        actual_bytes: int,
+        is_foreground: bool,
+        self_required_ids: set[str] | None = None,
+    ) -> None:
+        """Strictly ensure actual built allocated_bytes fits within B_max BEFORE publishing.
+
+        Never raises reservations[tx_id] above B_max - (used + other_res).
+        If the single task's own required pinned layers + actual_bytes exceed B_max (or no
+        space can be reclaimed before timeout), refuses to publish and raises BudgetExceededError
+        (or IncrementalSpaceTightError for speculative background prefetches).
+        """
+        budget = self.cfg.cache_budget_bytes
+        if actual_bytes > budget:
             raise BudgetExceededError(
-                f"Built artifact {actual_bytes} bytes exceeds cache_budget_bytes={self.cfg.cache_budget_bytes}"
+                f"Built artifact {actual_bytes} bytes exceeds cache_budget_bytes={budget}"
             )
-        paths_to_delete: list[Path] = []
-        # Snapshot outside ledger.lock to maintain strict lock hierarchy!
-        win_snap = self._get_window()
-        fg_snap, bg_snap, inflight_snap = self._get_slots_and_inflight()
-        with self.ledger.lock:
-            old_res = self.ledger.reservations.get(tx_id, 0)
-            if actual_bytes <= old_res:
-                self.ledger.reservations[tx_id] = actual_bytes
+
+        # Compute exact physical bytes pinned by THIS task/build that cannot be evicted concurrently
+        req_nodes: set[str] = set()
+        with self.rg.lock:
+            for nid in (self_required_ids or ()):
+                if nid in self.rg.nodes:
+                    req_nodes.update(self.rg._physical_ancestors_locked(nid))
+            self_req_bytes = sum(
+                self.rg.nodes[n].allocated_bytes
+                for n in req_nodes
+                if self.rg.nodes[n].state == NodeState.READY
+            )
+        if self_req_bytes + actual_bytes > budget:
+            raise BudgetExceededError(
+                f"Task infeasible under hard budget: required_pinned({self_req_bytes}) + "
+                f"actual({actual_bytes}) > cache_budget_bytes({budget})"
+            )
+
+        deadline = time.monotonic() + self.cfg.space_wait_timeout_s
+        while True:
+            paths_to_delete: list[Path] = []
+            # Snapshot outside ledger.lock to maintain strict lock hierarchy!
+            win_snap = self._get_window()
+            fg_snap, bg_snap, inflight_snap = self._get_slots_and_inflight()
+            fitted = False
+            other_res = 0
+            other_active_pinned = False
+
+            with self.ledger.lock:
+                used = self.rg.total_allocated_bytes()
+                other_res = sum(v for k, v in self.ledger.reservations.items() if k != tx_id)
+                if used + other_res + actual_bytes <= budget:
+                    self.ledger.reservations[tx_id] = int(actual_bytes)
+                    self.ledger._update_peak_locked()
+                    return
+
+                precheck_infeasible = False
+                if self.cfg.transactional_evict_precheck:
+                    all_cands = self.rg.enumerate_evictable_candidates()
+                    max_reclaim_union: set[str] = set()
+                    for cs in all_cands:
+                        max_reclaim_union.update(cs)
+                    max_reclaim_bytes = self.rg.reclaimable_bytes(max_reclaim_union) if max_reclaim_union else 0
+                    precheck_infeasible = (used - max_reclaim_bytes) + other_res + actual_bytes > budget
+
+                if not precheck_infeasible:
+                    while used + other_res + actual_bytes > budget:
+                        victim = self.costdb.select_eviction_set(
+                            rg=self.rg,
+                            window_tasks=win_snap,
+                            fg_slots_free=fg_snap,
+                            bg_slots_free=bg_snap,
+                            inflight_ready_ts=inflight_snap,
+                        )
+                        if not victim:
+                            break
+                        reclaim = self.rg.reclaimable_bytes(victim)
+                        paths_to_delete.extend(self.rg.mark_evicted(victim))
+                        self.ledger.eviction_count += len(victim)
+                        self.ledger.evicted_bytes_total += reclaim
+                        used = self.rg.total_allocated_bytes()
+                        other_res = sum(v for k, v in self.ledger.reservations.items() if k != tx_id)
+
+                if used + other_res + actual_bytes <= budget:
+                    self.ledger.reservations[tx_id] = int(actual_bytes)
+                    self.ledger._update_peak_locked()
+                    fitted = True
+                else:
+                    # Check if any node outside self_required_ids currently holds an active pin
+                    with self.rg.lock:
+                        other_active_pinned = any(
+                            n.state == NodeState.READY and n.active_pins > 0 and nid not in req_nodes
+                            for nid, n in self.rg.nodes.items()
+                        )
+
+            if paths_to_delete:
+                free_before = statvfs_free_bytes(self.cfg.store_root)
+                for p in paths_to_delete:
+                    shutil.rmtree(p, ignore_errors=True)
+                    extra_p = self.cfg.store_root / "layers_extra" / p.name
+                    if extra_p.exists():
+                        shutil.rmtree(extra_p, ignore_errors=True)
+                free_after = statvfs_free_bytes(self.cfg.store_root)
+                with self.ledger.lock:
+                    self.ledger.statvfs_checks.append(
+                        {"n_dirs": len(paths_to_delete), "free_delta_bytes": free_after - free_before}
+                    )
+                    self.ledger.cond.notify_all()
+
+            if fitted:
                 return
-            self.ledger.reservations[tx_id] = actual_bytes
-            while self.rg.total_allocated_bytes() + sum(self.ledger.reservations.values()) > self.cfg.cache_budget_bytes:
-                victim = self.costdb.select_eviction_set(
-                    rg=self.rg,
-                    window_tasks=win_snap,
-                    fg_slots_free=fg_snap,
-                    bg_slots_free=bg_snap,
-                    inflight_ready_ts=inflight_snap,
+
+            if not is_foreground:
+                raise IncrementalSpaceTightError(
+                    f"Background prefetch actual_bytes={actual_bytes} cannot fit within B_max={budget}"
                 )
-                if not victim:
-                    break
-                reclaim = self.rg.reclaimable_bytes(victim)
-                paths_to_delete.extend(self.rg.mark_evicted(victim))
-                self.ledger.eviction_count += len(victim)
-                self.ledger.evicted_bytes_total += reclaim
-        for p in paths_to_delete:
-            shutil.rmtree(p, ignore_errors=True)
-            extra_p = self.cfg.store_root / "layers_extra" / p.name
-            if extra_p.exists():
-                shutil.rmtree(extra_p, ignore_errors=True)
+
+            # Foreground deadlock breaker Step 1: cancel speculative background prefetches & clear prefetch pins
+            n_cancelled = self._cancel_bg_prefetches()
+            n_cleared = self.rg.clear_all_prefetch_pins()
+            if n_cancelled > 0 or n_cleared > 0:
+                with self.ledger.lock:
+                    self.ledger.deadlock_breaks_prefetch_cancel += 1
+                continue
+
+            # If no other task holds any reservation or active pin, waiting can NEVER free space!
+            if other_res == 0 and not other_active_pinned:
+                raise BudgetExceededError(
+                    f"Post-build infeasible within hard budget {budget}: "
+                    f"used={self.rg.total_allocated_bytes()}, actual={actual_bytes}"
+                )
+
+            # Otherwise wait for concurrent foreground tasks/reservations to release space
+            with self.ledger.lock:
+                rem = deadline - time.monotonic()
+                if rem <= 0:
+                    raise BudgetExceededError(
+                        f"Post-build budget wait timed out after {self.cfg.space_wait_timeout_s}s: "
+                        f"used={self.rg.total_allocated_bytes()}, other_res={other_res}, "
+                        f"actual={actual_bytes}, budget={budget}"
+                    )
+                self.ledger.cond.wait(timeout=min(0.2, rem))
 
     def _compact_overlay_stack(self, parent_stack: list[Path], delta_dir: Path, out_dir: Path) -> None:
         """Flatten parent_stack (top-to-bottom) + delta_dir into a standalone depth=0 layer."""
@@ -1584,20 +1756,42 @@ class P2Pipeline:
             old_ts = parent_ref_mtime - 10.0
             new_ts = max(time.time(), parent_ref_mtime + 2.0)
 
-            # Sound mtime alignment: untouched files < parent objects, changed files > parent objects!
-            for rel, thash in t_map.items():
-                fp = root_dir / rel
-                if not fp.is_file():
+            changed_rels = {rel for rel, thash in t_map.items() if p_map.get(rel) != thash}
+
+            # Sound mtime alignment across ENTIRE source tree (including identical CMakeLists.txt/.cmake!):
+            # - Since find_candidate_parents guarantees identical pm_configs_hash, lowering unchanged
+            #   build-config & source files to old_ts prevents spurious CMake reconfigures in Ninja!
+            # - Touching changed_rels to new_ts guarantees Ninja recompiles every changed TU & dependent!
+            for fp in root_dir.rglob("*"):
+                if ".git" in fp.parts or (fp.is_relative_to(b_target) if b_target.exists() else False):
                     continue
+                if not fp.is_file() or fp.is_symlink():
+                    continue
+                rel = str(fp.relative_to(root_dir))
                 try:
-                    if p_map.get(rel) == thash:
-                        cur_m = fp.lstat().st_mtime
-                        if cur_m >= old_ts:
-                            os.utime(fp, (old_ts, old_ts))
-                    else:
+                    if rel in changed_rels:
                         os.utime(fp, (new_ts, new_ts))
+                    else:
+                        if fp.lstat().st_mtime >= old_ts:
+                            os.utime(fp, (old_ts, old_ts))
                 except OSError:
                     pass
+
+            # Snapshot non-build_out files before restoring parent_extra & running incremental build
+            cc_before_snap: dict[str, tuple[int, int]] = {}
+            for f in root_dir.rglob("*"):
+                if ".git" in f.parts or (f.is_relative_to(b_target) if b_target.exists() else False):
+                    continue
+                if f.is_file() or f.is_symlink():
+                    try:
+                        st = f.lstat()
+                        cc_before_snap[str(f.relative_to(ws))] = (st.st_size, st.st_mtime_ns)
+                    except OSError:
+                        pass
+            if parent_id is not None:
+                p_extra = self.extra_layers_dir / parent_id
+                if p_extra.is_dir():
+                    shutil.copytree(p_extra, ws, symlinks=True, dirs_exist_ok=True)
 
             b_target.mkdir(parents=True, exist_ok=True)
             delta_up = stage_work / "delta_upper"
@@ -1622,11 +1816,46 @@ class P2Pipeline:
                 if mounted:
                     subprocess.run(["umount", str(b_target)], capture_output=True)
                     subprocess.run(["umount", "-l", str(b_target)], capture_output=True)
+
+            extra_out = stage_work / "publish_extra"
+            extra_count = 0
+            for f in root_dir.rglob("*"):
+                if ".git" in f.parts or (f.is_relative_to(b_target) if b_target.exists() else False):
+                    continue
+                if f.is_file() or f.is_symlink():
+                    rel = str(f.relative_to(ws))
+                    try:
+                        st = f.lstat()
+                    except OSError:
+                        continue
+                    prev = cc_before_snap.get(rel)
+                    if prev is None or prev != (st.st_size, st.st_mtime_ns):
+                        dst = extra_out / rel
+                        dst.parent.mkdir(parents=True, exist_ok=True)
+                        if f.is_symlink():
+                            os.symlink(os.readlink(f), dst)
+                        else:
+                            shutil.copy2(f, dst)
+                        extra_count += 1
+            if extra_count == 0 and extra_out.exists():
+                shutil.rmtree(extra_out, ignore_errors=True)
+
             out_delta = stage_work / "publish_delta"
             _copy_tree_independent(delta_up, out_delta)
             return out_delta, True
 
-        # Fresh clean C/C++ build
+        # Fresh clean C/C++ build (also capture generated/downloaded files outside build_out into publish_extra)
+        cc_fresh_before: dict[str, tuple[int, int]] = {}
+        for f in root_dir.rglob("*"):
+            if ".git" in f.parts or (f.is_relative_to(b_target) if b_target.exists() else False):
+                continue
+            if f.is_file() or f.is_symlink():
+                try:
+                    st = f.lstat()
+                    cc_fresh_before[str(f.relative_to(ws))] = (st.st_size, st.st_mtime_ns)
+                except OSError:
+                    pass
+
         for cmd in spec.install_cmd:
             proc = self._run_in_testbed(ws, cmd, env, timeout=900, subdir=spec.dep_root)
             if proc.returncode != 0:
@@ -1637,6 +1866,29 @@ class P2Pipeline:
             shutil.rmtree(b_target, ignore_errors=True)
         else:
             out_b.mkdir(parents=True, exist_ok=True)
+
+        extra_out = stage_work / "publish_extra"
+        extra_count = 0
+        for f in root_dir.rglob("*"):
+            if ".git" in f.parts:
+                continue
+            if f.is_file() or f.is_symlink():
+                rel = str(f.relative_to(ws))
+                try:
+                    st = f.lstat()
+                except OSError:
+                    continue
+                prev = cc_fresh_before.get(rel)
+                if prev is None or prev != (st.st_size, st.st_mtime_ns):
+                    dst = extra_out / rel
+                    dst.parent.mkdir(parents=True, exist_ok=True)
+                    if f.is_symlink():
+                        os.symlink(os.readlink(f), dst)
+                    else:
+                        shutil.copy2(f, dst)
+                    extra_count += 1
+        if extra_count == 0 and extra_out.exists():
+            shutil.rmtree(extra_out, ignore_errors=True)
         return out_b, True
 
     def _real_js_builder(
@@ -1654,14 +1906,25 @@ class P2Pipeline:
         home = stage_work / "home"
         _copy_tree_reflink(spec.source_path, ws)
 
-        # Ensure git repo exists (husky install etc. require .git) & exclude node_modules
+        # Ensure git repo with tracked source tree exists (husky / scripts/build.js git rev-parse & git grep)
         if not (ws / ".git").exists():
             subprocess.run(["git", "init", "-q"], cwd=str(ws), check=False, capture_output=True)
-        excl = ws / ".git/info/exclude"
-        if excl.parent.is_dir():
-            cur = excl.read_text(errors="ignore") if excl.exists() else ""
-            if "node_modules/" not in cur:
-                excl.write_text(cur + "\nnode_modules/\n**/node_modules/\n")
+            excl = ws / ".git/info/exclude"
+            if excl.parent.is_dir():
+                excl.write_text("node_modules/\n**/node_modules/\n")
+            subprocess.run(["git", "add", "-A"], cwd=str(ws), check=False, capture_output=True)
+            subprocess.run(
+                ["git", "-c", "user.name=nodelite", "-c", "user.email=nodelite@local", "commit", "--allow-empty", "-q", "-m", "init"],
+                cwd=str(ws),
+                check=False,
+                capture_output=True,
+            )
+        else:
+            excl = ws / ".git/info/exclude"
+            if excl.parent.is_dir():
+                cur = excl.read_text(errors="ignore") if excl.exists() else ""
+                if "node_modules/" not in cur:
+                    excl.write_text(cur + "\nnode_modules/\n**/node_modules/\n")
 
         env = _default_toolchain_env(spec, self.cfg, home)
 

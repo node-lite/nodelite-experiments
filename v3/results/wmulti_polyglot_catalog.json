@@ -1,0 +1,2204 @@
+{
+  "generated_at": "2026-12-27T12:04:41Z",
+  "n_profiles": 48,
+  "by_language": {
+    "javascript": 19,
+    "typescript": 6,
+    "python": 11,
+    "c": 4,
+    "cpp": 8
+  },
+  "by_repo": {
+    "advplyr/audiobookshelf": 4,
+    "vuejs/core": 6,
+    "axios/axios": 3,
+    "iamkun/dayjs": 4,
+    "anuraghazra/github-readme-stats": 4,
+    "sveltejs/svelte": 4,
+    "astropy/astropy": 4,
+    "django/django": 4,
+    "pytest-dev/pytest": 3,
+    "facebook/zstd": 4,
+    "fmtlib/fmt": 4,
+    "simdjson/simdjson": 4
+  },
+  "profiles": [
+    {
+      "profile_id": "advplyr/audiobookshelf@9c890056",
+      "safe_profile_id": "advplyr__audiobookshelf.9c890056",
+      "owner": "advplyr",
+      "repo": "audiobookshelf",
+      "repo_family": "advplyr/audiobookshelf",
+      "source_dataset": "audiobookshelf-history",
+      "commit": "9c8900560c8261ce885f138e3b2de5c8f77a0687",
+      "language": "javascript",
+      "node_version": "18",
+      "package_manager": "npm",
+      "package_manager_version": "",
+      "roots": [
+        {
+          "dependency_root": ".",
+          "package_manager": "npm",
+          "install_commands": [
+            "npm ci"
+          ],
+          "lockfiles": [
+            "package-lock.json"
+          ]
+        },
+        {
+          "dependency_root": "client",
+          "package_manager": "npm",
+          "install_commands": [
+            "cd client && npm ci && npm run generate"
+          ],
+          "lockfiles": [
+            "package-lock.json"
+          ]
+        }
+      ],
+      "test_runner": "mocha",
+      "test_cmd": "test -f client/dist/index.html && ./node_modules/.bin/mocha 'test/server/finders/BookFinder.test.js' --exit --timeout 30000",
+      "source_dir": "/data/nodelite/wmulti/sources/advplyr__audiobookshelf.9c890056",
+      "clean_build_ms": 108690.5,
+      "test_ms": 784.6,
+      "b7_allocated_bytes": 535597056,
+      "rg_node_ids": [
+        "dep_cc24157761bfd22b86f06416",
+        "dep_904262952e4d2c9c270f679c",
+        "art_6d2bf0efa92f7d971b2889cd"
+      ],
+      "rg_node_sizes": {
+        "dep_cc24157761bfd22b86f06416": 89591808,
+        "dep_904262952e4d2c9c270f679c": 406306816,
+        "art_6d2bf0efa92f7d971b2889cd": 13303808
+      },
+      "rg_verify_rc": 0,
+      "rg_verify_wait_ms": 95776.1
+    },
+    {
+      "profile_id": "advplyr/audiobookshelf@ac381854",
+      "safe_profile_id": "advplyr__audiobookshelf.ac381854",
+      "owner": "advplyr",
+      "repo": "audiobookshelf",
+      "repo_family": "advplyr/audiobookshelf",
+      "source_dataset": "audiobookshelf-history",
+      "commit": "ac381854e56b736be5b629e46bafb26fd62131cf",
+      "language": "javascript",
+      "node_version": "18",
+      "package_manager": "npm",
+      "package_manager_version": "",
+      "roots": [
+        {
+          "dependency_root": ".",
+          "package_manager": "npm",
+          "install_commands": [
+            "npm ci"
+          ],
+          "lockfiles": [
+            "package-lock.json"
+          ]
+        },
+        {
+          "dependency_root": "client",
+          "package_manager": "npm",
+          "install_commands": [
+            "cd client && npm ci && npm run generate"
+          ],
+          "lockfiles": [
+            "package-lock.json"
+          ]
+        }
+      ],
+      "test_runner": "mocha",
+      "test_cmd": "test -f client/dist/index.html && ./node_modules/.bin/mocha 'test/server/finders/BookFinder.test.js' --exit --timeout 30000",
+      "source_dir": "/data/nodelite/wmulti/sources/advplyr__audiobookshelf.ac381854",
+      "clean_build_ms": 96327.9,
+      "test_ms": 781.1,
+      "b7_allocated_bytes": 535740416,
+      "rg_node_ids": [
+        "dep_500d85d9a77ca4284d6f23bc",
+        "dep_904262952e4d2c9c270f679c",
+        "art_6d2bf0efa92f7d971b2889cd"
+      ],
+      "rg_node_sizes": {
+        "dep_500d85d9a77ca4284d6f23bc": 89735168,
+        "dep_904262952e4d2c9c270f679c": 406306816,
+        "art_6d2bf0efa92f7d971b2889cd": 13303808
+      },
+      "rg_verify_rc": 0,
+      "rg_verify_wait_ms": 4331.0
+    },
+    {
+      "profile_id": "advplyr/audiobookshelf@ca785217",
+      "safe_profile_id": "advplyr__audiobookshelf.ca785217",
+      "owner": "advplyr",
+      "repo": "audiobookshelf",
+      "repo_family": "advplyr/audiobookshelf",
+      "source_dataset": "audiobookshelf-history",
+      "commit": "ca7852171bc998a0510b0e0c0806cf1892c8f512",
+      "language": "javascript",
+      "node_version": "18",
+      "package_manager": "npm",
+      "package_manager_version": "",
+      "roots": [
+        {
+          "dependency_root": ".",
+          "package_manager": "npm",
+          "install_commands": [
+            "npm ci"
+          ],
+          "lockfiles": [
+            "package-lock.json"
+          ]
+        },
+        {
+          "dependency_root": "client",
+          "package_manager": "npm",
+          "install_commands": [
+            "cd client && npm ci && npm run generate"
+          ],
+          "lockfiles": [
+            "package-lock.json"
+          ]
+        }
+      ],
+      "test_runner": "mocha",
+      "test_cmd": "test -f client/dist/index.html && ./node_modules/.bin/mocha 'test/server/finders/BookFinder.test.js' --exit --timeout 30000",
+      "source_dir": "/data/nodelite/wmulti/sources/advplyr__audiobookshelf.ca785217",
+      "clean_build_ms": 97847.3,
+      "test_ms": 785.8,
+      "b7_allocated_bytes": 534126592,
+      "rg_node_ids": [
+        "dep_fd92b50ff4532c3dab55bbb8",
+        "dep_525271287b385954a771c3a7",
+        "art_2b35d8d871a86f5c1343bf9a"
+      ],
+      "rg_node_sizes": {
+        "dep_fd92b50ff4532c3dab55bbb8": 89591808,
+        "dep_525271287b385954a771c3a7": 405803008,
+        "art_2b35d8d871a86f5c1343bf9a": 13029376
+      },
+      "rg_verify_rc": 0,
+      "rg_verify_wait_ms": 98217.6
+    },
+    {
+      "profile_id": "advplyr/audiobookshelf@91c1f50a",
+      "safe_profile_id": "advplyr__audiobookshelf.91c1f50a",
+      "owner": "advplyr",
+      "repo": "audiobookshelf",
+      "repo_family": "advplyr/audiobookshelf",
+      "source_dataset": "audiobookshelf-history",
+      "commit": "91c1f50a510908b7457d0408414f1bce39afd6d7",
+      "language": "javascript",
+      "node_version": "18",
+      "package_manager": "npm",
+      "package_manager_version": "",
+      "roots": [
+        {
+          "dependency_root": ".",
+          "package_manager": "npm",
+          "install_commands": [
+            "npm ci"
+          ],
+          "lockfiles": [
+            "package-lock.json"
+          ]
+        },
+        {
+          "dependency_root": "client",
+          "package_manager": "npm",
+          "install_commands": [
+            "cd client && npm ci && npm run generate"
+          ],
+          "lockfiles": [
+            "package-lock.json"
+          ]
+        }
+      ],
+      "test_runner": "mocha",
+      "test_cmd": "test -f client/dist/index.html && ./node_modules/.bin/mocha 'test/server/finders/BookFinder.test.js' --exit --timeout 30000",
+      "source_dir": "/data/nodelite/wmulti/sources/advplyr__audiobookshelf.91c1f50a",
+      "clean_build_ms": 98162.8,
+      "test_ms": 788.9,
+      "b7_allocated_bytes": 534552576,
+      "rg_node_ids": [
+        "dep_fd92b50ff4532c3dab55bbb8",
+        "dep_ac1efefe1e71759427b9d32c",
+        "art_fdd0ab0753ce753ddfcd2b83"
+      ],
+      "rg_node_sizes": {
+        "dep_fd92b50ff4532c3dab55bbb8": 89591808,
+        "dep_ac1efefe1e71759427b9d32c": 406306816,
+        "art_fdd0ab0753ce753ddfcd2b83": 12984320
+      },
+      "rg_verify_rc": 0,
+      "rg_verify_wait_ms": 91863.0
+    },
+    {
+      "profile_id": "vuejs/core@0e8bbe87",
+      "safe_profile_id": "vuejs__core.0e8bbe87",
+      "owner": "vuejs",
+      "repo": "core",
+      "repo_family": "vuejs/core",
+      "source_dataset": "Multi-SWE-bench/ts",
+      "commit": "0e8bbe873e579f3d3a74c44af28f7df9e7a06978",
+      "language": "typescript",
+      "node_version": "20",
+      "package_manager": "pnpm",
+      "package_manager_version": "9.15.0",
+      "roots": [
+        {
+          "dependency_root": ".",
+          "package_manager": "pnpm",
+          "package_manager_version": "9.15.0",
+          "install_commands": [
+            "pnpm install --no-frozen-lockfile --ignore-scripts"
+          ],
+          "lockfiles": [
+            "pnpm-lock.yaml"
+          ],
+          "build_commands": [
+            "pnpm run build shared reactivity runtime-core runtime-dom -f esm-bundler"
+          ],
+          "build_input_paths": [
+            "packages/shared/src",
+            "packages/reactivity/src",
+            "packages/runtime-core/src",
+            "packages/runtime-dom/src",
+            "scripts/build.js"
+          ]
+        }
+      ],
+      "test_runner": "vitest",
+      "test_cmd": "./node_modules/.bin/vitest run packages/shared/__tests__/escapeHtml.spec.ts",
+      "source_dir": "/data/nodelite/wmulti/sources/vuejs__core.0e8bbe87",
+      "clean_build_ms": 12765.9,
+      "test_ms": 1596.1,
+      "b7_allocated_bytes": 296169472,
+      "rg_node_ids": [
+        "dep_15117292b55ab5e60c492a1a"
+      ],
+      "rg_node_sizes": {
+        "dep_15117292b55ab5e60c492a1a": 289906688
+      },
+      "rg_verify_rc": 0,
+      "rg_verify_wait_ms": 8831.6
+    },
+    {
+      "profile_id": "vuejs/core@020851e5",
+      "safe_profile_id": "vuejs__core.020851e5",
+      "owner": "vuejs",
+      "repo": "core",
+      "repo_family": "vuejs/core",
+      "source_dataset": "Multi-SWE-bench/ts",
+      "commit": "020851e57d9a9f727c6ea07e9c1575430af02b73",
+      "language": "typescript",
+      "node_version": "20",
+      "package_manager": "pnpm",
+      "package_manager_version": "9.15.0",
+      "roots": [
+        {
+          "dependency_root": ".",
+          "package_manager": "pnpm",
+          "package_manager_version": "9.15.0",
+          "install_commands": [
+            "pnpm install --no-frozen-lockfile --ignore-scripts"
+          ],
+          "lockfiles": [
+            "pnpm-lock.yaml"
+          ],
+          "build_commands": [
+            "pnpm run build shared reactivity runtime-core runtime-dom -f esm-bundler"
+          ],
+          "build_input_paths": [
+            "packages/shared/src",
+            "packages/reactivity/src",
+            "packages/runtime-core/src",
+            "packages/runtime-dom/src",
+            "scripts/build.js"
+          ]
+        }
+      ],
+      "test_runner": "vitest",
+      "test_cmd": "./node_modules/.bin/vitest run packages/shared/__tests__/escapeHtml.spec.ts",
+      "source_dir": "/data/nodelite/wmulti/sources/vuejs__core.020851e5",
+      "clean_build_ms": 8150.1,
+      "test_ms": 1615.2,
+      "b7_allocated_bytes": 296165376,
+      "rg_node_ids": [
+        "dep_15117292b55ab5e60c492a1a"
+      ],
+      "rg_node_sizes": {
+        "dep_15117292b55ab5e60c492a1a": 289906688
+      },
+      "rg_verify_rc": 0,
+      "rg_verify_wait_ms": 0.0
+    },
+    {
+      "profile_id": "vuejs/core@6277cb99",
+      "safe_profile_id": "vuejs__core.6277cb99",
+      "owner": "vuejs",
+      "repo": "core",
+      "repo_family": "vuejs/core",
+      "source_dataset": "Multi-SWE-bench/ts",
+      "commit": "6277cb994acecf56f5f0745f5e2dac9785a34957",
+      "language": "typescript",
+      "node_version": "20",
+      "package_manager": "pnpm",
+      "package_manager_version": "9.15.0",
+      "roots": [
+        {
+          "dependency_root": ".",
+          "package_manager": "pnpm",
+          "package_manager_version": "9.15.0",
+          "install_commands": [
+            "pnpm install --no-frozen-lockfile --ignore-scripts"
+          ],
+          "lockfiles": [
+            "pnpm-lock.yaml"
+          ],
+          "build_commands": [
+            "pnpm run build shared reactivity runtime-core runtime-dom -f esm-bundler"
+          ],
+          "build_input_paths": [
+            "packages/shared/src",
+            "packages/reactivity/src",
+            "packages/runtime-core/src",
+            "packages/runtime-dom/src",
+            "scripts/build.js"
+          ]
+        }
+      ],
+      "test_runner": "vitest",
+      "test_cmd": "./node_modules/.bin/vitest run packages/shared/__tests__/escapeHtml.spec.ts",
+      "source_dir": "/data/nodelite/wmulti/sources/vuejs__core.6277cb99",
+      "clean_build_ms": 8247.1,
+      "test_ms": 1708.6,
+      "b7_allocated_bytes": 296165376,
+      "rg_node_ids": [
+        "dep_15117292b55ab5e60c492a1a"
+      ],
+      "rg_node_sizes": {
+        "dep_15117292b55ab5e60c492a1a": 289906688
+      },
+      "rg_verify_rc": 0,
+      "rg_verify_wait_ms": 0.0
+    },
+    {
+      "profile_id": "vuejs/core@edf25726",
+      "safe_profile_id": "vuejs__core.edf25726",
+      "owner": "vuejs",
+      "repo": "core",
+      "repo_family": "vuejs/core",
+      "source_dataset": "Multi-SWE-bench/ts",
+      "commit": "edf2572615d0b065bb7ae49de4c3b71086771310",
+      "language": "typescript",
+      "node_version": "20",
+      "package_manager": "pnpm",
+      "package_manager_version": "9.15.0",
+      "roots": [
+        {
+          "dependency_root": ".",
+          "package_manager": "pnpm",
+          "package_manager_version": "9.15.0",
+          "install_commands": [
+            "pnpm install --no-frozen-lockfile --ignore-scripts"
+          ],
+          "lockfiles": [
+            "pnpm-lock.yaml"
+          ],
+          "build_commands": [
+            "pnpm run build shared reactivity runtime-core runtime-dom -f esm-bundler"
+          ],
+          "build_input_paths": [
+            "packages/shared/src",
+            "packages/reactivity/src",
+            "packages/runtime-core/src",
+            "packages/runtime-dom/src",
+            "scripts/build.js"
+          ]
+        }
+      ],
+      "test_runner": "vitest",
+      "test_cmd": "./node_modules/.bin/vitest run packages/shared/__tests__/escapeHtml.spec.ts",
+      "source_dir": "/data/nodelite/wmulti/sources/vuejs__core.edf25726",
+      "clean_build_ms": 12110.7,
+      "test_ms": 1976.8,
+      "b7_allocated_bytes": 358850560,
+      "rg_node_ids": [
+        "dep_6bbea243f2f394fcfe41464f"
+      ],
+      "rg_node_sizes": {
+        "dep_6bbea243f2f394fcfe41464f": 352497664
+      },
+      "rg_verify_rc": 0,
+      "rg_verify_wait_ms": 8880.2
+    },
+    {
+      "profile_id": "vuejs/core@a9893458",
+      "safe_profile_id": "vuejs__core.a9893458",
+      "owner": "vuejs",
+      "repo": "core",
+      "repo_family": "vuejs/core",
+      "source_dataset": "Multi-SWE-bench/ts",
+      "commit": "a9893458ec519aae442e1b99e64e6d74685cd22c",
+      "language": "typescript",
+      "node_version": "20",
+      "package_manager": "pnpm",
+      "package_manager_version": "9.15.0",
+      "roots": [
+        {
+          "dependency_root": ".",
+          "package_manager": "pnpm",
+          "package_manager_version": "9.15.0",
+          "install_commands": [
+            "pnpm install --no-frozen-lockfile --ignore-scripts"
+          ],
+          "lockfiles": [
+            "pnpm-lock.yaml"
+          ],
+          "build_commands": [
+            "pnpm run build shared reactivity runtime-core runtime-dom -f esm-bundler"
+          ],
+          "build_input_paths": [
+            "packages/shared/src",
+            "packages/reactivity/src",
+            "packages/runtime-core/src",
+            "packages/runtime-dom/src",
+            "scripts/build.js"
+          ]
+        }
+      ],
+      "test_runner": "vitest",
+      "test_cmd": "./node_modules/.bin/vitest run packages/shared/__tests__/escapeHtml.spec.ts",
+      "source_dir": "/data/nodelite/wmulti/sources/vuejs__core.a9893458",
+      "clean_build_ms": 8592.3,
+      "test_ms": 1367.1,
+      "b7_allocated_bytes": 358850560,
+      "rg_node_ids": [
+        "dep_6bbea243f2f394fcfe41464f"
+      ],
+      "rg_node_sizes": {
+        "dep_6bbea243f2f394fcfe41464f": 352497664
+      },
+      "rg_verify_rc": 0,
+      "rg_verify_wait_ms": 0.0
+    },
+    {
+      "profile_id": "vuejs/core@a93bcc4e",
+      "safe_profile_id": "vuejs__core.a93bcc4e",
+      "owner": "vuejs",
+      "repo": "core",
+      "repo_family": "vuejs/core",
+      "source_dataset": "Multi-SWE-bench/ts",
+      "commit": "a93bcc4e29be0db6c310f717db3687feb3e4287c",
+      "language": "typescript",
+      "node_version": "20",
+      "package_manager": "pnpm",
+      "package_manager_version": "9.15.0",
+      "roots": [
+        {
+          "dependency_root": ".",
+          "package_manager": "pnpm",
+          "package_manager_version": "9.15.0",
+          "install_commands": [
+            "pnpm install --no-frozen-lockfile --ignore-scripts"
+          ],
+          "lockfiles": [
+            "pnpm-lock.yaml"
+          ],
+          "build_commands": [
+            "pnpm run build shared reactivity runtime-core runtime-dom -f esm-bundler"
+          ],
+          "build_input_paths": [
+            "packages/shared/src",
+            "packages/reactivity/src",
+            "packages/runtime-core/src",
+            "packages/runtime-dom/src",
+            "scripts/build.js"
+          ]
+        }
+      ],
+      "test_runner": "vitest",
+      "test_cmd": "./node_modules/.bin/vitest run packages/shared/__tests__/escapeHtml.spec.ts",
+      "source_dir": "/data/nodelite/wmulti/sources/vuejs__core.a93bcc4e",
+      "clean_build_ms": 8789.7,
+      "test_ms": 1591.1,
+      "b7_allocated_bytes": 358670336,
+      "rg_node_ids": [
+        "dep_30ff0b7083eabc899ffe03ed"
+      ],
+      "rg_node_sizes": {
+        "dep_30ff0b7083eabc899ffe03ed": 30134272
+      },
+      "rg_verify_rc": 0,
+      "rg_verify_wait_ms": 2320.3
+    },
+    {
+      "profile_id": "axios/axios@7fbfbbef",
+      "safe_profile_id": "axios__axios.7fbfbbef",
+      "owner": "axios",
+      "repo": "axios",
+      "repo_family": "axios/axios",
+      "source_dataset": "Multi-SWE-bench/js",
+      "commit": "7fbfbbeff69904cd64e8ac62da8969a1e633ee23",
+      "language": "javascript",
+      "node_version": "18",
+      "package_manager": "npm",
+      "package_manager_version": "",
+      "roots": [
+        {
+          "dependency_root": ".",
+          "package_manager": "npm",
+          "install_commands": [
+            "npm install --no-audit --no-fund --ignore-scripts"
+          ],
+          "lockfiles": [
+            "package-lock.json"
+          ]
+        }
+      ],
+      "test_runner": "mocha",
+      "test_cmd": "./node_modules/.bin/mocha 'test/unit/helpers/parseProtocol.js' --exit --timeout 30000",
+      "source_dir": "/data/nodelite/wmulti/sources/axios__axios.7fbfbbef",
+      "clean_build_ms": 16186.8,
+      "test_ms": 196.3,
+      "b7_allocated_bytes": 330371072,
+      "rg_node_ids": [
+        "dep_6860738658e78515159ee38f"
+      ],
+      "rg_node_sizes": {
+        "dep_6860738658e78515159ee38f": 325906432
+      },
+      "rg_verify_rc": 0,
+      "rg_verify_wait_ms": 12015.6
+    },
+    {
+      "profile_id": "axios/axios@0abc7056",
+      "safe_profile_id": "axios__axios.0abc7056",
+      "owner": "axios",
+      "repo": "axios",
+      "repo_family": "axios/axios",
+      "source_dataset": "Multi-SWE-bench/js",
+      "commit": "0abc70564746496eb211bbd951041b4655aec268",
+      "language": "javascript",
+      "node_version": "18",
+      "package_manager": "npm",
+      "package_manager_version": "",
+      "roots": [
+        {
+          "dependency_root": ".",
+          "package_manager": "npm",
+          "install_commands": [
+            "npm install --no-audit --no-fund --ignore-scripts"
+          ],
+          "lockfiles": [
+            "package-lock.json"
+          ]
+        }
+      ],
+      "test_runner": "mocha",
+      "test_cmd": "./node_modules/.bin/mocha 'test/unit/helpers/parseProtocol.js' --exit --timeout 30000",
+      "source_dir": "/data/nodelite/wmulti/sources/axios__axios.0abc7056",
+      "clean_build_ms": 11488.7,
+      "test_ms": 196.4,
+      "b7_allocated_bytes": 330387456,
+      "rg_node_ids": [
+        "dep_b8173520bfbab95d1d80ee28"
+      ],
+      "rg_node_sizes": {
+        "dep_b8173520bfbab95d1d80ee28": 876544
+      },
+      "rg_verify_rc": 0,
+      "rg_verify_wait_ms": 3594.2
+    },
+    {
+      "profile_id": "axios/axios@bc9af51b",
+      "safe_profile_id": "axios__axios.bc9af51b",
+      "owner": "axios",
+      "repo": "axios",
+      "repo_family": "axios/axios",
+      "source_dataset": "Multi-SWE-bench/js",
+      "commit": "bc9af51b1886d1b3529617702f2a21a6c0ed5d92",
+      "language": "javascript",
+      "node_version": "18",
+      "package_manager": "npm",
+      "package_manager_version": "",
+      "roots": [
+        {
+          "dependency_root": ".",
+          "package_manager": "npm",
+          "install_commands": [
+            "npm install --no-audit --no-fund --ignore-scripts"
+          ],
+          "lockfiles": [
+            "package-lock.json"
+          ]
+        }
+      ],
+      "test_runner": "mocha",
+      "test_cmd": "./node_modules/.bin/mocha 'test/unit/helpers/parseProtocol.js' --exit --timeout 30000",
+      "source_dir": "/data/nodelite/wmulti/sources/axios__axios.bc9af51b",
+      "clean_build_ms": 11489.6,
+      "test_ms": 197.4,
+      "b7_allocated_bytes": 330342400,
+      "rg_node_ids": [
+        "dep_182e48ee8840def7a361d507"
+      ],
+      "rg_node_sizes": {
+        "dep_182e48ee8840def7a361d507": 876544
+      },
+      "rg_verify_rc": 0,
+      "rg_verify_wait_ms": 3660.8
+    },
+    {
+      "profile_id": "iamkun/dayjs@566873ac",
+      "safe_profile_id": "iamkun__dayjs.566873ac",
+      "owner": "iamkun",
+      "repo": "dayjs",
+      "repo_family": "iamkun/dayjs",
+      "source_dataset": "Multi-SWE-bench/js",
+      "commit": "566873acbdb562ff6354d255579eb323777d86f2",
+      "language": "javascript",
+      "node_version": "18",
+      "package_manager": "npm",
+      "package_manager_version": "",
+      "roots": [
+        {
+          "dependency_root": ".",
+          "package_manager": "npm",
+          "install_commands": [
+            "npm install --no-audit --no-fund --ignore-scripts"
+          ],
+          "lockfiles": [
+            "package-lock.json"
+          ]
+        }
+      ],
+      "test_runner": "jest",
+      "test_cmd": "./node_modules/.bin/jest test/parse.test.js --coverage=false",
+      "source_dir": "/data/nodelite/wmulti/sources/iamkun__dayjs.566873ac",
+      "clean_build_ms": 28036.0,
+      "test_ms": 2141.0,
+      "b7_allocated_bytes": 291520512,
+      "rg_node_ids": [
+        "dep_ba21da3ecb854675ec51730e"
+      ],
+      "rg_node_sizes": {
+        "dep_ba21da3ecb854675ec51730e": 289312768
+      },
+      "rg_verify_rc": 0,
+      "rg_verify_wait_ms": 24782.0
+    },
+    {
+      "profile_id": "iamkun/dayjs@ffffacff",
+      "safe_profile_id": "iamkun__dayjs.ffffacff",
+      "owner": "iamkun",
+      "repo": "dayjs",
+      "repo_family": "iamkun/dayjs",
+      "source_dataset": "Multi-SWE-bench/js",
+      "commit": "ffffacffd02132aefa0ed811092a02eb7f80d10f",
+      "language": "javascript",
+      "node_version": "18",
+      "package_manager": "npm",
+      "package_manager_version": "",
+      "roots": [
+        {
+          "dependency_root": ".",
+          "package_manager": "npm",
+          "install_commands": [
+            "npm install --no-audit --no-fund --ignore-scripts"
+          ],
+          "lockfiles": [
+            "package-lock.json"
+          ]
+        }
+      ],
+      "test_runner": "jest",
+      "test_cmd": "./node_modules/.bin/jest test/parse.test.js --coverage=false",
+      "source_dir": "/data/nodelite/wmulti/sources/iamkun__dayjs.ffffacff",
+      "clean_build_ms": 18282.8,
+      "test_ms": 2196.7,
+      "b7_allocated_bytes": 291524608,
+      "rg_node_ids": [
+        "dep_ba21da3ecb854675ec51730e"
+      ],
+      "rg_node_sizes": {
+        "dep_ba21da3ecb854675ec51730e": 289312768
+      },
+      "rg_verify_rc": 0,
+      "rg_verify_wait_ms": 0.0
+    },
+    {
+      "profile_id": "iamkun/dayjs@de14682f",
+      "safe_profile_id": "iamkun__dayjs.de14682f",
+      "owner": "iamkun",
+      "repo": "dayjs",
+      "repo_family": "iamkun/dayjs",
+      "source_dataset": "Multi-SWE-bench/js",
+      "commit": "de14682fa5e5815d73ae3d377b499321648c20ba",
+      "language": "javascript",
+      "node_version": "18",
+      "package_manager": "npm",
+      "package_manager_version": "",
+      "roots": [
+        {
+          "dependency_root": ".",
+          "package_manager": "npm",
+          "install_commands": [
+            "npm install --no-audit --no-fund --ignore-scripts"
+          ],
+          "lockfiles": [
+            "package-lock.json"
+          ]
+        }
+      ],
+      "test_runner": "jest",
+      "test_cmd": "./node_modules/.bin/jest test/parse.test.js --coverage=false",
+      "source_dir": "/data/nodelite/wmulti/sources/iamkun__dayjs.de14682f",
+      "clean_build_ms": 18456.0,
+      "test_ms": 2308.5,
+      "b7_allocated_bytes": 291540992,
+      "rg_node_ids": [
+        "dep_ba21da3ecb854675ec51730e"
+      ],
+      "rg_node_sizes": {
+        "dep_ba21da3ecb854675ec51730e": 289312768
+      },
+      "rg_verify_rc": 0,
+      "rg_verify_wait_ms": 0.0
+    },
+    {
+      "profile_id": "iamkun/dayjs@9ad2e47e",
+      "safe_profile_id": "iamkun__dayjs.9ad2e47e",
+      "owner": "iamkun",
+      "repo": "dayjs",
+      "repo_family": "iamkun/dayjs",
+      "source_dataset": "Multi-SWE-bench/js",
+      "commit": "9ad2e47e0569b23991bb0d5578f49c792c12df08",
+      "language": "javascript",
+      "node_version": "18",
+      "package_manager": "npm",
+      "package_manager_version": "",
+      "roots": [
+        {
+          "dependency_root": ".",
+          "package_manager": "npm",
+          "install_commands": [
+            "npm install --no-audit --no-fund --ignore-scripts"
+          ],
+          "lockfiles": [
+            "package-lock.json"
+          ]
+        }
+      ],
+      "test_runner": "jest",
+      "test_cmd": "./node_modules/.bin/jest test/parse.test.js --coverage=false",
+      "source_dir": "/data/nodelite/wmulti/sources/iamkun__dayjs.9ad2e47e",
+      "clean_build_ms": 18194.2,
+      "test_ms": 2178.6,
+      "b7_allocated_bytes": 291561472,
+      "rg_node_ids": [
+        "dep_ba21da3ecb854675ec51730e"
+      ],
+      "rg_node_sizes": {
+        "dep_ba21da3ecb854675ec51730e": 289312768
+      },
+      "rg_verify_rc": 0,
+      "rg_verify_wait_ms": 0.0
+    },
+    {
+      "profile_id": "anuraghazra/github-readme-stats@e1932fdf",
+      "safe_profile_id": "anuraghazra__github-readme-stats.e1932fdf",
+      "owner": "anuraghazra",
+      "repo": "github-readme-stats",
+      "repo_family": "anuraghazra/github-readme-stats",
+      "source_dataset": "Multi-SWE-bench/js",
+      "commit": "e1932fdf7479fd48051de5ec788fcb76d4e783f0",
+      "language": "javascript",
+      "node_version": "18",
+      "package_manager": "npm",
+      "package_manager_version": "",
+      "roots": [
+        {
+          "dependency_root": ".",
+          "package_manager": "npm",
+          "install_commands": [
+            "npm install --no-audit --no-fund --ignore-scripts"
+          ],
+          "lockfiles": [
+            "package-lock.json"
+          ]
+        }
+      ],
+      "test_runner": "jest",
+      "test_cmd": "./node_modules/.bin/jest 'tests/utils.test.js' --ci --runInBand --silent",
+      "source_dir": "/data/nodelite/wmulti/sources/anuraghazra__github-readme-stats.e1932fdf",
+      "clean_build_ms": 13425.2,
+      "test_ms": 2158.2,
+      "b7_allocated_bytes": 125124608,
+      "rg_node_ids": [
+        "dep_9d69d5f669ea7f7c56e9ff2a"
+      ],
+      "rg_node_sizes": {
+        "dep_9d69d5f669ea7f7c56e9ff2a": 124260352
+      },
+      "rg_verify_rc": 0,
+      "rg_verify_wait_ms": 11369.2
+    },
+    {
+      "profile_id": "anuraghazra/github-readme-stats@99591915",
+      "safe_profile_id": "anuraghazra__github-readme-stats.99591915",
+      "owner": "anuraghazra",
+      "repo": "github-readme-stats",
+      "repo_family": "anuraghazra/github-readme-stats",
+      "source_dataset": "Multi-SWE-bench/js",
+      "commit": "99591915eceb5136c0882037aa893cda5b5dbb34",
+      "language": "javascript",
+      "node_version": "18",
+      "package_manager": "npm",
+      "package_manager_version": "",
+      "roots": [
+        {
+          "dependency_root": ".",
+          "package_manager": "npm",
+          "install_commands": [
+            "npm install --no-audit --no-fund --ignore-scripts"
+          ],
+          "lockfiles": [
+            "package-lock.json"
+          ]
+        }
+      ],
+      "test_runner": "jest",
+      "test_cmd": "./node_modules/.bin/jest 'tests/utils.test.js' --ci --runInBand --silent",
+      "source_dir": "/data/nodelite/wmulti/sources/anuraghazra__github-readme-stats.99591915",
+      "clean_build_ms": 9759.6,
+      "test_ms": 2144.7,
+      "b7_allocated_bytes": 125210624,
+      "rg_node_ids": [
+        "dep_9d69d5f669ea7f7c56e9ff2a"
+      ],
+      "rg_node_sizes": {
+        "dep_9d69d5f669ea7f7c56e9ff2a": 124260352
+      },
+      "rg_verify_rc": 0,
+      "rg_verify_wait_ms": 0.0
+    },
+    {
+      "profile_id": "anuraghazra/github-readme-stats@fef8bc3a",
+      "safe_profile_id": "anuraghazra__github-readme-stats.fef8bc3a",
+      "owner": "anuraghazra",
+      "repo": "github-readme-stats",
+      "repo_family": "anuraghazra/github-readme-stats",
+      "source_dataset": "Multi-SWE-bench/js",
+      "commit": "fef8bc3a4a4ddb12a5c779e7cae18438231845a7",
+      "language": "javascript",
+      "node_version": "18",
+      "package_manager": "npm",
+      "package_manager_version": "",
+      "roots": [
+        {
+          "dependency_root": ".",
+          "package_manager": "npm",
+          "install_commands": [
+            "npm install --no-audit --no-fund --ignore-scripts"
+          ],
+          "lockfiles": [
+            "package-lock.json"
+          ]
+        }
+      ],
+      "test_runner": "jest",
+      "test_cmd": "./node_modules/.bin/jest 'tests/utils.test.js' --ci --runInBand --silent",
+      "source_dir": "/data/nodelite/wmulti/sources/anuraghazra__github-readme-stats.fef8bc3a",
+      "clean_build_ms": 9569.2,
+      "test_ms": 2132.9,
+      "b7_allocated_bytes": 125276160,
+      "rg_node_ids": [
+        "dep_9d69d5f669ea7f7c56e9ff2a"
+      ],
+      "rg_node_sizes": {
+        "dep_9d69d5f669ea7f7c56e9ff2a": 124260352
+      },
+      "rg_verify_rc": 0,
+      "rg_verify_wait_ms": 0.0
+    },
+    {
+      "profile_id": "anuraghazra/github-readme-stats@4dbb9e93",
+      "safe_profile_id": "anuraghazra__github-readme-stats.4dbb9e93",
+      "owner": "anuraghazra",
+      "repo": "github-readme-stats",
+      "repo_family": "anuraghazra/github-readme-stats",
+      "source_dataset": "Multi-SWE-bench/js",
+      "commit": "4dbb9e93b9be070169228d89bff9a82342587a81",
+      "language": "javascript",
+      "node_version": "18",
+      "package_manager": "npm",
+      "package_manager_version": "",
+      "roots": [
+        {
+          "dependency_root": ".",
+          "package_manager": "npm",
+          "install_commands": [
+            "npm install --no-audit --no-fund --ignore-scripts"
+          ],
+          "lockfiles": [
+            "package-lock.json"
+          ]
+        }
+      ],
+      "test_runner": "jest",
+      "test_cmd": "./node_modules/.bin/jest 'tests/utils.test.js' --ci --runInBand --silent",
+      "source_dir": "/data/nodelite/wmulti/sources/anuraghazra__github-readme-stats.4dbb9e93",
+      "clean_build_ms": 9667.1,
+      "test_ms": 2149.9,
+      "b7_allocated_bytes": 125276160,
+      "rg_node_ids": [
+        "dep_9d69d5f669ea7f7c56e9ff2a"
+      ],
+      "rg_node_sizes": {
+        "dep_9d69d5f669ea7f7c56e9ff2a": 124260352
+      },
+      "rg_verify_rc": 0,
+      "rg_verify_wait_ms": 0.0
+    },
+    {
+      "profile_id": "sveltejs/svelte@1f99935b",
+      "safe_profile_id": "sveltejs__svelte.1f99935b",
+      "owner": "sveltejs",
+      "repo": "svelte",
+      "repo_family": "sveltejs/svelte",
+      "source_dataset": "Multi-SWE-bench/js",
+      "commit": "1f99935b992f0db255fd8d93138af00398e4b56f",
+      "language": "javascript",
+      "node_version": "20",
+      "package_manager": "pnpm",
+      "package_manager_version": "9.15.0",
+      "roots": [
+        {
+          "dependency_root": ".",
+          "package_manager": "pnpm",
+          "package_manager_version": "9.15.0",
+          "install_commands": [
+            "pnpm install --no-frozen-lockfile --ignore-scripts"
+          ],
+          "lockfiles": [
+            "pnpm-lock.yaml"
+          ],
+          "build_commands": [
+            "pnpm --filter svelte build"
+          ],
+          "build_input_paths": [
+            "packages/svelte/src",
+            "packages/svelte/package.json",
+            "packages/svelte/tsconfig.json"
+          ]
+        }
+      ],
+      "test_runner": "vitest",
+      "test_cmd": "./node_modules/.bin/vitest run packages/svelte/tests/validator/test.ts",
+      "source_dir": "/data/nodelite/wmulti/sources/sveltejs__svelte.1f99935b",
+      "clean_build_ms": 19990.4,
+      "test_ms": 2408.1,
+      "b7_allocated_bytes": 429264896,
+      "rg_node_ids": [
+        "dep_d4027c89f830486c6691f808"
+      ],
+      "rg_node_sizes": {
+        "dep_d4027c89f830486c6691f808": 376508416
+      },
+      "rg_verify_rc": 0,
+      "rg_verify_wait_ms": 11354.2
+    },
+    {
+      "profile_id": "sveltejs/svelte@e4b73043",
+      "safe_profile_id": "sveltejs__svelte.e4b73043",
+      "owner": "sveltejs",
+      "repo": "svelte",
+      "repo_family": "sveltejs/svelte",
+      "source_dataset": "Multi-SWE-bench/js",
+      "commit": "e4b7304365d5f0c95223bcaa25290f933174d40e",
+      "language": "javascript",
+      "node_version": "20",
+      "package_manager": "pnpm",
+      "package_manager_version": "9.15.0",
+      "roots": [
+        {
+          "dependency_root": ".",
+          "package_manager": "pnpm",
+          "package_manager_version": "9.15.0",
+          "install_commands": [
+            "pnpm install --no-frozen-lockfile --ignore-scripts"
+          ],
+          "lockfiles": [
+            "pnpm-lock.yaml"
+          ],
+          "build_commands": [
+            "pnpm --filter svelte build"
+          ],
+          "build_input_paths": [
+            "packages/svelte/src",
+            "packages/svelte/package.json",
+            "packages/svelte/tsconfig.json"
+          ]
+        }
+      ],
+      "test_runner": "vitest",
+      "test_cmd": "./node_modules/.bin/vitest run packages/svelte/tests/validator/test.ts",
+      "source_dir": "/data/nodelite/wmulti/sources/sveltejs__svelte.e4b73043",
+      "clean_build_ms": 13776.9,
+      "test_ms": 2457.6,
+      "b7_allocated_bytes": 429240320,
+      "rg_node_ids": [
+        "dep_d4027c89f830486c6691f808"
+      ],
+      "rg_node_sizes": {
+        "dep_d4027c89f830486c6691f808": 376508416
+      },
+      "rg_verify_rc": 0,
+      "rg_verify_wait_ms": 0.0
+    },
+    {
+      "profile_id": "sveltejs/svelte@32808ac0",
+      "safe_profile_id": "sveltejs__svelte.32808ac0",
+      "owner": "sveltejs",
+      "repo": "svelte",
+      "repo_family": "sveltejs/svelte",
+      "source_dataset": "Multi-SWE-bench/js",
+      "commit": "32808ac054a83f294024b57aa0bde3cbb03b86d6",
+      "language": "javascript",
+      "node_version": "20",
+      "package_manager": "pnpm",
+      "package_manager_version": "9.15.0",
+      "roots": [
+        {
+          "dependency_root": ".",
+          "package_manager": "pnpm",
+          "package_manager_version": "9.15.0",
+          "install_commands": [
+            "pnpm install --no-frozen-lockfile --ignore-scripts"
+          ],
+          "lockfiles": [
+            "pnpm-lock.yaml"
+          ],
+          "build_commands": [
+            "pnpm --filter svelte build"
+          ],
+          "build_input_paths": [
+            "packages/svelte/src",
+            "packages/svelte/package.json",
+            "packages/svelte/tsconfig.json"
+          ]
+        }
+      ],
+      "test_runner": "vitest",
+      "test_cmd": "./node_modules/.bin/vitest run packages/svelte/tests/validator/test.ts",
+      "source_dir": "/data/nodelite/wmulti/sources/sveltejs__svelte.32808ac0",
+      "clean_build_ms": 13864.0,
+      "test_ms": 2387.0,
+      "b7_allocated_bytes": 429142016,
+      "rg_node_ids": [
+        "dep_d4027c89f830486c6691f808"
+      ],
+      "rg_node_sizes": {
+        "dep_d4027c89f830486c6691f808": 376508416
+      },
+      "rg_verify_rc": 0,
+      "rg_verify_wait_ms": 0.0
+    },
+    {
+      "profile_id": "sveltejs/svelte@4a0c90e8",
+      "safe_profile_id": "sveltejs__svelte.4a0c90e8",
+      "owner": "sveltejs",
+      "repo": "svelte",
+      "repo_family": "sveltejs/svelte",
+      "source_dataset": "Multi-SWE-bench/js",
+      "commit": "4a0c90e87de3bf1b1d74f287049bc018565d65e1",
+      "language": "javascript",
+      "node_version": "20",
+      "package_manager": "pnpm",
+      "package_manager_version": "9.15.0",
+      "roots": [
+        {
+          "dependency_root": ".",
+          "package_manager": "pnpm",
+          "package_manager_version": "9.15.0",
+          "install_commands": [
+            "pnpm install --no-frozen-lockfile --ignore-scripts"
+          ],
+          "lockfiles": [
+            "pnpm-lock.yaml"
+          ],
+          "build_commands": [
+            "pnpm --filter svelte build"
+          ],
+          "build_input_paths": [
+            "packages/svelte/src",
+            "packages/svelte/package.json",
+            "packages/svelte/tsconfig.json"
+          ]
+        }
+      ],
+      "test_runner": "vitest",
+      "test_cmd": "./node_modules/.bin/vitest run packages/svelte/tests/validator/test.ts",
+      "source_dir": "/data/nodelite/wmulti/sources/sveltejs__svelte.4a0c90e8",
+      "clean_build_ms": 15198.1,
+      "test_ms": 2083.7,
+      "b7_allocated_bytes": 409567232,
+      "rg_node_ids": [
+        "dep_9329398f0202d6cc17255ada"
+      ],
+      "rg_node_sizes": {
+        "dep_9329398f0202d6cc17255ada": 358481920
+      },
+      "rg_verify_rc": 0,
+      "rg_verify_wait_ms": 10231.5
+    },
+    {
+      "profile_id": "astropy/astropy@a3f4ae6c",
+      "safe_profile_id": "astropy__astropy.a3f4ae6c",
+      "owner": "astropy",
+      "repo": "astropy",
+      "repo_family": "astropy/astropy",
+      "source_dataset": "SWE-bench_Verified",
+      "commit": "a3f4ae6cd24d5ecdf49f213d77b3513dd509a06c",
+      "language": "python",
+      "python_version": "3.10",
+      "package_manager": "uv",
+      "package_manager_version": "0.14",
+      "roots": [
+        {
+          "dependency_root": ".",
+          "package_manager": "uv",
+          "target_subpath": ".venv",
+          "install_commands": [
+            "uv pip install --python .venv/bin/python numpy==1.25.2 pyerfa==2.0.0.3 PyYAML==6.0.1 packaging==23.2 cython==0.29.36 setuptools==68.2.2 extension-helpers==1.0.0 setuptools-scm==7.1.0 pytest==7.4.3 pytest-astropy==0.10.0 hypothesis==6.88.1"
+          ],
+          "build_commands": [
+            "SETUPTOOLS_SCM_PRETEND_VERSION=5.3.dev0 .venv/bin/python setup.py build_ext --inplace && SETUPTOOLS_SCM_PRETEND_VERSION=5.3.dev0 .venv/bin/python setup.py egg_info"
+          ],
+          "extra_pip_packages": [
+            "numpy==1.25.2",
+            "pyerfa==2.0.0.3",
+            "PyYAML==6.0.1",
+            "packaging==23.2",
+            "cython==0.29.36",
+            "setuptools==68.2.2",
+            "extension-helpers==1.0.0",
+            "setuptools-scm==7.1.0",
+            "pytest==7.4.3",
+            "pytest-astropy==0.10.0",
+            "hypothesis==6.88.1"
+          ],
+          "supports_incremental": true
+        }
+      ],
+      "test_runner": "pytest",
+      "test_cmd": ".venv/bin/python -m pytest astropy/table/tests/test_bst.py astropy/io/ascii/tests/test_c_reader.py -q --no-header -o addopts='' -W ignore",
+      "source_dir": "/data/nodelite/wmulti_polyglot/sources/astropy__astropy.a3f4ae6c",
+      "clean_build_ms": 14025.1,
+      "rg_build_ms": 14011.3,
+      "test_ms": 6929.2,
+      "b7_allocated_bytes": 175484928,
+      "rg_node_ids": [
+        "dep_b99d061594b054693f94b970",
+        "art_74420ebd62d04c04a34c5f4b"
+      ],
+      "rg_node_sizes_mb": {
+        "dep_b99d061594b054693f94b970": 86.07,
+        "art_74420ebd62d04c04a34c5f4b": 27.19
+      }
+    },
+    {
+      "profile_id": "astropy/astropy@c0a24c1d",
+      "safe_profile_id": "astropy__astropy.c0a24c1d",
+      "owner": "astropy",
+      "repo": "astropy",
+      "repo_family": "astropy/astropy",
+      "source_dataset": "SWE-bench_Verified",
+      "commit": "c0a24c1dc957a3b565294213f435fefb2ec99714",
+      "language": "python",
+      "python_version": "3.10",
+      "package_manager": "uv",
+      "package_manager_version": "0.14",
+      "roots": [
+        {
+          "dependency_root": ".",
+          "package_manager": "uv",
+          "target_subpath": ".venv",
+          "install_commands": [
+            "uv pip install --python .venv/bin/python numpy==1.25.2 pyerfa==2.0.0.3 PyYAML==6.0.1 packaging==23.2 cython==0.29.36 setuptools==68.2.2 extension-helpers==1.0.0 setuptools-scm==7.1.0 pytest==7.4.3 pytest-astropy==0.10.0 hypothesis==6.88.1"
+          ],
+          "build_commands": [
+            "SETUPTOOLS_SCM_PRETEND_VERSION=5.3.dev0 .venv/bin/python setup.py build_ext --inplace && SETUPTOOLS_SCM_PRETEND_VERSION=5.3.dev0 .venv/bin/python setup.py egg_info"
+          ],
+          "extra_pip_packages": [
+            "numpy==1.25.2",
+            "pyerfa==2.0.0.3",
+            "PyYAML==6.0.1",
+            "packaging==23.2",
+            "cython==0.29.36",
+            "setuptools==68.2.2",
+            "extension-helpers==1.0.0",
+            "setuptools-scm==7.1.0",
+            "pytest==7.4.3",
+            "pytest-astropy==0.10.0",
+            "hypothesis==6.88.1"
+          ],
+          "supports_incremental": true
+        }
+      ],
+      "test_runner": "pytest",
+      "test_cmd": ".venv/bin/python -m pytest astropy/table/tests/test_bst.py astropy/io/ascii/tests/test_c_reader.py -q --no-header -o addopts='' -W ignore",
+      "source_dir": "/data/nodelite/wmulti_polyglot/sources/astropy__astropy.c0a24c1d",
+      "clean_build_ms": 14023.0,
+      "rg_build_ms": 0.0,
+      "test_ms": 7080.5,
+      "b7_allocated_bytes": 175521792,
+      "rg_node_ids": [
+        "dep_b99d061594b054693f94b970",
+        "art_74420ebd62d04c04a34c5f4b"
+      ],
+      "rg_node_sizes_mb": {
+        "dep_b99d061594b054693f94b970": 86.07,
+        "art_74420ebd62d04c04a34c5f4b": 27.19
+      }
+    },
+    {
+      "profile_id": "astropy/astropy@80c3854a",
+      "safe_profile_id": "astropy__astropy.80c3854a",
+      "owner": "astropy",
+      "repo": "astropy",
+      "repo_family": "astropy/astropy",
+      "source_dataset": "SWE-bench_Verified",
+      "commit": "80c3854a5f4f4a6ab86c03d9db7854767fcd83c1",
+      "language": "python",
+      "python_version": "3.10",
+      "package_manager": "uv",
+      "package_manager_version": "0.14",
+      "roots": [
+        {
+          "dependency_root": ".",
+          "package_manager": "uv",
+          "target_subpath": ".venv",
+          "install_commands": [
+            "uv pip install --python .venv/bin/python numpy==1.25.2 pyerfa==2.0.0.3 PyYAML==6.0.1 packaging==23.2 cython==0.29.36 setuptools==68.2.2 extension-helpers==1.0.0 setuptools-scm==7.1.0 pytest==7.4.3 pytest-astropy==0.10.0 hypothesis==6.88.1"
+          ],
+          "build_commands": [
+            "SETUPTOOLS_SCM_PRETEND_VERSION=5.3.dev0 .venv/bin/python setup.py build_ext --inplace && SETUPTOOLS_SCM_PRETEND_VERSION=5.3.dev0 .venv/bin/python setup.py egg_info"
+          ],
+          "extra_pip_packages": [
+            "numpy==1.25.2",
+            "pyerfa==2.0.0.3",
+            "PyYAML==6.0.1",
+            "packaging==23.2",
+            "cython==0.29.36",
+            "setuptools==68.2.2",
+            "extension-helpers==1.0.0",
+            "setuptools-scm==7.1.0",
+            "pytest==7.4.3",
+            "pytest-astropy==0.10.0",
+            "hypothesis==6.88.1"
+          ],
+          "supports_incremental": true
+        }
+      ],
+      "test_runner": "pytest",
+      "test_cmd": ".venv/bin/python -m pytest astropy/table/tests/test_bst.py astropy/io/ascii/tests/test_c_reader.py -q --no-header -o addopts='' -W ignore",
+      "source_dir": "/data/nodelite/wmulti_polyglot/sources/astropy__astropy.80c3854a",
+      "clean_build_ms": 13917.7,
+      "rg_build_ms": 13150.8,
+      "test_ms": 6971.9,
+      "b7_allocated_bytes": 175624192,
+      "rg_node_ids": [
+        "dep_54d4ed471cebf661a2558bdb",
+        "art_a4c8ecc0d5afbf3bf55e482f"
+      ],
+      "rg_node_sizes_mb": {
+        "dep_54d4ed471cebf661a2558bdb": 0.0,
+        "art_a4c8ecc0d5afbf3bf55e482f": 27.19
+      }
+    },
+    {
+      "profile_id": "astropy/astropy@b16c7d12",
+      "safe_profile_id": "astropy__astropy.b16c7d12",
+      "owner": "astropy",
+      "repo": "astropy",
+      "repo_family": "astropy/astropy",
+      "source_dataset": "SWE-bench_Verified",
+      "commit": "b16c7d12ccbc7b2d20364b89fb44285bcbfede54",
+      "language": "python",
+      "python_version": "3.10",
+      "package_manager": "uv",
+      "package_manager_version": "0.14",
+      "roots": [
+        {
+          "dependency_root": ".",
+          "package_manager": "uv",
+          "target_subpath": ".venv",
+          "install_commands": [
+            "uv pip install --python .venv/bin/python numpy==1.25.2 pyerfa==2.0.0.3 PyYAML==6.0.1 packaging==23.2 cython==0.29.36 setuptools==68.2.2 extension-helpers==1.0.0 setuptools-scm==7.1.0 pytest==7.4.3 pytest-astropy==0.10.0 hypothesis==6.88.1"
+          ],
+          "build_commands": [
+            "SETUPTOOLS_SCM_PRETEND_VERSION=5.3.dev0 .venv/bin/python setup.py build_ext --inplace && SETUPTOOLS_SCM_PRETEND_VERSION=5.3.dev0 .venv/bin/python setup.py egg_info"
+          ],
+          "extra_pip_packages": [
+            "numpy==1.25.2",
+            "pyerfa==2.0.0.3",
+            "PyYAML==6.0.1",
+            "packaging==23.2",
+            "cython==0.29.36",
+            "setuptools==68.2.2",
+            "extension-helpers==1.0.0",
+            "setuptools-scm==7.1.0",
+            "pytest==7.4.3",
+            "pytest-astropy==0.10.0",
+            "hypothesis==6.88.1"
+          ],
+          "supports_incremental": true
+        }
+      ],
+      "test_runner": "pytest",
+      "test_cmd": ".venv/bin/python -m pytest astropy/table/tests/test_bst.py astropy/io/ascii/tests/test_c_reader.py -q --no-header -o addopts='' -W ignore",
+      "source_dir": "/data/nodelite/wmulti_polyglot/sources/astropy__astropy.b16c7d12",
+      "clean_build_ms": 13768.7,
+      "rg_build_ms": 12753.4,
+      "test_ms": 6982.1,
+      "b7_allocated_bytes": 175169536,
+      "rg_node_ids": [
+        "dep_89c4e77e3ba5fd3775af19e0",
+        "art_e5d1c4e2492b5ab3aeeb9797"
+      ],
+      "rg_node_sizes_mb": {
+        "dep_89c4e77e3ba5fd3775af19e0": 0.0,
+        "art_e5d1c4e2492b5ab3aeeb9797": 27.19
+      }
+    },
+    {
+      "profile_id": "django/django@e3a4cee0",
+      "safe_profile_id": "django__django.e3a4cee0",
+      "owner": "django",
+      "repo": "django",
+      "repo_family": "django/django",
+      "source_dataset": "SWE-bench_Verified",
+      "commit": "e3a4cee081cf60650b8824f0646383b79cb110e7",
+      "language": "python",
+      "python_version": "3.10",
+      "package_manager": "uv",
+      "package_manager_version": "0.14",
+      "roots": [
+        {
+          "dependency_root": ".",
+          "package_manager": "uv",
+          "target_subpath": ".venv",
+          "install_commands": [
+            "uv pip install --python .venv/bin/python asgiref==3.7.2 sqlparse==0.4.4 pytz==2023.3.post1 jinja2==3.1.2 Pillow==10.1.0 PyYAML==6.0.1 tblib==2.0.0"
+          ],
+          "build_commands": [],
+          "extra_pip_packages": [
+            "asgiref==3.7.2",
+            "sqlparse==0.4.4",
+            "pytz==2023.3.post1",
+            "jinja2==3.1.2",
+            "Pillow==10.1.0",
+            "PyYAML==6.0.1",
+            "tblib==2.0.0"
+          ],
+          "supports_incremental": true
+        }
+      ],
+      "test_runner": "django-unittest",
+      "test_cmd": ".venv/bin/python tests/runtests.py utils_tests.test_dateformat --parallel=1 -v 1",
+      "source_dir": "/data/nodelite/wmulti_polyglot/sources/django__django.e3a4cee0",
+      "clean_build_ms": 3131.0,
+      "rg_build_ms": 1216.7,
+      "test_ms": 1407.8,
+      "b7_allocated_bytes": 76345344,
+      "rg_node_ids": [
+        "dep_202c56a7d8dd407a717f5d53"
+      ],
+      "rg_node_sizes_mb": {
+        "dep_202c56a7d8dd407a717f5d53": 17.55
+      }
+    },
+    {
+      "profile_id": "django/django@bd366ca2",
+      "safe_profile_id": "django__django.bd366ca2",
+      "owner": "django",
+      "repo": "django",
+      "repo_family": "django/django",
+      "source_dataset": "SWE-bench_Verified",
+      "commit": "bd366ca2aeffa869b7dbc0b0aa01caea75e6dc31",
+      "language": "python",
+      "python_version": "3.10",
+      "package_manager": "uv",
+      "package_manager_version": "0.14",
+      "roots": [
+        {
+          "dependency_root": ".",
+          "package_manager": "uv",
+          "target_subpath": ".venv",
+          "install_commands": [
+            "uv pip install --python .venv/bin/python asgiref==3.7.2 sqlparse==0.4.4 pytz==2023.3.post1 jinja2==3.1.2 Pillow==10.1.0 PyYAML==6.0.1 tblib==2.0.0"
+          ],
+          "build_commands": [],
+          "extra_pip_packages": [
+            "asgiref==3.7.2",
+            "sqlparse==0.4.4",
+            "pytz==2023.3.post1",
+            "jinja2==3.1.2",
+            "Pillow==10.1.0",
+            "PyYAML==6.0.1",
+            "tblib==2.0.0"
+          ],
+          "supports_incremental": true
+        }
+      ],
+      "test_runner": "django-unittest",
+      "test_cmd": ".venv/bin/python tests/runtests.py utils_tests.test_dateformat --parallel=1 -v 1",
+      "source_dir": "/data/nodelite/wmulti_polyglot/sources/django__django.bd366ca2",
+      "clean_build_ms": 3121.0,
+      "rg_build_ms": 0.0,
+      "test_ms": 1422.0,
+      "b7_allocated_bytes": 76390400,
+      "rg_node_ids": [
+        "dep_202c56a7d8dd407a717f5d53"
+      ],
+      "rg_node_sizes_mb": {
+        "dep_202c56a7d8dd407a717f5d53": 17.55
+      }
+    },
+    {
+      "profile_id": "django/django@02c356f2",
+      "safe_profile_id": "django__django.02c356f2",
+      "owner": "django",
+      "repo": "django",
+      "repo_family": "django/django",
+      "source_dataset": "SWE-bench_Verified",
+      "commit": "02c356f2f3945b8075735d485c3cf48cad991011",
+      "language": "python",
+      "python_version": "3.10",
+      "package_manager": "uv",
+      "package_manager_version": "0.14",
+      "roots": [
+        {
+          "dependency_root": ".",
+          "package_manager": "uv",
+          "target_subpath": ".venv",
+          "install_commands": [
+            "uv pip install --python .venv/bin/python asgiref==3.7.2 sqlparse==0.4.4 pytz==2023.3.post1 jinja2==3.1.2 Pillow==10.1.0 PyYAML==6.0.1 tblib==2.0.0"
+          ],
+          "build_commands": [],
+          "extra_pip_packages": [
+            "asgiref==3.7.2",
+            "sqlparse==0.4.4",
+            "pytz==2023.3.post1",
+            "jinja2==3.1.2",
+            "Pillow==10.1.0",
+            "PyYAML==6.0.1",
+            "tblib==2.0.0"
+          ],
+          "supports_incremental": true
+        }
+      ],
+      "test_runner": "django-unittest",
+      "test_cmd": ".venv/bin/python tests/runtests.py utils_tests.test_dateformat --parallel=1 -v 1",
+      "source_dir": "/data/nodelite/wmulti_polyglot/sources/django__django.02c356f2",
+      "clean_build_ms": 3192.9,
+      "rg_build_ms": 930.3,
+      "test_ms": 1436.3,
+      "b7_allocated_bytes": 76562432,
+      "rg_node_ids": [
+        "dep_9ce590b54116cef8a3e8ff9d"
+      ],
+      "rg_node_sizes_mb": {
+        "dep_9ce590b54116cef8a3e8ff9d": 0.0
+      }
+    },
+    {
+      "profile_id": "django/django@98f6ada0",
+      "safe_profile_id": "django__django.98f6ada0",
+      "owner": "django",
+      "repo": "django",
+      "repo_family": "django/django",
+      "source_dataset": "SWE-bench_Verified",
+      "commit": "98f6ada0e2058d67d91fb6c16482411ec2ca0967",
+      "language": "python",
+      "python_version": "3.10",
+      "package_manager": "uv",
+      "package_manager_version": "0.14",
+      "roots": [
+        {
+          "dependency_root": ".",
+          "package_manager": "uv",
+          "target_subpath": ".venv",
+          "install_commands": [
+            "uv pip install --python .venv/bin/python asgiref==3.7.2 sqlparse==0.4.4 pytz==2023.3.post1 jinja2==3.1.2 Pillow==10.1.0 PyYAML==6.0.1 tblib==2.0.0"
+          ],
+          "build_commands": [],
+          "extra_pip_packages": [
+            "asgiref==3.7.2",
+            "sqlparse==0.4.4",
+            "pytz==2023.3.post1",
+            "jinja2==3.1.2",
+            "Pillow==10.1.0",
+            "PyYAML==6.0.1",
+            "tblib==2.0.0"
+          ],
+          "supports_incremental": true
+        }
+      ],
+      "test_runner": "django-unittest",
+      "test_cmd": ".venv/bin/python tests/runtests.py utils_tests.test_dateformat --parallel=1 -v 1",
+      "source_dir": "/data/nodelite/wmulti_polyglot/sources/django__django.98f6ada0",
+      "clean_build_ms": 3377.2,
+      "rg_build_ms": 0.0,
+      "test_ms": 1492.5,
+      "b7_allocated_bytes": 77307904,
+      "rg_node_ids": [
+        "dep_9ce590b54116cef8a3e8ff9d"
+      ],
+      "rg_node_sizes_mb": {
+        "dep_9ce590b54116cef8a3e8ff9d": 0.0
+      }
+    },
+    {
+      "profile_id": "pytest-dev/pytest@aa55975c",
+      "safe_profile_id": "pytest-dev__pytest.aa55975c",
+      "owner": "pytest-dev",
+      "repo": "pytest",
+      "repo_family": "pytest-dev/pytest",
+      "source_dataset": "SWE-bench_Verified",
+      "commit": "aa55975c7d3f6c9f6d7f68accc41bb7cadf0eb9a",
+      "language": "python",
+      "python_version": "3.10",
+      "package_manager": "uv",
+      "package_manager_version": "0.14",
+      "roots": [
+        {
+          "dependency_root": ".",
+          "package_manager": "uv",
+          "target_subpath": ".venv",
+          "install_commands": [
+            "uv pip install --python .venv/bin/python attrs==23.1.0 iniconfig==2.0.0 packaging==23.2 pluggy==1.3.0 py==1.11.0 tomli==2.0.1 exceptiongroup==1.1.3 setuptools==68.2.2 wheel==0.41.3 setuptools-scm==7.1.0 hypothesis==6.88.1 xmlschema==2.5.0"
+          ],
+          "build_commands": [
+            "SETUPTOOLS_SCM_PRETEND_VERSION=7.2.0 uv pip install --python .venv/bin/python --no-deps --no-build-isolation -e ."
+          ],
+          "extra_pip_packages": [
+            "attrs==23.1.0",
+            "iniconfig==2.0.0",
+            "packaging==23.2",
+            "pluggy==1.3.0",
+            "py==1.11.0",
+            "tomli==2.0.1",
+            "exceptiongroup==1.1.3",
+            "setuptools==68.2.2",
+            "wheel==0.41.3",
+            "setuptools-scm==7.1.0",
+            "hypothesis==6.88.1",
+            "xmlschema==2.5.0"
+          ],
+          "supports_incremental": true
+        }
+      ],
+      "test_runner": "pytest",
+      "test_cmd": ".venv/bin/python -m pytest testing/test_mark_expression.py -q",
+      "source_dir": "/data/nodelite/wmulti_polyglot/sources/pytest-dev__pytest.aa55975c",
+      "clean_build_ms": 2492.8,
+      "rg_build_ms": 2439.4,
+      "test_ms": 811.6,
+      "b7_allocated_bytes": 16805888,
+      "rg_node_ids": [
+        "dep_444abf99dcd66fc8eac06316",
+        "art_21a143fc0cdb99e6c04449bc"
+      ],
+      "rg_node_sizes_mb": {
+        "dep_444abf99dcd66fc8eac06316": 9.94,
+        "art_21a143fc0cdb99e6c04449bc": 0.0
+      }
+    },
+    {
+      "profile_id": "pytest-dev/pytest@da9a2b58",
+      "safe_profile_id": "pytest-dev__pytest.da9a2b58",
+      "owner": "pytest-dev",
+      "repo": "pytest",
+      "repo_family": "pytest-dev/pytest",
+      "source_dataset": "SWE-bench_Verified",
+      "commit": "da9a2b584eb7a6c7e924b2621ed0ddaeca0a7bea",
+      "language": "python",
+      "python_version": "3.10",
+      "package_manager": "uv",
+      "package_manager_version": "0.14",
+      "roots": [
+        {
+          "dependency_root": ".",
+          "package_manager": "uv",
+          "target_subpath": ".venv",
+          "install_commands": [
+            "uv pip install --python .venv/bin/python attrs==23.1.0 iniconfig==2.0.0 packaging==23.2 pluggy==1.3.0 py==1.11.0 tomli==2.0.1 exceptiongroup==1.1.3 setuptools==68.2.2 wheel==0.41.3 setuptools-scm==7.1.0 hypothesis==6.88.1 xmlschema==2.5.0"
+          ],
+          "build_commands": [
+            "SETUPTOOLS_SCM_PRETEND_VERSION=7.2.0 uv pip install --python .venv/bin/python --no-deps --no-build-isolation -e ."
+          ],
+          "extra_pip_packages": [
+            "attrs==23.1.0",
+            "iniconfig==2.0.0",
+            "packaging==23.2",
+            "pluggy==1.3.0",
+            "py==1.11.0",
+            "tomli==2.0.1",
+            "exceptiongroup==1.1.3",
+            "setuptools==68.2.2",
+            "wheel==0.41.3",
+            "setuptools-scm==7.1.0",
+            "hypothesis==6.88.1",
+            "xmlschema==2.5.0"
+          ],
+          "supports_incremental": true
+        }
+      ],
+      "test_runner": "pytest",
+      "test_cmd": ".venv/bin/python -m pytest testing/test_mark_expression.py -q",
+      "source_dir": "/data/nodelite/wmulti_polyglot/sources/pytest-dev__pytest.da9a2b58",
+      "clean_build_ms": 2457.9,
+      "rg_build_ms": 0.0,
+      "test_ms": 818.7,
+      "b7_allocated_bytes": 16818176,
+      "rg_node_ids": [
+        "dep_444abf99dcd66fc8eac06316",
+        "art_21a143fc0cdb99e6c04449bc"
+      ],
+      "rg_node_sizes_mb": {
+        "dep_444abf99dcd66fc8eac06316": 9.94,
+        "art_21a143fc0cdb99e6c04449bc": 0.0
+      }
+    },
+    {
+      "profile_id": "pytest-dev/pytest@3c153494",
+      "safe_profile_id": "pytest-dev__pytest.3c153494",
+      "owner": "pytest-dev",
+      "repo": "pytest",
+      "repo_family": "pytest-dev/pytest",
+      "source_dataset": "SWE-bench_Verified",
+      "commit": "3c1534944cbd34e8a41bc9e76818018fadefc9a1",
+      "language": "python",
+      "python_version": "3.10",
+      "package_manager": "uv",
+      "package_manager_version": "0.14",
+      "roots": [
+        {
+          "dependency_root": ".",
+          "package_manager": "uv",
+          "target_subpath": ".venv",
+          "install_commands": [
+            "uv pip install --python .venv/bin/python attrs==23.1.0 iniconfig==2.0.0 packaging==23.2 pluggy==1.3.0 py==1.11.0 tomli==2.0.1 exceptiongroup==1.1.3 setuptools==68.2.2 wheel==0.41.3 setuptools-scm==7.1.0 hypothesis==6.88.1 xmlschema==2.5.0"
+          ],
+          "build_commands": [
+            "SETUPTOOLS_SCM_PRETEND_VERSION=7.2.0 uv pip install --python .venv/bin/python --no-deps --no-build-isolation -e ."
+          ],
+          "extra_pip_packages": [
+            "attrs==23.1.0",
+            "iniconfig==2.0.0",
+            "packaging==23.2",
+            "pluggy==1.3.0",
+            "py==1.11.0",
+            "tomli==2.0.1",
+            "exceptiongroup==1.1.3",
+            "setuptools==68.2.2",
+            "wheel==0.41.3",
+            "setuptools-scm==7.1.0",
+            "hypothesis==6.88.1",
+            "xmlschema==2.5.0"
+          ],
+          "supports_incremental": true
+        }
+      ],
+      "test_runner": "pytest",
+      "test_cmd": ".venv/bin/python -m pytest testing/test_mark_expression.py -q",
+      "source_dir": "/data/nodelite/wmulti_polyglot/sources/pytest-dev__pytest.3c153494",
+      "clean_build_ms": 2434.1,
+      "rg_build_ms": 1970.2,
+      "test_ms": 829.8,
+      "b7_allocated_bytes": 16904192,
+      "rg_node_ids": [
+        "dep_8f7b223b32caea1484536fe8",
+        "art_06e531a4973e18c99238483f"
+      ],
+      "rg_node_sizes_mb": {
+        "dep_8f7b223b32caea1484536fe8": 0.0,
+        "art_06e531a4973e18c99238483f": 0.0
+      }
+    },
+    {
+      "profile_id": "facebook/zstd@54e9412d",
+      "safe_profile_id": "facebook__zstd.54e9412d",
+      "owner": "facebook",
+      "repo": "zstd",
+      "repo_family": "facebook/zstd",
+      "source_dataset": "Multi-SWE-bench/c",
+      "commit": "54e9412ddd02ca4c6663d09dbf44f5a209a9a7ce",
+      "language": "c",
+      "compiler_version": "gcc-13",
+      "package_manager": "cmake-ninja",
+      "package_manager_version": "3.28",
+      "roots": [
+        {
+          "dependency_root": ".",
+          "package_manager": "cmake-ninja",
+          "target_subpath": "build_out",
+          "install_commands": [
+            "cmake -S build/cmake -B build_out -G Ninja -DCMAKE_BUILD_TYPE=Release -DZSTD_BUILD_PROGRAMS=ON -DZSTD_BUILD_TESTS=ON -DZSTD_BUILD_SHARED=OFF && cmake --build build_out -j 16"
+          ],
+          "incremental_commands": [
+            "cmake --build build_out -j 16"
+          ],
+          "supports_incremental": false
+        }
+      ],
+      "test_runner": "ctest",
+      "test_cmd": "ctest --test-dir build_out --output-on-failure -R 'playTests|fuzzer|zstreamtest' || ./build_out/tests/fuzzer -i50 -s1",
+      "source_dir": "/data/nodelite/wmulti_polyglot/sources/facebook__zstd.54e9412d",
+      "cold_build_ms": 10631.1,
+      "b7_warm_ccache_ms": 10770.1,
+      "rg_build_ms": 10669.4,
+      "test_ms": 14.6,
+      "b7_allocated_bytes": 14684160,
+      "rg_allocated_bytes": 6762496,
+      "rg_node_ids": [
+        "dep_5613dcfefcfad0640cb71c9b"
+      ]
+    },
+    {
+      "profile_id": "facebook/zstd@eb3a7a38",
+      "safe_profile_id": "facebook__zstd.eb3a7a38",
+      "owner": "facebook",
+      "repo": "zstd",
+      "repo_family": "facebook/zstd",
+      "source_dataset": "Multi-SWE-bench/c",
+      "commit": "eb3a7a38270dc2a1f533c1b347f8b9b56e789f8f",
+      "language": "c",
+      "compiler_version": "gcc-13",
+      "package_manager": "cmake-ninja",
+      "package_manager_version": "3.28",
+      "roots": [
+        {
+          "dependency_root": ".",
+          "package_manager": "cmake-ninja",
+          "target_subpath": "build_out",
+          "install_commands": [
+            "cmake -S build/cmake -B build_out -G Ninja -DCMAKE_BUILD_TYPE=Release -DZSTD_BUILD_PROGRAMS=ON -DZSTD_BUILD_TESTS=ON -DZSTD_BUILD_SHARED=OFF && cmake --build build_out -j 16"
+          ],
+          "incremental_commands": [
+            "cmake --build build_out -j 16"
+          ],
+          "supports_incremental": false
+        }
+      ],
+      "test_runner": "ctest",
+      "test_cmd": "ctest --test-dir build_out --output-on-failure -R 'playTests|fuzzer|zstreamtest' || ./build_out/tests/fuzzer -i50 -s1",
+      "source_dir": "/data/nodelite/wmulti_polyglot/sources/facebook__zstd.eb3a7a38",
+      "cold_build_ms": 10608.8,
+      "b7_warm_ccache_ms": 3181.7,
+      "rg_build_ms": 4051.4,
+      "test_ms": 14.5,
+      "b7_allocated_bytes": 14700544,
+      "rg_allocated_bytes": 6774784,
+      "rg_node_ids": [
+        "dep_dc89c7f4abb8a39870e75848"
+      ]
+    },
+    {
+      "profile_id": "facebook/zstd@517d8c98",
+      "safe_profile_id": "facebook__zstd.517d8c98",
+      "owner": "facebook",
+      "repo": "zstd",
+      "repo_family": "facebook/zstd",
+      "source_dataset": "Multi-SWE-bench/c",
+      "commit": "517d8c984ce9b30792fe5b6c8c79547d3748f34d",
+      "language": "c",
+      "compiler_version": "gcc-13",
+      "package_manager": "cmake-ninja",
+      "package_manager_version": "3.28",
+      "roots": [
+        {
+          "dependency_root": ".",
+          "package_manager": "cmake-ninja",
+          "target_subpath": "build_out",
+          "install_commands": [
+            "cmake -S build/cmake -B build_out -G Ninja -DCMAKE_BUILD_TYPE=Release -DZSTD_BUILD_PROGRAMS=ON -DZSTD_BUILD_TESTS=ON -DZSTD_BUILD_SHARED=OFF && cmake --build build_out -j 16"
+          ],
+          "incremental_commands": [
+            "cmake --build build_out -j 16"
+          ],
+          "supports_incremental": false
+        }
+      ],
+      "test_runner": "ctest",
+      "test_cmd": "ctest --test-dir build_out --output-on-failure -R 'playTests|fuzzer|zstreamtest' || ./build_out/tests/fuzzer -i50 -s1",
+      "source_dir": "/data/nodelite/wmulti_polyglot/sources/facebook__zstd.517d8c98",
+      "cold_build_ms": 10548.1,
+      "b7_warm_ccache_ms": 10358.8,
+      "rg_build_ms": 10215.1,
+      "test_ms": 14.6,
+      "b7_allocated_bytes": 14659584,
+      "rg_allocated_bytes": 6819840,
+      "rg_node_ids": [
+        "dep_478ee8b8948760c129656b78"
+      ]
+    },
+    {
+      "profile_id": "facebook/zstd@d0e15f8d",
+      "safe_profile_id": "facebook__zstd.d0e15f8d",
+      "owner": "facebook",
+      "repo": "zstd",
+      "repo_family": "facebook/zstd",
+      "source_dataset": "Multi-SWE-bench/c",
+      "commit": "d0e15f8d327f72f891d4cae80850e3303f31ddb5",
+      "language": "c",
+      "compiler_version": "gcc-13",
+      "package_manager": "cmake-ninja",
+      "package_manager_version": "3.28",
+      "roots": [
+        {
+          "dependency_root": ".",
+          "package_manager": "cmake-ninja",
+          "target_subpath": "build_out",
+          "install_commands": [
+            "cmake -S build/cmake -B build_out -G Ninja -DCMAKE_BUILD_TYPE=Release -DZSTD_BUILD_PROGRAMS=ON -DZSTD_BUILD_TESTS=ON -DZSTD_BUILD_SHARED=OFF && cmake --build build_out -j 16"
+          ],
+          "incremental_commands": [
+            "cmake --build build_out -j 16"
+          ],
+          "supports_incremental": false
+        }
+      ],
+      "test_runner": "ctest",
+      "test_cmd": "ctest --test-dir build_out --output-on-failure -R 'playTests|fuzzer|zstreamtest' || ./build_out/tests/fuzzer -i50 -s1",
+      "source_dir": "/data/nodelite/wmulti_polyglot/sources/facebook__zstd.d0e15f8d",
+      "cold_build_ms": 10526.5,
+      "b7_warm_ccache_ms": 10196.7,
+      "rg_build_ms": 17813.4,
+      "test_ms": 14.6,
+      "b7_allocated_bytes": 14663680,
+      "rg_allocated_bytes": 6836224,
+      "rg_node_ids": [
+        "dep_3f8d6c82031b4177100f568e"
+      ]
+    },
+    {
+      "profile_id": "fmtlib/fmt@649fe0fc",
+      "safe_profile_id": "fmtlib__fmt.649fe0fc",
+      "owner": "fmtlib",
+      "repo": "fmt",
+      "repo_family": "fmtlib/fmt",
+      "source_dataset": "Multi-SWE-bench/cpp",
+      "commit": "649fe0fc8b9366375eab67639cab404617c527cd",
+      "language": "cpp",
+      "compiler_version": "gcc-13",
+      "package_manager": "cmake-ninja",
+      "package_manager_version": "3.28",
+      "roots": [
+        {
+          "dependency_root": ".",
+          "package_manager": "cmake-ninja",
+          "target_subpath": "build_out",
+          "install_commands": [
+            "cmake -S . -B build_out -G Ninja -DCMAKE_BUILD_TYPE=Release -DFMT_TEST=ON -DFMT_DOC=OFF && cmake --build build_out -j 16"
+          ],
+          "incremental_commands": [
+            "cmake --build build_out -j 16"
+          ],
+          "supports_incremental": false
+        }
+      ],
+      "test_runner": "ctest",
+      "test_cmd": "ctest --test-dir build_out --output-on-failure -R 'format-test|chrono-test|args-test'",
+      "source_dir": "/data/nodelite/wmulti_polyglot/sources/fmtlib__fmt.649fe0fc",
+      "cold_build_ms": 32436.8,
+      "b7_warm_ccache_ms": 32739.8,
+      "rg_build_ms": 32754.8,
+      "test_ms": 56.8,
+      "b7_allocated_bytes": 46796800,
+      "rg_allocated_bytes": 42864640,
+      "rg_node_ids": [
+        "dep_ea67edf122f07b3a9bb2d066"
+      ]
+    },
+    {
+      "profile_id": "fmtlib/fmt@06f1c0d7",
+      "safe_profile_id": "fmtlib__fmt.06f1c0d7",
+      "owner": "fmtlib",
+      "repo": "fmt",
+      "repo_family": "fmtlib/fmt",
+      "source_dataset": "Multi-SWE-bench/cpp",
+      "commit": "06f1c0d725855861535e9e65cd4d502aca7c61ed",
+      "language": "cpp",
+      "compiler_version": "gcc-13",
+      "package_manager": "cmake-ninja",
+      "package_manager_version": "3.28",
+      "roots": [
+        {
+          "dependency_root": ".",
+          "package_manager": "cmake-ninja",
+          "target_subpath": "build_out",
+          "install_commands": [
+            "cmake -S . -B build_out -G Ninja -DCMAKE_BUILD_TYPE=Release -DFMT_TEST=ON -DFMT_DOC=OFF && cmake --build build_out -j 16"
+          ],
+          "incremental_commands": [
+            "cmake --build build_out -j 16"
+          ],
+          "supports_incremental": false
+        }
+      ],
+      "test_runner": "ctest",
+      "test_cmd": "ctest --test-dir build_out --output-on-failure -R 'format-test|chrono-test|args-test'",
+      "source_dir": "/data/nodelite/wmulti_polyglot/sources/fmtlib__fmt.06f1c0d7",
+      "cold_build_ms": 32722.4,
+      "b7_warm_ccache_ms": 32761.4,
+      "rg_build_ms": 50504.9,
+      "test_ms": 56.9,
+      "b7_allocated_bytes": 46878720,
+      "rg_allocated_bytes": 43003904,
+      "rg_node_ids": [
+        "dep_e4d63c36e489f6870ddb4c10"
+      ]
+    },
+    {
+      "profile_id": "fmtlib/fmt@ccea3380",
+      "safe_profile_id": "fmtlib__fmt.ccea3380",
+      "owner": "fmtlib",
+      "repo": "fmt",
+      "repo_family": "fmtlib/fmt",
+      "source_dataset": "Multi-SWE-bench/cpp",
+      "commit": "ccea338070c795fd966a4dc08b19268b6fbad5ef",
+      "language": "cpp",
+      "compiler_version": "gcc-13",
+      "package_manager": "cmake-ninja",
+      "package_manager_version": "3.28",
+      "roots": [
+        {
+          "dependency_root": ".",
+          "package_manager": "cmake-ninja",
+          "target_subpath": "build_out",
+          "install_commands": [
+            "cmake -S . -B build_out -G Ninja -DCMAKE_BUILD_TYPE=Release -DFMT_TEST=ON -DFMT_DOC=OFF && cmake --build build_out -j 16"
+          ],
+          "incremental_commands": [
+            "cmake --build build_out -j 16"
+          ],
+          "supports_incremental": false
+        }
+      ],
+      "test_runner": "ctest",
+      "test_cmd": "ctest --test-dir build_out --output-on-failure -R 'format-test|chrono-test|args-test'",
+      "source_dir": "/data/nodelite/wmulti_polyglot/sources/fmtlib__fmt.ccea3380",
+      "cold_build_ms": 31848.7,
+      "b7_warm_ccache_ms": 32352.6,
+      "rg_build_ms": 32433.7,
+      "test_ms": 57.0,
+      "b7_allocated_bytes": 45985792,
+      "rg_allocated_bytes": 42659840,
+      "rg_node_ids": [
+        "dep_c39c4f4620a95336bfd3f8e2"
+      ]
+    },
+    {
+      "profile_id": "fmtlib/fmt@1408f182",
+      "safe_profile_id": "fmtlib__fmt.1408f182",
+      "owner": "fmtlib",
+      "repo": "fmt",
+      "repo_family": "fmtlib/fmt",
+      "source_dataset": "Multi-SWE-bench/cpp",
+      "commit": "1408f1824d6a23643e178ee6e46478fb550a0963",
+      "language": "cpp",
+      "compiler_version": "gcc-13",
+      "package_manager": "cmake-ninja",
+      "package_manager_version": "3.28",
+      "roots": [
+        {
+          "dependency_root": ".",
+          "package_manager": "cmake-ninja",
+          "target_subpath": "build_out",
+          "install_commands": [
+            "cmake -S . -B build_out -G Ninja -DCMAKE_BUILD_TYPE=Release -DFMT_TEST=ON -DFMT_DOC=OFF && cmake --build build_out -j 16"
+          ],
+          "incremental_commands": [
+            "cmake --build build_out -j 16"
+          ],
+          "supports_incremental": false
+        }
+      ],
+      "test_runner": "ctest",
+      "test_cmd": "ctest --test-dir build_out --output-on-failure -R 'format-test|chrono-test|args-test'",
+      "source_dir": "/data/nodelite/wmulti_polyglot/sources/fmtlib__fmt.1408f182",
+      "cold_build_ms": 32021.6,
+      "b7_warm_ccache_ms": 32602.7,
+      "rg_build_ms": 49693.0,
+      "test_ms": 55.3,
+      "b7_allocated_bytes": 46055424,
+      "rg_allocated_bytes": 42790912,
+      "rg_node_ids": [
+        "dep_68b30e24072e7cb35cdcfef1"
+      ]
+    },
+    {
+      "profile_id": "simdjson/simdjson@d4ac1b51",
+      "safe_profile_id": "simdjson__simdjson.d4ac1b51",
+      "owner": "simdjson",
+      "repo": "simdjson",
+      "repo_family": "simdjson/simdjson",
+      "source_dataset": "Multi-SWE-bench/cpp",
+      "commit": "d4ac1b51d0aeb2d4f792136fe7792de709006afa",
+      "language": "cpp",
+      "compiler_version": "gcc-13",
+      "package_manager": "cmake-ninja",
+      "package_manager_version": "3.28",
+      "roots": [
+        {
+          "dependency_root": ".",
+          "package_manager": "cmake-ninja",
+          "target_subpath": "build_out",
+          "install_commands": [
+            "cmake -S . -B build_out -G Ninja -DCMAKE_BUILD_TYPE=Release -DSIMDJSON_DEVELOPER_MODE=ON -DSIMDJSON_ALLOW_DOWNLOADS=OFF && cmake --build build_out -j 16 --target basictests numberparsingcheck integer_tests"
+          ],
+          "incremental_commands": [
+            "cmake --build build_out -j 16 --target basictests numberparsingcheck integer_tests"
+          ],
+          "supports_incremental": true
+        }
+      ],
+      "test_runner": "ctest",
+      "test_cmd": "ctest --test-dir build_out --output-on-failure -R 'basictests|numberparsingcheck|integer_tests'",
+      "source_dir": "/data/nodelite/wmulti_polyglot/sources/simdjson__simdjson.d4ac1b51",
+      "cold_build_ms": 12477.3,
+      "b7_warm_ccache_ms": 12289.8,
+      "rg_build_ms": 13189.7,
+      "test_ms": 99.7,
+      "b7_allocated_bytes": 71659520,
+      "rg_allocated_bytes": 63881216,
+      "rg_node_ids": [
+        "dep_defb8673396528664116c687"
+      ]
+    },
+    {
+      "profile_id": "simdjson/simdjson@5809e51a",
+      "safe_profile_id": "simdjson__simdjson.5809e51a",
+      "owner": "simdjson",
+      "repo": "simdjson",
+      "repo_family": "simdjson/simdjson",
+      "source_dataset": "Multi-SWE-bench/cpp",
+      "commit": "5809e51ae405d763700ec19083009a2a1cdbfdbc",
+      "language": "cpp",
+      "compiler_version": "gcc-13",
+      "package_manager": "cmake-ninja",
+      "package_manager_version": "3.28",
+      "roots": [
+        {
+          "dependency_root": ".",
+          "package_manager": "cmake-ninja",
+          "target_subpath": "build_out",
+          "install_commands": [
+            "cmake -S . -B build_out -G Ninja -DCMAKE_BUILD_TYPE=Release -DSIMDJSON_DEVELOPER_MODE=ON -DSIMDJSON_ALLOW_DOWNLOADS=OFF && cmake --build build_out -j 16 --target basictests numberparsingcheck integer_tests"
+          ],
+          "incremental_commands": [
+            "cmake --build build_out -j 16 --target basictests numberparsingcheck integer_tests"
+          ],
+          "supports_incremental": true
+        }
+      ],
+      "test_runner": "ctest",
+      "test_cmd": "ctest --test-dir build_out --output-on-failure -R 'basictests|numberparsingcheck|integer_tests'",
+      "source_dir": "/data/nodelite/wmulti_polyglot/sources/simdjson__simdjson.5809e51a",
+      "cold_build_ms": 12402.1,
+      "b7_warm_ccache_ms": 10874.9,
+      "rg_build_ms": 9941.6,
+      "test_ms": 113.3,
+      "b7_allocated_bytes": 71663616,
+      "rg_allocated_bytes": 37466112,
+      "rg_node_ids": [
+        "dep_37af524f29acc42c3c023ed4"
+      ]
+    },
+    {
+      "profile_id": "simdjson/simdjson@74bb7b25",
+      "safe_profile_id": "simdjson__simdjson.74bb7b25",
+      "owner": "simdjson",
+      "repo": "simdjson",
+      "repo_family": "simdjson/simdjson",
+      "source_dataset": "Multi-SWE-bench/cpp",
+      "commit": "74bb7b2533af3f063d0794fe3962fb5226c27751",
+      "language": "cpp",
+      "compiler_version": "gcc-13",
+      "package_manager": "cmake-ninja",
+      "package_manager_version": "3.28",
+      "roots": [
+        {
+          "dependency_root": ".",
+          "package_manager": "cmake-ninja",
+          "target_subpath": "build_out",
+          "install_commands": [
+            "cmake -S . -B build_out -G Ninja -DCMAKE_BUILD_TYPE=Release -DSIMDJSON_DEVELOPER_MODE=ON -DSIMDJSON_ALLOW_DOWNLOADS=OFF && cmake --build build_out -j 16 --target basictests numberparsingcheck integer_tests"
+          ],
+          "incremental_commands": [
+            "cmake --build build_out -j 16 --target basictests numberparsingcheck integer_tests"
+          ],
+          "supports_incremental": true
+        }
+      ],
+      "test_runner": "ctest",
+      "test_cmd": "ctest --test-dir build_out --output-on-failure -R 'basictests|numberparsingcheck|integer_tests'",
+      "source_dir": "/data/nodelite/wmulti_polyglot/sources/simdjson__simdjson.74bb7b25",
+      "cold_build_ms": 10780.3,
+      "b7_warm_ccache_ms": 11890.7,
+      "rg_build_ms": 11735.9,
+      "test_ms": 114.5,
+      "b7_allocated_bytes": 71905280,
+      "rg_allocated_bytes": 63942656,
+      "rg_node_ids": [
+        "dep_4b03c644aad0c9e99cbb3d2e"
+      ]
+    },
+    {
+      "profile_id": "simdjson/simdjson@c5c43e9c",
+      "safe_profile_id": "simdjson__simdjson.c5c43e9c",
+      "owner": "simdjson",
+      "repo": "simdjson",
+      "repo_family": "simdjson/simdjson",
+      "source_dataset": "Multi-SWE-bench/cpp",
+      "commit": "c5c43e9c7ff613bf01ca14b9b9083d38a6efd5fc",
+      "language": "cpp",
+      "compiler_version": "gcc-13",
+      "package_manager": "cmake-ninja",
+      "package_manager_version": "3.28",
+      "roots": [
+        {
+          "dependency_root": ".",
+          "package_manager": "cmake-ninja",
+          "target_subpath": "build_out",
+          "install_commands": [
+            "cmake -S . -B build_out -G Ninja -DCMAKE_BUILD_TYPE=Release -DSIMDJSON_DEVELOPER_MODE=ON -DSIMDJSON_ALLOW_DOWNLOADS=OFF && cmake --build build_out -j 16 --target basictests numberparsingcheck integer_tests"
+          ],
+          "incremental_commands": [
+            "cmake --build build_out -j 16 --target basictests numberparsingcheck integer_tests"
+          ],
+          "supports_incremental": true
+        }
+      ],
+      "test_runner": "ctest",
+      "test_cmd": "ctest --test-dir build_out --output-on-failure -R 'basictests|numberparsingcheck|integer_tests'",
+      "source_dir": "/data/nodelite/wmulti_polyglot/sources/simdjson__simdjson.c5c43e9c",
+      "cold_build_ms": 11184.5,
+      "b7_warm_ccache_ms": 12984.1,
+      "rg_build_ms": 12663.9,
+      "test_ms": 103.8,
+      "b7_allocated_bytes": 71933952,
+      "rg_allocated_bytes": 63954944,
+      "rg_node_ids": [
+        "dep_2f4dcb270b341d12ce300b95"
+      ]
+    }
+  ]
+}

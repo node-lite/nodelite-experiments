@@ -87,3 +87,33 @@
 | **`zlib`（早期 3 Commit / 16 文件）** | 弃用，由 `facebook/zstd` + `fmtlib/fmt`（或 `simdjson`）替代 | 整编仅 `3.37s` 体量过小，且原生 `Make + ccache` 可完全覆盖其全部 29 次编译节省 |
 | **Rust / Java / Go 实测套件** | 方案 B 暂不纳入实测 | 控制多语言适配器工程复杂度，优先将 JS/TS + Python + C/C++ 三类核心生态做深做扎实 |
 | **早期单版本 Qwen3-4B（10 步中断组）** | 不作为主实验数据集 | 11,105 题虽跨 64 仓但每仓仅 1 个固定 Commit 镜像，仅保留作为单版本预装场景背景边界说明 |
+
+---
+
+## 4. 全语言 Stage 0A 审计与真实 Commit 实测验证结果（2026-12-27 已锁定）
+
+所有原始结果与统一目录已归档至 `v3_stage0_stage1_artifacts/results/`（主机 `/data/nodelite/wmulti_polyglot/wmulti_polyglot_catalog.json`）：
+
+### 4.1 三语言 Stage 0A 静态跨提交复用机会审计汇总
+
+| 生态 | 审计来源 | 仓库数 | 审计提交切换数 | 精确主层命中率 | 次级/增量复用机会 |
+|---|---|---:|---:|---:|---|
+| **JS / TS** | Multi-SWE-bench + SWE-PolyBench | 13 | 558 | **19.53%** (`DEP_ROOT`) | 未命中中 `75.06%` 通过 4 项安全守卫且 `J >= 0.35`（`39.64%` 达 `J >= 0.90`） |
+| **Python** | SWE-bench Verified (12 仓) + SWE-PolyBench (4 仓) | 16 | 427 | **29.98%** (`.venv`) | 4 个 C/Cython 原生扩展仓（144 次切换）精确 `.so` `BUILD_ARTIFACT` 命中率 **38.89%** |
+| **C / C++** | Multi-SWE-bench (3 C + 4 C++) | 7 | 220 | **20.45%** (构建配置) | 各仓中位未变更源文件比例均值 **74.89%**（`ponyc 87.8%`, `jq 85.0%`, `simdjson 74.2%`, `zstd 65.6%`） |
+
+### 4.2 已端到端实测通过的 12 仓 48 个真实历史 Commit 目录（100% 单测 `eq=True`）
+
+| 生态 | 仓库 | 验证 Commit 数 | 核心实测发现（B7 vs NodeLite V3 RG） | 独立 `BUILD_ARTIFACT` / 重建密度 |
+|---|---|---:|---|---|
+| **JS/TS** | `advplyr/audiobookshelf` | 4 | Pair-A `96.3s -> 4.3s` (`22.4×`) | Nuxt `13 MB / ~80s` (`6.1 s/MB`) |
+| **JS/TS** | `sveltejs/svelte` | 4 (+`b0374f88` 已修) | `b0374f88` 增量修复通过 (`rc=0`, `4.6–7.4s`)；3 仓共享 `359 MB` `DEP_ROOT` | **`1.02–1.12 MB / ~33.5s` (`~32 s/MB`)** |
+| **JS/TS** | `vuejs/core` | 6 | 3 仓共享 `276 MB` `DEP_ROOT`；增量 `3.1×` | `0.33 MB / ~2.4s` (`7.3 s/MB`) |
+| **JS/TS** | `axios/axios` / `dayjs` / `readme-stats` | 3 + 4 + 4 | `dayjs` 换用 `test/parse.test.js` 后 4/4 `rc=0`、后 3 提交 `0.00s` 命中 | 纯 `DEP_ROOT` 对照 |
+| **Python** | `astropy/astropy` (Verified) | 4 | `B7=55.73s -> RG=39.92s` (`1.40×` vs 预热 `ccache`+`uv`)；存储 `669 MB -> 168 MB` (`25.0%`)；`a3f4ae6c -> c0a24c1d` 双层 `0.00s` 命中 | **141 文件 C/Cython `.so`: `27.19 MB / 83s 冷 (13s 预热)`** |
+| **Python** | `django/django` (Verified) | 4 | `B7=12.82s -> RG=2.15s` (`5.97×`)；存储 `292 MB -> 17.55 MB` (`6.0%`) | 纯 `.venv` 高命中对照 |
+| **Python** | `pytest-dev/pytest` (Verified) | 3 | `B7=7.38s -> RG=4.41s` (`1.67×`)；存储 `48.2 MB -> 9.95 MB` (`20.6%`) | 轻量 `src/` 布局对照 |
+| **C** | `facebook/zstd` (Multi-SWE) | 4 | 4/4 `eq=True`；存储 `56.0 MB -> 25.9 MB` (`46.3%`)；缓存命中 `26 ms` | `6.5 MB / 10.5s` (`1.6 s/MB`) |
+| **C++** | `fmtlib/fmt` (Multi-SWE) | 4 | 4/4 `eq=True`；**预热 `ccache` 收益 ~0%（仍需 `32.6s/次`）**，RG 命中挂载 **`11.3 ms` (`2,885×`)** | **`40.8 MB / 32.6s` (`0.80 s/MB`)** |
+| **C++** | `simdjson/simdjson` (Multi-SWE) | 4 | 4/4 `eq=True`；`5809e51a` 增量叠加 **`9.94s < B7+ccache 10.87s`**；存储 `274 MB -> 219 MB` (`79.8%`) | `35.7–61.0 MB / 10–13s` |
+

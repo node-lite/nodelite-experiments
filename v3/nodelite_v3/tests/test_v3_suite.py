@@ -1046,6 +1046,550 @@ class TestNodeLiteV3AcceptanceSuite(unittest.TestCase):
         finally:
             eng.close()
 
+    # ------------------------------------------------------------------
+    # Test 15: Window-aware GDSF (w_gdsf) Reverse-H, Tie-Break, Closure & F11-E Contrast
+    # ------------------------------------------------------------------
+    def test_15_w_gdsf_eviction(self) -> None:
+        MB = 1024 * 1024
+        cfg = NodeLiteConfig.preset(
+            "P2+RG+W-GDSF",
+            self.tmp / "store_t15",
+            256 * MB,
+            backend_mode="mock",
+            bg_workers=2,
+            enable_p2=True,
+        )
+        self.assertEqual(cfg.eviction_policy, "w_gdsf")
+        self.assertTrue(cfg.enable_costdb_parent_select)
+        self.assertFalse(cfg.enable_costdb_dispatch)
+        # Verify other newly standardized presets parse cleanly
+        cfg_maxj = NodeLiteConfig.preset("P2+RG-MaxJ+LRU", self.tmp / "store_t15_mj", 256 * MB, backend_mode="mock")
+        self.assertFalse(cfg_maxj.enable_costdb_parent_select)
+        cfg_v3 = NodeLiteConfig.preset("NodeLite-V3", self.tmp / "store_t15_v3", 256 * MB, backend_mode="mock")
+        self.assertEqual(cfg_v3.eviction_policy, "f11_e")
+        self.assertTrue(cfg_v3.enable_costdb_parent_select)
+        self.assertFalse(cfg_v3.enable_costdb_dispatch)
+
+        rg = ResourceGraph(cfg)
+        cdb = CostDB(cfg)
+
+        def _reg(nid: str, fam: str, build_ms: float, size_mb: int, parent: str | None = None) -> ResourceSpec:
+            s = ResourceSpec(
+                nid, NodeKind.DEP_ROOT, fam, ".", "js:20", f"fp_{nid}",
+                "c", "l", "d", frozenset(), ("npm ci",), False,
+            )
+            rg.register_spec(s)
+            rg.mark_ready(nid, self.tmp / nid, size_mb * MB, size_mb * MB, physical_parent_id=parent, build_ms=build_ms)
+            cdb.observe(fam, ".", "warm_cache_build", "npm", build_ms, size_mb * MB, node_id=nid)
+            return s
+
+        # Reverse-H scenario:
+        #   - node_out is OUTSIDE visible window W, but has HIGHER GDSF H (50s / 10MB = 5.0)
+        #   - node_in  is INSIDE  visible window W, but has LOWER  GDSF H (10s / 10MB = 1.0)
+        _reg("dep_out_hi", "org/out_hi", 50_000.0, 10)
+        _reg("dep_in_lo", "org/in_lo", 10_000.0, 10)
+
+        plan_in = ProfilePlan("p_in", "org/in_lo", "c1", self.tmp, ("dep_in_lo",))
+        win = [TaskRequest("t0", plan_in)]
+
+        # Standard GDSF (blind to W) MUST evict dep_in_lo (lower H=1.0)
+        v_gdsf = cdb.select_eviction_set(rg, win, policy_override="gdsf")
+        self.assertEqual(v_gdsf, {"dep_in_lo"})
+
+        # Window-aware GDSF MUST protect dep_in_lo and evict dep_out_hi despite higher H!
+        v_wgdsf = cdb.select_eviction_set(rg, win, policy_override="w_gdsf")
+        self.assertEqual(v_wgdsf, {"dep_out_hi"})
+
+        # Shared physical parent closure: if child is in W, evicting parent's closure touches W,
+        # so an out-of-window leaf must be evicted first!
+        _reg("dep_parent", "org/par", 5_000.0, 20)
+        _reg("dep_child", "org/ch", 5_000.0, 5, parent="dep_parent")
+        plan_ch = ProfilePlan("p_ch", "org/ch", "c2", self.tmp, ("dep_child",))
+        win2 = [TaskRequest("t0", plan_in), TaskRequest("t1", plan_ch)]
+        v_wgdsf_cl = cdb.select_eviction_set(rg, win2, policy_override="w_gdsf")
+        self.assertEqual(v_wgdsf_cl, {"dep_out_hi"})
+
+        # All-in-window tie-break: two equal-H nodes inside W -> evict the one needed FARTHER in future
+        cfg2 = NodeLiteConfig.preset("P2+RG+W-GDSF", self.tmp / "store_t15_b", 256 * MB, backend_mode="mock", bg_workers=2)
+        rg2 = ResourceGraph(cfg2)
+        cdb2 = CostDB(cfg2)
+        for nid, fam in (("dep_near", "org/near"), ("dep_far", "org/far")):
+            sp = ResourceSpec(nid, NodeKind.DEP_ROOT, fam, ".", "js:20", f"fp_{nid}", "c", "l", "d", frozenset(), ("npm ci",), False)
+            rg2.register_spec(sp)
+            rg2.mark_ready(nid, self.tmp / nid, 10 * MB, 10 * MB, build_ms=10_000.0)
+            rg2.nodes[nid].last_access_ts = 100.0
+            cdb2.observe(fam, ".", "warm_cache_build", "npm", 10_000.0, 10 * MB, node_id=nid)
+        win_tie = [
+            TaskRequest("t_near", ProfilePlan("pn", "org/near", "c1", self.tmp, ("dep_near",))),
+            TaskRequest("t_far", ProfilePlan("pf", "org/far", "c2", self.tmp, ("dep_far",))),
+        ]
+        self.assertEqual(cdb2.select_eviction_set(rg2, win_tie, policy_override="w_gdsf"), {"dep_far"})
+
+        # F11-E vs W-GDSF differentiation inside W (P2 hide-ability):
+        #   - dep_crit: needed immediately at t0 (cannot be hidden by P2), 20s / 10MB -> H = 2.0
+        #   - dep_hide: needed at t2 after 60s of test exec (100% hidden by P2!), 30s / 10MB -> H = 3.0
+        cfg3 = NodeLiteConfig.preset(
+            "NodeLite-V3", self.tmp / "store_t15_c", 256 * MB, backend_mode="mock",
+            bg_workers=2, enable_p2=True, bg_work_penalty_beta=0.05,
+        )
+        rg3 = ResourceGraph(cfg3)
+        cdb3 = CostDB(cfg3)
+        for nid, fam, bms in (("dep_crit", "org/crit", 20_000.0), ("dep_hide", "org/hide", 30_000.0)):
+            sp = ResourceSpec(nid, NodeKind.DEP_ROOT, fam, ".", "js:20", f"fp_{nid}", "c", "l", "d", frozenset(), ("npm ci",), False)
+            rg3.register_spec(sp)
+            rg3.mark_ready(nid, self.tmp / nid, 10 * MB, 10 * MB, build_ms=bms)
+            cdb3.observe(fam, ".", "warm_cache_build", "npm", bms, 10 * MB, node_id=nid)
+        cdb3.observe("org/crit", ".", "test", "npm", 60_000.0)
+        cdb3.observe("org/hide", ".", "test", "npm", 1_000.0)
+        win_p2 = [
+            TaskRequest("t0", ProfilePlan("pc", "org/crit", "c1", self.tmp, ("dep_crit",))),
+            TaskRequest("t1", ProfilePlan("ph", "org/hide", "c2", self.tmp, ("dep_hide",))),
+        ]
+        # W-GDSF ignores P2 hide-ability and evicts dep_crit (lower H=2.0 < 3.0)
+        self.assertEqual(cdb3.select_eviction_set(rg3, win_p2, policy_override="w_gdsf"), {"dep_crit"})
+        # F11-E sees dep_hide rebuild (30s) hides inside t0's 60s test exec, so evicts dep_hide!
+        self.assertEqual(cdb3.select_eviction_set(rg3, win_p2, policy_override="f11_e"), {"dep_hide"})
+
+    # ------------------------------------------------------------------
+    # Test 16: Transactional Eviction Pre-Check Toggle (Hard Budget Preserved)
+    # ------------------------------------------------------------------
+    def test_16_transactional_evict_toggle(self) -> None:
+        from nodelite_v3.models import IncrementalSpaceTightError
+        from nodelite_v3.pipeline_p2 import SpaceLedger
+
+        MB = 1024 * 1024
+        for precheck, expect_unpinned_survived in ((True, True), (False, False)):
+            cfg = NodeLiteConfig.preset(
+                "NodeLite-V3",
+                self.tmp / f"store_t16_{precheck}",
+                100 * MB,
+                backend_mode="mock",
+                bg_workers=0,
+                transactional_evict_precheck=precheck,
+            )
+            rg = ResourceGraph(cfg)
+            cdb = CostDB(cfg)
+            ledger = SpaceLedger(cfg, rg, cdb)
+
+            # 70 MB active-pinned + 20 MB valuable unpinned = 90 MB used (budget = 100 MB)
+            # Background prefetch tries to reserve 40 MB -> 70 + 40 = 110 > 100 -> IMPOSSIBLE even after evicting 20 MB!
+            for nid, sz, pin in (("dep_pinned", 70, True), ("art_valuable", 20, False)):
+                sp = ResourceSpec(nid, NodeKind.DEP_ROOT, "org/t16", ".", "js:20", f"fp_{nid}", "c", "l", "d", frozenset(), ("npm ci",), False)
+                rg.register_spec(sp)
+                p = self.tmp / f"t16_{precheck}_{nid}"
+                p.mkdir(parents=True, exist_ok=True)
+                rg.mark_ready(nid, p, sz * MB, sz * MB, pin_active_immediately=pin, build_ms=80_000.0)
+
+            with self.assertRaises(IncrementalSpaceTightError):
+                ledger.reserve_and_evict(
+                    tx_id="bg-infeasible",
+                    est_bytes=40 * MB,
+                    is_foreground=False,
+                    has_pinned_parent=False,
+                    get_window_fn=lambda: [],
+                    get_slots_fn=lambda: ([0.0], [0.0], {}),
+                    cancel_bg_prefetches_fn=lambda: 0,
+                )
+
+            # Hard budget MUST hold under both settings
+            self.assertLessEqual(ledger.peak_committed_bytes, 100 * MB)
+            self.assertEqual(ledger.total_reserved_bytes(), 0)
+            art_ready = rg.get_node("art_valuable").state == NodeState.READY
+            self.assertEqual(art_ready, expect_unpinned_survived)
+
+    # ------------------------------------------------------------------
+    # Test 17: Hard Budget Post-Build Enforcement (Never Publish Over B_max)
+    # ------------------------------------------------------------------
+    def test_17_hard_budget_post_build_rejection(self) -> None:
+        MIB = 1024 * 1024
+
+        def _run_case(policy: str, cap_mib: int, art_mib: int) -> None:
+            case_dir = self.tmp / f"t17_{policy}_{cap_mib}_{art_mib}"
+            src = case_dir / "src"
+            src.mkdir(parents=True)
+            (src / "package.json").write_text(json.dumps({"name": "pair", "version": "1.0.0", "scripts": {"build": "echo ok"}}))
+            cfg = NodeLiteConfig(
+                case_dir / "store", cap_mib * MIB, backend_mode="mock",
+                fg_concurrency=1, bg_workers=2, enable_p2=True, enable_rg_exact=True,
+                enable_rg_incremental=True, enable_costdb_parent_select=True,
+                enable_costdb_dispatch=False, eviction_policy=policy,
+                space_wait_timeout_s=2.0,
+            )
+
+            def builder(spec, work, *_):
+                target = work / "layer"
+                target.mkdir()
+                n = 24 if spec.kind == NodeKind.DEP_ROOT else art_mib
+                with (target / (spec.kind.name + ".bin")).open("wb") as fp:
+                    for _ in range(n):
+                        fp.write(b"Z" * MIB)
+                    fp.flush()
+                    os.fsync(fp.fileno())
+                return target, True
+
+            eng = NodeLiteEngine(cfg, custom_builder=builder)
+            prof = {
+                "owner": "demo", "repo": "pair", "commit": "c1", "profile_id": "demo/pair@c1",
+                "package_manager": "npm",
+                "roots": [{"dependency_root": ".", "install_commands": ["npm install"], "build_commands": ["npm run build"]}],
+            }
+            try:
+                plan = eng.resolve_profile(prof, src)
+                task = TaskRequest("one", plan, test_cmd="test -f node_modules/DEP_ROOT.bin && test -f BUILD_ARTIFACT.bin")
+                if 24 + art_mib > cap_mib:
+                    with self.assertRaises(BudgetExceededError):
+                        eng.run_task_stream([task], window_size=16)
+                else:
+                    res = eng.run_task_stream([task], window_size=16)
+                    self.assertEqual(res["records"][0]["exec_out"]["rc"], 0)
+            finally:
+                eng.close()
+
+            published = measure_dir_usage(cfg.store_root / "layers").allocated_bytes
+            self.assertLessEqual(eng.p2.ledger.peak_committed_bytes, cap_mib * MIB)
+            self.assertLessEqual(eng.rg.total_allocated_bytes(), cap_mib * MIB)
+            self.assertLessEqual(published, cap_mib * MIB)
+            self.assertEqual(eng.rg.total_active_pins(), 0)
+            self.assertEqual(eng.p2.ledger.total_reserved_bytes(), 0)
+
+        for pol in ("f11_e", "gdsf", "w_gdsf", "lru"):
+            _run_case(pol, 64, 48)   # 24 + 48 = 72 > 64 -> MUST reject!
+        _run_case("f11_e", 64, 32)   # 24 + 32 = 56 <= 64 -> MUST succeed!
+        _run_case("f11_e", 96, 48)   # 24 + 48 = 72 <= 96 -> MUST succeed!
+
+    # ------------------------------------------------------------------
+    # Test 18: pnpm-workspace.yaml Sub-Package Invalidation & Negation Guard
+    # ------------------------------------------------------------------
+    def test_18_pnpm_workspace_yaml_invalidation(self) -> None:
+        MIB = 1024 * 1024
+        for use_yaml in (True, False):
+            root = self.tmp / f"t18_{'yaml' if use_yaml else 'pkgjson'}"
+            src = root / "src"
+            sub = src / "packages" / "shared"
+            ignored = src / "packages" / "ignored"
+            sub.mkdir(parents=True)
+            ignored.mkdir(parents=True)
+            manifest = {"name": "example", "private": True, "packageManager": "pnpm@8.4.0"}
+            if use_yaml:
+                (src / "pnpm-workspace.yaml").write_text(
+                    "packages:\n  - 'packages/*'\n  - '!packages/ignored'\n",
+                    encoding="utf-8",
+                )
+            else:
+                manifest["workspaces"] = ["packages/*", "!packages/ignored"]
+            (src / "package.json").write_text(json.dumps(manifest, sort_keys=True))
+            (ignored / "package.json").write_text(json.dumps({"name": "@demo/ignored", "version": "1.0.0"}))
+            cfg = NodeLiteConfig(root / "store", 64 * MIB, backend_mode="mock", enable_rg_exact=True, enable_costdb_dispatch=False)
+            prof = {
+                "owner": "demo", "repo": "ws", "commit": "c1", "profile_id": "demo/ws@c1",
+                "package_manager": "pnpm",
+                "roots": [{"dependency_root": ".", "install_commands": ["pnpm install"], "build_commands": ["pnpm run build"]}],
+            }
+
+            def _keys():
+                specs = build_profile_specs(prof, src, cfg)[1]
+                dep = next(s for s in specs if s.kind == NodeKind.DEP_ROOT)
+                art = next(s for s in specs if s.kind == NodeKind.BUILD_ARTIFACT)
+                return dep.local_deps_hash, dep.node_id, art.node_id
+
+            child = {"name": "@demo/shared", "version": "1.0.0", "dependencies": {"x": "1.0.0"}}
+            (sub / "package.json").write_text(json.dumps(child, sort_keys=True))
+            orig = _keys()
+
+            # Mutating workspace member dependency MUST invalidate local_deps_hash, DEP_ROOT & BUILD_ARTIFACT
+            child["dependencies"]["x"] = "2.0.0"
+            (sub / "package.json").write_text(json.dumps(child, sort_keys=True))
+            changed = _keys()
+            self.assertNotEqual(orig[0], changed[0])
+            self.assertNotEqual(orig[1], changed[1])
+            self.assertNotEqual(orig[2], changed[2])
+
+            # Negative controls: README & excluded '!packages/ignored' MUST NOT invalidate DEP_ROOT
+            (src / "README.md").write_text("docs only\n")
+            (ignored / "package.json").write_text(json.dumps({"name": "@demo/ignored", "version": "2.0.0"}))
+            ctrl = _keys()
+            self.assertEqual(changed[0], ctrl[0])
+            self.assertEqual(changed[1], ctrl[1])
+
+    # ------------------------------------------------------------------
+    # Test 19: Auto-Compacted Incremental Build MUST NOT Pollute CostDB Full-Build Stats (2 Modes)
+    # ------------------------------------------------------------------
+    def test_19_compacted_delta_costdb_isolation(self) -> None:
+        import contextlib
+        import sqlite3
+
+        base_pkgs = {f"pkg{i}": "1.0.0" for i in range(20)}
+        big_pkgs = dict(base_pkgs, pkg0="2.0.0")
+
+        # Mode A: Warm CostDB (parent built fresh slowly, child built fast incrementally + auto-compacted)
+        s0 = _make_fake_repo(self.tmp / "t19a", "r0", base_pkgs)
+        s1 = _make_fake_repo(self.tmp / "t19a", "r1", big_pkgs)
+        p0 = {"profile_id": "org/t19a@c0", "owner": "org", "repo": "t19a", "commit": "c0", "package_manager": "yarn",
+              "roots": [{"dependency_root": ".", "install_commands": ["yarn install"], "lockfiles": ["package-lock.json"]}]}
+        p1 = {"profile_id": "org/t19a@c1", "owner": "org", "repo": "t19a", "commit": "c1", "package_manager": "yarn",
+              "roots": [{"dependency_root": ".", "install_commands": ["yarn install"], "lockfiles": ["package-lock.json"]}]}
+
+        def builder_mode_a(spec, stage_work, parent_stack, is_inc, cancel_ev):
+            out = stage_work / "layer"
+            out.mkdir(parents=True, exist_ok=True)
+            if not is_inc:
+                time.sleep(0.18)  # slow full fresh build (~180 ms)
+                (out / "base.bin").write_bytes(b"A" * (512 * 1024))
+            else:
+                time.sleep(0.01)  # fast incremental build (~10 ms) with >60% copy-up -> auto-compacts!
+                (out / "delta_big.bin").write_bytes(b"B" * (400 * 1024))
+            return out, True
+
+        cfg_a = NodeLiteConfig.preset(
+            "NodeLite-V3", self.tmp / "store_t19a", 256 * 1024 * 1024,
+            backend_mode="mock", bg_workers=0, compaction_ratio=0.60, incremental_gain_margin=0.01,
+        )
+        eng_a = NodeLiteEngine(cfg_a, custom_builder=builder_mode_a)
+        try:
+            pl0 = eng_a.resolve_profile(p0, s0)
+            pl1 = eng_a.resolve_profile(p1, s1)
+            h0, _, _ = eng_a.acquire_sandbox(pl0)
+            eng_a.release_sandbox(h0.sandbox_id)
+
+            warm_key = ("org/t19a", ".", "warm_cache_build", "yarn")
+            self.assertIn(warm_key, eng_a.costdb._stats)
+            fresh_samples_before = eng_a.costdb._stats[warm_key].n_samples
+            fresh_ewma_before = eng_a.costdb._stats[warm_key].ewma_ms
+            self.assertEqual(fresh_samples_before, 1)
+
+            # Build c1 incrementally -> triggers auto-compaction
+            h1, _, _ = eng_a.acquire_sandbox(pl1)
+            eng_a.release_sandbox(h1.sandbox_id)
+            c1_nid = pl1.ordered_node_ids[0]
+            self.assertGreaterEqual(eng_a.p2.metrics["compacted_builds"], 1)
+            self.assertEqual(eng_a.rg.get_node(c1_nid).overlay_depth, 0)
+
+            # warm_cache_build MUST be completely untouched by compacted incremental build;
+            # compacted end-to-end cost MUST be attributed to delta_build so predict_delta_ms() learns from it!
+            self.assertEqual(eng_a.costdb._stats[warm_key].n_samples, fresh_samples_before)
+            self.assertAlmostEqual(eng_a.costdb._stats[warm_key].ewma_ms, fresh_ewma_before, places=6)
+            self.assertNotIn(c1_nid, eng_a.costdb._node_build_ms)
+            self.assertIn(("org/t19a", ".", "delta_build", "yarn"), eng_a.costdb._stats)
+            self.assertEqual(eng_a.costdb._stats[("org/t19a", ".", "delta_build", "yarn")].n_samples, 1)
+            self.assertAlmostEqual(eng_a.costdb.predict_fresh_ms(eng_a.rg.get_spec(c1_nid)), fresh_ewma_before, places=4)
+            # Size predictor MUST still know the real compacted layer size
+            self.assertIn(c1_nid, eng_a.costdb._node_alloc_bytes)
+            # SQLite persistence check
+            with contextlib.closing(sqlite3.connect(str(cfg_a.sqlite_path))) as conn:
+                row = conn.execute(
+                    "SELECT n_samples, ewma_ms FROM cost_stats WHERE repo_family='org/t19a' AND action_kind='warm_cache_build'"
+                ).fetchone()
+                self.assertEqual(row[0], 1)
+                self.assertAlmostEqual(row[1], fresh_ewma_before, places=4)
+                drow = conn.execute(
+                    "SELECT n_samples FROM cost_stats WHERE repo_family='org/t19a' AND action_kind='delta_build'"
+                ).fetchone()
+                self.assertIsNotNone(drow)
+                self.assertEqual(drow[0], 1)
+        finally:
+            eng_a.close()
+
+        # Mode B: Cold CostDB (parent pre-populated without warm_cache_build stat; child compacts)
+        cfg_b = NodeLiteConfig.preset(
+            "NodeLite-V3", self.tmp / "store_t19b", 256 * 1024 * 1024,
+            backend_mode="mock", bg_workers=0, compaction_ratio=0.60, incremental_gain_margin=0.01,
+        )
+        eng_b = NodeLiteEngine(cfg_b, custom_builder=builder_mode_a)
+        try:
+            pl0_b = eng_b.resolve_profile(p0, s0)
+            pl1_b = eng_b.resolve_profile(p1, s1)
+            p0_dir = self.tmp / "t19b_pre_p0"
+            p0_dir.mkdir(parents=True, exist_ok=True)
+            (p0_dir / "base.bin").write_bytes(b"A" * (512 * 1024))
+            p0_usage = measure_dir_usage(p0_dir)
+            eng_b.rg.mark_ready(pl0_b.ordered_node_ids[0], p0_dir, p0_usage.allocated_bytes, p0_usage.logical_bytes)
+
+            c1_nid_b = pl1_b.ordered_node_ids[0]
+            prior_fresh_b = eng_b.costdb.predict_fresh_ms(eng_b.rg.get_spec(c1_nid_b))
+            h1_b, _, _ = eng_b.acquire_sandbox(pl1_b)
+            eng_b.release_sandbox(h1_b.sandbox_id)
+
+            self.assertGreaterEqual(eng_b.p2.metrics["compacted_builds"], 1)
+            self.assertNotIn(("org/t19a", ".", "warm_cache_build", "yarn"), eng_b.costdb._stats)
+            self.assertIn(("org/t19a", ".", "delta_build", "yarn"), eng_b.costdb._stats)
+            self.assertNotIn(c1_nid_b, eng_b.costdb._node_build_ms)
+            self.assertAlmostEqual(eng_b.costdb.predict_fresh_ms(eng_b.rg.get_spec(c1_nid_b)), prior_fresh_b, places=4)
+        finally:
+            eng_b.close()
+
+    # ------------------------------------------------------------------
+    # Test 20: CostDB Autonomously Learns to Reject Slow Compacted Incremental (vs Max-Jaccard)
+    # ------------------------------------------------------------------
+    def test_20_costdb_autonomously_rejects_slow_compacted_incremental(self) -> None:
+        """Simulates fmt/zstd header-cascade compaction: slow compacted incremental (> fresh)
+        must cause CostDB parent selection to automatically switch to fresh on commit c2,
+        while Max-Jaccard (enable_costdb_parent_select=False) keeps picking incremental.
+        """
+        for use_cost_parent, expect_c2_mode in ((True, "fresh"), (False, "incremental")):
+            attempts: list[tuple[str, str]] = []
+            case_dir = self.tmp / f"t20_{use_cost_parent}"
+
+            def builder(spec, stage_work, parent_stack, is_inc, cancel_ev):
+                attempts.append((spec.commit, "incremental" if is_inc else "fresh"))
+                out = stage_work / "out"
+                out.mkdir(parents=True, exist_ok=True)
+                if not is_inc:
+                    time.sleep(0.10)  # full fresh build = ~100ms
+                    (out / "base.bin").write_bytes(b"B" * (512 * 1024))
+                else:
+                    time.sleep(0.22)  # slow cascade incremental + compaction = ~220ms (> 2x fresh!)
+                    (out / "delta.bin").write_bytes(b"D" * (400 * 1024))
+                return out, True
+
+            cfg = NodeLiteConfig(
+                store_root=case_dir / "store",
+                cache_budget_bytes=256 * 1024 * 1024,
+                backend_mode="mock",
+                fg_concurrency=1,
+                bg_workers=0,
+                enable_p2=False,
+                enable_rg_exact=True,
+                enable_rg_incremental=True,
+                enable_costdb_parent_select=use_cost_parent,
+                enable_costdb_dispatch=False,
+                compaction_ratio=0.60,
+            )
+            eng = NodeLiteEngine(cfg, custom_builder=builder)
+            try:
+                for commit in ("c0", "c1", "c2"):
+                    src = case_dir / commit
+                    src.mkdir(parents=True, exist_ok=True)
+                    for i in range(20):
+                        val = 1 if (i == 0 and commit == "c1") else (2 if (i == 1 and commit == "c2") else 0)
+                        (src / f"file{i}.cpp").write_text(f"int x{i} = {val};\n")
+                    prof = {
+                        "owner": "org", "repo": "cascade", "profile_id": f"org/cascade@{commit}",
+                        "language": "cpp", "commit": commit, "package_manager": "cmake-ninja",
+                        "roots": [{"dependency_root": ".", "install_commands": ["cmake -S . -B build"],
+                                   "incremental_commands": ["cmake --build build"]}],
+                    }
+                    pl = eng.resolve_profile(prof, src)
+                    h, _, _ = eng.acquire_sandbox(pl)
+                    eng.release_sandbox(h.sandbox_id)
+            finally:
+                eng.close()
+
+            self.assertEqual(attempts[0], ("c0", "fresh"))
+            self.assertEqual(attempts[1], ("c1", "incremental"))
+            self.assertEqual(attempts[2], ("c2", expect_c2_mode))
+
+    # ------------------------------------------------------------------
+    # Test 21: JS Lifecycle Script Transitive Local Imports + Dynamic Fallback + README Control
+    # ------------------------------------------------------------------
+    def test_21_js_lifecycle_indirect_script_closure(self) -> None:
+        base = self.tmp / "t21"
+        cfg = NodeLiteConfig.preset("NodeLite-V3", base / "store", 64 * 1024 * 1024, backend_mode="mock", bg_workers=0)
+        prof = {
+            "owner": "org", "repo": "lc_indirect", "commit": "c1", "profile_id": "org/lc_indirect@c1",
+            "package_manager": "npm",
+            "roots": [{"dependency_root": ".", "install_commands": ["npm install"]}],
+        }
+
+        def _make(d: Path, helper_val: int, readme_txt: str = "v1") -> str:
+            d.mkdir(parents=True, exist_ok=True)
+            (d / "package.json").write_text(json.dumps({
+                "name": "lc", "version": "1.0.0", "scripts": {"postinstall": "node setup.cjs"},
+            }))
+            (d / "setup.cjs").write_text("const h = require('./helper.cjs'); console.log(h);\n")
+            (d / "helper.cjs").write_text(f"module.exports = {helper_val};\n")
+            (d / "README.md").write_text(readme_txt)
+            specs = build_profile_specs(prof, d, cfg)[1]
+            return specs[0].node_id
+
+        nid_1 = _make(base / "a", 1, "readme A")
+        nid_1_readme = _make(base / "a_doc", 1, "readme B changed only")
+        nid_2 = _make(base / "b", 2, "readme A")
+        # Same indirect helper + only README changed -> MUST still exact-hit!
+        self.assertEqual(nid_1, nid_1_readme)
+        # Indirect helper.cjs changed -> MUST invalidate DEP_ROOT!
+        self.assertNotEqual(nid_1, nid_2)
+
+        # Dynamic require(expr) -> conservative fallback MUST disable unsafe incremental & catch hidden file change
+        dyn_a = base / "dyn_a"
+        dyn_b = base / "dyn_b"
+        for d, v in ((dyn_a, 1), (dyn_b, 2)):
+            d.mkdir(parents=True, exist_ok=True)
+            (d / "package.json").write_text(json.dumps({"name": "dyn", "version": "1.0.0", "scripts": {"postinstall": "node setup.cjs"}}))
+            (d / "setup.cjs").write_text("const p = './h' + 'elper.cjs'; console.log(require(p));\n")
+            (d / "helper.cjs").write_text(f"module.exports = {v};\n")
+        sp_da = build_profile_specs(prof, dyn_a, cfg)[1][0]
+        sp_db = build_profile_specs(prof, dyn_b, cfg)[1][0]
+        self.assertFalse(sp_da.supports_incremental)
+        self.assertNotEqual(sp_da.node_id, sp_db.node_id)
+
+    # ------------------------------------------------------------------
+    # Test 22: Python Recursive -r/-c Requirements, Cycle Safety & [docs] Extras Toggle
+    # ------------------------------------------------------------------
+    def test_22_python_recursive_requirements_and_extras(self) -> None:
+        base = self.tmp / "t22"
+        cfg = NodeLiteConfig.preset("NodeLite-V3", base / "store", 64 * 1024 * 1024, backend_mode="mock", bg_workers=0)
+
+        def _run_py(d: Path, base_req: str, docs_dep: str, install_cmd: str, readme: str = "r1") -> str:
+            (d / "reqs").mkdir(parents=True, exist_ok=True)
+            (d / "requirements.txt").write_text("-r reqs/base.txt\n-c reqs/constraints.txt\n")
+            (d / "reqs/base.txt").write_text(f"{base_req}\n-r ../requirements.txt\n")  # cycle must not loop!
+            (d / "reqs/constraints.txt").write_text("urllib3<3\n")
+            (d / "setup.cfg").write_text(f"[options]\ninstall_requires =\n    numpy>=1.24\n[options.extras_require]\ndocs =\n    {docs_dep}\n")
+            (d / "README.md").write_text(readme)
+            prof = {
+                "owner": "org", "repo": "pyrec", "commit": "c1", "profile_id": "org/pyrec@c1",
+                "language": "python", "package_manager": "uv",
+                "roots": [{"dependency_root": ".", "install_commands": [install_cmd]}],
+            }
+            return build_profile_specs(prof, d, cfg)[1][0].node_id
+
+        cmd_base = "uv pip install -r requirements.txt"
+        nid_a = _run_py(base / "a", "nlprobe==1.0", "sphinx==7.0", cmd_base, "doc1")
+        nid_a_doc = _run_py(base / "a_doc", "nlprobe==1.0", "sphinx==8.0", cmd_base, "doc2")
+        nid_b = _run_py(base / "b", "nlprobe==2.0", "sphinx==7.0", cmd_base, "doc1")
+        # Uninstalled [docs] & README change -> exact hit preserved!
+        self.assertEqual(nid_a, nid_a_doc)
+        # Nested -r reqs/base.txt changed -> MUST invalidate!
+        self.assertNotEqual(nid_a, nid_b)
+
+        # When [docs] IS requested in install_cmd, changing [docs] MUST invalidate!
+        cmd_docs = "uv pip install -e .[docs] -r requirements.txt"
+        nid_d1 = _run_py(base / "d1", "nlprobe==1.0", "sphinx==7.0", cmd_docs)
+        nid_d2 = _run_py(base / "d2", "nlprobe==1.0", "sphinx==8.0", cmd_docs)
+        self.assertNotEqual(nid_d1, nid_d2)
+
+    # ------------------------------------------------------------------
+    # Test 23: C/C++ Template Inputs (config.h.in), build/cmake Preservation & README Control
+    # ------------------------------------------------------------------
+    def test_23_cpp_template_inputs_and_build_script_dir(self) -> None:
+        base = self.tmp / "t23"
+        cfg = NodeLiteConfig.preset("NodeLite-V3", base / "store", 64 * 1024 * 1024, backend_mode="mock", bg_workers=0)
+
+        def _make_cpp(d: Path, tpl_val: int, cmake_ver: str = "1", readme: str = "r1") -> str:
+            (d / "build" / "cmake").mkdir(parents=True, exist_ok=True)
+            (d / "Makefile").write_text("all:\n\tcp config.h.in build_out/config.h\n")
+            (d / "config.h.in").write_text(f"#define VALUE {tpl_val}\n")
+            (d / "main.cpp").write_text('#include "config.h"\nint main(){return VALUE;}\n')
+            (d / "build" / "cmake" / "CMakeLists.txt").write_text(f"project(demo VERSION {cmake_ver})\n")
+            (d / "README.md").write_text(readme)
+            prof = {
+                "owner": "org", "repo": "cpptpl", "commit": "c1", "profile_id": "org/cpptpl@c1",
+                "language": "cpp", "package_manager": "make",
+                "roots": [{"dependency_root": ".", "target_subpath": "build_out", "install_commands": ["make"]}],
+            }
+            return build_profile_specs(prof, d, cfg)[1][0].node_id
+
+        n1 = _make_cpp(base / "a", 1, "1", "doc1")
+        n1_doc = _make_cpp(base / "a_doc", 1, "1", "doc2")
+        n2_tpl = _make_cpp(base / "b_tpl", 2, "1", "doc1")
+        n3_cmake = _make_cpp(base / "c_cm", 1, "2", "doc1")
+        # README change must NOT invalidate
+        self.assertEqual(n1, n1_doc)
+        # config.h.in change MUST invalidate
+        self.assertNotEqual(n1, n2_tpl)
+        # Checked-in build/cmake/CMakeLists.txt change MUST invalidate (not skipped as build output dir!)
+        self.assertNotEqual(n1, n3_cmake)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

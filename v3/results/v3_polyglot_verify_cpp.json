@@ -1,0 +1,1048 @@
+{
+  "generated_at": "2026-12-27T11:33:12Z",
+  "elapsed_s": 716.9,
+  "repos": [
+    {
+      "repo": "facebook/zstd",
+      "language": "c",
+      "source_dataset": "Multi-SWE-bench/c",
+      "verified_commits": 4,
+      "all_equivalent": true,
+      "cold_total_build_s": 42.31,
+      "b7_warm_ccache_total_build_s": 34.51,
+      "nodelite_rg_total_build_s": 42.75,
+      "speedup_rg_vs_cold": 0.99,
+      "speedup_rg_vs_b7_warm_ccache": 0.81,
+      "b7_total_allocated_mb": 55.99,
+      "rg_total_allocated_mb": 25.93,
+      "storage_ratio_rg_vs_b7": 0.463,
+      "commits": [
+        {
+          "commit": "54e9412ddd02ca4c6663d09dbf44f5a209a9a7ce",
+          "profile_id": "facebook/zstd@54e9412d",
+          "cold_clean": {
+            "build_ms": 10631.1,
+            "attach_ms": 4.8,
+            "test_ms": 15.9,
+            "rc": 0,
+            "allocated_bytes": 14684160,
+            "stderr_tail": ""
+          },
+          "b7_warm_ccache": {
+            "build_ms": 10770.1,
+            "attach_ms": 4.9,
+            "test_ms": 15.3,
+            "rc": 0,
+            "allocated_bytes": 14684160,
+            "ccache_hits": 11,
+            "ccache_misses": 60
+          },
+          "nodelite_rg": {
+            "node_id": "dep_5613dcfefcfad0640cb71c9b",
+            "build_ms": 10669.4,
+            "attach_ms": 27.3,
+            "test_ms": 14.6,
+            "rc": 0,
+            "allocated_bytes": 6762496,
+            "overlay_depth": 0,
+            "physical_parent_id": null,
+            "was_compacted": false,
+            "fell_back_to_fresh": false,
+            "candidate_parents": [],
+            "ccache_hits": 11,
+            "ccache_misses": 60,
+            "epoch2_cache_hit": true,
+            "epoch2_wait_ms": 0.03,
+            "epoch2_attach_ms": 26.38,
+            "epoch2_rc": 0,
+            "equivalent": true
+          }
+        },
+        {
+          "commit": "eb3a7a38270dc2a1f533c1b347f8b9b56e789f8f",
+          "profile_id": "facebook/zstd@eb3a7a38",
+          "cold_clean": {
+            "build_ms": 10608.8,
+            "attach_ms": 5.9,
+            "test_ms": 15.7,
+            "rc": 0,
+            "allocated_bytes": 14700544,
+            "stderr_tail": ""
+          },
+          "b7_warm_ccache": {
+            "build_ms": 3181.7,
+            "attach_ms": 5.5,
+            "test_ms": 15.8,
+            "rc": 0,
+            "allocated_bytes": 14700544,
+            "ccache_hits": 68,
+            "ccache_misses": 3
+          },
+          "nodelite_rg": {
+            "node_id": "dep_dc89c7f4abb8a39870e75848",
+            "build_ms": 4051.4,
+            "attach_ms": 26.0,
+            "test_ms": 14.5,
+            "rc": 0,
+            "allocated_bytes": 6774784,
+            "overlay_depth": 0,
+            "physical_parent_id": null,
+            "was_compacted": true,
+            "fell_back_to_fresh": false,
+            "candidate_parents": [
+              [
+                "dep_5613dcfefcfad0640cb71c9b",
+                0.967
+              ]
+            ],
+            "ccache_hits": 0,
+            "ccache_misses": 0,
+            "epoch2_cache_hit": true,
+            "epoch2_wait_ms": 0.04,
+            "epoch2_attach_ms": 25.98,
+            "epoch2_rc": 0,
+            "equivalent": true
+          }
+        },
+        {
+          "commit": "517d8c984ce9b30792fe5b6c8c79547d3748f34d",
+          "profile_id": "facebook/zstd@517d8c98",
+          "cold_clean": {
+            "build_ms": 10548.1,
+            "attach_ms": 4.9,
+            "test_ms": 15.3,
+            "rc": 0,
+            "allocated_bytes": 14655488,
+            "stderr_tail": ""
+          },
+          "b7_warm_ccache": {
+            "build_ms": 10358.8,
+            "attach_ms": 5.2,
+            "test_ms": 15.9,
+            "rc": 0,
+            "allocated_bytes": 14659584,
+            "ccache_hits": 33,
+            "ccache_misses": 38
+          },
+          "nodelite_rg": {
+            "node_id": "dep_478ee8b8948760c129656b78",
+            "build_ms": 10215.1,
+            "attach_ms": 27.4,
+            "test_ms": 14.6,
+            "rc": 0,
+            "allocated_bytes": 6819840,
+            "overlay_depth": 0,
+            "physical_parent_id": null,
+            "was_compacted": false,
+            "fell_back_to_fresh": false,
+            "candidate_parents": [],
+            "ccache_hits": 33,
+            "ccache_misses": 38,
+            "epoch2_cache_hit": true,
+            "epoch2_wait_ms": 0.02,
+            "epoch2_attach_ms": 25.87,
+            "epoch2_rc": 0,
+            "equivalent": true
+          }
+        },
+        {
+          "commit": "d0e15f8d327f72f891d4cae80850e3303f31ddb5",
+          "profile_id": "facebook/zstd@d0e15f8d",
+          "cold_clean": {
+            "build_ms": 10526.5,
+            "attach_ms": 5.0,
+            "test_ms": 15.9,
+            "rc": 0,
+            "allocated_bytes": 14659584,
+            "stderr_tail": ""
+          },
+          "b7_warm_ccache": {
+            "build_ms": 10196.7,
+            "attach_ms": 5.0,
+            "test_ms": 15.7,
+            "rc": 0,
+            "allocated_bytes": 14663680,
+            "ccache_hits": 68,
+            "ccache_misses": 3
+          },
+          "nodelite_rg": {
+            "node_id": "dep_3f8d6c82031b4177100f568e",
+            "build_ms": 17813.4,
+            "attach_ms": 26.5,
+            "test_ms": 14.6,
+            "rc": 0,
+            "allocated_bytes": 6836224,
+            "overlay_depth": 0,
+            "physical_parent_id": null,
+            "was_compacted": true,
+            "fell_back_to_fresh": false,
+            "candidate_parents": [
+              [
+                "dep_478ee8b8948760c129656b78",
+                0.967
+              ]
+            ],
+            "ccache_hits": 21,
+            "ccache_misses": 0,
+            "epoch2_cache_hit": true,
+            "epoch2_wait_ms": 0.03,
+            "epoch2_attach_ms": 26.45,
+            "epoch2_rc": 0,
+            "equivalent": true
+          }
+        }
+      ],
+      "verified_profiles": [
+        {
+          "profile_id": "facebook/zstd@54e9412d",
+          "safe_profile_id": "facebook__zstd.54e9412d",
+          "owner": "facebook",
+          "repo": "zstd",
+          "repo_family": "facebook/zstd",
+          "source_dataset": "Multi-SWE-bench/c",
+          "commit": "54e9412ddd02ca4c6663d09dbf44f5a209a9a7ce",
+          "language": "c",
+          "compiler_version": "gcc-13",
+          "package_manager": "cmake-ninja",
+          "package_manager_version": "3.28",
+          "roots": [
+            {
+              "dependency_root": ".",
+              "package_manager": "cmake-ninja",
+              "target_subpath": "build_out",
+              "install_commands": [
+                "cmake -S build/cmake -B build_out -G Ninja -DCMAKE_BUILD_TYPE=Release -DZSTD_BUILD_PROGRAMS=ON -DZSTD_BUILD_TESTS=ON -DZSTD_BUILD_SHARED=OFF && cmake --build build_out -j 16"
+              ],
+              "incremental_commands": [
+                "cmake --build build_out -j 16"
+              ],
+              "supports_incremental": true
+            }
+          ],
+          "test_runner": "ctest",
+          "test_cmd": "ctest --test-dir build_out --output-on-failure -R 'playTests|fuzzer|zstreamtest' || ./build_out/tests/fuzzer -i50 -s1",
+          "source_dir": "/data/nodelite/wmulti_polyglot/sources/facebook__zstd.54e9412d",
+          "cold_build_ms": 10631.1,
+          "b7_warm_ccache_ms": 10770.1,
+          "rg_build_ms": 10669.4,
+          "test_ms": 14.6,
+          "b7_allocated_bytes": 14684160,
+          "rg_allocated_bytes": 6762496,
+          "rg_node_ids": [
+            "dep_5613dcfefcfad0640cb71c9b"
+          ]
+        },
+        {
+          "profile_id": "facebook/zstd@eb3a7a38",
+          "safe_profile_id": "facebook__zstd.eb3a7a38",
+          "owner": "facebook",
+          "repo": "zstd",
+          "repo_family": "facebook/zstd",
+          "source_dataset": "Multi-SWE-bench/c",
+          "commit": "eb3a7a38270dc2a1f533c1b347f8b9b56e789f8f",
+          "language": "c",
+          "compiler_version": "gcc-13",
+          "package_manager": "cmake-ninja",
+          "package_manager_version": "3.28",
+          "roots": [
+            {
+              "dependency_root": ".",
+              "package_manager": "cmake-ninja",
+              "target_subpath": "build_out",
+              "install_commands": [
+                "cmake -S build/cmake -B build_out -G Ninja -DCMAKE_BUILD_TYPE=Release -DZSTD_BUILD_PROGRAMS=ON -DZSTD_BUILD_TESTS=ON -DZSTD_BUILD_SHARED=OFF && cmake --build build_out -j 16"
+              ],
+              "incremental_commands": [
+                "cmake --build build_out -j 16"
+              ],
+              "supports_incremental": true
+            }
+          ],
+          "test_runner": "ctest",
+          "test_cmd": "ctest --test-dir build_out --output-on-failure -R 'playTests|fuzzer|zstreamtest' || ./build_out/tests/fuzzer -i50 -s1",
+          "source_dir": "/data/nodelite/wmulti_polyglot/sources/facebook__zstd.eb3a7a38",
+          "cold_build_ms": 10608.8,
+          "b7_warm_ccache_ms": 3181.7,
+          "rg_build_ms": 4051.4,
+          "test_ms": 14.5,
+          "b7_allocated_bytes": 14700544,
+          "rg_allocated_bytes": 6774784,
+          "rg_node_ids": [
+            "dep_dc89c7f4abb8a39870e75848"
+          ]
+        },
+        {
+          "profile_id": "facebook/zstd@517d8c98",
+          "safe_profile_id": "facebook__zstd.517d8c98",
+          "owner": "facebook",
+          "repo": "zstd",
+          "repo_family": "facebook/zstd",
+          "source_dataset": "Multi-SWE-bench/c",
+          "commit": "517d8c984ce9b30792fe5b6c8c79547d3748f34d",
+          "language": "c",
+          "compiler_version": "gcc-13",
+          "package_manager": "cmake-ninja",
+          "package_manager_version": "3.28",
+          "roots": [
+            {
+              "dependency_root": ".",
+              "package_manager": "cmake-ninja",
+              "target_subpath": "build_out",
+              "install_commands": [
+                "cmake -S build/cmake -B build_out -G Ninja -DCMAKE_BUILD_TYPE=Release -DZSTD_BUILD_PROGRAMS=ON -DZSTD_BUILD_TESTS=ON -DZSTD_BUILD_SHARED=OFF && cmake --build build_out -j 16"
+              ],
+              "incremental_commands": [
+                "cmake --build build_out -j 16"
+              ],
+              "supports_incremental": true
+            }
+          ],
+          "test_runner": "ctest",
+          "test_cmd": "ctest --test-dir build_out --output-on-failure -R 'playTests|fuzzer|zstreamtest' || ./build_out/tests/fuzzer -i50 -s1",
+          "source_dir": "/data/nodelite/wmulti_polyglot/sources/facebook__zstd.517d8c98",
+          "cold_build_ms": 10548.1,
+          "b7_warm_ccache_ms": 10358.8,
+          "rg_build_ms": 10215.1,
+          "test_ms": 14.6,
+          "b7_allocated_bytes": 14659584,
+          "rg_allocated_bytes": 6819840,
+          "rg_node_ids": [
+            "dep_478ee8b8948760c129656b78"
+          ]
+        },
+        {
+          "profile_id": "facebook/zstd@d0e15f8d",
+          "safe_profile_id": "facebook__zstd.d0e15f8d",
+          "owner": "facebook",
+          "repo": "zstd",
+          "repo_family": "facebook/zstd",
+          "source_dataset": "Multi-SWE-bench/c",
+          "commit": "d0e15f8d327f72f891d4cae80850e3303f31ddb5",
+          "language": "c",
+          "compiler_version": "gcc-13",
+          "package_manager": "cmake-ninja",
+          "package_manager_version": "3.28",
+          "roots": [
+            {
+              "dependency_root": ".",
+              "package_manager": "cmake-ninja",
+              "target_subpath": "build_out",
+              "install_commands": [
+                "cmake -S build/cmake -B build_out -G Ninja -DCMAKE_BUILD_TYPE=Release -DZSTD_BUILD_PROGRAMS=ON -DZSTD_BUILD_TESTS=ON -DZSTD_BUILD_SHARED=OFF && cmake --build build_out -j 16"
+              ],
+              "incremental_commands": [
+                "cmake --build build_out -j 16"
+              ],
+              "supports_incremental": true
+            }
+          ],
+          "test_runner": "ctest",
+          "test_cmd": "ctest --test-dir build_out --output-on-failure -R 'playTests|fuzzer|zstreamtest' || ./build_out/tests/fuzzer -i50 -s1",
+          "source_dir": "/data/nodelite/wmulti_polyglot/sources/facebook__zstd.d0e15f8d",
+          "cold_build_ms": 10526.5,
+          "b7_warm_ccache_ms": 10196.7,
+          "rg_build_ms": 17813.4,
+          "test_ms": 14.6,
+          "b7_allocated_bytes": 14663680,
+          "rg_allocated_bytes": 6836224,
+          "rg_node_ids": [
+            "dep_3f8d6c82031b4177100f568e"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "fmtlib/fmt",
+      "language": "cpp",
+      "source_dataset": "Multi-SWE-bench/cpp",
+      "verified_commits": 4,
+      "all_equivalent": true,
+      "cold_total_build_s": 129.03,
+      "b7_warm_ccache_total_build_s": 130.46,
+      "nodelite_rg_total_build_s": 165.39,
+      "speedup_rg_vs_cold": 0.78,
+      "speedup_rg_vs_b7_warm_ccache": 0.79,
+      "b7_total_allocated_mb": 177.11,
+      "rg_total_allocated_mb": 163.38,
+      "storage_ratio_rg_vs_b7": 0.922,
+      "commits": [
+        {
+          "commit": "649fe0fc8b9366375eab67639cab404617c527cd",
+          "profile_id": "fmtlib/fmt@649fe0fc",
+          "cold_clean": {
+            "build_ms": 32436.8,
+            "attach_ms": 5.0,
+            "test_ms": 58.0,
+            "rc": 0,
+            "allocated_bytes": 46796800,
+            "stderr_tail": ""
+          },
+          "b7_warm_ccache": {
+            "build_ms": 32739.8,
+            "attach_ms": 5.1,
+            "test_ms": 57.6,
+            "rc": 0,
+            "allocated_bytes": 46796800,
+            "ccache_hits": 6,
+            "ccache_misses": 41
+          },
+          "nodelite_rg": {
+            "node_id": "dep_ea67edf122f07b3a9bb2d066",
+            "build_ms": 32754.8,
+            "attach_ms": 15.3,
+            "test_ms": 56.8,
+            "rc": 0,
+            "allocated_bytes": 42864640,
+            "overlay_depth": 0,
+            "physical_parent_id": null,
+            "was_compacted": false,
+            "fell_back_to_fresh": false,
+            "candidate_parents": [],
+            "ccache_hits": 6,
+            "ccache_misses": 41,
+            "epoch2_cache_hit": true,
+            "epoch2_wait_ms": 0.03,
+            "epoch2_attach_ms": 14.92,
+            "epoch2_rc": 0,
+            "equivalent": true
+          }
+        },
+        {
+          "commit": "06f1c0d725855861535e9e65cd4d502aca7c61ed",
+          "profile_id": "fmtlib/fmt@06f1c0d7",
+          "cold_clean": {
+            "build_ms": 32722.4,
+            "attach_ms": 5.1,
+            "test_ms": 57.0,
+            "rc": 0,
+            "allocated_bytes": 46878720,
+            "stderr_tail": ""
+          },
+          "b7_warm_ccache": {
+            "build_ms": 32761.4,
+            "attach_ms": 5.1,
+            "test_ms": 57.1,
+            "rc": 0,
+            "allocated_bytes": 46878720,
+            "ccache_hits": 12,
+            "ccache_misses": 35
+          },
+          "nodelite_rg": {
+            "node_id": "dep_e4d63c36e489f6870ddb4c10",
+            "build_ms": 50504.9,
+            "attach_ms": 14.6,
+            "test_ms": 56.9,
+            "rc": 0,
+            "allocated_bytes": 43003904,
+            "overlay_depth": 0,
+            "physical_parent_id": null,
+            "was_compacted": true,
+            "fell_back_to_fresh": false,
+            "candidate_parents": [
+              [
+                "dep_ea67edf122f07b3a9bb2d066",
+                0.74
+              ]
+            ],
+            "ccache_hits": 3,
+            "ccache_misses": 18,
+            "epoch2_cache_hit": true,
+            "epoch2_wait_ms": 0.03,
+            "epoch2_attach_ms": 14.86,
+            "epoch2_rc": 0,
+            "equivalent": true
+          }
+        },
+        {
+          "commit": "ccea338070c795fd966a4dc08b19268b6fbad5ef",
+          "profile_id": "fmtlib/fmt@ccea3380",
+          "cold_clean": {
+            "build_ms": 31848.7,
+            "attach_ms": 5.0,
+            "test_ms": 57.2,
+            "rc": 0,
+            "allocated_bytes": 45989888,
+            "stderr_tail": ""
+          },
+          "b7_warm_ccache": {
+            "build_ms": 32352.6,
+            "attach_ms": 4.9,
+            "test_ms": 56.6,
+            "rc": 0,
+            "allocated_bytes": 45985792,
+            "ccache_hits": 15,
+            "ccache_misses": 36
+          },
+          "nodelite_rg": {
+            "node_id": "dep_c39c4f4620a95336bfd3f8e2",
+            "build_ms": 32433.7,
+            "attach_ms": 12.4,
+            "test_ms": 57.0,
+            "rc": 0,
+            "allocated_bytes": 42659840,
+            "overlay_depth": 0,
+            "physical_parent_id": null,
+            "was_compacted": false,
+            "fell_back_to_fresh": false,
+            "candidate_parents": [],
+            "ccache_hits": 15,
+            "ccache_misses": 36,
+            "epoch2_cache_hit": true,
+            "epoch2_wait_ms": 0.03,
+            "epoch2_attach_ms": 11.77,
+            "epoch2_rc": 0,
+            "equivalent": true
+          }
+        },
+        {
+          "commit": "1408f1824d6a23643e178ee6e46478fb550a0963",
+          "profile_id": "fmtlib/fmt@1408f182",
+          "cold_clean": {
+            "build_ms": 32021.6,
+            "attach_ms": 4.9,
+            "test_ms": 57.7,
+            "rc": 0,
+            "allocated_bytes": 46055424,
+            "stderr_tail": ""
+          },
+          "b7_warm_ccache": {
+            "build_ms": 32602.7,
+            "attach_ms": 5.1,
+            "test_ms": 56.6,
+            "rc": 0,
+            "allocated_bytes": 46055424,
+            "ccache_hits": 15,
+            "ccache_misses": 36
+          },
+          "nodelite_rg": {
+            "node_id": "dep_68b30e24072e7cb35cdcfef1",
+            "build_ms": 49693.0,
+            "attach_ms": 11.7,
+            "test_ms": 55.3,
+            "rc": 0,
+            "allocated_bytes": 42790912,
+            "overlay_depth": 0,
+            "physical_parent_id": null,
+            "was_compacted": true,
+            "fell_back_to_fresh": false,
+            "candidate_parents": [
+              [
+                "dep_c39c4f4620a95336bfd3f8e2",
+                0.889
+              ]
+            ],
+            "ccache_hits": 5,
+            "ccache_misses": 18,
+            "epoch2_cache_hit": true,
+            "epoch2_wait_ms": 0.03,
+            "epoch2_attach_ms": 11.3,
+            "epoch2_rc": 0,
+            "equivalent": true
+          }
+        }
+      ],
+      "verified_profiles": [
+        {
+          "profile_id": "fmtlib/fmt@649fe0fc",
+          "safe_profile_id": "fmtlib__fmt.649fe0fc",
+          "owner": "fmtlib",
+          "repo": "fmt",
+          "repo_family": "fmtlib/fmt",
+          "source_dataset": "Multi-SWE-bench/cpp",
+          "commit": "649fe0fc8b9366375eab67639cab404617c527cd",
+          "language": "cpp",
+          "compiler_version": "gcc-13",
+          "package_manager": "cmake-ninja",
+          "package_manager_version": "3.28",
+          "roots": [
+            {
+              "dependency_root": ".",
+              "package_manager": "cmake-ninja",
+              "target_subpath": "build_out",
+              "install_commands": [
+                "cmake -S . -B build_out -G Ninja -DCMAKE_BUILD_TYPE=Release -DFMT_TEST=ON -DFMT_DOC=OFF && cmake --build build_out -j 16"
+              ],
+              "incremental_commands": [
+                "cmake --build build_out -j 16"
+              ],
+              "supports_incremental": true
+            }
+          ],
+          "test_runner": "ctest",
+          "test_cmd": "ctest --test-dir build_out --output-on-failure -R 'format-test|chrono-test|args-test'",
+          "source_dir": "/data/nodelite/wmulti_polyglot/sources/fmtlib__fmt.649fe0fc",
+          "cold_build_ms": 32436.8,
+          "b7_warm_ccache_ms": 32739.8,
+          "rg_build_ms": 32754.8,
+          "test_ms": 56.8,
+          "b7_allocated_bytes": 46796800,
+          "rg_allocated_bytes": 42864640,
+          "rg_node_ids": [
+            "dep_ea67edf122f07b3a9bb2d066"
+          ]
+        },
+        {
+          "profile_id": "fmtlib/fmt@06f1c0d7",
+          "safe_profile_id": "fmtlib__fmt.06f1c0d7",
+          "owner": "fmtlib",
+          "repo": "fmt",
+          "repo_family": "fmtlib/fmt",
+          "source_dataset": "Multi-SWE-bench/cpp",
+          "commit": "06f1c0d725855861535e9e65cd4d502aca7c61ed",
+          "language": "cpp",
+          "compiler_version": "gcc-13",
+          "package_manager": "cmake-ninja",
+          "package_manager_version": "3.28",
+          "roots": [
+            {
+              "dependency_root": ".",
+              "package_manager": "cmake-ninja",
+              "target_subpath": "build_out",
+              "install_commands": [
+                "cmake -S . -B build_out -G Ninja -DCMAKE_BUILD_TYPE=Release -DFMT_TEST=ON -DFMT_DOC=OFF && cmake --build build_out -j 16"
+              ],
+              "incremental_commands": [
+                "cmake --build build_out -j 16"
+              ],
+              "supports_incremental": true
+            }
+          ],
+          "test_runner": "ctest",
+          "test_cmd": "ctest --test-dir build_out --output-on-failure -R 'format-test|chrono-test|args-test'",
+          "source_dir": "/data/nodelite/wmulti_polyglot/sources/fmtlib__fmt.06f1c0d7",
+          "cold_build_ms": 32722.4,
+          "b7_warm_ccache_ms": 32761.4,
+          "rg_build_ms": 50504.9,
+          "test_ms": 56.9,
+          "b7_allocated_bytes": 46878720,
+          "rg_allocated_bytes": 43003904,
+          "rg_node_ids": [
+            "dep_e4d63c36e489f6870ddb4c10"
+          ]
+        },
+        {
+          "profile_id": "fmtlib/fmt@ccea3380",
+          "safe_profile_id": "fmtlib__fmt.ccea3380",
+          "owner": "fmtlib",
+          "repo": "fmt",
+          "repo_family": "fmtlib/fmt",
+          "source_dataset": "Multi-SWE-bench/cpp",
+          "commit": "ccea338070c795fd966a4dc08b19268b6fbad5ef",
+          "language": "cpp",
+          "compiler_version": "gcc-13",
+          "package_manager": "cmake-ninja",
+          "package_manager_version": "3.28",
+          "roots": [
+            {
+              "dependency_root": ".",
+              "package_manager": "cmake-ninja",
+              "target_subpath": "build_out",
+              "install_commands": [
+                "cmake -S . -B build_out -G Ninja -DCMAKE_BUILD_TYPE=Release -DFMT_TEST=ON -DFMT_DOC=OFF && cmake --build build_out -j 16"
+              ],
+              "incremental_commands": [
+                "cmake --build build_out -j 16"
+              ],
+              "supports_incremental": true
+            }
+          ],
+          "test_runner": "ctest",
+          "test_cmd": "ctest --test-dir build_out --output-on-failure -R 'format-test|chrono-test|args-test'",
+          "source_dir": "/data/nodelite/wmulti_polyglot/sources/fmtlib__fmt.ccea3380",
+          "cold_build_ms": 31848.7,
+          "b7_warm_ccache_ms": 32352.6,
+          "rg_build_ms": 32433.7,
+          "test_ms": 57.0,
+          "b7_allocated_bytes": 45985792,
+          "rg_allocated_bytes": 42659840,
+          "rg_node_ids": [
+            "dep_c39c4f4620a95336bfd3f8e2"
+          ]
+        },
+        {
+          "profile_id": "fmtlib/fmt@1408f182",
+          "safe_profile_id": "fmtlib__fmt.1408f182",
+          "owner": "fmtlib",
+          "repo": "fmt",
+          "repo_family": "fmtlib/fmt",
+          "source_dataset": "Multi-SWE-bench/cpp",
+          "commit": "1408f1824d6a23643e178ee6e46478fb550a0963",
+          "language": "cpp",
+          "compiler_version": "gcc-13",
+          "package_manager": "cmake-ninja",
+          "package_manager_version": "3.28",
+          "roots": [
+            {
+              "dependency_root": ".",
+              "package_manager": "cmake-ninja",
+              "target_subpath": "build_out",
+              "install_commands": [
+                "cmake -S . -B build_out -G Ninja -DCMAKE_BUILD_TYPE=Release -DFMT_TEST=ON -DFMT_DOC=OFF && cmake --build build_out -j 16"
+              ],
+              "incremental_commands": [
+                "cmake --build build_out -j 16"
+              ],
+              "supports_incremental": true
+            }
+          ],
+          "test_runner": "ctest",
+          "test_cmd": "ctest --test-dir build_out --output-on-failure -R 'format-test|chrono-test|args-test'",
+          "source_dir": "/data/nodelite/wmulti_polyglot/sources/fmtlib__fmt.1408f182",
+          "cold_build_ms": 32021.6,
+          "b7_warm_ccache_ms": 32602.7,
+          "rg_build_ms": 49693.0,
+          "test_ms": 55.3,
+          "b7_allocated_bytes": 46055424,
+          "rg_allocated_bytes": 42790912,
+          "rg_node_ids": [
+            "dep_68b30e24072e7cb35cdcfef1"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "simdjson/simdjson",
+      "language": "cpp",
+      "source_dataset": "Multi-SWE-bench/cpp",
+      "verified_commits": 4,
+      "all_equivalent": true,
+      "cold_total_build_s": 46.84,
+      "b7_warm_ccache_total_build_s": 48.04,
+      "nodelite_rg_total_build_s": 47.53,
+      "speedup_rg_vs_cold": 0.99,
+      "speedup_rg_vs_b7_warm_ccache": 1.01,
+      "b7_total_allocated_mb": 273.86,
+      "rg_total_allocated_mb": 218.62,
+      "storage_ratio_rg_vs_b7": 0.798,
+      "commits": [
+        {
+          "commit": "d4ac1b51d0aeb2d4f792136fe7792de709006afa",
+          "profile_id": "simdjson/simdjson@d4ac1b51",
+          "cold_clean": {
+            "build_ms": 12477.3,
+            "attach_ms": 5.4,
+            "test_ms": 84.0,
+            "rc": 0,
+            "allocated_bytes": 71651328,
+            "stderr_tail": ""
+          },
+          "b7_warm_ccache": {
+            "build_ms": 12289.8,
+            "attach_ms": 5.3,
+            "test_ms": 83.9,
+            "rc": 0,
+            "allocated_bytes": 71659520,
+            "ccache_hits": 0,
+            "ccache_misses": 9
+          },
+          "nodelite_rg": {
+            "node_id": "dep_defb8673396528664116c687",
+            "build_ms": 13189.7,
+            "attach_ms": 3221.6,
+            "test_ms": 99.7,
+            "rc": 0,
+            "allocated_bytes": 63881216,
+            "overlay_depth": 0,
+            "physical_parent_id": null,
+            "was_compacted": false,
+            "fell_back_to_fresh": false,
+            "candidate_parents": [],
+            "ccache_hits": 0,
+            "ccache_misses": 9,
+            "epoch2_cache_hit": true,
+            "epoch2_wait_ms": 0.02,
+            "epoch2_attach_ms": 2242.29,
+            "epoch2_rc": 0,
+            "equivalent": true
+          }
+        },
+        {
+          "commit": "5809e51ae405d763700ec19083009a2a1cdbfdbc",
+          "profile_id": "simdjson/simdjson@5809e51a",
+          "cold_clean": {
+            "build_ms": 12402.1,
+            "attach_ms": 5.1,
+            "test_ms": 82.5,
+            "rc": 0,
+            "allocated_bytes": 71651328,
+            "stderr_tail": ""
+          },
+          "b7_warm_ccache": {
+            "build_ms": 10874.9,
+            "attach_ms": 5.1,
+            "test_ms": 82.6,
+            "rc": 0,
+            "allocated_bytes": 71663616,
+            "ccache_hits": 5,
+            "ccache_misses": 4
+          },
+          "nodelite_rg": {
+            "node_id": "dep_37af524f29acc42c3c023ed4",
+            "build_ms": 9941.6,
+            "attach_ms": 3158.5,
+            "test_ms": 113.3,
+            "rc": 0,
+            "allocated_bytes": 37466112,
+            "overlay_depth": 1,
+            "physical_parent_id": "dep_defb8673396528664116c687",
+            "was_compacted": false,
+            "fell_back_to_fresh": false,
+            "candidate_parents": [
+              [
+                "dep_defb8673396528664116c687",
+                0.984
+              ]
+            ],
+            "ccache_hits": 0,
+            "ccache_misses": 4,
+            "epoch2_cache_hit": true,
+            "epoch2_wait_ms": 0.03,
+            "epoch2_attach_ms": 2236.52,
+            "epoch2_rc": 0,
+            "equivalent": true
+          }
+        },
+        {
+          "commit": "74bb7b2533af3f063d0794fe3962fb5226c27751",
+          "profile_id": "simdjson/simdjson@74bb7b25",
+          "cold_clean": {
+            "build_ms": 10780.3,
+            "attach_ms": 11.7,
+            "test_ms": 83.5,
+            "rc": 0,
+            "allocated_bytes": 71897088,
+            "stderr_tail": ""
+          },
+          "b7_warm_ccache": {
+            "build_ms": 11890.7,
+            "attach_ms": 5.0,
+            "test_ms": 83.1,
+            "rc": 0,
+            "allocated_bytes": 71905280,
+            "ccache_hits": 5,
+            "ccache_misses": 4
+          },
+          "nodelite_rg": {
+            "node_id": "dep_4b03c644aad0c9e99cbb3d2e",
+            "build_ms": 11735.9,
+            "attach_ms": 3112.0,
+            "test_ms": 114.5,
+            "rc": 0,
+            "allocated_bytes": 63942656,
+            "overlay_depth": 0,
+            "physical_parent_id": null,
+            "was_compacted": false,
+            "fell_back_to_fresh": false,
+            "candidate_parents": [],
+            "ccache_hits": 5,
+            "ccache_misses": 4,
+            "epoch2_cache_hit": true,
+            "epoch2_wait_ms": 0.04,
+            "epoch2_attach_ms": 2239.66,
+            "epoch2_rc": 0,
+            "equivalent": true
+          }
+        },
+        {
+          "commit": "c5c43e9c7ff613bf01ca14b9b9083d38a6efd5fc",
+          "profile_id": "simdjson/simdjson@c5c43e9c",
+          "cold_clean": {
+            "build_ms": 11184.5,
+            "attach_ms": 5.1,
+            "test_ms": 83.6,
+            "rc": 0,
+            "allocated_bytes": 71933952,
+            "stderr_tail": ""
+          },
+          "b7_warm_ccache": {
+            "build_ms": 12984.1,
+            "attach_ms": 5.5,
+            "test_ms": 83.5,
+            "rc": 0,
+            "allocated_bytes": 71933952,
+            "ccache_hits": 5,
+            "ccache_misses": 4
+          },
+          "nodelite_rg": {
+            "node_id": "dep_2f4dcb270b341d12ce300b95",
+            "build_ms": 12663.9,
+            "attach_ms": 3110.6,
+            "test_ms": 103.8,
+            "rc": 0,
+            "allocated_bytes": 63954944,
+            "overlay_depth": 0,
+            "physical_parent_id": null,
+            "was_compacted": false,
+            "fell_back_to_fresh": false,
+            "candidate_parents": [],
+            "ccache_hits": 5,
+            "ccache_misses": 4,
+            "epoch2_cache_hit": true,
+            "epoch2_wait_ms": 0.04,
+            "epoch2_attach_ms": 2251.18,
+            "epoch2_rc": 0,
+            "equivalent": true
+          }
+        }
+      ],
+      "verified_profiles": [
+        {
+          "profile_id": "simdjson/simdjson@d4ac1b51",
+          "safe_profile_id": "simdjson__simdjson.d4ac1b51",
+          "owner": "simdjson",
+          "repo": "simdjson",
+          "repo_family": "simdjson/simdjson",
+          "source_dataset": "Multi-SWE-bench/cpp",
+          "commit": "d4ac1b51d0aeb2d4f792136fe7792de709006afa",
+          "language": "cpp",
+          "compiler_version": "gcc-13",
+          "package_manager": "cmake-ninja",
+          "package_manager_version": "3.28",
+          "roots": [
+            {
+              "dependency_root": ".",
+              "package_manager": "cmake-ninja",
+              "target_subpath": "build_out",
+              "install_commands": [
+                "cmake -S . -B build_out -G Ninja -DCMAKE_BUILD_TYPE=Release -DSIMDJSON_DEVELOPER_MODE=ON -DSIMDJSON_ALLOW_DOWNLOADS=OFF && cmake --build build_out -j 16 --target basictests numberparsingcheck integer_tests"
+              ],
+              "incremental_commands": [
+                "cmake --build build_out -j 16 --target basictests numberparsingcheck integer_tests"
+              ],
+              "supports_incremental": true
+            }
+          ],
+          "test_runner": "ctest",
+          "test_cmd": "ctest --test-dir build_out --output-on-failure -R 'basictests|numberparsingcheck|integer_tests'",
+          "source_dir": "/data/nodelite/wmulti_polyglot/sources/simdjson__simdjson.d4ac1b51",
+          "cold_build_ms": 12477.3,
+          "b7_warm_ccache_ms": 12289.8,
+          "rg_build_ms": 13189.7,
+          "test_ms": 99.7,
+          "b7_allocated_bytes": 71659520,
+          "rg_allocated_bytes": 63881216,
+          "rg_node_ids": [
+            "dep_defb8673396528664116c687"
+          ]
+        },
+        {
+          "profile_id": "simdjson/simdjson@5809e51a",
+          "safe_profile_id": "simdjson__simdjson.5809e51a",
+          "owner": "simdjson",
+          "repo": "simdjson",
+          "repo_family": "simdjson/simdjson",
+          "source_dataset": "Multi-SWE-bench/cpp",
+          "commit": "5809e51ae405d763700ec19083009a2a1cdbfdbc",
+          "language": "cpp",
+          "compiler_version": "gcc-13",
+          "package_manager": "cmake-ninja",
+          "package_manager_version": "3.28",
+          "roots": [
+            {
+              "dependency_root": ".",
+              "package_manager": "cmake-ninja",
+              "target_subpath": "build_out",
+              "install_commands": [
+                "cmake -S . -B build_out -G Ninja -DCMAKE_BUILD_TYPE=Release -DSIMDJSON_DEVELOPER_MODE=ON -DSIMDJSON_ALLOW_DOWNLOADS=OFF && cmake --build build_out -j 16 --target basictests numberparsingcheck integer_tests"
+              ],
+              "incremental_commands": [
+                "cmake --build build_out -j 16 --target basictests numberparsingcheck integer_tests"
+              ],
+              "supports_incremental": true
+            }
+          ],
+          "test_runner": "ctest",
+          "test_cmd": "ctest --test-dir build_out --output-on-failure -R 'basictests|numberparsingcheck|integer_tests'",
+          "source_dir": "/data/nodelite/wmulti_polyglot/sources/simdjson__simdjson.5809e51a",
+          "cold_build_ms": 12402.1,
+          "b7_warm_ccache_ms": 10874.9,
+          "rg_build_ms": 9941.6,
+          "test_ms": 113.3,
+          "b7_allocated_bytes": 71663616,
+          "rg_allocated_bytes": 37466112,
+          "rg_node_ids": [
+            "dep_37af524f29acc42c3c023ed4"
+          ]
+        },
+        {
+          "profile_id": "simdjson/simdjson@74bb7b25",
+          "safe_profile_id": "simdjson__simdjson.74bb7b25",
+          "owner": "simdjson",
+          "repo": "simdjson",
+          "repo_family": "simdjson/simdjson",
+          "source_dataset": "Multi-SWE-bench/cpp",
+          "commit": "74bb7b2533af3f063d0794fe3962fb5226c27751",
+          "language": "cpp",
+          "compiler_version": "gcc-13",
+          "package_manager": "cmake-ninja",
+          "package_manager_version": "3.28",
+          "roots": [
+            {
+              "dependency_root": ".",
+              "package_manager": "cmake-ninja",
+              "target_subpath": "build_out",
+              "install_commands": [
+                "cmake -S . -B build_out -G Ninja -DCMAKE_BUILD_TYPE=Release -DSIMDJSON_DEVELOPER_MODE=ON -DSIMDJSON_ALLOW_DOWNLOADS=OFF && cmake --build build_out -j 16 --target basictests numberparsingcheck integer_tests"
+              ],
+              "incremental_commands": [
+                "cmake --build build_out -j 16 --target basictests numberparsingcheck integer_tests"
+              ],
+              "supports_incremental": true
+            }
+          ],
+          "test_runner": "ctest",
+          "test_cmd": "ctest --test-dir build_out --output-on-failure -R 'basictests|numberparsingcheck|integer_tests'",
+          "source_dir": "/data/nodelite/wmulti_polyglot/sources/simdjson__simdjson.74bb7b25",
+          "cold_build_ms": 10780.3,
+          "b7_warm_ccache_ms": 11890.7,
+          "rg_build_ms": 11735.9,
+          "test_ms": 114.5,
+          "b7_allocated_bytes": 71905280,
+          "rg_allocated_bytes": 63942656,
+          "rg_node_ids": [
+            "dep_4b03c644aad0c9e99cbb3d2e"
+          ]
+        },
+        {
+          "profile_id": "simdjson/simdjson@c5c43e9c",
+          "safe_profile_id": "simdjson__simdjson.c5c43e9c",
+          "owner": "simdjson",
+          "repo": "simdjson",
+          "repo_family": "simdjson/simdjson",
+          "source_dataset": "Multi-SWE-bench/cpp",
+          "commit": "c5c43e9c7ff613bf01ca14b9b9083d38a6efd5fc",
+          "language": "cpp",
+          "compiler_version": "gcc-13",
+          "package_manager": "cmake-ninja",
+          "package_manager_version": "3.28",
+          "roots": [
+            {
+              "dependency_root": ".",
+              "package_manager": "cmake-ninja",
+              "target_subpath": "build_out",
+              "install_commands": [
+                "cmake -S . -B build_out -G Ninja -DCMAKE_BUILD_TYPE=Release -DSIMDJSON_DEVELOPER_MODE=ON -DSIMDJSON_ALLOW_DOWNLOADS=OFF && cmake --build build_out -j 16 --target basictests numberparsingcheck integer_tests"
+              ],
+              "incremental_commands": [
+                "cmake --build build_out -j 16 --target basictests numberparsingcheck integer_tests"
+              ],
+              "supports_incremental": true
+            }
+          ],
+          "test_runner": "ctest",
+          "test_cmd": "ctest --test-dir build_out --output-on-failure -R 'basictests|numberparsingcheck|integer_tests'",
+          "source_dir": "/data/nodelite/wmulti_polyglot/sources/simdjson__simdjson.c5c43e9c",
+          "cold_build_ms": 11184.5,
+          "b7_warm_ccache_ms": 12984.1,
+          "rg_build_ms": 12663.9,
+          "test_ms": 103.8,
+          "b7_allocated_bytes": 71933952,
+          "rg_allocated_bytes": 63954944,
+          "rg_node_ids": [
+            "dep_2f4dcb270b341d12ce300b95"
+          ]
+        }
+      ]
+    }
+  ]
+}
