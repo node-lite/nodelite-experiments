@@ -1810,6 +1810,157 @@ class TestNodeLiteV3AcceptanceSuite(unittest.TestCase):
         finally:
             coord.close()
 
+    def test_26_server_tap_skip_empty_cmd_dedup_and_cold_lru(self) -> None:
+        """Rev. 4.1 regression: TAP # SKIP must not satisfy protected test IDs; empty test_cmd must be rejected;
+        concurrent duplicate rollout_id executes once; oversize tarball must NEVER be reported as a ready hit."""
+        import shutil
+        import tarfile
+        from nodelite_v3.server import (
+            EvalItemRequest,
+            EvalStatus,
+            JobEvalCoordinator,
+            ServerJobConfig,
+            parse_test_outcomes,
+        )
+
+        # Pure TAP parser assertions (runs everywhere even without node)
+        tap_sample = (
+            "TAP version 13\n"
+            "ok 1 - protected_skipped # SKIP\n"
+            "ok 2 - helper_pass\n"
+            "1..2\n"
+            "# tests 2\n"
+            "# pass 1\n"
+            "# fail 0\n"
+            "# skipped 1\n"
+        )
+        parsed = parse_test_outcomes(tap_sample)
+        self.assertTrue(parsed["is_tap"])
+        self.assertEqual(parsed["executed_count"], 1)
+        self.assertEqual(parsed["skipped_count"], 1)
+        self.assertIn("helper_pass", parsed["tap_executed_names"])
+        self.assertIn("protected_skipped", parsed["tap_skipped_names"])
+
+        node = shutil.which("node")
+        if not node or not shutil.which("tar"):
+            self.skipTest("node and tar required for live TAP tarball test")
+
+        base = Path(self.tmp) / "t26_srv"
+        src = base / "source"
+        src.mkdir(parents=True)
+        (src / "sample.cjs").write_text(
+            "const {test} = require('node:test');\n"
+            "const assert = require('node:assert/strict');\n"
+            "test.skip('protected_skipped', () => { assert.fail('not invoked'); });\n"
+            "test('helper_pass', () => { assert.equal(2 + 2, 4); });\n",
+            encoding="utf-8",
+        )
+        tb = base / "fixture.tar"
+        with tarfile.open(tb, "w") as ar:
+            ar.add(src / "sample.cjs", arcname="sample.cjs")
+
+        cmd = "node --test --test-reporter=tap sample.cjs"
+        item = dict(
+            task_id="t26",
+            source_dir=str(src),
+            profile={"tarball_path": str(tb), "profile_id": "dev/t26@a", "roots": []},
+        )
+        coord = JobEvalCoordinator(
+            ServerJobConfig("job-t26", "tarball_js", base / "normal", budget_bytes=64 * 1024**2, fg_concurrency=2, backend_mode="mock")
+        )
+        try:
+            r_pos = coord.evaluate_item(EvalItemRequest(rollout_id="pos", **item, test_cmd=cmd, required_test_ids=["helper_pass"], min_executed_tests=1))
+            self.assertEqual(r_pos.status, EvalStatus.PASS.value)
+            self.assertEqual(r_pos.reward, 1.0)
+            self.assertFalse(r_pos.cache_hit)  # Cold-start first access MUST be a miss!
+
+            r_pos2 = coord.evaluate_item(EvalItemRequest(rollout_id="pos2", **item, test_cmd=cmd, required_test_ids=["helper_pass"], min_executed_tests=1))
+            self.assertEqual(r_pos2.status, EvalStatus.PASS.value)
+            self.assertTrue(r_pos2.cache_hit)  # Second access under ample budget is a hit!
+
+            r_skip = coord.evaluate_item(EvalItemRequest(rollout_id="skip", **item, test_cmd=cmd, required_test_ids=["protected_skipped"], min_executed_tests=1))
+            self.assertEqual(r_skip.status, EvalStatus.TEST_NOT_FOUND.value)
+            self.assertEqual(r_skip.reward, 0.0)
+            self.assertEqual(r_skip.executed_tests, 1)
+
+            r_empty = coord.evaluate_item(EvalItemRequest(rollout_id="empty", **item))
+            self.assertEqual(r_empty.status, EvalStatus.TEST_NOT_FOUND.value)
+            self.assertEqual(r_empty.reward, 0.0)
+
+            before = coord.metrics_snapshot()["valid_traj_total"]
+            batch = coord.evaluate_batch([
+                EvalItemRequest(rollout_id="dup-same", **item, test_cmd=cmd, required_test_ids=["helper_pass"]),
+                EvalItemRequest(rollout_id="dup-same", **item, test_cmd=cmd, required_test_ids=["helper_pass"]),
+            ])
+            delta_unique = coord.metrics_snapshot()["valid_traj_total"] - before
+            self.assertEqual(batch["valid_traj_count"], 1)
+            self.assertEqual(delta_unique, 1)
+        finally:
+            coord.close()
+
+        actual_bytes = tb.stat().st_blocks * 512
+        tiny_budget = min(4096, actual_bytes - 1)
+        coord_tiny = JobEvalCoordinator(
+            ServerJobConfig("job-t26-tiny", "tarball_js", base / "tiny", budget_bytes=tiny_budget, fg_concurrency=2, backend_mode="mock")
+        )
+        try:
+            r_big = coord_tiny.evaluate_item(EvalItemRequest(rollout_id="big", **item, test_cmd=cmd, required_test_ids=["helper_pass"]))
+            self.assertFalse(r_big.cache_hit)
+        finally:
+            coord_tiny.close()
+
+    def test_27_server_fastapi_http_and_openapi(self) -> None:
+        """Verify real HTTP endpoints (/health, /window/register, /batch/eval, /openapi.json) via TestClient."""
+        try:
+            import fastapi  # noqa: F401
+            from fastapi.testclient import TestClient
+        except Exception:
+            self.skipTest("fastapi and httpx not installed in this Python interpreter")
+
+        import tarfile
+        from nodelite_v3.server import EvalItemRequest, JobEvalCoordinator, ServerJobConfig, create_app
+
+        base = Path(self.tmp) / "t27_http"
+        src = base / "source"
+        src.mkdir(parents=True)
+        (src / "ok.txt").write_text("hi\n", encoding="utf-8")
+        tb = base / "fixture.tar"
+        with tarfile.open(tb, "w") as ar:
+            ar.add(src / "ok.txt", arcname="ok.txt")
+
+        coord = JobEvalCoordinator(
+            ServerJobConfig("job-t27", "tarball_js", base / "store", budget_bytes=64 * 1024**2, fg_concurrency=2, backend_mode="mock")
+        )
+        try:
+            app = create_app(coord)
+            with TestClient(app, raise_server_exceptions=False) as client:
+                r_h = client.get("/health")
+                self.assertEqual(r_h.status_code, 200)
+                item = {
+                    "task_id": "t27",
+                    "source_dir": str(src),
+                    "profile": {"tarball_path": str(tb), "profile_id": "dev/t27@a", "roots": []},
+                }
+                r_w = client.post("/window/register", json=[item])
+                self.assertEqual(r_w.status_code, 200, r_w.text)
+                req_d = vars(
+                    EvalItemRequest(
+                        rollout_id="http-1",
+                        task_id="t27",
+                        source_dir=str(src),
+                        profile=item["profile"],
+                        test_cmd='echo "TEST_ID=ok1"; echo "1 passing"',
+                        required_test_ids=["TEST_ID=ok1"],
+                    )
+                )
+                r_b = client.post("/batch/eval", json=[req_d])
+                self.assertEqual(r_b.status_code, 200, r_b.text)
+                self.assertEqual(r_b.json()["valid_traj_count"], 1)
+                r_oa = client.get("/openapi.json")
+                self.assertEqual(r_oa.status_code, 200, r_oa.text)
+        finally:
+            coord.close()
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

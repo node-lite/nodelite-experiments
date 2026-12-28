@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T10:18:44Z",
+  "generated_at": "2026-12-28T13:50:22Z",
   "table_6a_tri_language": {
     "js": {
       "planned": 58,
@@ -7,6 +7,7 @@
       "binary_n": 58,
       "fp": 0,
       "fn": 0,
+      "infra_or_invalid_neg": 0,
       "agree": 58,
       "agree_pct": 100.0,
       "natural_fallback_metrics": {
@@ -18,437 +19,1046 @@
         {
           "profile_id": "advplyr/audiobookshelf@9c890056",
           "polarity": "pos",
+          "mutation_spec": null,
           "nl_rc": 0,
           "ref_rc": 0,
+          "nl_executed_tests": 80,
+          "ref_executed_tests": 80,
+          "nl_failure_category": "passed",
+          "ref_failure_category": "passed",
           "agree": true,
-          "nl_cache_hit": false
+          "nl_cache_hit": false,
+          "nl_output_tail": "have duration\n      \u2714 returns results sorted by library item duration diff\n      \u2714 returns unsorted results if library item is null\n      \u2714 returns unsorted results if library item duration is undefined\n      \u2714 returns unsorted results if library item media is undefined\n      \u2714 should return a result last if it has no duration\n\n\n  80 passing (83ms)",
+          "ref_output_tail": "have duration\n      \u2714 returns results sorted by library item duration diff\n      \u2714 returns unsorted results if library item is null\n      \u2714 returns unsorted results if library item duration is undefined\n      \u2714 returns unsorted results if library item media is undefined\n      \u2714 should return a result last if it has no duration\n\n\n  80 passing (81ms)"
         },
         {
           "profile_id": "advplyr/audiobookshelf@9c890056",
           "polarity": "neg",
+          "mutation_spec": {
+            "kind": "delete_built_artifact",
+            "target_file": "client/dist/index.html",
+            "rebuild_cmd": null,
+            "description": "Remove built artifact client/dist/index.html inside rollout upperdir to prove test consumes built output"
+          },
+          "mutation_applied_nl": true,
+          "mutation_applied_ref": true,
           "nl_rc": 1,
           "ref_rc": 1,
-          "agree": true
+          "nl_executed_tests": 0,
+          "ref_executed_tests": 0,
+          "nl_failure_category": "artifact_missing_error",
+          "ref_failure_category": "artifact_missing_error",
+          "agree": true,
+          "nl_output_tail": "t Object.readFileSync (node:fs:464:35)\n    at [eval]:1:29\n    at runScriptInThisContext (node:internal/vm:143:10)\n    at node:internal/process/execution:100:14\n    at [eval]-wrapper:6:24\n    at runScript (node:internal/process/execution:83:62)\n    at evalScript (node:internal/process/execution:114:10)\n    at node:internal/main/eval_string:30:3 {\n  errno: -2,\n  syscall: 'open',\n  code: 'ENOENT',\n  path: 'client/dist/index.html'\n}\n\nNode.js v18.20.8",
+          "ref_output_tail": "t Object.readFileSync (node:fs:464:35)\n    at [eval]:1:29\n    at runScriptInThisContext (node:internal/vm:143:10)\n    at node:internal/process/execution:100:14\n    at [eval]-wrapper:6:24\n    at runScript (node:internal/process/execution:83:62)\n    at evalScript (node:internal/process/execution:114:10)\n    at node:internal/main/eval_string:30:3 {\n  errno: -2,\n  syscall: 'open',\n  code: 'ENOENT',\n  path: 'client/dist/index.html'\n}\n\nNode.js v18.20.8"
         },
         {
           "profile_id": "advplyr/audiobookshelf@ac381854",
           "polarity": "pos",
+          "mutation_spec": null,
           "nl_rc": 0,
           "ref_rc": 0,
+          "nl_executed_tests": 80,
+          "ref_executed_tests": 80,
+          "nl_failure_category": "passed",
+          "ref_failure_category": "passed",
           "agree": true,
-          "nl_cache_hit": false
+          "nl_cache_hit": false,
+          "nl_output_tail": "have duration\n      \u2714 returns results sorted by library item duration diff\n      \u2714 returns unsorted results if library item is null\n      \u2714 returns unsorted results if library item duration is undefined\n      \u2714 returns unsorted results if library item media is undefined\n      \u2714 should return a result last if it has no duration\n\n\n  80 passing (82ms)",
+          "ref_output_tail": "have duration\n      \u2714 returns results sorted by library item duration diff\n      \u2714 returns unsorted results if library item is null\n      \u2714 returns unsorted results if library item duration is undefined\n      \u2714 returns unsorted results if library item media is undefined\n      \u2714 should return a result last if it has no duration\n\n\n  80 passing (83ms)"
         },
         {
           "profile_id": "advplyr/audiobookshelf@ac381854",
           "polarity": "neg",
+          "mutation_spec": {
+            "kind": "delete_built_artifact",
+            "target_file": "client/dist/index.html",
+            "rebuild_cmd": null,
+            "description": "Remove built artifact client/dist/index.html inside rollout upperdir to prove test consumes built output"
+          },
+          "mutation_applied_nl": true,
+          "mutation_applied_ref": true,
           "nl_rc": 1,
           "ref_rc": 1,
-          "agree": true
+          "nl_executed_tests": 0,
+          "ref_executed_tests": 0,
+          "nl_failure_category": "artifact_missing_error",
+          "ref_failure_category": "artifact_missing_error",
+          "agree": true,
+          "nl_output_tail": "t Object.readFileSync (node:fs:464:35)\n    at [eval]:1:29\n    at runScriptInThisContext (node:internal/vm:143:10)\n    at node:internal/process/execution:100:14\n    at [eval]-wrapper:6:24\n    at runScript (node:internal/process/execution:83:62)\n    at evalScript (node:internal/process/execution:114:10)\n    at node:internal/main/eval_string:30:3 {\n  errno: -2,\n  syscall: 'open',\n  code: 'ENOENT',\n  path: 'client/dist/index.html'\n}\n\nNode.js v18.20.8",
+          "ref_output_tail": "t Object.readFileSync (node:fs:464:35)\n    at [eval]:1:29\n    at runScriptInThisContext (node:internal/vm:143:10)\n    at node:internal/process/execution:100:14\n    at [eval]-wrapper:6:24\n    at runScript (node:internal/process/execution:83:62)\n    at evalScript (node:internal/process/execution:114:10)\n    at node:internal/main/eval_string:30:3 {\n  errno: -2,\n  syscall: 'open',\n  code: 'ENOENT',\n  path: 'client/dist/index.html'\n}\n\nNode.js v18.20.8"
         },
         {
           "profile_id": "advplyr/audiobookshelf@ca785217",
           "polarity": "pos",
+          "mutation_spec": null,
           "nl_rc": 0,
           "ref_rc": 0,
+          "nl_executed_tests": 80,
+          "ref_executed_tests": 80,
+          "nl_failure_category": "passed",
+          "ref_failure_category": "passed",
           "agree": true,
-          "nl_cache_hit": false
+          "nl_cache_hit": false,
+          "nl_output_tail": "have duration\n      \u2714 returns results sorted by library item duration diff\n      \u2714 returns unsorted results if library item is null\n      \u2714 returns unsorted results if library item duration is undefined\n      \u2714 returns unsorted results if library item media is undefined\n      \u2714 should return a result last if it has no duration\n\n\n  80 passing (82ms)",
+          "ref_output_tail": "have duration\n      \u2714 returns results sorted by library item duration diff\n      \u2714 returns unsorted results if library item is null\n      \u2714 returns unsorted results if library item duration is undefined\n      \u2714 returns unsorted results if library item media is undefined\n      \u2714 should return a result last if it has no duration\n\n\n  80 passing (84ms)"
         },
         {
           "profile_id": "advplyr/audiobookshelf@ca785217",
           "polarity": "neg",
+          "mutation_spec": {
+            "kind": "delete_built_artifact",
+            "target_file": "client/dist/index.html",
+            "rebuild_cmd": null,
+            "description": "Remove built artifact client/dist/index.html inside rollout upperdir to prove test consumes built output"
+          },
+          "mutation_applied_nl": true,
+          "mutation_applied_ref": true,
           "nl_rc": 1,
           "ref_rc": 1,
-          "agree": true
+          "nl_executed_tests": 0,
+          "ref_executed_tests": 0,
+          "nl_failure_category": "artifact_missing_error",
+          "ref_failure_category": "artifact_missing_error",
+          "agree": true,
+          "nl_output_tail": "t Object.readFileSync (node:fs:464:35)\n    at [eval]:1:29\n    at runScriptInThisContext (node:internal/vm:143:10)\n    at node:internal/process/execution:100:14\n    at [eval]-wrapper:6:24\n    at runScript (node:internal/process/execution:83:62)\n    at evalScript (node:internal/process/execution:114:10)\n    at node:internal/main/eval_string:30:3 {\n  errno: -2,\n  syscall: 'open',\n  code: 'ENOENT',\n  path: 'client/dist/index.html'\n}\n\nNode.js v18.20.8",
+          "ref_output_tail": "t Object.readFileSync (node:fs:464:35)\n    at [eval]:1:29\n    at runScriptInThisContext (node:internal/vm:143:10)\n    at node:internal/process/execution:100:14\n    at [eval]-wrapper:6:24\n    at runScript (node:internal/process/execution:83:62)\n    at evalScript (node:internal/process/execution:114:10)\n    at node:internal/main/eval_string:30:3 {\n  errno: -2,\n  syscall: 'open',\n  code: 'ENOENT',\n  path: 'client/dist/index.html'\n}\n\nNode.js v18.20.8"
         },
         {
           "profile_id": "advplyr/audiobookshelf@91c1f50a",
           "polarity": "pos",
+          "mutation_spec": null,
           "nl_rc": 0,
           "ref_rc": 0,
+          "nl_executed_tests": 80,
+          "ref_executed_tests": 80,
+          "nl_failure_category": "passed",
+          "ref_failure_category": "passed",
           "agree": true,
-          "nl_cache_hit": false
+          "nl_cache_hit": false,
+          "nl_output_tail": "have duration\n      \u2714 returns results sorted by library item duration diff\n      \u2714 returns unsorted results if library item is null\n      \u2714 returns unsorted results if library item duration is undefined\n      \u2714 returns unsorted results if library item media is undefined\n      \u2714 should return a result last if it has no duration\n\n\n  80 passing (82ms)",
+          "ref_output_tail": "have duration\n      \u2714 returns results sorted by library item duration diff\n      \u2714 returns unsorted results if library item is null\n      \u2714 returns unsorted results if library item duration is undefined\n      \u2714 returns unsorted results if library item media is undefined\n      \u2714 should return a result last if it has no duration\n\n\n  80 passing (83ms)"
         },
         {
           "profile_id": "advplyr/audiobookshelf@91c1f50a",
           "polarity": "neg",
+          "mutation_spec": {
+            "kind": "delete_built_artifact",
+            "target_file": "client/dist/index.html",
+            "rebuild_cmd": null,
+            "description": "Remove built artifact client/dist/index.html inside rollout upperdir to prove test consumes built output"
+          },
+          "mutation_applied_nl": true,
+          "mutation_applied_ref": true,
           "nl_rc": 1,
           "ref_rc": 1,
-          "agree": true
+          "nl_executed_tests": 0,
+          "ref_executed_tests": 0,
+          "nl_failure_category": "artifact_missing_error",
+          "ref_failure_category": "artifact_missing_error",
+          "agree": true,
+          "nl_output_tail": "t Object.readFileSync (node:fs:464:35)\n    at [eval]:1:29\n    at runScriptInThisContext (node:internal/vm:143:10)\n    at node:internal/process/execution:100:14\n    at [eval]-wrapper:6:24\n    at runScript (node:internal/process/execution:83:62)\n    at evalScript (node:internal/process/execution:114:10)\n    at node:internal/main/eval_string:30:3 {\n  errno: -2,\n  syscall: 'open',\n  code: 'ENOENT',\n  path: 'client/dist/index.html'\n}\n\nNode.js v18.20.8",
+          "ref_output_tail": "t Object.readFileSync (node:fs:464:35)\n    at [eval]:1:29\n    at runScriptInThisContext (node:internal/vm:143:10)\n    at node:internal/process/execution:100:14\n    at [eval]-wrapper:6:24\n    at runScript (node:internal/process/execution:83:62)\n    at evalScript (node:internal/process/execution:114:10)\n    at node:internal/main/eval_string:30:3 {\n  errno: -2,\n  syscall: 'open',\n  code: 'ENOENT',\n  path: 'client/dist/index.html'\n}\n\nNode.js v18.20.8"
         },
         {
           "profile_id": "vuejs/core@0e8bbe87",
           "polarity": "pos",
+          "mutation_spec": null,
           "nl_rc": 0,
           "ref_rc": 0,
+          "nl_executed_tests": 28,
+          "ref_executed_tests": 28,
+          "nl_failure_category": "passed",
+          "ref_failure_category": "passed",
           "agree": true,
-          "nl_cache_hit": false
+          "nl_cache_hit": false,
+          "nl_output_tail": "n't parse as CommonJS.\nReparsing as ES module because module syntax was detected. This incurs a performance overhead.\nTo eliminate this warning, add \"type\": \"module\" to /data/nodelite/runs/icml2027_exec/exp6a_js/nl_store/rollouts/sb-e06d325f9a48/ws/packages/shared/package.json.\n(Use `node --trace-warnings ...` to show where the warning was created)",
+          "ref_output_tail": "'t parse as CommonJS.\nReparsing as ES module because module syntax was detected. This incurs a performance overhead.\nTo eliminate this warning, add \"type\": \"module\" to /data/nodelite/runs/icml2027_exec/exp6a_js/ref_store/rollouts/sb-64e16b3fa8a9/ws/packages/shared/package.json.\n(Use `node --trace-warnings ...` to show where the warning was created)"
         },
         {
           "profile_id": "vuejs/core@0e8bbe87",
           "polarity": "neg",
+          "mutation_spec": {
+            "kind": "delete_built_artifact",
+            "target_file": "packages/shared/dist/shared.esm-bundler.js",
+            "rebuild_cmd": null,
+            "description": "Remove built artifact packages/shared/dist/shared.esm-bundler.js inside rollout upperdir to prove test consumes built output"
+          },
+          "mutation_applied_nl": true,
+          "mutation_applied_ref": true,
           "nl_rc": 1,
           "ref_rc": 1,
-          "agree": true
+          "nl_executed_tests": 0,
+          "ref_executed_tests": 0,
+          "nl_failure_category": "artifact_missing_error",
+          "ref_failure_category": "artifact_missing_error",
+          "agree": true,
+          "nl_output_tail": "nternal/modules/esm/loader:657:25)\n    at ModuleLoader.resolve (node:internal/modules/esm/loader:640:38)\n    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:264:38)\n    at ModuleJob._link (node:internal/modules/esm/module_job:168:49) {\n  code: 'ERR_MODULE_NOT_FOUND',\n  url: 'file:///data/nodelite/runs/icml2027_exec/exp6a_js/nl_store/rollouts/sb-dec183963aee/ws/packages/shared/dist/shared.esm-bundler.js'\n}\n\nNode.js v20.19.5",
+          "ref_output_tail": "ternal/modules/esm/loader:657:25)\n    at ModuleLoader.resolve (node:internal/modules/esm/loader:640:38)\n    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:264:38)\n    at ModuleJob._link (node:internal/modules/esm/module_job:168:49) {\n  code: 'ERR_MODULE_NOT_FOUND',\n  url: 'file:///data/nodelite/runs/icml2027_exec/exp6a_js/ref_store/rollouts/sb-4b318f059d7b/ws/packages/shared/dist/shared.esm-bundler.js'\n}\n\nNode.js v20.19.5"
         },
         {
           "profile_id": "vuejs/core@020851e5",
           "polarity": "pos",
+          "mutation_spec": null,
           "nl_rc": 0,
           "ref_rc": 0,
+          "nl_executed_tests": 28,
+          "ref_executed_tests": 28,
+          "nl_failure_category": "passed",
+          "ref_failure_category": "passed",
           "agree": true,
-          "nl_cache_hit": false
+          "nl_cache_hit": false,
+          "nl_output_tail": "n't parse as CommonJS.\nReparsing as ES module because module syntax was detected. This incurs a performance overhead.\nTo eliminate this warning, add \"type\": \"module\" to /data/nodelite/runs/icml2027_exec/exp6a_js/nl_store/rollouts/sb-d971dfb2865b/ws/packages/shared/package.json.\n(Use `node --trace-warnings ...` to show where the warning was created)",
+          "ref_output_tail": "'t parse as CommonJS.\nReparsing as ES module because module syntax was detected. This incurs a performance overhead.\nTo eliminate this warning, add \"type\": \"module\" to /data/nodelite/runs/icml2027_exec/exp6a_js/ref_store/rollouts/sb-92e9b7e486dd/ws/packages/shared/package.json.\n(Use `node --trace-warnings ...` to show where the warning was created)"
         },
         {
           "profile_id": "vuejs/core@020851e5",
           "polarity": "neg",
+          "mutation_spec": {
+            "kind": "delete_built_artifact",
+            "target_file": "packages/shared/dist/shared.esm-bundler.js",
+            "rebuild_cmd": null,
+            "description": "Remove built artifact packages/shared/dist/shared.esm-bundler.js inside rollout upperdir to prove test consumes built output"
+          },
+          "mutation_applied_nl": true,
+          "mutation_applied_ref": true,
           "nl_rc": 1,
           "ref_rc": 1,
-          "agree": true
+          "nl_executed_tests": 0,
+          "ref_executed_tests": 0,
+          "nl_failure_category": "artifact_missing_error",
+          "ref_failure_category": "artifact_missing_error",
+          "agree": true,
+          "nl_output_tail": "nternal/modules/esm/loader:657:25)\n    at ModuleLoader.resolve (node:internal/modules/esm/loader:640:38)\n    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:264:38)\n    at ModuleJob._link (node:internal/modules/esm/module_job:168:49) {\n  code: 'ERR_MODULE_NOT_FOUND',\n  url: 'file:///data/nodelite/runs/icml2027_exec/exp6a_js/nl_store/rollouts/sb-dfe0af03bcf6/ws/packages/shared/dist/shared.esm-bundler.js'\n}\n\nNode.js v20.19.5",
+          "ref_output_tail": "ternal/modules/esm/loader:657:25)\n    at ModuleLoader.resolve (node:internal/modules/esm/loader:640:38)\n    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:264:38)\n    at ModuleJob._link (node:internal/modules/esm/module_job:168:49) {\n  code: 'ERR_MODULE_NOT_FOUND',\n  url: 'file:///data/nodelite/runs/icml2027_exec/exp6a_js/ref_store/rollouts/sb-e4bfa046c6fe/ws/packages/shared/dist/shared.esm-bundler.js'\n}\n\nNode.js v20.19.5"
         },
         {
           "profile_id": "vuejs/core@6277cb99",
           "polarity": "pos",
+          "mutation_spec": null,
           "nl_rc": 0,
           "ref_rc": 0,
+          "nl_executed_tests": 28,
+          "ref_executed_tests": 28,
+          "nl_failure_category": "passed",
+          "ref_failure_category": "passed",
           "agree": true,
-          "nl_cache_hit": false
+          "nl_cache_hit": false,
+          "nl_output_tail": "n't parse as CommonJS.\nReparsing as ES module because module syntax was detected. This incurs a performance overhead.\nTo eliminate this warning, add \"type\": \"module\" to /data/nodelite/runs/icml2027_exec/exp6a_js/nl_store/rollouts/sb-162d663553ea/ws/packages/shared/package.json.\n(Use `node --trace-warnings ...` to show where the warning was created)",
+          "ref_output_tail": "'t parse as CommonJS.\nReparsing as ES module because module syntax was detected. This incurs a performance overhead.\nTo eliminate this warning, add \"type\": \"module\" to /data/nodelite/runs/icml2027_exec/exp6a_js/ref_store/rollouts/sb-fafc199f74d2/ws/packages/shared/package.json.\n(Use `node --trace-warnings ...` to show where the warning was created)"
         },
         {
           "profile_id": "vuejs/core@6277cb99",
           "polarity": "neg",
+          "mutation_spec": {
+            "kind": "delete_built_artifact",
+            "target_file": "packages/shared/dist/shared.esm-bundler.js",
+            "rebuild_cmd": null,
+            "description": "Remove built artifact packages/shared/dist/shared.esm-bundler.js inside rollout upperdir to prove test consumes built output"
+          },
+          "mutation_applied_nl": true,
+          "mutation_applied_ref": true,
           "nl_rc": 1,
           "ref_rc": 1,
-          "agree": true
+          "nl_executed_tests": 0,
+          "ref_executed_tests": 0,
+          "nl_failure_category": "artifact_missing_error",
+          "ref_failure_category": "artifact_missing_error",
+          "agree": true,
+          "nl_output_tail": "nternal/modules/esm/loader:657:25)\n    at ModuleLoader.resolve (node:internal/modules/esm/loader:640:38)\n    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:264:38)\n    at ModuleJob._link (node:internal/modules/esm/module_job:168:49) {\n  code: 'ERR_MODULE_NOT_FOUND',\n  url: 'file:///data/nodelite/runs/icml2027_exec/exp6a_js/nl_store/rollouts/sb-6b4ba7def8c8/ws/packages/shared/dist/shared.esm-bundler.js'\n}\n\nNode.js v20.19.5",
+          "ref_output_tail": "ternal/modules/esm/loader:657:25)\n    at ModuleLoader.resolve (node:internal/modules/esm/loader:640:38)\n    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:264:38)\n    at ModuleJob._link (node:internal/modules/esm/module_job:168:49) {\n  code: 'ERR_MODULE_NOT_FOUND',\n  url: 'file:///data/nodelite/runs/icml2027_exec/exp6a_js/ref_store/rollouts/sb-c3ba35312307/ws/packages/shared/dist/shared.esm-bundler.js'\n}\n\nNode.js v20.19.5"
         },
         {
           "profile_id": "vuejs/core@edf25726",
           "polarity": "pos",
+          "mutation_spec": null,
           "nl_rc": 0,
           "ref_rc": 0,
+          "nl_executed_tests": 28,
+          "ref_executed_tests": 28,
+          "nl_failure_category": "passed",
+          "ref_failure_category": "passed",
           "agree": true,
-          "nl_cache_hit": false
+          "nl_cache_hit": false,
+          "nl_output_tail": "n't parse as CommonJS.\nReparsing as ES module because module syntax was detected. This incurs a performance overhead.\nTo eliminate this warning, add \"type\": \"module\" to /data/nodelite/runs/icml2027_exec/exp6a_js/nl_store/rollouts/sb-ca071b0b4e47/ws/packages/shared/package.json.\n(Use `node --trace-warnings ...` to show where the warning was created)",
+          "ref_output_tail": "'t parse as CommonJS.\nReparsing as ES module because module syntax was detected. This incurs a performance overhead.\nTo eliminate this warning, add \"type\": \"module\" to /data/nodelite/runs/icml2027_exec/exp6a_js/ref_store/rollouts/sb-c6fa22aaf9e0/ws/packages/shared/package.json.\n(Use `node --trace-warnings ...` to show where the warning was created)"
         },
         {
           "profile_id": "vuejs/core@edf25726",
           "polarity": "neg",
+          "mutation_spec": {
+            "kind": "delete_built_artifact",
+            "target_file": "packages/shared/dist/shared.esm-bundler.js",
+            "rebuild_cmd": null,
+            "description": "Remove built artifact packages/shared/dist/shared.esm-bundler.js inside rollout upperdir to prove test consumes built output"
+          },
+          "mutation_applied_nl": true,
+          "mutation_applied_ref": true,
           "nl_rc": 1,
           "ref_rc": 1,
-          "agree": true
+          "nl_executed_tests": 0,
+          "ref_executed_tests": 0,
+          "nl_failure_category": "artifact_missing_error",
+          "ref_failure_category": "artifact_missing_error",
+          "agree": true,
+          "nl_output_tail": "nternal/modules/esm/loader:657:25)\n    at ModuleLoader.resolve (node:internal/modules/esm/loader:640:38)\n    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:264:38)\n    at ModuleJob._link (node:internal/modules/esm/module_job:168:49) {\n  code: 'ERR_MODULE_NOT_FOUND',\n  url: 'file:///data/nodelite/runs/icml2027_exec/exp6a_js/nl_store/rollouts/sb-3d5e6670f3c3/ws/packages/shared/dist/shared.esm-bundler.js'\n}\n\nNode.js v20.19.5",
+          "ref_output_tail": "ternal/modules/esm/loader:657:25)\n    at ModuleLoader.resolve (node:internal/modules/esm/loader:640:38)\n    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:264:38)\n    at ModuleJob._link (node:internal/modules/esm/module_job:168:49) {\n  code: 'ERR_MODULE_NOT_FOUND',\n  url: 'file:///data/nodelite/runs/icml2027_exec/exp6a_js/ref_store/rollouts/sb-25c8aa79157d/ws/packages/shared/dist/shared.esm-bundler.js'\n}\n\nNode.js v20.19.5"
         },
         {
           "profile_id": "vuejs/core@a9893458",
           "polarity": "pos",
+          "mutation_spec": null,
           "nl_rc": 0,
           "ref_rc": 0,
+          "nl_executed_tests": 28,
+          "ref_executed_tests": 28,
+          "nl_failure_category": "passed",
+          "ref_failure_category": "passed",
           "agree": true,
-          "nl_cache_hit": false
+          "nl_cache_hit": false,
+          "nl_output_tail": "n't parse as CommonJS.\nReparsing as ES module because module syntax was detected. This incurs a performance overhead.\nTo eliminate this warning, add \"type\": \"module\" to /data/nodelite/runs/icml2027_exec/exp6a_js/nl_store/rollouts/sb-74b87205cbcc/ws/packages/shared/package.json.\n(Use `node --trace-warnings ...` to show where the warning was created)",
+          "ref_output_tail": "'t parse as CommonJS.\nReparsing as ES module because module syntax was detected. This incurs a performance overhead.\nTo eliminate this warning, add \"type\": \"module\" to /data/nodelite/runs/icml2027_exec/exp6a_js/ref_store/rollouts/sb-c5e4e5388387/ws/packages/shared/package.json.\n(Use `node --trace-warnings ...` to show where the warning was created)"
         },
         {
           "profile_id": "vuejs/core@a9893458",
           "polarity": "neg",
+          "mutation_spec": {
+            "kind": "delete_built_artifact",
+            "target_file": "packages/shared/dist/shared.esm-bundler.js",
+            "rebuild_cmd": null,
+            "description": "Remove built artifact packages/shared/dist/shared.esm-bundler.js inside rollout upperdir to prove test consumes built output"
+          },
+          "mutation_applied_nl": true,
+          "mutation_applied_ref": true,
           "nl_rc": 1,
           "ref_rc": 1,
-          "agree": true
+          "nl_executed_tests": 0,
+          "ref_executed_tests": 0,
+          "nl_failure_category": "artifact_missing_error",
+          "ref_failure_category": "artifact_missing_error",
+          "agree": true,
+          "nl_output_tail": "nternal/modules/esm/loader:657:25)\n    at ModuleLoader.resolve (node:internal/modules/esm/loader:640:38)\n    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:264:38)\n    at ModuleJob._link (node:internal/modules/esm/module_job:168:49) {\n  code: 'ERR_MODULE_NOT_FOUND',\n  url: 'file:///data/nodelite/runs/icml2027_exec/exp6a_js/nl_store/rollouts/sb-065e761a57f7/ws/packages/shared/dist/shared.esm-bundler.js'\n}\n\nNode.js v20.19.5",
+          "ref_output_tail": "ternal/modules/esm/loader:657:25)\n    at ModuleLoader.resolve (node:internal/modules/esm/loader:640:38)\n    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:264:38)\n    at ModuleJob._link (node:internal/modules/esm/module_job:168:49) {\n  code: 'ERR_MODULE_NOT_FOUND',\n  url: 'file:///data/nodelite/runs/icml2027_exec/exp6a_js/ref_store/rollouts/sb-749488915fc1/ws/packages/shared/dist/shared.esm-bundler.js'\n}\n\nNode.js v20.19.5"
         },
         {
           "profile_id": "vuejs/core@a93bcc4e",
           "polarity": "pos",
+          "mutation_spec": null,
           "nl_rc": 0,
           "ref_rc": 0,
+          "nl_executed_tests": 28,
+          "ref_executed_tests": 28,
+          "nl_failure_category": "passed",
+          "ref_failure_category": "passed",
           "agree": true,
-          "nl_cache_hit": false
+          "nl_cache_hit": false,
+          "nl_output_tail": "n't parse as CommonJS.\nReparsing as ES module because module syntax was detected. This incurs a performance overhead.\nTo eliminate this warning, add \"type\": \"module\" to /data/nodelite/runs/icml2027_exec/exp6a_js/nl_store/rollouts/sb-e2b79b0915b5/ws/packages/shared/package.json.\n(Use `node --trace-warnings ...` to show where the warning was created)",
+          "ref_output_tail": "'t parse as CommonJS.\nReparsing as ES module because module syntax was detected. This incurs a performance overhead.\nTo eliminate this warning, add \"type\": \"module\" to /data/nodelite/runs/icml2027_exec/exp6a_js/ref_store/rollouts/sb-d5ad15922b1f/ws/packages/shared/package.json.\n(Use `node --trace-warnings ...` to show where the warning was created)"
         },
         {
           "profile_id": "vuejs/core@a93bcc4e",
           "polarity": "neg",
+          "mutation_spec": {
+            "kind": "delete_built_artifact",
+            "target_file": "packages/shared/dist/shared.esm-bundler.js",
+            "rebuild_cmd": null,
+            "description": "Remove built artifact packages/shared/dist/shared.esm-bundler.js inside rollout upperdir to prove test consumes built output"
+          },
+          "mutation_applied_nl": true,
+          "mutation_applied_ref": true,
           "nl_rc": 1,
           "ref_rc": 1,
-          "agree": true
+          "nl_executed_tests": 0,
+          "ref_executed_tests": 0,
+          "nl_failure_category": "artifact_missing_error",
+          "ref_failure_category": "artifact_missing_error",
+          "agree": true,
+          "nl_output_tail": "nternal/modules/esm/loader:657:25)\n    at ModuleLoader.resolve (node:internal/modules/esm/loader:640:38)\n    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:264:38)\n    at ModuleJob._link (node:internal/modules/esm/module_job:168:49) {\n  code: 'ERR_MODULE_NOT_FOUND',\n  url: 'file:///data/nodelite/runs/icml2027_exec/exp6a_js/nl_store/rollouts/sb-9b2250353330/ws/packages/shared/dist/shared.esm-bundler.js'\n}\n\nNode.js v20.19.5",
+          "ref_output_tail": "ternal/modules/esm/loader:657:25)\n    at ModuleLoader.resolve (node:internal/modules/esm/loader:640:38)\n    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:264:38)\n    at ModuleJob._link (node:internal/modules/esm/module_job:168:49) {\n  code: 'ERR_MODULE_NOT_FOUND',\n  url: 'file:///data/nodelite/runs/icml2027_exec/exp6a_js/ref_store/rollouts/sb-e72649c2d72f/ws/packages/shared/dist/shared.esm-bundler.js'\n}\n\nNode.js v20.19.5"
         },
         {
           "profile_id": "sveltejs/svelte@1f99935b",
           "polarity": "pos",
+          "mutation_spec": null,
           "nl_rc": 0,
           "ref_rc": 0,
+          "nl_executed_tests": 265,
+          "ref_executed_tests": 265,
+          "nl_failure_category": "passed",
+          "ref_failure_category": "passed",
           "agree": true,
-          "nl_cache_hit": false
+          "nl_cache_hit": false,
+          "nl_output_tail": "ta/nodelite/runs/icml2027_exec/exp6a_js/nl_store/rollouts/sb-85ab888892dd/ws\n\n \u2713 packages/svelte/tests/validator/test.ts  (268 tests | 4 skipped) 503ms\n\n Test Files  1 passed (1)\n      Tests  264 passed | 4 skipped (268)\n   Start at  13:24:42\n   Duration  2.02s (transform 676ms, setup 0ms, collect 940ms, tests 503ms, environment 0ms, prepare 302ms)",
+          "ref_output_tail": "a/nodelite/runs/icml2027_exec/exp6a_js/ref_store/rollouts/sb-624da25a31c0/ws\n\n \u2713 packages/svelte/tests/validator/test.ts  (268 tests | 4 skipped) 413ms\n\n Test Files  1 passed (1)\n      Tests  264 passed | 4 skipped (268)\n   Start at  13:25:25\n   Duration  1.99s (transform 564ms, setup 0ms, collect 918ms, tests 413ms, environment 0ms, prepare 111ms)"
         },
         {
           "profile_id": "sveltejs/svelte@1f99935b",
           "polarity": "neg",
+          "mutation_spec": {
+            "kind": "delete_built_artifact",
+            "target_file": "packages/svelte/compiler/index.js",
+            "rebuild_cmd": null,
+            "description": "Remove built artifact packages/svelte/compiler/index.js inside rollout upperdir to prove test consumes built output"
+          },
+          "mutation_applied_nl": true,
+          "mutation_applied_ref": true,
           "nl_rc": 1,
           "ref_rc": 1,
-          "agree": true
+          "nl_executed_tests": 0,
+          "ref_executed_tests": 0,
+          "nl_failure_category": "artifact_missing_error",
+          "ref_failure_category": "artifact_missing_error",
+          "agree": true,
+          "nl_output_tail": "odules/helpers:182:18)\n    at [eval]:1:9\n    at runScriptInThisContext (node:internal/vm:209:10)\n    at node:internal/process/execution:118:14\n    at [eval]-wrapper:6:24\n    at runScript (node:internal/process/execution:101:62)\n    at evalScript (node:internal/process/execution:133:3) {\n  code: 'MODULE_NOT_FOUND',\n  requireStack: [\n    '/data/nodelite/runs/icml2027_exec/exp6a_js/nl_store/rollouts/sb-27861ce77542/ws/[eval]'\n  ]\n}\n\nNode.js v20.19.5",
+          "ref_output_tail": "dules/helpers:182:18)\n    at [eval]:1:9\n    at runScriptInThisContext (node:internal/vm:209:10)\n    at node:internal/process/execution:118:14\n    at [eval]-wrapper:6:24\n    at runScript (node:internal/process/execution:101:62)\n    at evalScript (node:internal/process/execution:133:3) {\n  code: 'MODULE_NOT_FOUND',\n  requireStack: [\n    '/data/nodelite/runs/icml2027_exec/exp6a_js/ref_store/rollouts/sb-e354116f7368/ws/[eval]'\n  ]\n}\n\nNode.js v20.19.5"
         },
         {
           "profile_id": "sveltejs/svelte@e4b73043",
           "polarity": "pos",
+          "mutation_spec": null,
           "nl_rc": 0,
           "ref_rc": 0,
+          "nl_executed_tests": 268,
+          "ref_executed_tests": 268,
+          "nl_failure_category": "passed",
+          "ref_failure_category": "passed",
           "agree": true,
-          "nl_cache_hit": false
+          "nl_cache_hit": false,
+          "nl_output_tail": "ta/nodelite/runs/icml2027_exec/exp6a_js/nl_store/rollouts/sb-3881304218c7/ws\n\n \u2713 packages/svelte/tests/validator/test.ts  (271 tests | 4 skipped) 524ms\n\n Test Files  1 passed (1)\n      Tests  267 passed | 4 skipped (271)\n   Start at  13:26:18\n   Duration  2.06s (transform 616ms, setup 1ms, collect 941ms, tests 524ms, environment 0ms, prepare 240ms)",
+          "ref_output_tail": "a/nodelite/runs/icml2027_exec/exp6a_js/ref_store/rollouts/sb-589b0d96c07c/ws\n\n \u2713 packages/svelte/tests/validator/test.ts  (271 tests | 4 skipped) 416ms\n\n Test Files  1 passed (1)\n      Tests  267 passed | 4 skipped (271)\n   Start at  13:27:01\n   Duration  1.93s (transform 761ms, setup 1ms, collect 877ms, tests 416ms, environment 0ms, prepare 382ms)"
         },
         {
           "profile_id": "sveltejs/svelte@e4b73043",
           "polarity": "neg",
+          "mutation_spec": {
+            "kind": "delete_built_artifact",
+            "target_file": "packages/svelte/compiler/index.js",
+            "rebuild_cmd": null,
+            "description": "Remove built artifact packages/svelte/compiler/index.js inside rollout upperdir to prove test consumes built output"
+          },
+          "mutation_applied_nl": true,
+          "mutation_applied_ref": true,
           "nl_rc": 1,
           "ref_rc": 1,
-          "agree": true
+          "nl_executed_tests": 0,
+          "ref_executed_tests": 0,
+          "nl_failure_category": "artifact_missing_error",
+          "ref_failure_category": "artifact_missing_error",
+          "agree": true,
+          "nl_output_tail": "odules/helpers:182:18)\n    at [eval]:1:9\n    at runScriptInThisContext (node:internal/vm:209:10)\n    at node:internal/process/execution:118:14\n    at [eval]-wrapper:6:24\n    at runScript (node:internal/process/execution:101:62)\n    at evalScript (node:internal/process/execution:133:3) {\n  code: 'MODULE_NOT_FOUND',\n  requireStack: [\n    '/data/nodelite/runs/icml2027_exec/exp6a_js/nl_store/rollouts/sb-a673d36cf750/ws/[eval]'\n  ]\n}\n\nNode.js v20.19.5",
+          "ref_output_tail": "dules/helpers:182:18)\n    at [eval]:1:9\n    at runScriptInThisContext (node:internal/vm:209:10)\n    at node:internal/process/execution:118:14\n    at [eval]-wrapper:6:24\n    at runScript (node:internal/process/execution:101:62)\n    at evalScript (node:internal/process/execution:133:3) {\n  code: 'MODULE_NOT_FOUND',\n  requireStack: [\n    '/data/nodelite/runs/icml2027_exec/exp6a_js/ref_store/rollouts/sb-301f6114d116/ws/[eval]'\n  ]\n}\n\nNode.js v20.19.5"
         },
         {
           "profile_id": "sveltejs/svelte@32808ac0",
           "polarity": "pos",
+          "mutation_spec": null,
           "nl_rc": 0,
           "ref_rc": 0,
+          "nl_executed_tests": 267,
+          "ref_executed_tests": 267,
+          "nl_failure_category": "passed",
+          "ref_failure_category": "passed",
           "agree": true,
-          "nl_cache_hit": false
+          "nl_cache_hit": false,
+          "nl_output_tail": "ta/nodelite/runs/icml2027_exec/exp6a_js/nl_store/rollouts/sb-db058c59647d/ws\n\n \u2713 packages/svelte/tests/validator/test.ts  (270 tests | 4 skipped) 522ms\n\n Test Files  1 passed (1)\n      Tests  266 passed | 4 skipped (270)\n   Start at  13:27:54\n   Duration  2.03s (transform 625ms, setup 0ms, collect 943ms, tests 522ms, environment 0ms, prepare 271ms)",
+          "ref_output_tail": "ta/nodelite/runs/icml2027_exec/exp6a_js/ref_store/rollouts/sb-dea4b71a5ea8/ws\n\n \u2713 packages/svelte/tests/validator/test.ts  (270 tests | 4 skipped) 405ms\n\n Test Files  1 passed (1)\n      Tests  266 passed | 4 skipped (270)\n   Start at  13:28:36\n   Duration  1.89s (transform 551ms, setup 0ms, collect 882ms, tests 405ms, environment 0ms, prepare 96ms)"
         },
         {
           "profile_id": "sveltejs/svelte@32808ac0",
           "polarity": "neg",
+          "mutation_spec": {
+            "kind": "delete_built_artifact",
+            "target_file": "packages/svelte/compiler/index.js",
+            "rebuild_cmd": null,
+            "description": "Remove built artifact packages/svelte/compiler/index.js inside rollout upperdir to prove test consumes built output"
+          },
+          "mutation_applied_nl": true,
+          "mutation_applied_ref": true,
           "nl_rc": 1,
           "ref_rc": 1,
-          "agree": true
+          "nl_executed_tests": 0,
+          "ref_executed_tests": 0,
+          "nl_failure_category": "artifact_missing_error",
+          "ref_failure_category": "artifact_missing_error",
+          "agree": true,
+          "nl_output_tail": "odules/helpers:182:18)\n    at [eval]:1:9\n    at runScriptInThisContext (node:internal/vm:209:10)\n    at node:internal/process/execution:118:14\n    at [eval]-wrapper:6:24\n    at runScript (node:internal/process/execution:101:62)\n    at evalScript (node:internal/process/execution:133:3) {\n  code: 'MODULE_NOT_FOUND',\n  requireStack: [\n    '/data/nodelite/runs/icml2027_exec/exp6a_js/nl_store/rollouts/sb-29abd2d12f79/ws/[eval]'\n  ]\n}\n\nNode.js v20.19.5",
+          "ref_output_tail": "dules/helpers:182:18)\n    at [eval]:1:9\n    at runScriptInThisContext (node:internal/vm:209:10)\n    at node:internal/process/execution:118:14\n    at [eval]-wrapper:6:24\n    at runScript (node:internal/process/execution:101:62)\n    at evalScript (node:internal/process/execution:133:3) {\n  code: 'MODULE_NOT_FOUND',\n  requireStack: [\n    '/data/nodelite/runs/icml2027_exec/exp6a_js/ref_store/rollouts/sb-9207fb3d5551/ws/[eval]'\n  ]\n}\n\nNode.js v20.19.5"
         },
         {
           "profile_id": "sveltejs/svelte@4a0c90e8",
           "polarity": "pos",
+          "mutation_spec": null,
           "nl_rc": 0,
           "ref_rc": 0,
+          "nl_executed_tests": 288,
+          "ref_executed_tests": 288,
+          "nl_failure_category": "passed",
+          "ref_failure_category": "passed",
           "agree": true,
-          "nl_cache_hit": false
+          "nl_cache_hit": false,
+          "nl_output_tail": "ata/nodelite/runs/icml2027_exec/exp6a_js/nl_store/rollouts/sb-d872cc03024c/ws\n\n \u2713 packages/svelte/tests/validator/test.ts  (291 tests | 4 skipped) 526ms\n\n Test Files  1 passed (1)\n      Tests  287 passed | 4 skipped (291)\n   Start at  13:29:29\n   Duration  1.91s (transform 632ms, setup 0ms, collect 1.09s, tests 526ms, environment 0ms, prepare 93ms)",
+          "ref_output_tail": "ta/nodelite/runs/icml2027_exec/exp6a_js/ref_store/rollouts/sb-33e7d7d74584/ws\n\n \u2713 packages/svelte/tests/validator/test.ts  (291 tests | 4 skipped) 421ms\n\n Test Files  1 passed (1)\n      Tests  287 passed | 4 skipped (291)\n   Start at  13:30:12\n   Duration  1.71s (transform 536ms, setup 0ms, collect 993ms, tests 421ms, environment 0ms, prepare 82ms)"
         },
         {
           "profile_id": "sveltejs/svelte@4a0c90e8",
           "polarity": "neg",
+          "mutation_spec": {
+            "kind": "delete_built_artifact",
+            "target_file": "packages/svelte/compiler/index.js",
+            "rebuild_cmd": null,
+            "description": "Remove built artifact packages/svelte/compiler/index.js inside rollout upperdir to prove test consumes built output"
+          },
+          "mutation_applied_nl": true,
+          "mutation_applied_ref": true,
           "nl_rc": 1,
           "ref_rc": 1,
-          "agree": true
+          "nl_executed_tests": 0,
+          "ref_executed_tests": 0,
+          "nl_failure_category": "artifact_missing_error",
+          "ref_failure_category": "artifact_missing_error",
+          "agree": true,
+          "nl_output_tail": "odules/helpers:182:18)\n    at [eval]:1:9\n    at runScriptInThisContext (node:internal/vm:209:10)\n    at node:internal/process/execution:118:14\n    at [eval]-wrapper:6:24\n    at runScript (node:internal/process/execution:101:62)\n    at evalScript (node:internal/process/execution:133:3) {\n  code: 'MODULE_NOT_FOUND',\n  requireStack: [\n    '/data/nodelite/runs/icml2027_exec/exp6a_js/nl_store/rollouts/sb-062f0fe08e1f/ws/[eval]'\n  ]\n}\n\nNode.js v20.19.5",
+          "ref_output_tail": "dules/helpers:182:18)\n    at [eval]:1:9\n    at runScriptInThisContext (node:internal/vm:209:10)\n    at node:internal/process/execution:118:14\n    at [eval]-wrapper:6:24\n    at runScript (node:internal/process/execution:101:62)\n    at evalScript (node:internal/process/execution:133:3) {\n  code: 'MODULE_NOT_FOUND',\n  requireStack: [\n    '/data/nodelite/runs/icml2027_exec/exp6a_js/ref_store/rollouts/sb-d393f9fa08ff/ws/[eval]'\n  ]\n}\n\nNode.js v20.19.5"
         },
         {
           "profile_id": "sveltejs/svelte@b0374f88",
           "polarity": "pos",
+          "mutation_spec": null,
           "nl_rc": 0,
           "ref_rc": 0,
+          "nl_executed_tests": 294,
+          "ref_executed_tests": 294,
+          "nl_failure_category": "passed",
+          "ref_failure_category": "passed",
           "agree": true,
-          "nl_cache_hit": false
+          "nl_cache_hit": false,
+          "nl_output_tail": "ta/nodelite/runs/icml2027_exec/exp6a_js/nl_store/rollouts/sb-6c943c7bf02f/ws\n\n \u2713 packages/svelte/tests/validator/test.ts  (297 tests | 4 skipped) 568ms\n\n Test Files  1 passed (1)\n      Tests  293 passed | 4 skipped (297)\n   Start at  13:31:03\n   Duration  1.98s (transform 641ms, setup 0ms, collect 1.10s, tests 568ms, environment 0ms, prepare 105ms)",
+          "ref_output_tail": "ta/nodelite/runs/icml2027_exec/exp6a_js/ref_store/rollouts/sb-4e9d32eede01/ws\n\n \u2713 packages/svelte/tests/validator/test.ts  (297 tests | 4 skipped) 426ms\n\n Test Files  1 passed (1)\n      Tests  293 passed | 4 skipped (297)\n   Start at  13:31:46\n   Duration  1.75s (transform 557ms, setup 0ms, collect 1.03s, tests 426ms, environment 0ms, prepare 72ms)"
         },
         {
           "profile_id": "sveltejs/svelte@b0374f88",
           "polarity": "neg",
+          "mutation_spec": {
+            "kind": "delete_built_artifact",
+            "target_file": "packages/svelte/compiler/index.js",
+            "rebuild_cmd": null,
+            "description": "Remove built artifact packages/svelte/compiler/index.js inside rollout upperdir to prove test consumes built output"
+          },
+          "mutation_applied_nl": true,
+          "mutation_applied_ref": true,
           "nl_rc": 1,
           "ref_rc": 1,
-          "agree": true
+          "nl_executed_tests": 0,
+          "ref_executed_tests": 0,
+          "nl_failure_category": "artifact_missing_error",
+          "ref_failure_category": "artifact_missing_error",
+          "agree": true,
+          "nl_output_tail": "odules/helpers:182:18)\n    at [eval]:1:9\n    at runScriptInThisContext (node:internal/vm:209:10)\n    at node:internal/process/execution:118:14\n    at [eval]-wrapper:6:24\n    at runScript (node:internal/process/execution:101:62)\n    at evalScript (node:internal/process/execution:133:3) {\n  code: 'MODULE_NOT_FOUND',\n  requireStack: [\n    '/data/nodelite/runs/icml2027_exec/exp6a_js/nl_store/rollouts/sb-da6e2acc2814/ws/[eval]'\n  ]\n}\n\nNode.js v20.19.5",
+          "ref_output_tail": "dules/helpers:182:18)\n    at [eval]:1:9\n    at runScriptInThisContext (node:internal/vm:209:10)\n    at node:internal/process/execution:118:14\n    at [eval]-wrapper:6:24\n    at runScript (node:internal/process/execution:101:62)\n    at evalScript (node:internal/process/execution:133:3) {\n  code: 'MODULE_NOT_FOUND',\n  requireStack: [\n    '/data/nodelite/runs/icml2027_exec/exp6a_js/ref_store/rollouts/sb-aa22fd7733a2/ws/[eval]'\n  ]\n}\n\nNode.js v20.19.5"
         },
         {
           "profile_id": "prettier/prettier@b50dfd19",
           "polarity": "pos",
+          "mutation_spec": null,
           "nl_rc": 0,
           "ref_rc": 0,
+          "nl_executed_tests": 141,
+          "ref_executed_tests": 141,
+          "nl_failure_category": "passed",
+          "ref_failure_category": "passed",
           "agree": true,
-          "nl_cache_hit": false
+          "nl_cache_hit": false,
+          "nl_output_tail": "ormat (1 ms)\n  single-quote.json - {\"trailingComma\":\"all\"}\n    \u2713 format\n    \u2713 format\n  string.json - {\"trailingComma\":\"all\"}\n    \u2713 format (1 ms)\n    \u2713 format\n\nTest Suites: 1 passed, 1 total\nTests:       70 passed, 70 total\nSnapshots:   70 passed, 70 total\nTime:        0.612 s\nRan all test suites matching /tests\\/format\\/json\\/json\\/jsfmt.spec.js/i.",
+          "ref_output_tail": "ormat (1 ms)\n  single-quote.json - {\"trailingComma\":\"all\"}\n    \u2713 format\n    \u2713 format\n  string.json - {\"trailingComma\":\"all\"}\n    \u2713 format (1 ms)\n    \u2713 format\n\nTest Suites: 1 passed, 1 total\nTests:       70 passed, 70 total\nSnapshots:   70 passed, 70 total\nTime:        0.615 s\nRan all test suites matching /tests\\/format\\/json\\/json\\/jsfmt.spec.js/i."
         },
         {
           "profile_id": "prettier/prettier@b50dfd19",
           "polarity": "neg",
+          "mutation_spec": {
+            "kind": "source_function_fault",
+            "target_file": "src/document/doc-printer.js",
+            "rebuild_cmd": null,
+            "description": "Mutate printDocToString() to return corrupted output so Jest format snapshot assertions fail"
+          },
+          "mutation_applied_nl": true,
+          "mutation_applied_ref": true,
           "nl_rc": 1,
           "ref_rc": 1,
-          "agree": true
+          "nl_executed_tests": 141,
+          "ref_executed_tests": 141,
+          "nl_failure_category": "assertion_failure",
+          "ref_failure_category": "assertion_failure",
+          "agree": true,
+          "nl_output_tail": "nTest (tests/config/format-test.js:335:5)\n      at Object.<anonymous> (tests/config/format-test.js:268:17)\n\n \u203a 70 snapshots failed.\nSnapshot Summary\n \u203a 70 snapshots failed from 1 test suite. Inspect your code changes or re-run jest with `-u` to update them.\n\nTest Suites: 1 failed, 1 total\nTests:       70 failed, 70 total\nSnapshots:   70 failed, 70 total\nTime:        0.766 s\nRan all test suites matching /tests\\/format\\/json\\/json\\/jsfmt.spec.js/i.",
+          "ref_output_tail": "nTest (tests/config/format-test.js:335:5)\n      at Object.<anonymous> (tests/config/format-test.js:268:17)\n\n \u203a 70 snapshots failed.\nSnapshot Summary\n \u203a 70 snapshots failed from 1 test suite. Inspect your code changes or re-run jest with `-u` to update them.\n\nTest Suites: 1 failed, 1 total\nTests:       70 failed, 70 total\nSnapshots:   70 failed, 70 total\nTime:        0.768 s\nRan all test suites matching /tests\\/format\\/json\\/json\\/jsfmt.spec.js/i."
         },
         {
           "profile_id": "prettier/prettier@985b895c",
           "polarity": "pos",
+          "mutation_spec": null,
           "nl_rc": 0,
           "ref_rc": 0,
+          "nl_executed_tests": 141,
+          "ref_executed_tests": 141,
+          "nl_failure_category": "passed",
+          "ref_failure_category": "passed",
           "agree": true,
-          "nl_cache_hit": true
+          "nl_cache_hit": true,
+          "nl_output_tail": "ormat (1 ms)\n  single-quote.json - {\"trailingComma\":\"all\"}\n    \u2713 format\n    \u2713 format\n  string.json - {\"trailingComma\":\"all\"}\n    \u2713 format (1 ms)\n    \u2713 format\n\nTest Suites: 1 passed, 1 total\nTests:       70 passed, 70 total\nSnapshots:   70 passed, 70 total\nTime:        0.611 s\nRan all test suites matching /tests\\/format\\/json\\/json\\/jsfmt.spec.js/i.",
+          "ref_output_tail": "ormat (1 ms)\n  single-quote.json - {\"trailingComma\":\"all\"}\n    \u2713 format\n    \u2713 format\n  string.json - {\"trailingComma\":\"all\"}\n    \u2713 format (1 ms)\n    \u2713 format\n\nTest Suites: 1 passed, 1 total\nTests:       70 passed, 70 total\nSnapshots:   70 passed, 70 total\nTime:        0.621 s\nRan all test suites matching /tests\\/format\\/json\\/json\\/jsfmt.spec.js/i."
         },
         {
           "profile_id": "prettier/prettier@985b895c",
           "polarity": "neg",
+          "mutation_spec": {
+            "kind": "source_function_fault",
+            "target_file": "src/document/doc-printer.js",
+            "rebuild_cmd": null,
+            "description": "Mutate printDocToString() to return corrupted output so Jest format snapshot assertions fail"
+          },
+          "mutation_applied_nl": true,
+          "mutation_applied_ref": true,
           "nl_rc": 1,
           "ref_rc": 1,
-          "agree": true
+          "nl_executed_tests": 141,
+          "ref_executed_tests": 141,
+          "nl_failure_category": "assertion_failure",
+          "ref_failure_category": "assertion_failure",
+          "agree": true,
+          "nl_output_tail": "nTest (tests/config/format-test.js:335:5)\n      at Object.<anonymous> (tests/config/format-test.js:268:17)\n\n \u203a 70 snapshots failed.\nSnapshot Summary\n \u203a 70 snapshots failed from 1 test suite. Inspect your code changes or re-run jest with `-u` to update them.\n\nTest Suites: 1 failed, 1 total\nTests:       70 failed, 70 total\nSnapshots:   70 failed, 70 total\nTime:        0.786 s\nRan all test suites matching /tests\\/format\\/json\\/json\\/jsfmt.spec.js/i.",
+          "ref_output_tail": "nTest (tests/config/format-test.js:335:5)\n      at Object.<anonymous> (tests/config/format-test.js:268:17)\n\n \u203a 70 snapshots failed.\nSnapshot Summary\n \u203a 70 snapshots failed from 1 test suite. Inspect your code changes or re-run jest with `-u` to update them.\n\nTest Suites: 1 failed, 1 total\nTests:       70 failed, 70 total\nSnapshots:   70 failed, 70 total\nTime:        0.773 s\nRan all test suites matching /tests\\/format\\/json\\/json\\/jsfmt.spec.js/i."
         },
         {
           "profile_id": "prettier/prettier@20fad630",
           "polarity": "pos",
+          "mutation_spec": null,
           "nl_rc": 0,
           "ref_rc": 0,
+          "nl_executed_tests": 141,
+          "ref_executed_tests": 141,
+          "nl_failure_category": "passed",
+          "ref_failure_category": "passed",
           "agree": true,
-          "nl_cache_hit": false
+          "nl_cache_hit": false,
+          "nl_output_tail": " (1 ms)\n    \u2713 format\n  single-quote.json - {\"trailingComma\":\"all\"}\n    \u2713 format\n    \u2713 format\n  string.json - {\"trailingComma\":\"all\"}\n    \u2713 format\n    \u2713 format\n\nTest Suites: 1 passed, 1 total\nTests:       70 passed, 70 total\nSnapshots:   70 passed, 70 total\nTime:        0.62 s\nRan all test suites matching /tests\\/format\\/json\\/json\\/jsfmt.spec.js/i.",
+          "ref_output_tail": "    \u2713 format (1 ms)\n  single-quote.json - {\"trailingComma\":\"all\"}\n    \u2713 format\n    \u2713 format\n  string.json - {\"trailingComma\":\"all\"}\n    \u2713 format\n    \u2713 format\n\nTest Suites: 1 passed, 1 total\nTests:       70 passed, 70 total\nSnapshots:   70 passed, 70 total\nTime:        0.615 s\nRan all test suites matching /tests\\/format\\/json\\/json\\/jsfmt.spec.js/i."
         },
         {
           "profile_id": "prettier/prettier@20fad630",
           "polarity": "neg",
+          "mutation_spec": {
+            "kind": "source_function_fault",
+            "target_file": "src/document/doc-printer.js",
+            "rebuild_cmd": null,
+            "description": "Mutate printDocToString() to return corrupted output so Jest format snapshot assertions fail"
+          },
+          "mutation_applied_nl": true,
+          "mutation_applied_ref": true,
           "nl_rc": 1,
           "ref_rc": 1,
-          "agree": true
+          "nl_executed_tests": 141,
+          "ref_executed_tests": 141,
+          "nl_failure_category": "assertion_failure",
+          "ref_failure_category": "assertion_failure",
+          "agree": true,
+          "nl_output_tail": "nTest (tests/config/format-test.js:336:5)\n      at Object.<anonymous> (tests/config/format-test.js:269:17)\n\n \u203a 70 snapshots failed.\nSnapshot Summary\n \u203a 70 snapshots failed from 1 test suite. Inspect your code changes or re-run jest with `-u` to update them.\n\nTest Suites: 1 failed, 1 total\nTests:       70 failed, 70 total\nSnapshots:   70 failed, 70 total\nTime:        0.808 s\nRan all test suites matching /tests\\/format\\/json\\/json\\/jsfmt.spec.js/i.",
+          "ref_output_tail": "nTest (tests/config/format-test.js:336:5)\n      at Object.<anonymous> (tests/config/format-test.js:269:17)\n\n \u203a 70 snapshots failed.\nSnapshot Summary\n \u203a 70 snapshots failed from 1 test suite. Inspect your code changes or re-run jest with `-u` to update them.\n\nTest Suites: 1 failed, 1 total\nTests:       70 failed, 70 total\nSnapshots:   70 failed, 70 total\nTime:        0.774 s\nRan all test suites matching /tests\\/format\\/json\\/json\\/jsfmt.spec.js/i."
         },
         {
           "profile_id": "axios/axios@7fbfbbef",
           "polarity": "pos",
+          "mutation_spec": null,
           "nl_rc": 0,
           "ref_rc": 0,
+          "nl_executed_tests": 1,
+          "ref_executed_tests": 1,
+          "nl_failure_category": "passed",
+          "ref_failure_category": "passed",
           "agree": true,
-          "nl_cache_hit": false
+          "nl_cache_hit": false,
+          "nl_output_tail": "helpers::parseProtocol\n    \u2714 should parse protocol part if it exists\n\n\n  1 passing (3ms)",
+          "ref_output_tail": "helpers::parseProtocol\n    \u2714 should parse protocol part if it exists\n\n\n  1 passing (4ms)"
         },
         {
           "profile_id": "axios/axios@7fbfbbef",
           "polarity": "neg",
+          "mutation_spec": {
+            "kind": "source_function_fault",
+            "target_file": "lib/helpers/parseProtocol.js",
+            "rebuild_cmd": null,
+            "description": "Mutate parseProtocol() return value so Mocha unit assertions fail"
+          },
+          "mutation_applied_nl": true,
+          "mutation_applied_ref": true,
           "nl_rc": 1,
           "ref_rc": 1,
-          "agree": true
+          "nl_executed_tests": 1,
+          "ref_executed_tests": 1,
+          "nl_failure_category": "assertion_failure",
+          "ref_failure_category": "assertion_failure",
+          "agree": true,
+          "nl_output_tail": "027_exec/exp6a_js/nl_store/rollouts/sb-7cea583b5ba7/ws/test/unit/helpers/parseProtocol.js:21:14\n      at Object.forEach (file:///data/nodelite/runs/icml2027_exec/exp6a_js/nl_store/rollouts/sb-7cea583b5ba7/ws/lib/utils.js:261:10)\n      at Context.<anonymous> (file:///data/nodelite/runs/icml2027_exec/exp6a_js/nl_store/rollouts/sb-7cea583b5ba7/ws/test/unit/helpers/parseProtocol.js:7:11)\n      at process.processImmediate (node:internal/timers:476:21)",
+          "ref_output_tail": "_exec/exp6a_js/ref_store/rollouts/sb-0cf295f2dd3e/ws/test/unit/helpers/parseProtocol.js:21:14\n      at Object.forEach (file:///data/nodelite/runs/icml2027_exec/exp6a_js/ref_store/rollouts/sb-0cf295f2dd3e/ws/lib/utils.js:261:10)\n      at Context.<anonymous> (file:///data/nodelite/runs/icml2027_exec/exp6a_js/ref_store/rollouts/sb-0cf295f2dd3e/ws/test/unit/helpers/parseProtocol.js:7:11)\n      at process.processImmediate (node:internal/timers:476:21)"
         },
         {
           "profile_id": "axios/axios@0abc7056",
           "polarity": "pos",
+          "mutation_spec": null,
           "nl_rc": 0,
           "ref_rc": 0,
+          "nl_executed_tests": 1,
+          "ref_executed_tests": 1,
+          "nl_failure_category": "passed",
+          "ref_failure_category": "passed",
           "agree": true,
-          "nl_cache_hit": false
+          "nl_cache_hit": false,
+          "nl_output_tail": "helpers::parseProtocol\n    \u2714 should parse protocol part if it exists\n\n\n  1 passing (4ms)",
+          "ref_output_tail": "helpers::parseProtocol\n    \u2714 should parse protocol part if it exists\n\n\n  1 passing (4ms)"
         },
         {
           "profile_id": "axios/axios@0abc7056",
           "polarity": "neg",
+          "mutation_spec": {
+            "kind": "source_function_fault",
+            "target_file": "lib/helpers/parseProtocol.js",
+            "rebuild_cmd": null,
+            "description": "Mutate parseProtocol() return value so Mocha unit assertions fail"
+          },
+          "mutation_applied_nl": true,
+          "mutation_applied_ref": true,
           "nl_rc": 1,
           "ref_rc": 1,
-          "agree": true
+          "nl_executed_tests": 1,
+          "ref_executed_tests": 1,
+          "nl_failure_category": "assertion_failure",
+          "ref_failure_category": "assertion_failure",
+          "agree": true,
+          "nl_output_tail": "027_exec/exp6a_js/nl_store/rollouts/sb-d6a65369bf25/ws/test/unit/helpers/parseProtocol.js:21:14\n      at Object.forEach (file:///data/nodelite/runs/icml2027_exec/exp6a_js/nl_store/rollouts/sb-d6a65369bf25/ws/lib/utils.js:261:10)\n      at Context.<anonymous> (file:///data/nodelite/runs/icml2027_exec/exp6a_js/nl_store/rollouts/sb-d6a65369bf25/ws/test/unit/helpers/parseProtocol.js:7:11)\n      at process.processImmediate (node:internal/timers:476:21)",
+          "ref_output_tail": "_exec/exp6a_js/ref_store/rollouts/sb-327758c28cbd/ws/test/unit/helpers/parseProtocol.js:21:14\n      at Object.forEach (file:///data/nodelite/runs/icml2027_exec/exp6a_js/ref_store/rollouts/sb-327758c28cbd/ws/lib/utils.js:261:10)\n      at Context.<anonymous> (file:///data/nodelite/runs/icml2027_exec/exp6a_js/ref_store/rollouts/sb-327758c28cbd/ws/test/unit/helpers/parseProtocol.js:7:11)\n      at process.processImmediate (node:internal/timers:476:21)"
         },
         {
           "profile_id": "axios/axios@bc9af51b",
           "polarity": "pos",
+          "mutation_spec": null,
           "nl_rc": 0,
           "ref_rc": 0,
+          "nl_executed_tests": 1,
+          "ref_executed_tests": 1,
+          "nl_failure_category": "passed",
+          "ref_failure_category": "passed",
           "agree": true,
-          "nl_cache_hit": false
+          "nl_cache_hit": false,
+          "nl_output_tail": "helpers::parseProtocol\n    \u2714 should parse protocol part if it exists\n\n\n  1 passing (4ms)",
+          "ref_output_tail": "helpers::parseProtocol\n    \u2714 should parse protocol part if it exists\n\n\n  1 passing (4ms)"
         },
         {
           "profile_id": "axios/axios@bc9af51b",
           "polarity": "neg",
+          "mutation_spec": {
+            "kind": "source_function_fault",
+            "target_file": "lib/helpers/parseProtocol.js",
+            "rebuild_cmd": null,
+            "description": "Mutate parseProtocol() return value so Mocha unit assertions fail"
+          },
+          "mutation_applied_nl": true,
+          "mutation_applied_ref": true,
           "nl_rc": 1,
           "ref_rc": 1,
-          "agree": true
+          "nl_executed_tests": 1,
+          "ref_executed_tests": 1,
+          "nl_failure_category": "assertion_failure",
+          "ref_failure_category": "assertion_failure",
+          "agree": true,
+          "nl_output_tail": "027_exec/exp6a_js/nl_store/rollouts/sb-745c17d248e2/ws/test/unit/helpers/parseProtocol.js:21:14\n      at Object.forEach (file:///data/nodelite/runs/icml2027_exec/exp6a_js/nl_store/rollouts/sb-745c17d248e2/ws/lib/utils.js:265:10)\n      at Context.<anonymous> (file:///data/nodelite/runs/icml2027_exec/exp6a_js/nl_store/rollouts/sb-745c17d248e2/ws/test/unit/helpers/parseProtocol.js:7:11)\n      at process.processImmediate (node:internal/timers:476:21)",
+          "ref_output_tail": "_exec/exp6a_js/ref_store/rollouts/sb-3fcf0f9dece7/ws/test/unit/helpers/parseProtocol.js:21:14\n      at Object.forEach (file:///data/nodelite/runs/icml2027_exec/exp6a_js/ref_store/rollouts/sb-3fcf0f9dece7/ws/lib/utils.js:265:10)\n      at Context.<anonymous> (file:///data/nodelite/runs/icml2027_exec/exp6a_js/ref_store/rollouts/sb-3fcf0f9dece7/ws/test/unit/helpers/parseProtocol.js:7:11)\n      at process.processImmediate (node:internal/timers:476:21)"
         },
         {
           "profile_id": "iamkun/dayjs@566873ac",
           "polarity": "pos",
+          "mutation_spec": null,
           "nl_rc": 0,
           "ref_rc": 0,
+          "nl_executed_tests": 15,
+          "ref_executed_tests": 15,
+          "nl_failure_category": "passed",
+          "ref_failure_category": "passed",
           "agree": true,
-          "nl_cache_hit": false
+          "nl_cache_hit": false,
+          "nl_output_tail": "f its parent.\nYou can add a runtime option to disable the check or this warning:\nSee https://handlebarsjs.com/api-reference/runtime-options.html#options-to-control-prototype-access for details\nTest Suites: 1 passed, 1 total\nTests:       14 passed, 14 total\nSnapshots:   0 total\nTime:        1.899s\nRan all test suites matching /test\\/parse.test.js/i.",
+          "ref_output_tail": "f its parent.\nYou can add a runtime option to disable the check or this warning:\nSee https://handlebarsjs.com/api-reference/runtime-options.html#options-to-control-prototype-access for details\nTest Suites: 1 passed, 1 total\nTests:       14 passed, 14 total\nSnapshots:   0 total\nTime:        1.921s\nRan all test suites matching /test\\/parse.test.js/i."
         },
         {
           "profile_id": "iamkun/dayjs@566873ac",
           "polarity": "neg",
+          "mutation_spec": {
+            "kind": "source_function_fault",
+            "target_file": "src/index.js",
+            "rebuild_cmd": null,
+            "description": "Mutate parseDate() to return epoch Date(0) so Jest parse.test.js assertions fail"
+          },
+          "mutation_applied_nl": true,
+          "mutation_applied_ref": true,
           "nl_rc": 1,
           "ref_rc": 1,
-          "agree": true
+          "nl_executed_tests": 15,
+          "ref_executed_tests": 15,
+          "nl_failure_category": "assertion_failure",
+          "ref_failure_category": "assertion_failure",
+          "agree": true,
+          "nl_output_tail": "cess has been denied to resolve the property \"lines\" because it is not an \"own property\" of its parent.\nYou can add a runtime option to disable the check or this warning:\nSee https://handlebarsjs.com/api-reference/runtime-options.html#options-to-control-prototype-access for details\nTest Suites: 1 failed, 1 total\nTests:       12 failed, 2 passed, 14 total\nSnapshots:   0 total\nTime:        1.929s\nRan all test suites matching /test\\/parse.test.js/i.",
+          "ref_output_tail": "cess has been denied to resolve the property \"lines\" because it is not an \"own property\" of its parent.\nYou can add a runtime option to disable the check or this warning:\nSee https://handlebarsjs.com/api-reference/runtime-options.html#options-to-control-prototype-access for details\nTest Suites: 1 failed, 1 total\nTests:       12 failed, 2 passed, 14 total\nSnapshots:   0 total\nTime:        1.935s\nRan all test suites matching /test\\/parse.test.js/i."
         },
         {
           "profile_id": "iamkun/dayjs@ffffacff",
           "polarity": "pos",
+          "mutation_spec": null,
           "nl_rc": 0,
           "ref_rc": 0,
+          "nl_executed_tests": 15,
+          "ref_executed_tests": 15,
+          "nl_failure_category": "passed",
+          "ref_failure_category": "passed",
           "agree": true,
-          "nl_cache_hit": true
+          "nl_cache_hit": true,
+          "nl_output_tail": "f its parent.\nYou can add a runtime option to disable the check or this warning:\nSee https://handlebarsjs.com/api-reference/runtime-options.html#options-to-control-prototype-access for details\nTest Suites: 1 passed, 1 total\nTests:       14 passed, 14 total\nSnapshots:   0 total\nTime:        1.923s\nRan all test suites matching /test\\/parse.test.js/i.",
+          "ref_output_tail": "f its parent.\nYou can add a runtime option to disable the check or this warning:\nSee https://handlebarsjs.com/api-reference/runtime-options.html#options-to-control-prototype-access for details\nTest Suites: 1 passed, 1 total\nTests:       14 passed, 14 total\nSnapshots:   0 total\nTime:        1.914s\nRan all test suites matching /test\\/parse.test.js/i."
         },
         {
           "profile_id": "iamkun/dayjs@ffffacff",
           "polarity": "neg",
+          "mutation_spec": {
+            "kind": "source_function_fault",
+            "target_file": "src/index.js",
+            "rebuild_cmd": null,
+            "description": "Mutate parseDate() to return epoch Date(0) so Jest parse.test.js assertions fail"
+          },
+          "mutation_applied_nl": true,
+          "mutation_applied_ref": true,
           "nl_rc": 1,
           "ref_rc": 1,
-          "agree": true
+          "nl_executed_tests": 15,
+          "ref_executed_tests": 15,
+          "nl_failure_category": "assertion_failure",
+          "ref_failure_category": "assertion_failure",
+          "agree": true,
+          "nl_output_tail": "ccess has been denied to resolve the property \"lines\" because it is not an \"own property\" of its parent.\nYou can add a runtime option to disable the check or this warning:\nSee https://handlebarsjs.com/api-reference/runtime-options.html#options-to-control-prototype-access for details\nTest Suites: 1 failed, 1 total\nTests:       12 failed, 2 passed, 14 total\nSnapshots:   0 total\nTime:        1.92s\nRan all test suites matching /test\\/parse.test.js/i.",
+          "ref_output_tail": "cess has been denied to resolve the property \"lines\" because it is not an \"own property\" of its parent.\nYou can add a runtime option to disable the check or this warning:\nSee https://handlebarsjs.com/api-reference/runtime-options.html#options-to-control-prototype-access for details\nTest Suites: 1 failed, 1 total\nTests:       12 failed, 2 passed, 14 total\nSnapshots:   0 total\nTime:        1.928s\nRan all test suites matching /test\\/parse.test.js/i."
         },
         {
           "profile_id": "iamkun/dayjs@de14682f",
           "polarity": "pos",
+          "mutation_spec": null,
           "nl_rc": 0,
           "ref_rc": 0,
+          "nl_executed_tests": 15,
+          "ref_executed_tests": 15,
+          "nl_failure_category": "passed",
+          "ref_failure_category": "passed",
           "agree": true,
-          "nl_cache_hit": true
+          "nl_cache_hit": true,
+          "nl_output_tail": "f its parent.\nYou can add a runtime option to disable the check or this warning:\nSee https://handlebarsjs.com/api-reference/runtime-options.html#options-to-control-prototype-access for details\nTest Suites: 1 passed, 1 total\nTests:       14 passed, 14 total\nSnapshots:   0 total\nTime:        1.928s\nRan all test suites matching /test\\/parse.test.js/i.",
+          "ref_output_tail": "f its parent.\nYou can add a runtime option to disable the check or this warning:\nSee https://handlebarsjs.com/api-reference/runtime-options.html#options-to-control-prototype-access for details\nTest Suites: 1 passed, 1 total\nTests:       14 passed, 14 total\nSnapshots:   0 total\nTime:        2.004s\nRan all test suites matching /test\\/parse.test.js/i."
         },
         {
           "profile_id": "iamkun/dayjs@de14682f",
           "polarity": "neg",
+          "mutation_spec": {
+            "kind": "source_function_fault",
+            "target_file": "src/index.js",
+            "rebuild_cmd": null,
+            "description": "Mutate parseDate() to return epoch Date(0) so Jest parse.test.js assertions fail"
+          },
+          "mutation_applied_nl": true,
+          "mutation_applied_ref": true,
           "nl_rc": 1,
           "ref_rc": 1,
-          "agree": true
+          "nl_executed_tests": 15,
+          "ref_executed_tests": 15,
+          "nl_failure_category": "assertion_failure",
+          "ref_failure_category": "assertion_failure",
+          "agree": true,
+          "nl_output_tail": "cess has been denied to resolve the property \"lines\" because it is not an \"own property\" of its parent.\nYou can add a runtime option to disable the check or this warning:\nSee https://handlebarsjs.com/api-reference/runtime-options.html#options-to-control-prototype-access for details\nTest Suites: 1 failed, 1 total\nTests:       12 failed, 2 passed, 14 total\nSnapshots:   0 total\nTime:        1.943s\nRan all test suites matching /test\\/parse.test.js/i.",
+          "ref_output_tail": "ccess has been denied to resolve the property \"lines\" because it is not an \"own property\" of its parent.\nYou can add a runtime option to disable the check or this warning:\nSee https://handlebarsjs.com/api-reference/runtime-options.html#options-to-control-prototype-access for details\nTest Suites: 1 failed, 1 total\nTests:       12 failed, 2 passed, 14 total\nSnapshots:   0 total\nTime:        1.94s\nRan all test suites matching /test\\/parse.test.js/i."
         },
         {
           "profile_id": "iamkun/dayjs@9ad2e47e",
           "polarity": "pos",
+          "mutation_spec": null,
           "nl_rc": 0,
           "ref_rc": 0,
+          "nl_executed_tests": 15,
+          "ref_executed_tests": 15,
+          "nl_failure_category": "passed",
+          "ref_failure_category": "passed",
           "agree": true,
-          "nl_cache_hit": true
+          "nl_cache_hit": true,
+          "nl_output_tail": "of its parent.\nYou can add a runtime option to disable the check or this warning:\nSee https://handlebarsjs.com/api-reference/runtime-options.html#options-to-control-prototype-access for details\nTest Suites: 1 passed, 1 total\nTests:       14 passed, 14 total\nSnapshots:   0 total\nTime:        1.92s\nRan all test suites matching /test\\/parse.test.js/i.",
+          "ref_output_tail": "f its parent.\nYou can add a runtime option to disable the check or this warning:\nSee https://handlebarsjs.com/api-reference/runtime-options.html#options-to-control-prototype-access for details\nTest Suites: 1 passed, 1 total\nTests:       14 passed, 14 total\nSnapshots:   0 total\nTime:        1.914s\nRan all test suites matching /test\\/parse.test.js/i."
         },
         {
           "profile_id": "iamkun/dayjs@9ad2e47e",
           "polarity": "neg",
+          "mutation_spec": {
+            "kind": "source_function_fault",
+            "target_file": "src/index.js",
+            "rebuild_cmd": null,
+            "description": "Mutate parseDate() to return epoch Date(0) so Jest parse.test.js assertions fail"
+          },
+          "mutation_applied_nl": true,
+          "mutation_applied_ref": true,
           "nl_rc": 1,
           "ref_rc": 1,
-          "agree": true
+          "nl_executed_tests": 15,
+          "ref_executed_tests": 15,
+          "nl_failure_category": "assertion_failure",
+          "ref_failure_category": "assertion_failure",
+          "agree": true,
+          "nl_output_tail": "ccess has been denied to resolve the property \"lines\" because it is not an \"own property\" of its parent.\nYou can add a runtime option to disable the check or this warning:\nSee https://handlebarsjs.com/api-reference/runtime-options.html#options-to-control-prototype-access for details\nTest Suites: 1 failed, 1 total\nTests:       12 failed, 2 passed, 14 total\nSnapshots:   0 total\nTime:        1.93s\nRan all test suites matching /test\\/parse.test.js/i.",
+          "ref_output_tail": "cess has been denied to resolve the property \"lines\" because it is not an \"own property\" of its parent.\nYou can add a runtime option to disable the check or this warning:\nSee https://handlebarsjs.com/api-reference/runtime-options.html#options-to-control-prototype-access for details\nTest Suites: 1 failed, 1 total\nTests:       12 failed, 2 passed, 14 total\nSnapshots:   0 total\nTime:        1.949s\nRan all test suites matching /test\\/parse.test.js/i."
         },
         {
           "profile_id": "anuraghazra/github-readme-stats@e1932fdf",
           "polarity": "pos",
+          "mutation_spec": null,
           "nl_rc": 0,
           "ref_rc": 0,
+          "nl_executed_tests": 11,
+          "ref_executed_tests": 11,
+          "nl_failure_category": "passed",
+          "ref_failure_category": "passed",
           "agree": true,
-          "nl_cache_hit": false
+          "nl_cache_hit": false,
+          "nl_output_tail": "PASS tests/utils.test.js\n\nTest Suites: 1 passed, 1 total\nTests:       10 passed, 10 total\nSnapshots:   0 total\nTime:        1.671 s",
+          "ref_output_tail": "PASS tests/utils.test.js\n\nTest Suites: 1 passed, 1 total\nTests:       10 passed, 10 total\nSnapshots:   0 total\nTime:        1.69 s"
         },
         {
           "profile_id": "anuraghazra/github-readme-stats@e1932fdf",
           "polarity": "neg",
+          "mutation_spec": {
+            "kind": "source_function_fault",
+            "target_file": "src/common/utils.js",
+            "rebuild_cmd": null,
+            "description": "Mutate kFormatter() return value so Jest utils.test.js assertions fail"
+          },
+          "mutation_applied_nl": true,
+          "mutation_applied_ref": true,
           "nl_rc": 1,
           "ref_rc": 1,
-          "agree": true
+          "nl_executed_tests": 11,
+          "ref_executed_tests": 11,
+          "nl_failure_category": "assertion_failure",
+          "ref_failure_category": "assertion_failure",
+          "agree": true,
+          "nl_output_tail": "4 |   it(\"should test kFormatter\", () => {\n    > 15 |     expect(kFormatter(1)).toBe(1);\n         |                           ^\n      16 |     expect(kFormatter(-1)).toBe(-1);\n      17 |     expect(kFormatter(500)).toBe(500);\n      18 |     expect(kFormatter(1000)).toBe(\"1k\");\n\n      at Object.<anonymous> (tests/utils.test.js:15:27)\n\nTest Suites: 1 failed, 1 total\nTests:       1 failed, 9 passed, 10 total\nSnapshots:   0 total\nTime:        1.705 s",
+          "ref_output_tail": "4 |   it(\"should test kFormatter\", () => {\n    > 15 |     expect(kFormatter(1)).toBe(1);\n         |                           ^\n      16 |     expect(kFormatter(-1)).toBe(-1);\n      17 |     expect(kFormatter(500)).toBe(500);\n      18 |     expect(kFormatter(1000)).toBe(\"1k\");\n\n      at Object.<anonymous> (tests/utils.test.js:15:27)\n\nTest Suites: 1 failed, 1 total\nTests:       1 failed, 9 passed, 10 total\nSnapshots:   0 total\nTime:        1.705 s"
         },
         {
           "profile_id": "anuraghazra/github-readme-stats@99591915",
           "polarity": "pos",
+          "mutation_spec": null,
           "nl_rc": 0,
           "ref_rc": 0,
+          "nl_executed_tests": 11,
+          "ref_executed_tests": 11,
+          "nl_failure_category": "passed",
+          "ref_failure_category": "passed",
           "agree": true,
-          "nl_cache_hit": true
+          "nl_cache_hit": true,
+          "nl_output_tail": "PASS tests/utils.test.js\n\nTest Suites: 1 passed, 1 total\nTests:       10 passed, 10 total\nSnapshots:   0 total\nTime:        1.665 s",
+          "ref_output_tail": "PASS tests/utils.test.js\n\nTest Suites: 1 passed, 1 total\nTests:       10 passed, 10 total\nSnapshots:   0 total\nTime:        1.747 s"
         },
         {
           "profile_id": "anuraghazra/github-readme-stats@99591915",
           "polarity": "neg",
+          "mutation_spec": {
+            "kind": "source_function_fault",
+            "target_file": "src/common/utils.js",
+            "rebuild_cmd": null,
+            "description": "Mutate kFormatter() return value so Jest utils.test.js assertions fail"
+          },
+          "mutation_applied_nl": true,
+          "mutation_applied_ref": true,
           "nl_rc": 1,
           "ref_rc": 1,
-          "agree": true
+          "nl_executed_tests": 11,
+          "ref_executed_tests": 11,
+          "nl_failure_category": "assertion_failure",
+          "ref_failure_category": "assertion_failure",
+          "agree": true,
+          "nl_output_tail": "4 |   it(\"should test kFormatter\", () => {\n    > 15 |     expect(kFormatter(1)).toBe(1);\n         |                           ^\n      16 |     expect(kFormatter(-1)).toBe(-1);\n      17 |     expect(kFormatter(500)).toBe(500);\n      18 |     expect(kFormatter(1000)).toBe(\"1k\");\n\n      at Object.<anonymous> (tests/utils.test.js:15:27)\n\nTest Suites: 1 failed, 1 total\nTests:       1 failed, 9 passed, 10 total\nSnapshots:   0 total\nTime:        1.669 s",
+          "ref_output_tail": "14 |   it(\"should test kFormatter\", () => {\n    > 15 |     expect(kFormatter(1)).toBe(1);\n         |                           ^\n      16 |     expect(kFormatter(-1)).toBe(-1);\n      17 |     expect(kFormatter(500)).toBe(500);\n      18 |     expect(kFormatter(1000)).toBe(\"1k\");\n\n      at Object.<anonymous> (tests/utils.test.js:15:27)\n\nTest Suites: 1 failed, 1 total\nTests:       1 failed, 9 passed, 10 total\nSnapshots:   0 total\nTime:        1.69 s"
         },
         {
           "profile_id": "anuraghazra/github-readme-stats@fef8bc3a",
           "polarity": "pos",
+          "mutation_spec": null,
           "nl_rc": 0,
           "ref_rc": 0,
+          "nl_executed_tests": 11,
+          "ref_executed_tests": 11,
+          "nl_failure_category": "passed",
+          "ref_failure_category": "passed",
           "agree": true,
-          "nl_cache_hit": true
+          "nl_cache_hit": true,
+          "nl_output_tail": "PASS tests/utils.test.js\n\nTest Suites: 1 passed, 1 total\nTests:       10 passed, 10 total\nSnapshots:   0 total\nTime:        1.69 s",
+          "ref_output_tail": "PASS tests/utils.test.js\n\nTest Suites: 1 passed, 1 total\nTests:       10 passed, 10 total\nSnapshots:   0 total\nTime:        1.688 s"
         },
         {
           "profile_id": "anuraghazra/github-readme-stats@fef8bc3a",
           "polarity": "neg",
+          "mutation_spec": {
+            "kind": "source_function_fault",
+            "target_file": "src/common/utils.js",
+            "rebuild_cmd": null,
+            "description": "Mutate kFormatter() return value so Jest utils.test.js assertions fail"
+          },
+          "mutation_applied_nl": true,
+          "mutation_applied_ref": true,
           "nl_rc": 1,
           "ref_rc": 1,
-          "agree": true
+          "nl_executed_tests": 11,
+          "ref_executed_tests": 11,
+          "nl_failure_category": "assertion_failure",
+          "ref_failure_category": "assertion_failure",
+          "agree": true,
+          "nl_output_tail": "4 |   it(\"should test kFormatter\", () => {\n    > 15 |     expect(kFormatter(1)).toBe(1);\n         |                           ^\n      16 |     expect(kFormatter(-1)).toBe(-1);\n      17 |     expect(kFormatter(500)).toBe(500);\n      18 |     expect(kFormatter(1000)).toBe(\"1k\");\n\n      at Object.<anonymous> (tests/utils.test.js:15:27)\n\nTest Suites: 1 failed, 1 total\nTests:       1 failed, 9 passed, 10 total\nSnapshots:   0 total\nTime:        1.676 s",
+          "ref_output_tail": "4 |   it(\"should test kFormatter\", () => {\n    > 15 |     expect(kFormatter(1)).toBe(1);\n         |                           ^\n      16 |     expect(kFormatter(-1)).toBe(-1);\n      17 |     expect(kFormatter(500)).toBe(500);\n      18 |     expect(kFormatter(1000)).toBe(\"1k\");\n\n      at Object.<anonymous> (tests/utils.test.js:15:27)\n\nTest Suites: 1 failed, 1 total\nTests:       1 failed, 9 passed, 10 total\nSnapshots:   0 total\nTime:        1.702 s"
         },
         {
           "profile_id": "anuraghazra/github-readme-stats@4dbb9e93",
           "polarity": "pos",
+          "mutation_spec": null,
           "nl_rc": 0,
           "ref_rc": 0,
+          "nl_executed_tests": 11,
+          "ref_executed_tests": 11,
+          "nl_failure_category": "passed",
+          "ref_failure_category": "passed",
           "agree": true,
-          "nl_cache_hit": true
+          "nl_cache_hit": true,
+          "nl_output_tail": "PASS tests/utils.test.js\n\nTest Suites: 1 passed, 1 total\nTests:       10 passed, 10 total\nSnapshots:   0 total\nTime:        1.667 s",
+          "ref_output_tail": "PASS tests/utils.test.js\n\nTest Suites: 1 passed, 1 total\nTests:       10 passed, 10 total\nSnapshots:   0 total\nTime:        1.698 s"
         },
         {
           "profile_id": "anuraghazra/github-readme-stats@4dbb9e93",
           "polarity": "neg",
+          "mutation_spec": {
+            "kind": "source_function_fault",
+            "target_file": "src/common/utils.js",
+            "rebuild_cmd": null,
+            "description": "Mutate kFormatter() return value so Jest utils.test.js assertions fail"
+          },
+          "mutation_applied_nl": true,
+          "mutation_applied_ref": true,
           "nl_rc": 1,
           "ref_rc": 1,
-          "agree": true
+          "nl_executed_tests": 11,
+          "ref_executed_tests": 11,
+          "nl_failure_category": "assertion_failure",
+          "ref_failure_category": "assertion_failure",
+          "agree": true,
+          "nl_output_tail": "4 |   it(\"should test kFormatter\", () => {\n    > 15 |     expect(kFormatter(1)).toBe(1);\n         |                           ^\n      16 |     expect(kFormatter(-1)).toBe(-1);\n      17 |     expect(kFormatter(500)).toBe(500);\n      18 |     expect(kFormatter(1000)).toBe(\"1k\");\n\n      at Object.<anonymous> (tests/utils.test.js:15:27)\n\nTest Suites: 1 failed, 1 total\nTests:       1 failed, 9 passed, 10 total\nSnapshots:   0 total\nTime:        1.702 s",
+          "ref_output_tail": "4 |   it(\"should test kFormatter\", () => {\n    > 15 |     expect(kFormatter(1)).toBe(1);\n         |                           ^\n      16 |     expect(kFormatter(-1)).toBe(-1);\n      17 |     expect(kFormatter(500)).toBe(500);\n      18 |     expect(kFormatter(1000)).toBe(\"1k\");\n\n      at Object.<anonymous> (tests/utils.test.js:15:27)\n\nTest Suites: 1 failed, 1 total\nTests:       1 failed, 9 passed, 10 total\nSnapshots:   0 total\nTime:        1.691 s"
         }
       ]
     },
@@ -458,6 +1068,7 @@
       "binary_n": 16,
       "fp": 0,
       "fn": 0,
+      "infra_or_invalid_neg": 0,
       "agree": 16,
       "agree_pct": 100.0,
       "natural_fallback_metrics": {
@@ -469,122 +1080,290 @@
         {
           "profile_id": "astropy/astropy@a3f4ae6c",
           "polarity": "pos",
+          "mutation_spec": null,
           "nl_rc": 0,
           "ref_rc": 0,
+          "nl_executed_tests": 121,
+          "ref_executed_tests": 121,
+          "nl_failure_category": "passed",
+          "ref_failure_category": "passed",
           "agree": true,
-          "nl_cache_hit": false
+          "nl_cache_hit": false,
+          "nl_output_tail": "Internet access disabled\n.......................x..x.x.x.x.x.x.x.x.x.x.x.x...x................x.x [ 40%]\n.x.x.x.x.x..x.x.x.x.x.x.x.x.x.x.x.x.x.x.ssssss..ssxxxxss....ssxxxx...... [ 80%]\n......xx..........xx................                                     [100%]\n121 passed, 12 skipped, 47 xfailed in 4.11s",
+          "ref_output_tail": "Internet access disabled\n.......................x..x.x.x.x.x.x.x.x.x.x.x.x...x................x.x [ 40%]\n.x.x.x.x.x..x.x.x.x.x.x.x.x.x.x.x.x.x.x.ssssss..ssxxxxss....ssxxxx...... [ 80%]\n......xx..........xx................                                     [100%]\n121 passed, 12 skipped, 47 xfailed in 4.09s"
         },
         {
           "profile_id": "astropy/astropy@a3f4ae6c",
           "polarity": "neg",
+          "mutation_spec": {
+            "kind": "source_function_fault",
+            "target_file": "astropy/table/bst.py",
+            "rebuild_cmd": null,
+            "description": "Mutate BST.find() to return [] so pytest test_bst.py assertions fail while test_c_reader runs"
+          },
+          "mutation_applied_nl": true,
+          "mutation_applied_ref": true,
           "nl_rc": 1,
           "ref_rc": 1,
-          "agree": true
+          "nl_executed_tests": 121,
+          "ref_executed_tests": 121,
+          "nl_failure_category": "assertion_failure",
+          "ref_failure_category": "assertion_failure",
+          "agree": true,
+          "nl_output_tail": "Error\n=========================== short test summary info ============================\nFAILED astropy/table/tests/test_bst.py::test_bst_find - assert [] == [1]\n  Right contains one more item: 1\n  Full diff:\n  - [1]\n  ?  -\n  + []\nFAILED astropy/table/tests/test_bst.py::test_bst_duplicate - assert [] == [10, 11]\n  Right contains 2 more items, first extra item: 10\n  Full diff:\n  - [10, 11]\n  + []\n2 failed, 119 passed, 12 skipped, 47 xfailed in 4.17s",
+          "ref_output_tail": "Error\n=========================== short test summary info ============================\nFAILED astropy/table/tests/test_bst.py::test_bst_find - assert [] == [1]\n  Right contains one more item: 1\n  Full diff:\n  - [1]\n  ?  -\n  + []\nFAILED astropy/table/tests/test_bst.py::test_bst_duplicate - assert [] == [10, 11]\n  Right contains 2 more items, first extra item: 10\n  Full diff:\n  - [10, 11]\n  + []\n2 failed, 119 passed, 12 skipped, 47 xfailed in 4.12s"
         },
         {
           "profile_id": "astropy/astropy@c0a24c1d",
           "polarity": "pos",
+          "mutation_spec": null,
           "nl_rc": 0,
           "ref_rc": 0,
+          "nl_executed_tests": 121,
+          "ref_executed_tests": 121,
+          "nl_failure_category": "passed",
+          "ref_failure_category": "passed",
           "agree": true,
-          "nl_cache_hit": true
+          "nl_cache_hit": true,
+          "nl_output_tail": "Internet access disabled\n.......................x..x.x.x.x.x.x.x.x.x.x.x.x...x................x.x [ 40%]\n.x.x.x.x.x..x.x.x.x.x.x.x.x.x.x.x.x.x.x.ssssss..ssxxxxss....ssxxxx...... [ 80%]\n......xx..........xx................                                     [100%]\n121 passed, 12 skipped, 47 xfailed in 4.14s",
+          "ref_output_tail": "Internet access disabled\n.......................x..x.x.x.x.x.x.x.x.x.x.x.x...x................x.x [ 40%]\n.x.x.x.x.x..x.x.x.x.x.x.x.x.x.x.x.x.x.x.ssssss..ssxxxxss....ssxxxx...... [ 80%]\n......xx..........xx................                                     [100%]\n121 passed, 12 skipped, 47 xfailed in 4.16s"
         },
         {
           "profile_id": "astropy/astropy@c0a24c1d",
           "polarity": "neg",
+          "mutation_spec": {
+            "kind": "source_function_fault",
+            "target_file": "astropy/table/bst.py",
+            "rebuild_cmd": null,
+            "description": "Mutate BST.find() to return [] so pytest test_bst.py assertions fail while test_c_reader runs"
+          },
+          "mutation_applied_nl": true,
+          "mutation_applied_ref": true,
           "nl_rc": 1,
           "ref_rc": 1,
-          "agree": true
+          "nl_executed_tests": 121,
+          "ref_executed_tests": 121,
+          "nl_failure_category": "assertion_failure",
+          "ref_failure_category": "assertion_failure",
+          "agree": true,
+          "nl_output_tail": "Error\n=========================== short test summary info ============================\nFAILED astropy/table/tests/test_bst.py::test_bst_find - assert [] == [1]\n  Right contains one more item: 1\n  Full diff:\n  - [1]\n  ?  -\n  + []\nFAILED astropy/table/tests/test_bst.py::test_bst_duplicate - assert [] == [10, 11]\n  Right contains 2 more items, first extra item: 10\n  Full diff:\n  - [10, 11]\n  + []\n2 failed, 119 passed, 12 skipped, 47 xfailed in 4.10s",
+          "ref_output_tail": "Error\n=========================== short test summary info ============================\nFAILED astropy/table/tests/test_bst.py::test_bst_find - assert [] == [1]\n  Right contains one more item: 1\n  Full diff:\n  - [1]\n  ?  -\n  + []\nFAILED astropy/table/tests/test_bst.py::test_bst_duplicate - assert [] == [10, 11]\n  Right contains 2 more items, first extra item: 10\n  Full diff:\n  - [10, 11]\n  + []\n2 failed, 119 passed, 12 skipped, 47 xfailed in 4.12s"
         },
         {
           "profile_id": "astropy/astropy@80c3854a",
           "polarity": "pos",
+          "mutation_spec": null,
           "nl_rc": 0,
           "ref_rc": 0,
+          "nl_executed_tests": 121,
+          "ref_executed_tests": 121,
+          "nl_failure_category": "passed",
+          "ref_failure_category": "passed",
           "agree": true,
-          "nl_cache_hit": false
+          "nl_cache_hit": false,
+          "nl_output_tail": "Internet access disabled\n.......................x..x.x.x.x.x.x.x.x.x.x.x.x...x................x.x [ 40%]\n.x.x.x.x.x..x.x.x.x.x.x.x.x.x.x.x.x.x.x.ssssss..ssxxxxss....ssxxxx...... [ 80%]\n......xx..........xx................                                     [100%]\n121 passed, 12 skipped, 47 xfailed in 4.09s",
+          "ref_output_tail": "Internet access disabled\n.......................x..x.x.x.x.x.x.x.x.x.x.x.x...x................x.x [ 40%]\n.x.x.x.x.x..x.x.x.x.x.x.x.x.x.x.x.x.x.x.ssssss..ssxxxxss....ssxxxx...... [ 80%]\n......xx..........xx................                                     [100%]\n121 passed, 12 skipped, 47 xfailed in 4.17s"
         },
         {
           "profile_id": "astropy/astropy@80c3854a",
           "polarity": "neg",
+          "mutation_spec": {
+            "kind": "source_function_fault",
+            "target_file": "astropy/table/bst.py",
+            "rebuild_cmd": null,
+            "description": "Mutate BST.find() to return [] so pytest test_bst.py assertions fail while test_c_reader runs"
+          },
+          "mutation_applied_nl": true,
+          "mutation_applied_ref": true,
           "nl_rc": 1,
           "ref_rc": 1,
-          "agree": true
+          "nl_executed_tests": 121,
+          "ref_executed_tests": 121,
+          "nl_failure_category": "assertion_failure",
+          "ref_failure_category": "assertion_failure",
+          "agree": true,
+          "nl_output_tail": "Error\n=========================== short test summary info ============================\nFAILED astropy/table/tests/test_bst.py::test_bst_find - assert [] == [1]\n  Right contains one more item: 1\n  Full diff:\n  - [1]\n  ?  -\n  + []\nFAILED astropy/table/tests/test_bst.py::test_bst_duplicate - assert [] == [10, 11]\n  Right contains 2 more items, first extra item: 10\n  Full diff:\n  - [10, 11]\n  + []\n2 failed, 119 passed, 12 skipped, 47 xfailed in 4.19s",
+          "ref_output_tail": "Error\n=========================== short test summary info ============================\nFAILED astropy/table/tests/test_bst.py::test_bst_find - assert [] == [1]\n  Right contains one more item: 1\n  Full diff:\n  - [1]\n  ?  -\n  + []\nFAILED astropy/table/tests/test_bst.py::test_bst_duplicate - assert [] == [10, 11]\n  Right contains 2 more items, first extra item: 10\n  Full diff:\n  - [10, 11]\n  + []\n2 failed, 119 passed, 12 skipped, 47 xfailed in 4.18s"
         },
         {
           "profile_id": "astropy/astropy@b16c7d12",
           "polarity": "pos",
+          "mutation_spec": null,
           "nl_rc": 0,
           "ref_rc": 0,
+          "nl_executed_tests": 121,
+          "ref_executed_tests": 121,
+          "nl_failure_category": "passed",
+          "ref_failure_category": "passed",
           "agree": true,
-          "nl_cache_hit": false
+          "nl_cache_hit": false,
+          "nl_output_tail": "Internet access disabled\n.......................x..x.x.x.x.x.x.x.x.x.x.x.x...x................x.x [ 40%]\n.x.x.x.x.x..x.x.x.x.x.x.x.x.x.x.x.x.x.x.ssssss..ssxxxxss....ssxxxx...... [ 80%]\n......xx..........xx................                                     [100%]\n121 passed, 12 skipped, 47 xfailed in 4.17s",
+          "ref_output_tail": "Internet access disabled\n.......................x..x.x.x.x.x.x.x.x.x.x.x.x...x................x.x [ 40%]\n.x.x.x.x.x..x.x.x.x.x.x.x.x.x.x.x.x.x.x.ssssss..ssxxxxss....ssxxxx...... [ 80%]\n......xx..........xx................                                     [100%]\n121 passed, 12 skipped, 47 xfailed in 4.12s"
         },
         {
           "profile_id": "astropy/astropy@b16c7d12",
           "polarity": "neg",
+          "mutation_spec": {
+            "kind": "source_function_fault",
+            "target_file": "astropy/table/bst.py",
+            "rebuild_cmd": null,
+            "description": "Mutate BST.find() to return [] so pytest test_bst.py assertions fail while test_c_reader runs"
+          },
+          "mutation_applied_nl": true,
+          "mutation_applied_ref": true,
           "nl_rc": 1,
           "ref_rc": 1,
-          "agree": true
+          "nl_executed_tests": 121,
+          "ref_executed_tests": 121,
+          "nl_failure_category": "assertion_failure",
+          "ref_failure_category": "assertion_failure",
+          "agree": true,
+          "nl_output_tail": "Error\n=========================== short test summary info ============================\nFAILED astropy/table/tests/test_bst.py::test_bst_find - assert [] == [1]\n  Right contains one more item: 1\n  Full diff:\n  - [1]\n  ?  -\n  + []\nFAILED astropy/table/tests/test_bst.py::test_bst_duplicate - assert [] == [10, 11]\n  Right contains 2 more items, first extra item: 10\n  Full diff:\n  - [10, 11]\n  + []\n2 failed, 119 passed, 12 skipped, 47 xfailed in 4.08s",
+          "ref_output_tail": "Error\n=========================== short test summary info ============================\nFAILED astropy/table/tests/test_bst.py::test_bst_find - assert [] == [1]\n  Right contains one more item: 1\n  Full diff:\n  - [1]\n  ?  -\n  + []\nFAILED astropy/table/tests/test_bst.py::test_bst_duplicate - assert [] == [10, 11]\n  Right contains 2 more items, first extra item: 10\n  Full diff:\n  - [10, 11]\n  + []\n2 failed, 119 passed, 12 skipped, 47 xfailed in 4.11s"
         },
         {
           "profile_id": "django/django@e3a4cee0",
           "polarity": "pos",
+          "mutation_spec": null,
           "nl_rc": 0,
           "ref_rc": 0,
+          "nl_executed_tests": 26,
+          "ref_executed_tests": 26,
+          "nl_failure_category": "passed",
+          "ref_failure_category": "passed",
           "agree": true,
-          "nl_cache_hit": false
+          "nl_cache_hit": false,
+          "nl_output_tail": "Testing against Django installed in '/testbed/django'\nFound 26 test(s).\nSystem check identified no issues (0 silenced).\n\n..........................\n----------------------------------------------------------------------\nRan 26 tests in 0.013s\n\nOK",
+          "ref_output_tail": "Testing against Django installed in '/testbed/django'\nFound 26 test(s).\nSystem check identified no issues (0 silenced).\n\n..........................\n----------------------------------------------------------------------\nRan 26 tests in 0.011s\n\nOK"
         },
         {
           "profile_id": "django/django@e3a4cee0",
           "polarity": "neg",
+          "mutation_spec": {
+            "kind": "source_function_fault",
+            "target_file": "django/utils/dateformat.py",
+            "rebuild_cmd": null,
+            "description": "Mutate Formatter.format() return value so Django utils_tests.test_dateformat assertions fail"
+          },
+          "mutation_applied_nl": true,
+          "mutation_applied_ref": true,
           "nl_rc": 1,
           "ref_rc": 1,
-          "agree": true
+          "nl_executed_tests": 26,
+          "ref_executed_tests": 26,
+          "nl_failure_category": "assertion_failure",
+          "ref_failure_category": "assertion_failure",
+          "agree": true,
+          "nl_output_tail": " (year=4)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/testbed/tests/utils_tests/test_dateformat.py\", line 276, in test_y_format_year_before_1000\n    self.assertEqual(\nAssertionError: 'INJECTED_DATEFORMAT_FAULT' != '04'\n- INJECTED_DATEFORMAT_FAULT\n+ 04\n\n\n----------------------------------------------------------------------\nRan 26 tests in 0.020s\n\nFAILED (failures=98, errors=4)",
+          "ref_output_tail": " (year=4)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/testbed/tests/utils_tests/test_dateformat.py\", line 276, in test_y_format_year_before_1000\n    self.assertEqual(\nAssertionError: 'INJECTED_DATEFORMAT_FAULT' != '04'\n- INJECTED_DATEFORMAT_FAULT\n+ 04\n\n\n----------------------------------------------------------------------\nRan 26 tests in 0.018s\n\nFAILED (failures=98, errors=4)"
         },
         {
           "profile_id": "django/django@bd366ca2",
           "polarity": "pos",
+          "mutation_spec": null,
           "nl_rc": 0,
           "ref_rc": 0,
+          "nl_executed_tests": 26,
+          "ref_executed_tests": 26,
+          "nl_failure_category": "passed",
+          "ref_failure_category": "passed",
           "agree": true,
-          "nl_cache_hit": true
+          "nl_cache_hit": true,
+          "nl_output_tail": "Testing against Django installed in '/testbed/django'\nFound 26 test(s).\nSystem check identified no issues (0 silenced).\n\n..........................\n----------------------------------------------------------------------\nRan 26 tests in 0.014s\n\nOK",
+          "ref_output_tail": "Testing against Django installed in '/testbed/django'\nFound 26 test(s).\nSystem check identified no issues (0 silenced).\n\n..........................\n----------------------------------------------------------------------\nRan 26 tests in 0.011s\n\nOK"
         },
         {
           "profile_id": "django/django@bd366ca2",
           "polarity": "neg",
+          "mutation_spec": {
+            "kind": "source_function_fault",
+            "target_file": "django/utils/dateformat.py",
+            "rebuild_cmd": null,
+            "description": "Mutate Formatter.format() return value so Django utils_tests.test_dateformat assertions fail"
+          },
+          "mutation_applied_nl": true,
+          "mutation_applied_ref": true,
           "nl_rc": 1,
           "ref_rc": 1,
-          "agree": true
+          "nl_executed_tests": 26,
+          "ref_executed_tests": 26,
+          "nl_failure_category": "assertion_failure",
+          "ref_failure_category": "assertion_failure",
+          "agree": true,
+          "nl_output_tail": " (year=4)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/testbed/tests/utils_tests/test_dateformat.py\", line 276, in test_y_format_year_before_1000\n    self.assertEqual(\nAssertionError: 'INJECTED_DATEFORMAT_FAULT' != '04'\n- INJECTED_DATEFORMAT_FAULT\n+ 04\n\n\n----------------------------------------------------------------------\nRan 26 tests in 0.020s\n\nFAILED (failures=98, errors=4)",
+          "ref_output_tail": " (year=4)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/testbed/tests/utils_tests/test_dateformat.py\", line 276, in test_y_format_year_before_1000\n    self.assertEqual(\nAssertionError: 'INJECTED_DATEFORMAT_FAULT' != '04'\n- INJECTED_DATEFORMAT_FAULT\n+ 04\n\n\n----------------------------------------------------------------------\nRan 26 tests in 0.018s\n\nFAILED (failures=98, errors=4)"
         },
         {
           "profile_id": "django/django@02c356f2",
           "polarity": "pos",
+          "mutation_spec": null,
           "nl_rc": 0,
           "ref_rc": 0,
+          "nl_executed_tests": 26,
+          "ref_executed_tests": 26,
+          "nl_failure_category": "passed",
+          "ref_failure_category": "passed",
           "agree": true,
-          "nl_cache_hit": false
+          "nl_cache_hit": false,
+          "nl_output_tail": "Testing against Django installed in '/testbed/django'\nFound 26 test(s).\nSystem check identified no issues (0 silenced).\n\n..........................\n----------------------------------------------------------------------\nRan 26 tests in 0.014s\n\nOK",
+          "ref_output_tail": "Testing against Django installed in '/testbed/django'\nFound 26 test(s).\nSystem check identified no issues (0 silenced).\n\n..........................\n----------------------------------------------------------------------\nRan 26 tests in 0.011s\n\nOK"
         },
         {
           "profile_id": "django/django@02c356f2",
           "polarity": "neg",
+          "mutation_spec": {
+            "kind": "source_function_fault",
+            "target_file": "django/utils/dateformat.py",
+            "rebuild_cmd": null,
+            "description": "Mutate Formatter.format() return value so Django utils_tests.test_dateformat assertions fail"
+          },
+          "mutation_applied_nl": true,
+          "mutation_applied_ref": true,
           "nl_rc": 1,
           "ref_rc": 1,
-          "agree": true
+          "nl_executed_tests": 26,
+          "ref_executed_tests": 26,
+          "nl_failure_category": "assertion_failure",
+          "ref_failure_category": "assertion_failure",
+          "agree": true,
+          "nl_output_tail": " (year=4)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/testbed/tests/utils_tests/test_dateformat.py\", line 276, in test_y_format_year_before_1000\n    self.assertEqual(\nAssertionError: 'INJECTED_DATEFORMAT_FAULT' != '04'\n- INJECTED_DATEFORMAT_FAULT\n+ 04\n\n\n----------------------------------------------------------------------\nRan 26 tests in 0.020s\n\nFAILED (failures=98, errors=4)",
+          "ref_output_tail": " (year=4)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/testbed/tests/utils_tests/test_dateformat.py\", line 276, in test_y_format_year_before_1000\n    self.assertEqual(\nAssertionError: 'INJECTED_DATEFORMAT_FAULT' != '04'\n- INJECTED_DATEFORMAT_FAULT\n+ 04\n\n\n----------------------------------------------------------------------\nRan 26 tests in 0.018s\n\nFAILED (failures=98, errors=4)"
         },
         {
           "profile_id": "django/django@98f6ada0",
           "polarity": "pos",
+          "mutation_spec": null,
           "nl_rc": 0,
           "ref_rc": 0,
+          "nl_executed_tests": 26,
+          "ref_executed_tests": 26,
+          "nl_failure_category": "passed",
+          "ref_failure_category": "passed",
           "agree": true,
-          "nl_cache_hit": true
+          "nl_cache_hit": true,
+          "nl_output_tail": "Testing against Django installed in '/testbed/django'\nFound 26 test(s).\nSystem check identified no issues (0 silenced).\n\n..........................\n----------------------------------------------------------------------\nRan 26 tests in 0.014s\n\nOK",
+          "ref_output_tail": "Testing against Django installed in '/testbed/django'\nFound 26 test(s).\nSystem check identified no issues (0 silenced).\n\n..........................\n----------------------------------------------------------------------\nRan 26 tests in 0.012s\n\nOK"
         },
         {
           "profile_id": "django/django@98f6ada0",
           "polarity": "neg",
+          "mutation_spec": {
+            "kind": "source_function_fault",
+            "target_file": "django/utils/dateformat.py",
+            "rebuild_cmd": null,
+            "description": "Mutate Formatter.format() return value so Django utils_tests.test_dateformat assertions fail"
+          },
+          "mutation_applied_nl": true,
+          "mutation_applied_ref": true,
           "nl_rc": 1,
           "ref_rc": 1,
-          "agree": true
+          "nl_executed_tests": 26,
+          "ref_executed_tests": 26,
+          "nl_failure_category": "assertion_failure",
+          "ref_failure_category": "assertion_failure",
+          "agree": true,
+          "nl_output_tail": " (year=4)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/testbed/tests/utils_tests/test_dateformat.py\", line 276, in test_y_format_year_before_1000\n    self.assertEqual(\nAssertionError: 'INJECTED_DATEFORMAT_FAULT' != '04'\n- INJECTED_DATEFORMAT_FAULT\n+ 04\n\n\n----------------------------------------------------------------------\nRan 26 tests in 0.020s\n\nFAILED (failures=98, errors=4)",
+          "ref_output_tail": " (year=4)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/testbed/tests/utils_tests/test_dateformat.py\", line 276, in test_y_format_year_before_1000\n    self.assertEqual(\nAssertionError: 'INJECTED_DATEFORMAT_FAULT' != '04'\n- INJECTED_DATEFORMAT_FAULT\n+ 04\n\n\n----------------------------------------------------------------------\nRan 26 tests in 0.018s\n\nFAILED (failures=98, errors=4)"
         }
       ]
     },
@@ -594,6 +1373,7 @@
       "binary_n": 16,
       "fp": 0,
       "fn": 0,
+      "infra_or_invalid_neg": 0,
       "agree": 16,
       "agree_pct": 100.0,
       "natural_fallback_metrics": {
@@ -605,172 +1385,432 @@
         {
           "profile_id": "facebook/zstd@54e9412d",
           "polarity": "pos",
+          "mutation_spec": null,
           "nl_rc": 0,
           "ref_rc": 0,
+          "nl_executed_tests": 0,
+          "ref_executed_tests": 0,
+          "nl_failure_category": "passed",
+          "ref_failure_category": "passed",
           "agree": true,
-          "nl_cache_hit": false
+          "nl_cache_hit": false,
+          "nl_output_tail": "\n    33/    50    \n    34/    50    \n    35/    50    \n    36/    50    \n    37/    50    \n    38/    50    \n    39/    50    \n    40/    50    \n    41/    50    \n    42/    50    \n    43/    50    \n    44/    50    \n    45/    50    \n    46/    50    \n    47/    50    \n    48/    50    \n    49/    50    \n    50/    50    \n50 fuzzer tests completed",
+          "ref_output_tail": "\n    33/    50    \n    34/    50    \n    35/    50    \n    36/    50    \n    37/    50    \n    38/    50    \n    39/    50    \n    40/    50    \n    41/    50    \n    42/    50    \n    43/    50    \n    44/    50    \n    45/    50    \n    46/    50    \n    47/    50    \n    48/    50    \n    49/    50    \n    50/    50    \n50 fuzzer tests completed"
         },
         {
           "profile_id": "facebook/zstd@54e9412d",
           "polarity": "neg",
+          "mutation_spec": {
+            "kind": "source_function_fault_with_rebuild",
+            "target_file": "lib/compress/zstd_compress.c",
+            "rebuild_cmd": "find build_out -mindepth 1 -delete && cmake -S build/cmake -B build_out -G Ninja -DCMAKE_BUILD_TYPE=Release -DZSTD_BUILD_PROGRAMS=OFF -DZSTD_BUILD_TESTS=ON -DZSTD_BUILD_SHARED=OFF && cmake --build build_out -j 16 --target fuzzer",
+            "description": "Mutate ZSTD_compress() to return error on non-empty input and rebuild fuzzer in rollout upperdir"
+          },
+          "mutation_applied_nl": true,
+          "mutation_applied_ref": true,
           "nl_rc": 1,
           "ref_rc": 1,
-          "agree": true
+          "nl_executed_tests": 1,
+          "ref_executed_tests": 1,
+          "nl_failure_category": "assertion_failure",
+          "ref_failure_category": "assertion_failure",
+          "agree": true,
+          "nl_output_tail": "Starting zstd tester (64-bits, 1.3.8)\nSeed = 1\nError detected in Unit tests !",
+          "ref_output_tail": "Starting zstd tester (64-bits, 1.3.8)\nSeed = 1\nError detected in Unit tests !"
         },
         {
           "profile_id": "facebook/zstd@eb3a7a38",
           "polarity": "pos",
+          "mutation_spec": null,
           "nl_rc": 0,
           "ref_rc": 0,
+          "nl_executed_tests": 0,
+          "ref_executed_tests": 0,
+          "nl_failure_category": "passed",
+          "ref_failure_category": "passed",
           "agree": true,
-          "nl_cache_hit": false
+          "nl_cache_hit": false,
+          "nl_output_tail": "\n    33/    50    \n    34/    50    \n    35/    50    \n    36/    50    \n    37/    50    \n    38/    50    \n    39/    50    \n    40/    50    \n    41/    50    \n    42/    50    \n    43/    50    \n    44/    50    \n    45/    50    \n    46/    50    \n    47/    50    \n    48/    50    \n    49/    50    \n    50/    50    \n50 fuzzer tests completed",
+          "ref_output_tail": "\n    33/    50    \n    34/    50    \n    35/    50    \n    36/    50    \n    37/    50    \n    38/    50    \n    39/    50    \n    40/    50    \n    41/    50    \n    42/    50    \n    43/    50    \n    44/    50    \n    45/    50    \n    46/    50    \n    47/    50    \n    48/    50    \n    49/    50    \n    50/    50    \n50 fuzzer tests completed"
         },
         {
           "profile_id": "facebook/zstd@eb3a7a38",
           "polarity": "neg",
+          "mutation_spec": {
+            "kind": "source_function_fault_with_rebuild",
+            "target_file": "lib/compress/zstd_compress.c",
+            "rebuild_cmd": "find build_out -mindepth 1 -delete && cmake -S build/cmake -B build_out -G Ninja -DCMAKE_BUILD_TYPE=Release -DZSTD_BUILD_PROGRAMS=OFF -DZSTD_BUILD_TESTS=ON -DZSTD_BUILD_SHARED=OFF && cmake --build build_out -j 16 --target fuzzer",
+            "description": "Mutate ZSTD_compress() to return error on non-empty input and rebuild fuzzer in rollout upperdir"
+          },
+          "mutation_applied_nl": true,
+          "mutation_applied_ref": true,
           "nl_rc": 1,
           "ref_rc": 1,
-          "agree": true
+          "nl_executed_tests": 1,
+          "ref_executed_tests": 1,
+          "nl_failure_category": "assertion_failure",
+          "ref_failure_category": "assertion_failure",
+          "agree": true,
+          "nl_output_tail": "Starting zstd tester (64-bits, 1.3.8)\nSeed = 1\nError detected in Unit tests !",
+          "ref_output_tail": "Starting zstd tester (64-bits, 1.3.8)\nSeed = 1\nError detected in Unit tests !"
         },
         {
           "profile_id": "facebook/zstd@517d8c98",
           "polarity": "pos",
+          "mutation_spec": null,
           "nl_rc": 0,
           "ref_rc": 0,
+          "nl_executed_tests": 0,
+          "ref_executed_tests": 0,
+          "nl_failure_category": "passed",
+          "ref_failure_category": "passed",
           "agree": true,
-          "nl_cache_hit": false
+          "nl_cache_hit": false,
+          "nl_output_tail": "\n    33/    50    \n    34/    50    \n    35/    50    \n    36/    50    \n    37/    50    \n    38/    50    \n    39/    50    \n    40/    50    \n    41/    50    \n    42/    50    \n    43/    50    \n    44/    50    \n    45/    50    \n    46/    50    \n    47/    50    \n    48/    50    \n    49/    50    \n    50/    50    \n50 fuzzer tests completed",
+          "ref_output_tail": "\n    33/    50    \n    34/    50    \n    35/    50    \n    36/    50    \n    37/    50    \n    38/    50    \n    39/    50    \n    40/    50    \n    41/    50    \n    42/    50    \n    43/    50    \n    44/    50    \n    45/    50    \n    46/    50    \n    47/    50    \n    48/    50    \n    49/    50    \n    50/    50    \n50 fuzzer tests completed"
         },
         {
           "profile_id": "facebook/zstd@517d8c98",
           "polarity": "neg",
+          "mutation_spec": {
+            "kind": "source_function_fault_with_rebuild",
+            "target_file": "lib/compress/zstd_compress.c",
+            "rebuild_cmd": "find build_out -mindepth 1 -delete && cmake -S build/cmake -B build_out -G Ninja -DCMAKE_BUILD_TYPE=Release -DZSTD_BUILD_PROGRAMS=OFF -DZSTD_BUILD_TESTS=ON -DZSTD_BUILD_SHARED=OFF && cmake --build build_out -j 16 --target fuzzer",
+            "description": "Mutate ZSTD_compress() to return error on non-empty input and rebuild fuzzer in rollout upperdir"
+          },
+          "mutation_applied_nl": true,
+          "mutation_applied_ref": true,
           "nl_rc": 1,
           "ref_rc": 1,
-          "agree": true
+          "nl_executed_tests": 1,
+          "ref_executed_tests": 1,
+          "nl_failure_category": "assertion_failure",
+          "ref_failure_category": "assertion_failure",
+          "agree": true,
+          "nl_output_tail": "Starting zstd tester (64-bits, 1.3.8)\nSeed = 1\nError detected in Unit tests !",
+          "ref_output_tail": "Starting zstd tester (64-bits, 1.3.8)\nSeed = 1\nError detected in Unit tests !"
         },
         {
           "profile_id": "facebook/zstd@d0e15f8d",
           "polarity": "pos",
+          "mutation_spec": null,
           "nl_rc": 0,
           "ref_rc": 0,
+          "nl_executed_tests": 0,
+          "ref_executed_tests": 0,
+          "nl_failure_category": "passed",
+          "ref_failure_category": "passed",
           "agree": true,
-          "nl_cache_hit": false
+          "nl_cache_hit": false,
+          "nl_output_tail": "\n    33/    50    \n    34/    50    \n    35/    50    \n    36/    50    \n    37/    50    \n    38/    50    \n    39/    50    \n    40/    50    \n    41/    50    \n    42/    50    \n    43/    50    \n    44/    50    \n    45/    50    \n    46/    50    \n    47/    50    \n    48/    50    \n    49/    50    \n    50/    50    \n50 fuzzer tests completed",
+          "ref_output_tail": "\n    33/    50    \n    34/    50    \n    35/    50    \n    36/    50    \n    37/    50    \n    38/    50    \n    39/    50    \n    40/    50    \n    41/    50    \n    42/    50    \n    43/    50    \n    44/    50    \n    45/    50    \n    46/    50    \n    47/    50    \n    48/    50    \n    49/    50    \n    50/    50    \n50 fuzzer tests completed"
         },
         {
           "profile_id": "facebook/zstd@d0e15f8d",
           "polarity": "neg",
+          "mutation_spec": {
+            "kind": "source_function_fault_with_rebuild",
+            "target_file": "lib/compress/zstd_compress.c",
+            "rebuild_cmd": "find build_out -mindepth 1 -delete && cmake -S build/cmake -B build_out -G Ninja -DCMAKE_BUILD_TYPE=Release -DZSTD_BUILD_PROGRAMS=OFF -DZSTD_BUILD_TESTS=ON -DZSTD_BUILD_SHARED=OFF && cmake --build build_out -j 16 --target fuzzer",
+            "description": "Mutate ZSTD_compress() to return error on non-empty input and rebuild fuzzer in rollout upperdir"
+          },
+          "mutation_applied_nl": true,
+          "mutation_applied_ref": true,
           "nl_rc": 1,
           "ref_rc": 1,
-          "agree": true
+          "nl_executed_tests": 1,
+          "ref_executed_tests": 1,
+          "nl_failure_category": "assertion_failure",
+          "ref_failure_category": "assertion_failure",
+          "agree": true,
+          "nl_output_tail": "Starting zstd tester (64-bits, 1.3.8)\nSeed = 1\nError detected in Unit tests !",
+          "ref_output_tail": "Starting zstd tester (64-bits, 1.3.8)\nSeed = 1\nError detected in Unit tests !"
         },
         {
           "profile_id": "fmtlib/fmt@649fe0fc",
           "polarity": "pos",
+          "mutation_spec": null,
           "nl_rc": 0,
           "ref_rc": 0,
+          "nl_executed_tests": 3,
+          "ref_executed_tests": 3,
+          "nl_failure_category": "passed",
+          "ref_failure_category": "passed",
           "agree": true,
-          "nl_cache_hit": false
+          "nl_cache_hit": false,
+          "nl_output_tail": "1: args-test\n1/3 Test #1: args-test ........................   Passed    0.00 sec\n    Start 3: chrono-test\n2/3 Test #3: chrono-test ......................   Passed    0.03 sec\n    Start 7: format-test\n3/3 Test #7: format-test ......................   Passed    0.01 sec\n\n100% tests passed, 0 tests failed out of 3\n\nTotal Test time (real) =   0.04 sec",
+          "ref_output_tail": "1: args-test\n1/3 Test #1: args-test ........................   Passed    0.00 sec\n    Start 3: chrono-test\n2/3 Test #3: chrono-test ......................   Passed    0.03 sec\n    Start 7: format-test\n3/3 Test #7: format-test ......................   Passed    0.01 sec\n\n100% tests passed, 0 tests failed out of 3\n\nTotal Test time (real) =   0.04 sec"
         },
         {
           "profile_id": "fmtlib/fmt@649fe0fc",
           "polarity": "neg",
-          "nl_rc": 1,
-          "ref_rc": 1,
-          "agree": true
+          "mutation_spec": {
+            "kind": "source_function_fault_with_rebuild",
+            "target_file": "include/fmt/args.h",
+            "rebuild_cmd": "find build_out -mindepth 1 -delete && cmake -S . -B build_out -G Ninja -DCMAKE_BUILD_TYPE=Release -DFMT_TEST=ON -DFMT_DOC=OFF && cmake --build build_out -j 16 --target format-test chrono-test args-test",
+            "description": "Mutate dynamic_format_arg_store::push_back() to no-op and rebuild test targets in rollout upperdir"
+          },
+          "mutation_applied_nl": true,
+          "mutation_applied_ref": true,
+          "nl_rc": 8,
+          "ref_rc": 8,
+          "nl_executed_tests": 7,
+          "ref_executed_tests": 7,
+          "nl_failure_category": "assertion_failure",
+          "ref_failure_category": "assertion_failure",
+          "agree": true,
+          "nl_output_tail": "erve\n[  FAILED  ] args_test.throw_on_copy\n[  FAILED  ] args_test.move_constructor\n\n 7 FAILED TESTS\n\n    Start 3: chrono-test\n2/3 Test #3: chrono-test ......................   Passed    0.03 sec\n    Start 7: format-test\n3/3 Test #7: format-test ......................   Passed    0.01 sec\n\n67% tests passed, 1 tests failed out of 3\n\nTotal Test time (real) =   0.04 sec\n\nThe following tests FAILED:\n\t  1 - args-test (Failed)\n\nErrors while running CTest",
+          "ref_output_tail": "erve\n[  FAILED  ] args_test.throw_on_copy\n[  FAILED  ] args_test.move_constructor\n\n 7 FAILED TESTS\n\n    Start 3: chrono-test\n2/3 Test #3: chrono-test ......................   Passed    0.03 sec\n    Start 7: format-test\n3/3 Test #7: format-test ......................   Passed    0.01 sec\n\n67% tests passed, 1 tests failed out of 3\n\nTotal Test time (real) =   0.04 sec\n\nThe following tests FAILED:\n\t  1 - args-test (Failed)\n\nErrors while running CTest"
         },
         {
           "profile_id": "fmtlib/fmt@06f1c0d7",
           "polarity": "pos",
+          "mutation_spec": null,
           "nl_rc": 0,
           "ref_rc": 0,
+          "nl_executed_tests": 3,
+          "ref_executed_tests": 3,
+          "nl_failure_category": "passed",
+          "ref_failure_category": "passed",
           "agree": true,
-          "nl_cache_hit": false
+          "nl_cache_hit": false,
+          "nl_output_tail": "1: args-test\n1/3 Test #1: args-test ........................   Passed    0.00 sec\n    Start 3: chrono-test\n2/3 Test #3: chrono-test ......................   Passed    0.03 sec\n    Start 7: format-test\n3/3 Test #7: format-test ......................   Passed    0.01 sec\n\n100% tests passed, 0 tests failed out of 3\n\nTotal Test time (real) =   0.04 sec",
+          "ref_output_tail": "1: args-test\n1/3 Test #1: args-test ........................   Passed    0.00 sec\n    Start 3: chrono-test\n2/3 Test #3: chrono-test ......................   Passed    0.03 sec\n    Start 7: format-test\n3/3 Test #7: format-test ......................   Passed    0.01 sec\n\n100% tests passed, 0 tests failed out of 3\n\nTotal Test time (real) =   0.04 sec"
         },
         {
           "profile_id": "fmtlib/fmt@06f1c0d7",
           "polarity": "neg",
-          "nl_rc": 1,
-          "ref_rc": 1,
-          "agree": true
+          "mutation_spec": {
+            "kind": "source_function_fault_with_rebuild",
+            "target_file": "include/fmt/args.h",
+            "rebuild_cmd": "find build_out -mindepth 1 -delete && cmake -S . -B build_out -G Ninja -DCMAKE_BUILD_TYPE=Release -DFMT_TEST=ON -DFMT_DOC=OFF && cmake --build build_out -j 16 --target format-test chrono-test args-test",
+            "description": "Mutate dynamic_format_arg_store::push_back() to no-op and rebuild test targets in rollout upperdir"
+          },
+          "mutation_applied_nl": true,
+          "mutation_applied_ref": true,
+          "nl_rc": 8,
+          "ref_rc": 8,
+          "nl_executed_tests": 7,
+          "ref_executed_tests": 7,
+          "nl_failure_category": "assertion_failure",
+          "ref_failure_category": "assertion_failure",
+          "agree": true,
+          "nl_output_tail": "erve\n[  FAILED  ] args_test.throw_on_copy\n[  FAILED  ] args_test.move_constructor\n\n 7 FAILED TESTS\n\n    Start 3: chrono-test\n2/3 Test #3: chrono-test ......................   Passed    0.03 sec\n    Start 7: format-test\n3/3 Test #7: format-test ......................   Passed    0.01 sec\n\n67% tests passed, 1 tests failed out of 3\n\nTotal Test time (real) =   0.04 sec\n\nThe following tests FAILED:\n\t  1 - args-test (Failed)\n\nErrors while running CTest",
+          "ref_output_tail": "erve\n[  FAILED  ] args_test.throw_on_copy\n[  FAILED  ] args_test.move_constructor\n\n 7 FAILED TESTS\n\n    Start 3: chrono-test\n2/3 Test #3: chrono-test ......................   Passed    0.03 sec\n    Start 7: format-test\n3/3 Test #7: format-test ......................   Passed    0.01 sec\n\n67% tests passed, 1 tests failed out of 3\n\nTotal Test time (real) =   0.04 sec\n\nThe following tests FAILED:\n\t  1 - args-test (Failed)\n\nErrors while running CTest"
         },
         {
           "profile_id": "fmtlib/fmt@ccea3380",
           "polarity": "pos",
+          "mutation_spec": null,
           "nl_rc": 0,
           "ref_rc": 0,
+          "nl_executed_tests": 3,
+          "ref_executed_tests": 3,
+          "nl_failure_category": "passed",
+          "ref_failure_category": "passed",
           "agree": true,
-          "nl_cache_hit": false
+          "nl_cache_hit": false,
+          "nl_output_tail": "1: args-test\n1/3 Test #1: args-test ........................   Passed    0.00 sec\n    Start 4: chrono-test\n2/3 Test #4: chrono-test ......................   Passed    0.03 sec\n    Start 7: format-test\n3/3 Test #7: format-test ......................   Passed    0.01 sec\n\n100% tests passed, 0 tests failed out of 3\n\nTotal Test time (real) =   0.04 sec",
+          "ref_output_tail": "1: args-test\n1/3 Test #1: args-test ........................   Passed    0.00 sec\n    Start 4: chrono-test\n2/3 Test #4: chrono-test ......................   Passed    0.03 sec\n    Start 7: format-test\n3/3 Test #7: format-test ......................   Passed    0.01 sec\n\n100% tests passed, 0 tests failed out of 3\n\nTotal Test time (real) =   0.04 sec"
         },
         {
           "profile_id": "fmtlib/fmt@ccea3380",
           "polarity": "neg",
-          "nl_rc": 1,
-          "ref_rc": 1,
-          "agree": true
+          "mutation_spec": {
+            "kind": "source_function_fault_with_rebuild",
+            "target_file": "include/fmt/args.h",
+            "rebuild_cmd": "find build_out -mindepth 1 -delete && cmake -S . -B build_out -G Ninja -DCMAKE_BUILD_TYPE=Release -DFMT_TEST=ON -DFMT_DOC=OFF && cmake --build build_out -j 16 --target format-test chrono-test args-test",
+            "description": "Mutate dynamic_format_arg_store::push_back() to no-op and rebuild test targets in rollout upperdir"
+          },
+          "mutation_applied_nl": true,
+          "mutation_applied_ref": true,
+          "nl_rc": 8,
+          "ref_rc": 8,
+          "nl_executed_tests": 7,
+          "ref_executed_tests": 7,
+          "nl_failure_category": "assertion_failure",
+          "ref_failure_category": "assertion_failure",
+          "agree": true,
+          "nl_output_tail": "erve\n[  FAILED  ] args_test.throw_on_copy\n[  FAILED  ] args_test.move_constructor\n\n 7 FAILED TESTS\n\n    Start 4: chrono-test\n2/3 Test #4: chrono-test ......................   Passed    0.03 sec\n    Start 7: format-test\n3/3 Test #7: format-test ......................   Passed    0.01 sec\n\n67% tests passed, 1 tests failed out of 3\n\nTotal Test time (real) =   0.04 sec\n\nThe following tests FAILED:\n\t  1 - args-test (Failed)\n\nErrors while running CTest",
+          "ref_output_tail": "erve\n[  FAILED  ] args_test.throw_on_copy\n[  FAILED  ] args_test.move_constructor\n\n 7 FAILED TESTS\n\n    Start 4: chrono-test\n2/3 Test #4: chrono-test ......................   Passed    0.03 sec\n    Start 7: format-test\n3/3 Test #7: format-test ......................   Passed    0.01 sec\n\n67% tests passed, 1 tests failed out of 3\n\nTotal Test time (real) =   0.04 sec\n\nThe following tests FAILED:\n\t  1 - args-test (Failed)\n\nErrors while running CTest"
         },
         {
           "profile_id": "fmtlib/fmt@1408f182",
           "polarity": "pos",
+          "mutation_spec": null,
           "nl_rc": 0,
           "ref_rc": 0,
+          "nl_executed_tests": 3,
+          "ref_executed_tests": 3,
+          "nl_failure_category": "passed",
+          "ref_failure_category": "passed",
           "agree": true,
-          "nl_cache_hit": false
+          "nl_cache_hit": false,
+          "nl_output_tail": "1: args-test\n1/3 Test #1: args-test ........................   Passed    0.00 sec\n    Start 4: chrono-test\n2/3 Test #4: chrono-test ......................   Passed    0.03 sec\n    Start 7: format-test\n3/3 Test #7: format-test ......................   Passed    0.01 sec\n\n100% tests passed, 0 tests failed out of 3\n\nTotal Test time (real) =   0.04 sec",
+          "ref_output_tail": "1: args-test\n1/3 Test #1: args-test ........................   Passed    0.00 sec\n    Start 4: chrono-test\n2/3 Test #4: chrono-test ......................   Passed    0.03 sec\n    Start 7: format-test\n3/3 Test #7: format-test ......................   Passed    0.01 sec\n\n100% tests passed, 0 tests failed out of 3\n\nTotal Test time (real) =   0.04 sec"
         },
         {
           "profile_id": "fmtlib/fmt@1408f182",
           "polarity": "neg",
-          "nl_rc": 1,
-          "ref_rc": 1,
-          "agree": true
+          "mutation_spec": {
+            "kind": "source_function_fault_with_rebuild",
+            "target_file": "include/fmt/args.h",
+            "rebuild_cmd": "find build_out -mindepth 1 -delete && cmake -S . -B build_out -G Ninja -DCMAKE_BUILD_TYPE=Release -DFMT_TEST=ON -DFMT_DOC=OFF && cmake --build build_out -j 16 --target format-test chrono-test args-test",
+            "description": "Mutate dynamic_format_arg_store::push_back() to no-op and rebuild test targets in rollout upperdir"
+          },
+          "mutation_applied_nl": true,
+          "mutation_applied_ref": true,
+          "nl_rc": 8,
+          "ref_rc": 8,
+          "nl_executed_tests": 7,
+          "ref_executed_tests": 7,
+          "nl_failure_category": "assertion_failure",
+          "ref_failure_category": "assertion_failure",
+          "agree": true,
+          "nl_output_tail": "erve\n[  FAILED  ] args_test.throw_on_copy\n[  FAILED  ] args_test.move_constructor\n\n 7 FAILED TESTS\n\n    Start 4: chrono-test\n2/3 Test #4: chrono-test ......................   Passed    0.03 sec\n    Start 7: format-test\n3/3 Test #7: format-test ......................   Passed    0.01 sec\n\n67% tests passed, 1 tests failed out of 3\n\nTotal Test time (real) =   0.04 sec\n\nThe following tests FAILED:\n\t  1 - args-test (Failed)\n\nErrors while running CTest",
+          "ref_output_tail": "erve\n[  FAILED  ] args_test.throw_on_copy\n[  FAILED  ] args_test.move_constructor\n\n 7 FAILED TESTS\n\n    Start 4: chrono-test\n2/3 Test #4: chrono-test ......................   Passed    0.03 sec\n    Start 7: format-test\n3/3 Test #7: format-test ......................   Passed    0.01 sec\n\n67% tests passed, 1 tests failed out of 3\n\nTotal Test time (real) =   0.04 sec\n\nThe following tests FAILED:\n\t  1 - args-test (Failed)\n\nErrors while running CTest"
         }
       ]
     }
   },
+  "table_6a_controlled_fallback": {
+    "passed": true,
+    "commit_a_rc": 0,
+    "commit_b_recovered_rc": 0,
+    "builder_calls": [
+      {
+        "node_id": "dep_56483de116064e01ea92d1bb",
+        "is_incremental": false
+      },
+      {
+        "node_id": "dep_1010edc6fab77219f72acc64",
+        "is_incremental": true
+      },
+      {
+        "node_id": "dep_1010edc6fab77219f72acc64",
+        "is_incremental": false
+      }
+    ],
+    "fresh_fallbacks": 1,
+    "costdb_delta_penalty_obs": 1,
+    "costdb_warm_fresh_obs": 2
+  },
   "table_6b_adversarial": [
     {
+      "key": "cow_root_overlay_priv",
+      "item": "CoW Isolation (Root overlay_priv)",
+      "status": "PASS",
+      "passed": true,
+      "rc": 0
+    },
+    {
+      "key": "cow_rootless_bwrap",
+      "item": "CoW Isolation (Rootless bwrap --overlay)",
+      "status": "PENDING_CLUSTER_4090",
+      "passed": null,
+      "note": "Host 119.8.164.136 lacks bwrap --overlay-src; run on cluster-4090 (bwrap 0.11.1)"
+    },
+    {
+      "key": "adv1_npmrc_real_axios",
       "item": "Adversarial 1 (.npmrc + README on real axios)",
-      "passed": true,
-      "n_base": "dep_fd2d23e08c284cc94e5780c9",
-      "n_npmrc": "dep_60d335a24f0d0567949cfc0f",
-      "n_readme": "dep_fd2d23e08c284cc94e5780c9"
+      "status": "PASS",
+      "passed": true
     },
     {
+      "key": "adv2a_js_direct_postinstall",
+      "item": "Adversarial 2a (JS direct postinstall + README)",
+      "status": "PASS",
+      "passed": true
+    },
+    {
+      "key": "adv2b_js_indirect_helper",
+      "item": "Adversarial 2b (JS indirect helper.cjs)",
+      "status": "PASS",
+      "passed": true,
+      "rc": 0
+    },
+    {
+      "key": "adv3_pnpm_workspace_real_vue",
       "item": "Adversarial 3 (pnpm-workspace.yaml subpackage on real vuejs/core)",
+      "status": "PASS",
       "passed": true
     },
     {
+      "key": "guard4_npm_ci_real_audiobookshelf",
+      "item": "Policy Guard 4 (npm ci semantics on real audiobookshelf)",
+      "status": "PASS",
+      "passed": true
+    },
+    {
+      "key": "adv5a_py_manifest_real_astropy",
+      "item": "Adversarial 5a (Python manifest + README on real astropy)",
+      "status": "PASS",
+      "passed": true
+    },
+    {
+      "key": "adv5b_py_recursive_reqs",
+      "item": "Adversarial 5b (Python recursive -r/-c)",
+      "status": "PASS",
+      "passed": true,
+      "rc": 0
+    },
+    {
+      "key": "adv6a_cpp_header_real_zstd",
       "item": "Adversarial 6a (C/C++ public .h header + README on real zstd)",
+      "status": "PASS",
       "passed": true
     },
     {
-      "item": "Full 25-test suite (Linux root overlay_priv)",
+      "key": "adv6b_cpp_template_and_build_cmake",
+      "item": "Adversarial 6b (C/C++ config.h.in & build/cmake)",
+      "status": "PASS",
       "passed": true,
-      "rc": 0,
-      "tail": "\n.........................\n----------------------------------------------------------------------\nRan 25 tests in 8.564s\n\nOK\n"
+      "rc": 0
     },
     {
-      "item": "GPT check_nodelite_rev3_inputs.py (3/3)",
+      "key": "hard_budget_and_compaction_contract",
+      "item": "Hard Budget + Compaction CostDB Contract (rev2 + compaction x2)",
+      "status": "PASS",
       "passed": true,
-      "rc": 0,
-      "tail": " \"hit\": true, \"value\": \"1\"}, \"warm_B\": {\"commit\": \"b\", \"dep\": \"dep_1142af3cc97bab9a14fecff8\", \"hit\": false, \"value\": \"2\"}, \"cold_B\": {\"commit\": \"b\", \"dep\": \"dep_1142af3cc97bab9a14fecff8\", \"hit\": false, \"value\": \"2\"}, \"exact_off_B\": {\"commit\": \"b\", \"dep\": \"dep_afd9d8674c13b8c9aefc7147\", \"hit\": false, \"value\": \"2\"}, \"correct\": true, \"same_input_hit\": true}\n{\"cases\": 3, \"incorrect\": 0, \"errors\": 0}\n\n"
+      "rcs": [
+        0,
+        0,
+        0
+      ]
     },
     {
-      "item": "GPT check_nodelite_rev2.py (7/7)",
+      "key": "storage_telemetry_server_and_unit_suite",
+      "item": "Full 27-test Suite (-W error::ResourceWarning) + Zero Mount Leaks",
+      "status": "PASS",
       "passed": true,
       "rc": 0,
-      "tail": "744, \"DEP_ROOT\": 25169920}}\n{\"artifact_changed\": true, \"check\": \"pnpm_yaml\", \"dep_root_changed\": true, \"local_deps_hash_changed\": true, \"passed\": true, \"readme_keeps_dep_root\": true}\n{\"artifact_changed\": true, \"check\": \"package_json_workspaces_control\", \"dep_root_changed\": true, \"local_deps_hash_changed\": true, \"passed\": true, \"readme_keeps_dep_root\": true}\n{\"total\": 7, \"failed\": 0, \"passed\": 7}\n\n"
-    },
-    {
-      "item": "GPT check_nodelite_compaction.py (default)",
-      "passed": true,
-      "rc": 0,
-      "tail": ", \"passed\": true}\n{\"actual_depth\": 0, \"attempts\": [[\"a\", \"fresh\"], [\"b\", \"incremental\"]], \"case\": \"compaction\", \"compactions\": 1, \"cost_parent\": false, \"costdb_samples\": {\"delta_build\": 1, \"warm_cache_build\": 1}, \"expected_delta_build\": 1, \"expected_warm_cache_build\": 1, \"final_active_pins\": 0, \"final_reserved_bytes\": 0, \"fixture_ok\": true, \"passed\": true}\n{\"checks\": 3, \"passed\": 3, \"failed\": 0}\n\n"
-    },
-    {
-      "item": "GPT check_nodelite_compaction.py (--cost-parent)",
-      "passed": true,
-      "rc": 0,
-      "tail": "e, \"passed\": true}\n{\"actual_depth\": 0, \"attempts\": [[\"a\", \"fresh\"], [\"b\", \"incremental\"]], \"case\": \"compaction\", \"compactions\": 1, \"cost_parent\": true, \"costdb_samples\": {\"delta_build\": 1, \"warm_cache_build\": 1}, \"expected_delta_build\": 1, \"expected_warm_cache_build\": 1, \"final_active_pins\": 0, \"final_reserved_bytes\": 0, \"fixture_ok\": true, \"passed\": true}\n{\"checks\": 3, \"passed\": 3, \"failed\": 0}\n\n"
+      "leftover_overlay_mounts": 0,
+      "tail": "\n...........................\n----------------------------------------------------------------------\nRan 27 tests in 9.287s\n\nOK\n"
     }
   ],
+  "table_6b_audit": {
+    "required_keys": [
+      "cow_root_overlay_priv",
+      "cow_rootless_bwrap",
+      "adv1_npmrc_real_axios",
+      "adv2a_js_direct_postinstall",
+      "adv2b_js_indirect_helper",
+      "adv3_pnpm_workspace_real_vue",
+      "guard4_npm_ci_real_audiobookshelf",
+      "adv5a_py_manifest_real_astropy",
+      "adv5b_py_recursive_reqs",
+      "adv6a_cpp_header_real_zstd",
+      "adv6b_cpp_template_and_build_cmake",
+      "hard_budget_and_compaction_contract",
+      "storage_telemetry_server_and_unit_suite"
+    ],
+    "missing_required_keys": [],
+    "pending_external_host_keys": [
+      "cow_rootless_bwrap"
+    ],
+    "all_host_required_passed": true,
+    "all_13_passed": false
+  },
+  "all_6a_passed": true,
   "all_6b_passed": true
 }

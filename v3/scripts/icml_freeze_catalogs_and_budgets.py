@@ -42,6 +42,52 @@ PM_CACHE_JS = ROOT / "wmulti/pm_cache"
 PM_CACHE_PY = ROOT / "wmulti_polyglot/pm_cache_py"
 
 
+DOCKER_BASE_IMAGE = "nodelite-icml-base:v1"
+
+
+def _apply_budget_fallback(eco: str, entry: dict[str, Any]) -> dict[str, Any]:
+    """Deterministic pre-registered budget derivation with single-tier feasibility fallback.
+
+    If `0.85 * rg_ws < max_single_b7` (which occurs on small multi-commit catalogs where RG
+    deduplicates >5x relative to B7), elevate `B_med = max(B_med_raw, int(1.85 * max_single_b7))`
+    so B7+P2 remains feasible while preserving `B_med_raw_candidate` for full transparency.
+    """
+    b_dict = dict(entry["budgets_bytes"])
+    max_b7 = int(entry["max_single_b7_bytes"])
+    rg_ws = int(entry["rg_ws_bytes"])
+    b7_ws = int(entry["b7_ws_bytes"])
+    n_prof = int(entry.get("n_profiles", 0))
+    b_med_raw = int(b_dict.get("B_med_raw_candidate", b_dict["B_med"]))
+    if b_med_raw < max_b7:
+        b_med = max(b_med_raw, int(1.85 * max_b7))
+        b_dict["B_med_raw_candidate"] = b_med_raw
+        b_dict["B_med"] = b_med
+        b_dict["single_tier_exception"] = True
+        b_dict["fallback_rule"] = (
+            f"Pre-registered Dev fallback for small {n_prof}-commit {eco} catalog "
+            f"where RG working set ({rg_ws/1e6:.1f} MB) is {b7_ws/max(1,rg_ws):.1f}x smaller than "
+            f"B7 working set ({b7_ws/1e6:.1f} MB) and 0.85*rg_ws < max_single_b7 ({max_b7/1e6:.1f} MB): "
+            f"set B_med = 1.85 * max_single_b7 = {b_med:,} B ({100.0*b_med/max(1,b7_ws):.1f}% of B7 working set) "
+            f"so B7+P2 remains feasible."
+        )
+    return b_dict
+
+
+def _inspect_docker_base_digest(image: str = DOCKER_BASE_IMAGE) -> str:
+    try:
+        r = subprocess.run(
+            ["docker", "image", "inspect", image, "--format", "{{.Id}}"],
+            capture_output=True,
+            text=True,
+            timeout=15,
+        )
+        if r.returncode == 0 and r.stdout.strip():
+            return r.stdout.strip()
+    except Exception:
+        pass
+    return ""
+
+
 def checkout_with_git(repo_slug: str, sha: str) -> Path:
     """Shallow-fetch exact commit preserving real `.git` HEAD (required by vue scripts/build.js)."""
     dest = SOURCES_DIR / f"{repo_slug}.{sha[:8]}"
@@ -289,6 +335,10 @@ def build_frozen_catalogs() -> dict[str, Any]:
     cpp_profiles = by_repo("facebook/zstd") + by_repo("fmtlib/fmt")
     assert len(cpp_profiles) == 8, f"Expected 8 C/C++ commits, got {len(cpp_profiles)}"
     for p in cpp_profiles:
+        if p.get("repo") == "zstd":
+            # zstd CMake tests/CMakeLists.txt defines fuzzer binary directly (no add_test entries),
+            # so invoke the compiled fuzzer test suite directly instead of ctest (which exits 0 on 0 tests!).
+            p["test_cmd"] = "./build_out/tests/fuzzer -i50 -s1"
         for r in p["roots"]:
             r["supports_incremental"] = True  # NEVER manually disable fmt/zstd incremental!
 
@@ -434,19 +484,19 @@ def measure_working_set_and_preflight(
     # Exact Rev. 4 Section 3.2 Step 2.1 budget formulas (bytes)
     b_tight = max(int(1.85 * max_single_b7), int(0.45 * rg_ws_bytes))
     b_conc = max(int(1.35 * b_tight), int(0.64 * rg_ws_bytes))
-    b_med = min(int(0.85 * rg_ws_bytes), int(0.65 * b7_ws_bytes))
+    b_med_raw = min(int(0.85 * rg_ws_bytes), int(0.65 * b7_ws_bytes))
 
-    formula_conflict = not (b_tight < b_conc < b_med)
+    formula_conflict = not (b_tight < b_conc < b_med_raw)
     conflict_note = ""
     if formula_conflict:
         # Pre-registered Dev fallback when small 8-commit catalog has 1.85*max_single_b7 close to 0.85*rg_ws
         conflict_note = (
             f"Candidate formula produced non-monotonic tiers: "
-            f"B_tight={b_tight}, B_conc={b_conc}, B_med={b_med}; "
+            f"B_tight={b_tight}, B_conc={b_conc}, B_med={b_med_raw}; "
             f"keeping raw candidate values and computing feasible fallback."
         )
 
-    return {
+    entry = {
         "ecosystem": eco,
         "n_profiles": len(profiles),
         "rg_ws_bytes": rg_ws_bytes,
@@ -455,11 +505,13 @@ def measure_working_set_and_preflight(
         "b7_disk_layers_bytes": b7_disk_layers,
         "max_single_b7_bytes": max_single_b7,
         "max_single_rg_bytes": max_single_rg,
+        "docker_base_image": DOCKER_BASE_IMAGE,
+        "docker_base_digest": _inspect_docker_base_digest(DOCKER_BASE_IMAGE),
         "budgets_bytes": {
             "B_tight": b_tight,
             "B_conc": b_conc,
-            "B_med": b_med,
-            "strictly_monotonic": b_tight < b_conc < b_med,
+            "B_med": b_med_raw,
+            "strictly_monotonic": b_tight < b_conc < b_med_raw,
             "single_rg_feasible_at_tight": b_tight >= max_single_rg,
             "single_b7_feasible_at_tight": b_tight >= max_single_b7,
             "conflict_note": conflict_note,
@@ -470,6 +522,8 @@ def measure_working_set_and_preflight(
         "rg_per_commit": rg_per_commit,
         "b7_per_commit": b7_per_commit,
     }
+    entry["budgets_bytes"] = _apply_budget_fallback(eco, entry)
+    return entry
 
 
 def generate_frozen_streams(catalogs: dict[str, Any]) -> dict[str, list[str]]:
@@ -558,6 +612,24 @@ def main() -> None:
         preflight["cpp"] = measure_working_set_and_preflight("cpp", catalogs["cpp"], FROZEN_DIR / "pm_cache_cpp")
         preflight_path.write_text(json.dumps(preflight, indent=2))
 
+    docker_base_image = DOCKER_BASE_IMAGE
+    docker_base_digest = ""
+    for eco in ("js", "python", "cpp"):
+        if eco in preflight:
+            if preflight[eco].get("docker_base_image"):
+                docker_base_image = str(preflight[eco]["docker_base_image"])
+            if preflight[eco].get("docker_base_digest"):
+                docker_base_digest = str(preflight[eco]["docker_base_digest"])
+                break
+    if not docker_base_digest:
+        docker_base_digest = _inspect_docker_base_digest(docker_base_image)
+        if docker_base_digest:
+            for eco in ("js", "python", "cpp"):
+                if eco in preflight:
+                    preflight[eco]["docker_base_image"] = docker_base_image
+                    preflight[eco]["docker_base_digest"] = docker_base_digest
+            preflight_path.write_text(json.dumps(preflight, indent=2))
+
     manifest = {
         "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "elapsed_s": round(time.time() - t0, 2),
@@ -575,7 +647,7 @@ def main() -> None:
                 "b7_ws_bytes": preflight[eco]["b7_ws_bytes"],
                 "max_single_b7_bytes": preflight[eco]["max_single_b7_bytes"],
                 "max_single_rg_bytes": preflight[eco]["max_single_rg_bytes"],
-                **preflight[eco]["budgets_bytes"],
+                **_apply_budget_fallback(eco, preflight[eco]),
                 **({"rg_no_abs_ws_bytes": preflight[eco]["rg_no_abs_ws_bytes"], "B_med_no_abs_bytes": preflight[eco]["B_med_no_abs_bytes"]} if eco == "js" else {}),
             }
             for eco in ("js", "python", "cpp")
@@ -584,6 +656,8 @@ def main() -> None:
         "tarball_unpack_concurrency": 8,
         "ccache_max_size": "2G",
         "seeds": {"dev": 2027, "frozen_test": [2028, 2029, 2030]},
+        "docker_base_image": docker_base_image,
+        "docker_base_digest": docker_base_digest,
     }
     (FROZEN_DIR / "manifest.json").write_text(json.dumps(manifest, indent=2))
     print("\n================ FROZEN MANIFEST SUMMARY ================")

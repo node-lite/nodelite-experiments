@@ -858,7 +858,9 @@
       }
     ],
     "rg_no_abs_ws_bytes": 3802480640,
-    "B_med_no_abs_bytes": 3232108544
+    "B_med_no_abs_bytes": 3232108544,
+    "docker_base_image": "nodelite-icml-base:v1",
+    "docker_base_digest": "sha256:7f672b8e80bf25be9ba7f8c6ed97be06b4c37cecf219c6ed0bf77ff62c97acd8"
   },
   "python": {
     "ecosystem": "python",
@@ -1108,7 +1110,9 @@
         "rc": 0,
         "stderr_tail": ""
       }
-    ]
+    ],
+    "docker_base_image": "nodelite-icml-base:v1",
+    "docker_base_digest": "sha256:7f672b8e80bf25be9ba7f8c6ed97be06b4c37cecf219c6ed0bf77ff62c97acd8"
   },
   "cpp": {
     "ecosystem": "cpp",
@@ -1350,6 +1354,8 @@
         "rc": 0,
         "stderr_tail": ""
       }
-    ]
+    ],
+    "docker_base_image": "nodelite-icml-base:v1",
+    "docker_base_digest": "sha256:7f672b8e80bf25be9ba7f8c6ed97be06b4c37cecf219c6ed0bf77ff62c97acd8"
   }
 }

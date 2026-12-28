@@ -27,7 +27,7 @@
         }
       ],
       "test_runner": "ctest",
-      "test_cmd": "ctest --test-dir build_out --output-on-failure -R 'playTests|fuzzer|zstreamtest' || ./build_out/tests/fuzzer -i50 -s1",
+      "test_cmd": "./build_out/tests/fuzzer -i50 -s1",
       "source_dir": "/data/nodelite/wmulti_polyglot/sources/facebook__zstd.54e9412d",
       "cold_build_ms": 10631.1,
       "b7_warm_ccache_ms": 10770.1,
@@ -66,7 +66,7 @@
         }
       ],
       "test_runner": "ctest",
-      "test_cmd": "ctest --test-dir build_out --output-on-failure -R 'playTests|fuzzer|zstreamtest' || ./build_out/tests/fuzzer -i50 -s1",
+      "test_cmd": "./build_out/tests/fuzzer -i50 -s1",
       "source_dir": "/data/nodelite/wmulti_polyglot/sources/facebook__zstd.eb3a7a38",
       "cold_build_ms": 10608.8,
       "b7_warm_ccache_ms": 3181.7,
@@ -105,7 +105,7 @@
         }
       ],
       "test_runner": "ctest",
-      "test_cmd": "ctest --test-dir build_out --output-on-failure -R 'playTests|fuzzer|zstreamtest' || ./build_out/tests/fuzzer -i50 -s1",
+      "test_cmd": "./build_out/tests/fuzzer -i50 -s1",
       "source_dir": "/data/nodelite/wmulti_polyglot/sources/facebook__zstd.517d8c98",
       "cold_build_ms": 10548.1,
       "b7_warm_ccache_ms": 10358.8,
@@ -144,7 +144,7 @@
         }
       ],
       "test_runner": "ctest",
-      "test_cmd": "ctest --test-dir build_out --output-on-failure -R 'playTests|fuzzer|zstreamtest' || ./build_out/tests/fuzzer -i50 -s1",
+      "test_cmd": "./build_out/tests/fuzzer -i50 -s1",
       "source_dir": "/data/nodelite/wmulti_polyglot/sources/facebook__zstd.d0e15f8d",
       "cold_build_ms": 10526.5,
       "b7_warm_ccache_ms": 10196.7,

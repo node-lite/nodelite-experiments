@@ -81,7 +81,7 @@ cd "$REPO_DIR"
 git rev-parse HEAD > freeze_git_sha.txt
 git diff --stat > freeze_git_diff_stat.txt
 
-# 1) 程序化校验全部 25 项必选单测 ID、0 fail、0 error、0 skip，并记录实际执行的沙箱后端分支
+# 1) 程序化校验全部 27 项必选单测 ID、0 fail、0 error、0 skip，并记录实际执行的沙箱后端分支
 /data/nodelite/venv/bin/python -W error::ResourceWarning - <<'PY'
 import json, os, shutil, subprocess, unittest
 from pathlib import Path
@@ -97,7 +97,7 @@ if has_bwrap_overlay and Path("/proc/mounts").exists():
 
 suite = unittest.defaultTestLoader.loadTestsFromName("nodelite_v3.tests.test_v3_suite")
 discovered = sorted(t.id().rsplit(".", 1)[-1] for g in suite for t in g)
-required = [f"test_{i:02d}_" for i in range(1, 26)]
+required = [f"test_{i:02d}_" for i in range(1, 28)]
 missing = [p for p in required if not any(name.startswith(p) for name in discovered)]
 assert not missing, f"Missing required tests: {missing}"
 res = unittest.TextTestRunner(verbosity=2).run(suite)
@@ -112,10 +112,11 @@ report = {
     "skipped": len(res.skipped),
 }
 print("UNIT_FREEZE_REPORT=" + json.dumps(report, ensure_ascii=False))
-assert res.testsRun >= 25 and res.wasSuccessful() and len(res.skipped) == 0, report
+assert res.testsRun >= 27 and res.wasSuccessful() and len(res.skipped) == 0, report
 PY
 
-# 2) 全部外部回归脚本：rev3 输入闭包 (3/3) + rev2 硬预算/pnpm (7/7) + 压平双模式 (各 3/3)
+# 2) 全部外部回归脚本：rev4 全栈审核 (23/23) + rev3 输入闭包 (3/3) + rev2 硬预算/pnpm (7/7) + 压平双模式 (各 3/3)
+/data/nodelite/venv/bin/python /data/nodelite/work_icml2027/scripts/check_nodelite_rev4.py "$REPO_DIR"
 /data/nodelite/venv/bin/python /data/nodelite/work_icml2027/scripts/check_nodelite_rev3_inputs.py "$REPO_DIR"
 /data/nodelite/venv/bin/python /data/nodelite/work_icml2027/scripts/check_nodelite_rev2.py "$REPO_DIR"
 /data/nodelite/venv/bin/python /data/nodelite/work_icml2027/scripts/check_nodelite_compaction.py "$REPO_DIR"
@@ -158,7 +159,7 @@ test "$LEFTOVER_MOUNTS" -eq 0
 | **`Wmulti-JS+Build`** | `B7` (整仓单层视图) | `29` | `87` | `□` | `□` | `□` | `□` | `□` | `□` |
 | **`Wmulti-JS+Build`** | **`NodeLite V3 (RG DAG)`** | `29` | `87` | `□` | `□` | `□` | **`□`** | **`□`** | **`□`** |
 | **`Wmulti-Python`** | `Docker` (per-commit images) | `8` | `24` | `—` | `—` | `□` | `□` | `□` | `0.0%` |
-| **`Wmulti-Python`** | `MiniSandbox` (官方实现) | `8` | `24` | `□` | `□` | `□` | `□` | `□` | `□` |
+| **`Wmulti-Python`** | `Tarball-Py` (`MiniSandbox-style`) | `8` | `24` | `□` | `□` | `□` | `□` | `□` | `□` |
 | **`Wmulti-Python`** | `B7` (整仓单层视图) | `8` | `24` | `□` | `□` | `□` | `□` | `□` | `□` |
 | **`Wmulti-Python`** | **`NodeLite V3 (RG DAG)`** | `8` | `24` | `□` | `□` | `□` | **`□`** | **`□`** | **`□`** |
 | **`Wmulti-C/C++`** | `Docker + ccache` (`2G`) | `8` | `24` | `—` | `—` | `□` | `□` | `□` | `0.0%` |
@@ -244,8 +245,8 @@ test "$LEFTOVER_MOUNTS" -eq 0
 
 | Ecosystem & Frozen Workload | Method | Completed / `N` | Env `B` / `ccache` (`GB`) | Ledger / Store Peak (`GB`) | Wall (`s`) ↓ | `Σ wait` (`s`) ↓ | Ready (`%`) ↑ | `×` vs `B7-G` ↑ |
 |---|---|---:|---|---:|---:|---:|---:|---:|
-| **Python** (`matplotlib` 4c + `django` 4c = `24 tasks`) | `Docker`, LRU | `□ / 24` | `□ / —` | `— / □` | `□` | `□` | `□` | `□` |
-| **Python** | `MiniSandbox` (官方实现) | `□ / 24` | `□ / —` | `— / □` | `□` | `□` | `□` | `□` |
+| **Python** (`astropy` 4c + `django` 4c = `24 tasks`) | `Docker`, LRU | `□ / 24` | `□ / —` | `— / □` | `□` | `□` | `□` | `□` |
+| **Python** | `Tarball-Py` (`MiniSandbox-style`), LRU | `□ / 24` | `□ / —` | `— / □` | `□` | `□` | `□` | `□` |
 | **Python** | `B7 + P2`, GDSF | `□ / 24` | `□ / —` | `□ / □` | `□` | `□` | `□` | `1.00×` |
 | **Python** | `P2 + RG`, W-GDSF | `□ / 24` | `□ / —` | `□ / □` | `□` | `□` | `□` | `□` |
 | **Python** | **`NodeLite V3`, F11-E** | **`□ / 24`** | `□ / —` | **`□ / □`** | **`□`** | **`□`** | **`□`** | **`□`** |
@@ -255,7 +256,7 @@ test "$LEFTOVER_MOUNTS" -eq 0
 | **C / C++** | `P2 + RG (Max-Jaccard)`, F11-E + `ccache` | `□ / 24` | `□ / 2.0` | `□ / □` | `□` | `□` | `□` | `□` |
 | **C / C++** | **`NodeLite V3`, F11-E + `ccache`** | **`□ / 24`** | `□ / 2.0` | **`□ / □`** | **`□`** | **`□`** | **`□`** | **`□`** |
 
-> *表注*：C/C++ 新增 **`P2 + RG (Max-Jaccard), F11-E + ccache`**（仅将 `enable_costdb_parent_select=False`，其余与 `NodeLite V3` 完全一致），用于在同一驱逐策略与同等 `ccache` 配额下直接检验 CostDB 是否自主放弃慢增量构建。
+> *表注*：C/C++ 新增 **`P2 + RG (Max-Jaccard), F11-E + ccache`**（仅将 `enable_costdb_parent_select=False`，其余与 `NodeLite V3` 完全一致），用于在同一驱逐策略与同等 `ccache` 配额下直接检验 CostDB 是否自主放弃慢增量构建。Python 表中 `Tarball-Py (MiniSandbox-style), LRU` 为本仓库自实现的有界 LRU 压包/解包基线（非官方上游 SWE-MiniSandbox 二进制，避免错误归因）；Python 冻结清单（`astropy` 4c + `django` 4c）因 RG 工作集 `194.2 MB` 仅为 B7 工作集 `1,008.4 MB` 的 1/5.2，满足预注册单档例外条件（`0.85 * rg_ws < max_single_b7`），因此固化单档中预算 `B_med = 1.85 * max_single_b7 = 324,904,755 B`（占 B7 工作集 32.2%）。
 
 ### 3.2 零上下文执行手册（Exp. 2：三档预算公式、上游构建路径与选样规则）
 0. **Step 2.1：同预算对比三档缓存上限正式推导与冻结规则（按生态分别冻结）**：
@@ -272,9 +273,9 @@ test "$LEFTOVER_MOUNTS" -eq 0
    - **`sveltejs/svelte`（4c + 自然历史反例 `b0374f88` = 5c）**：在 `roots[].build_commands` 配置真实编译器构建，实际产物路径以各提交 Rollup 配置 **`packages/svelte/compiler/index.js`** 为准（对照 `packages/svelte/package.json` 的 `exports` 映射，非 `packages/svelte/dist`！），单测实际调用编译器编译一段固定 `.svelte` 源码并断言编译结果，同时保留原 validator 单测与删产物负对照。*(对 `b0374f88` 按其实际运行分支如实记录，不强行预设必须触发校验失败回退！)*
    - **`prettier/prettier`（3c，未见 `yarn` 仓库）**：从 `SWE-PolyBench` 历史提交中按提交时间与完整 40 位 SHA 破平局选 3 个提交——其中 2 个必须在修复后解析器下产出**完全一致的 `DEP_ROOT` 节点 ID**（不仅 lockfile 相同），第 3 个明确指定目标父层、通过全部 4 项安全守卫且 `J >= 0.70`，并验证真实安装与 Jest 单测。
    - **`axios/axios`（3c）**、**`iamkun/dayjs`（4c，固定 `test/parse.test.js`，独立连跑 3 次验真）**、**`github-readme-stats`（4c）**。
-2. **Python `Wmulti-Python`（精确 8 Commit）**：
-   - 原生扩展仓（4c）：**首选 `matplotlib/matplotlib`**（已在审计中确认 2022–2024 直接有 2 对 `(dep_key, native_key)` 联合重复提交）；若改选 `scikit-learn`/`astropy`，须在全量历史提交中筛选；实测真 `venv` + `.so` 扩展编译与加载 + `pytest` 正/负例。
-   - 纯 Python 仓（4c）：**`django/django`**（47.5% 精确重复）或 `pytest-dev/pytest`，写死在冻结 `catalog.json` 中。
+2. **Python `Wmulti-Python`（精确 8 Commit，已冻结为 `astropy/astropy` 4c + `django/django` 4c）**：
+   - 原生扩展仓（4c）：**`astropy/astropy`**（在全量历史提交中选取，实测真 `venv` + Cython/C 扩展编译与加载 + `pytest` 正/负例）。
+   - 纯 Python 仓（4c）：**`django/django`**（47.5% 精确重复），已固化至 `wmulti_python_8.json`；因 `0.85 * rg_ws (165.1 MB) < max_single_b7 (175.6 MB)`，按预注册单档例外规则在 `icml_freeze_catalogs_and_budgets.py` 中确定性冻结 `B_med = 1.85 * max_single_b7 = 324,904,755 B`；Tarball 对照组明确标注为 **`Tarball-Py (MiniSandbox-style), LRU`**（`runner="tarball_py"`），不冒称官方上游实现。
 3. **C/C++ `Wmulti-C/C++`（精确 8 Commit，严禁提前手动关闭 `fmt`/`zstd` 增量）**：`facebook/zstd`（4c）+ `fmtlib/fmt`（4c；若含第 3 仓 `simdjson` 则单独建 12c 清单并在 Table 2C 同步注明）；**严禁根据试跑速度手工关掉 `fmt` 或 `zstd` 的 `incremental_commands`**，保持与 `P2 + RG (Max-Jaccard), F11-E + ccache` 对照组完全相同的增量候选条件，让 `CostDB` 与 `Max-Jaccard` 公平竞技；每次父层决策必须落盘记录候选父层集合、预估 `fresh_ms` 与 `delta_ms`、实际执行动作（`fresh`/`incremental`）、是否压平与是否校验回退；**凡论文主张某次 CostDB 拒绝慢增量节省了实际墙钟，必须额外从完全相同的缓存状态配对重放 `incremental` 与 `fresh` 两个动作，以实测差值而非预估差值报告**；**严禁将冷编 `32.6s` vs 命中挂载 `11.3ms` (`2,885×`) 作为 NodeLite 相对 B7 的端到端论文加速比**，只比较同预算同任务流总墙钟。全部 5 行（含 Docker）启用 `ccache_max_size="2G"` 并断言 `ccache -s` 非零调用、校验 `measure_dir_usage(CCACHE_DIR)` 峰值。
 4. **严格公平控制**：逐 Run 复制只读 `pm_cache_snapshot/` 私有副本；Docker 固定基础镜像 digest 与 BuildKit 配额并在驱逐前后核验回收字节；`Tarball-JS` 解压限流固定为 `max_unpack_concurrency = 8` 写入 `manifest.json`。
 

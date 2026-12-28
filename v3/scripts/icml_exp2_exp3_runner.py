@@ -45,7 +45,7 @@ from nodelite_v3.config import NodeLiteConfig
 from nodelite_v3.engine import NodeLiteEngine
 from nodelite_v3.models import BudgetExceededError, TaskRequest
 from nodelite_v3.runtime.base import SandboxHandle
-from nodelite_v3.storage_meter import measure_dir_usage
+from nodelite_v3.storage_meter import measure_dir_usage, statvfs_used_bytes
 from nodelite_v3.telemetry import HostResourceMonitor
 
 ROOT = Path("/data/nodelite")
@@ -283,7 +283,7 @@ def run_nodelite_variant(
 
 
 # ---------------------------------------------------------------------------
-# External Baseline 1: Tarball-JS (MiniSandbox-style) with Bounded LRU Cache
+# External Baseline 1: Tarball-JS / Tarball-Py (MiniSandbox-style) with Bounded LRU Cache
 # ---------------------------------------------------------------------------
 def run_tarball_js_lru(
     run_id: str,
@@ -293,6 +293,7 @@ def run_tarball_js_lru(
     pm_cache_snapshot: Optional[Path],
     fg_concurrency: int = 1,
     unpack_concurrency: int = 8,
+    method_label: str = "Tarball-JS (MiniSandbox-style), LRU",
 ) -> dict[str, Any]:
     """MiniSandbox-style tarball baseline: per-commit tar cache strictly bounded by LRU <= budget_bytes."""
     run_root = ROOT / "runs/icml2027_exec" / run_id
@@ -449,7 +450,7 @@ def run_tarball_js_lru(
         passed = sum(1 for r in records if r["rc"] == 0)
         return {
             "run_id": run_id,
-            "method": "Tarball-JS, LRU",
+            "method": method_label,
             "status": "OK" if passed == len(stream) else "incorrect",
             "budget_bytes": budget_bytes,
             "fg_concurrency": fg_concurrency,
@@ -478,7 +479,7 @@ def run_tarball_js_lru(
         }
     except BudgetExceededError as exc:
         host_tel = mon.stop()
-        return {"run_id": run_id, "method": "Tarball-JS, LRU", "status": "infeasible", "detail": str(exc), "budget_bytes": budget_bytes, "host_telemetry": host_tel}
+        return {"run_id": run_id, "method": method_label, "status": "infeasible", "detail": str(exc), "budget_bytes": budget_bytes, "host_telemetry": host_tel}
     finally:
         shutil.rmtree(run_root, ignore_errors=True)
 
@@ -514,6 +515,33 @@ def run_docker_lru(
 
     r_bsz = subprocess.run(["docker", "image", "inspect", base_image, "--format", "{{.Size}}"], capture_output=True, text=True)
     base_sz = int(r_bsz.stdout.strip()) if (r_bsz.returncode == 0 and r_bsz.stdout.strip().isdigit()) else 0
+
+    r_droot = subprocess.run(["docker", "info", "--format", "{{.DockerRootDir}}"], capture_output=True, text=True)
+    docker_root = Path(r_droot.stdout.strip()) if (r_droot.returncode == 0 and r_droot.stdout.strip()) else Path("/var/lib/docker")
+    docker_overlay2_dir = docker_root / "overlay2"
+    can_measure_overlay2 = docker_overlay2_dir.is_dir() and os.access(docker_overlay2_dir, os.R_OK)
+    base_overlay2_bytes = measure_dir_usage(docker_overlay2_dir).allocated_bytes if can_measure_overlay2 else None
+    base_docker_fs_used = statvfs_used_bytes(docker_root) if docker_root.exists() else None
+    peak_overlay2_delta_bytes: list[Optional[int]] = [0 if can_measure_overlay2 else None]
+    peak_docker_fs_delta_bytes: list[Optional[int]] = [0 if base_docker_fs_used is not None else None]
+
+    def _sample_docker_physical_storage() -> None:
+        if can_measure_overlay2 and base_overlay2_bytes is not None:
+            try:
+                cur_o2 = measure_dir_usage(docker_overlay2_dir).allocated_bytes
+                delta_o2 = max(0, cur_o2 - base_overlay2_bytes)
+                if peak_overlay2_delta_bytes[0] is None or delta_o2 > peak_overlay2_delta_bytes[0]:
+                    peak_overlay2_delta_bytes[0] = delta_o2
+            except Exception:
+                pass
+        if base_docker_fs_used is not None:
+            try:
+                cur_fs = statvfs_used_bytes(docker_root)
+                delta_fs = max(0, cur_fs - base_docker_fs_used)
+                if peak_docker_fs_delta_bytes[0] is None or delta_fs > peak_docker_fs_delta_bytes[0]:
+                    peak_docker_fs_delta_bytes[0] = delta_fs
+            except Exception:
+                pass
 
     cache_lock = threading.Lock()
     lru: OrderedDict[str, tuple[str, int]] = OrderedDict()  # profile_id -> (image_tag, unique_bytes)
@@ -624,6 +652,7 @@ def run_docker_lru(
                     evicted_bytes[0] += old_b
                 lru[pid] = (img_tag, sz)
                 cached_bytes[0] += sz
+            _sample_docker_physical_storage()
 
         wait_ms = (time.perf_counter() - t0) * 1000.0
         at0 = time.perf_counter()
@@ -672,11 +701,15 @@ def run_docker_lru(
         with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, fg_concurrency)) as ex:
             for f in [ex.submit(_run_one, it) for it in stream]:
                 f.result()
+        _sample_docker_physical_storage()
         wall_s = time.monotonic() - t_wall0
         host_tel = mon.stop()
         records.sort(key=lambda r: r["idx"])
         passed = sum(1 for r in records if r["rc"] == 0)
         cc_peak = measure_dir_usage(cc_priv).allocated_bytes if use_ccache else 0
+        # NEVER substitute Docker image ledger size for independent physical block measurement!
+        phys_peak = peak_overlay2_delta_bytes[0]
+        phys_source = "docker_overlay2_st_blocks_delta" if phys_peak is not None else "unavailable"
         return {
             "run_id": run_id,
             "method": "Docker + ccache, LRU" if use_ccache else "Docker, LRU",
@@ -698,7 +731,9 @@ def run_docker_lru(
             "evictions": evictions[0],
             "evicted_bytes": evicted_bytes[0],
             "peak_ledger_committed_bytes": host_tel["peak_ledger_committed_bytes"],
-            "peak_store_plus_staging_bytes": host_tel["peak_ledger_committed_bytes"],
+            "peak_store_plus_staging_bytes": phys_peak,
+            "peak_store_measurement": phys_source,
+            "peak_docker_fs_delta_bytes": peak_docker_fs_delta_bytes[0],
             "peak_scratch_bytes": host_tel["peak_scratch_bytes"],
             "ccache_peak_bytes": cc_peak,
             "budget_respected": host_tel["peak_ledger_committed_bytes"] <= budget_bytes,
@@ -866,8 +901,8 @@ def build_run_specs(manifest: dict[str, Any], seeds: list[int], suite_filter: se
                 )
                 if eco == "python":
                     add(
-                        f"python_Bmed_F1_MiniSandbox_s{seed}",
-                        dict(eco="python", stream_key="python", seed=seed, runner="tarball_js", label="MiniSandbox (Tarball-Py), LRU", budget=b_med, F=1, W=16),
+                        f"python_Bmed_F1_TarballPy_s{seed}",
+                        dict(eco="python", stream_key="python", seed=seed, runner="tarball_py", label="Tarball-Py (MiniSandbox-style), LRU", budget=b_med, F=1, W=16),
                     )
                 for label, preset in presets:
                     slug = preset.replace("+", "_").replace("-", "_")
@@ -941,7 +976,7 @@ def main() -> None:
                 window_size=sp["W"],
                 ccache_dir=(ROOT / "runs/icml2027_exec/ccache_flag") if sp["eco"] == "cpp" else None,
             )
-        elif sp["runner"] == "tarball_js":
+        elif sp["runner"] in ("tarball_js", "tarball_py"):
             res = run_tarball_js_lru(
                 run_id=rid,
                 budget_bytes=sp["budget"],
@@ -950,6 +985,7 @@ def main() -> None:
                 pm_cache_snapshot=pm_snap_by_eco[sp["eco"]],
                 fg_concurrency=sp["F"],
                 unpack_concurrency=int(manifest.get("tarball_unpack_concurrency", 8)),
+                method_label=sp["label"],
             )
         else:
             res = run_docker_lru(
@@ -975,7 +1011,9 @@ def main() -> None:
             f"  ==> DONE {rid}: status={res['status']} wall={res.get('wall_s')}s "
             f"wait={res.get('fg_wait_s')}s pass={res.get('tests_passed')}/{res.get('n_tasks')} "
             f"peak_ledger={res.get('peak_ledger_committed_bytes',0)/1e9:.2f}GB "
-            f"peak_store={res.get('peak_store_plus_staging_bytes',0)/1e9:.2f}GB",
+            f"peak_store={((res.get('peak_store_plus_staging_bytes') or 0)/1e9):.2f}GB"
+            if res.get("peak_store_plus_staging_bytes") is not None
+            else "peak_store=N/A",
             flush=True,
         )
 
