@@ -172,6 +172,15 @@ class NodeLiteConfig:
                 enable_costdb_dispatch=False,
                 eviction_policy="w_gdsf",
             ),
+            "P2+RG-MAXJ+F11-E": dict(
+                use_whole_tree_view=False,
+                enable_p2=True,
+                enable_rg_exact=True,
+                enable_rg_incremental=True,
+                enable_costdb_parent_select=False,
+                enable_costdb_dispatch=False,
+                eviction_policy="f11_e",
+            ),
             "NODELITE-V3": dict(
                 use_whole_tree_view=False,
                 enable_p2=True,

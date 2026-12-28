@@ -49,8 +49,9 @@
 - `costdb.py`：`CostDB`（已实现 `w_gdsf`、反事实仿真计时 `sim_calls / sim_total_s`、经验贝叶斯增量预测收缩 $w_{\text{obs}} = n/(n+0.5)$，并确保 `delta_build` 绝不污染 `warm_cache_build` 与 `_node_build_ms`）。
 - `pipeline_p2.py`：`SpaceLedger`（已实现 `lock_wait_s`、`transactional_evict_precheck` 与硬预算原子发布守卫，绝不允许超过 `B_max` 发布）+ `P2Pipeline`（已将自动压平归入 `delta_build` 端到端成本，并在校验失败回退全量时向 `warm_cache_build` 记真全量耗时、向 `delta_build` 记全流程失败惩罚）。
 - `engine.py`：`NodeLiteEngine.run_task_stream(tasks, exec_fn=..., window_size=16)`（`window_size` 为入参）。
-- `server.py`：当前仅含 `/health`、`/window/register`、`/batch/{create,exec,close}`，须在 Phase 0 补齐 5 后端并发 `/batch/eval` 与作业级隔离。
-- `tests/test_v3_suite.py`：**23 项自动化验收测试**（含 `test_15` W-GDSF 反向 $H$、`test_16` 事务预检开关、`test_17` 硬预算后置拒绝、`test_18` `pnpm-workspace.yaml` 子包失效、`test_19` 自动压平 CostDB 隔离与验证失败回退计时/内存预测、`test_20` CostDB 自主拒绝慢压平增量 vs Max-Jaccard 盲选对照、`test_21` JS 生命周期间接引用脚本闭包、`test_22` Python 递归 `-r/-c` requirements 与 extras、`test_23` C/C++ `config.h.in` 模板输入与 `build/cmake` 源码目录保留）。
+- `telemetry.py`：`HostResourceMonitor`（进程树 CPU/RSS、`/proc/<pid>/io` 进程级 I/O、可选 Docker daemon cgroup v2 归属，以及共享唯一 inode 去重的三层独立物理峰值：`peak_ledger_committed_bytes`、`peak_store_plus_staging_bytes` 严排 `rollouts/pm_cache/costdb.sqlite`、`peak_scratch_bytes`）与 `NvmlGpuMonitor`（1s `pynvml` 空闲采样与 `Allocated GPU-h`）。
+- `server.py`：`JobEvalCoordinator` + FastAPI 5 后端并发作业隔离评估服（`--job-id`/`--port`/`--store-root`/`--backend`/`--budget-bytes`/`--fg-concurrency`/`--pm-cache-snapshot`；`/health`、`/window/register`、`/batch/eval`、`/metrics`；显式 `EvalStatus` 8 态枚举、依赖作用域拒绝、`bug_patch | test_patch | pred_patch` 合并有效改动重编、受保护测试 ID/非空执行数检验与幂等 `rollout_id` 去重）。
+- `tests/test_v3_suite.py`：**25 项自动化验收测试**（含 `test_15` W-GDSF 反向 $H$、`test_16` 事务预检开关、`test_17` 硬预算后置拒绝、`test_18` `pnpm-workspace.yaml` 子包失效、`test_19` 自动压平 CostDB 隔离与验证失败回退计时/内存预测、`test_20` CostDB 自主拒绝慢压平增量 vs Max-Jaccard 盲选对照、`test_21` JS 生命周期间接引用脚本闭包与 `--ignore-scripts` 语义、`test_22` Python 递归 `-r/-c` requirements 与 extras、`test_23` C/C++ `config.h.in` 模板输入与 `build/cmake` 源码目录保留、`test_24` 三层物理占盘隔离与硬链接去重、`test_25` 5 后端合并改动重编/作用域守卫/幂等去重）。
 
 ---
 
@@ -65,14 +66,10 @@
 6. **已修复 Bug #6（C/C++ 模板/代码生成输入与 `build/cmake` 源码目录保留）**：`fingerprinting.py` 升级 `_collect_c_cpp_closure(..., build_output_dir=...)`，将 `.in` 模板、代码生成脚本与全部非文档/非媒体仓库输入纳入构建配置键，且显式保留源码仓库中检入的 `build/cmake`、`build/meson` 等构建脚本目录（如 `zstd`），仅排除实际 `target_subpath` 编译输出目录与纯文档（已通过 `test_23` + GPT `check_nodelite_rev3_inputs.py --case cpp` 连续 3 轮 `correct=True, same_input_hit=True`）。
 7. **已实现 Phase 0 算法开关与基线**：`eviction_policy="w_gdsf"`（`test_15` 含反向 $H$ 断言）、`transactional_evict_precheck`（`test_16`）与 `"P2+RG-MaxJ+LRU"` / `"P2+RG+W-GDSF"` / `"NodeLite-V3"` 预设。
 
-### 1.2 冻结代码前尚须在执行机完成的 3 项剩余工程补丁
-- **剩余项 A：新增 `nodelite_v3/telemetry.py`（严格区分口径）**：
-  - `HostResourceMonitor`：记录 `cpu_user_s`、`cpu_sys_s`、`peak_rss_mib`、进程 `/proc/<pid>/io` 读写字节（与设备 I/O 区分；对 Docker 另通过 cgroup `io.stat` / `docker stats` 明确 daemon 代执行归属），绝不把整机 `/proc/net/dev` 差值归给单实验。
-  - **三层独立磁盘峰值**：① `peak_ledger_committed_bytes` = `max_t(ready + reserved)`；② `peak_store_plus_staging_bytes` = `max_t(measure_dir_usage(layers + layers_extra + staging))`（**明确排除 `rollouts/`、`pm_cache/` 与 `costdb.sqlite`**，仅统计本次运行的缓存与构建暂存！）；③ `peak_scratch_bytes` = `max_t(measure_dir_usage(rollouts))`。另单独采样 GPU 端 1s `pynvml` 设备利用率产出 `nvml_gpu_idle_pct`。
-- **剩余项 B：升级 `nodelite_v3/server.py` 为 5 后端作业隔离并发执行服**：
-  - 启动参数：`--job-id <id> --port <p> --store-root <isolated_dir> --backend {docker, tarball_js, b7_p2_gdsf, p2_rg_w_gdsf, nodelite_v3} --budget-bytes <B> --fg-concurrency <F> --pm-cache-snapshot <path>`。
-  - 路由：`GET /health`、`POST /window/register`（固定接收当前步 + 下一步共 2 个 Step 清单）、`POST /batch/eval`（内部 `ThreadPoolExecutor` 并发执行，强制还原 buggy 状态 → 应用 `pred_patch` → 命中构建输入时在私有 `upperdir` 内隔离重编 → 执行目标与回归测试 → 清理，幂等 `rollout_id` 去重，显式状态码枚举 `PASS | FAIL | PATCH_APPLY_ERR | INVALID_SCOPE_PATCH | BUILD_ERR | TEST_NOT_FOUND | TIMEOUT | INFRA_EXC`）、`GET /metrics`。
-- **剩余项 C：编写 `scripts/icml_build_catalogs.py` 与统一跑数驱动**（按第 3.2 节上游真实构建路径构建冻结清单）。
+### 1.2 已完成的 Phase 0 工程件（`telemetry.py`、`server.py` 与全套 `icml_*.py` 驱动）
+- **已完成项 A（`nodelite_v3/telemetry.py` + `storage_meter.measure_paths_usage`）**：实现 `HostResourceMonitor`（`cpu_user_s`/`cpu_sys_s`/`peak_rss_mib`/进程 `/proc/<pid>/io`/Docker daemon cgroup v2 归属，绝不把整机 `/proc/net/dev` 归给单实验）、共享唯一 inode 去重的三层独立磁盘峰值（`peak_ledger_committed_bytes`、`peak_store_plus_staging_bytes` 严排 `rollouts/pm_cache/costdb.sqlite`、`peak_scratch_bytes`）与 `NvmlGpuMonitor`（已过 `test_24`）。
+- **已完成项 B（`nodelite_v3/server.py` 5 后端作业隔离并发评估服）**：完整支持 `--job-id --port --store-root --backend {docker, tarball_js, b7_p2_gdsf, p2_rg_w_gdsf, nodelite_v3} --budget-bytes --fg-concurrency --pm-cache-snapshot` 与 `/health`、`/window/register`、`/batch/eval`、`/metrics`，覆盖合并有效改动重编、依赖作用域拒绝、受保护测试检验与幂等 `rollout_id` 去重（已过 `test_25`）。
+- **已完成项 C（全套冻结与跑数驱动 `v3/scripts/icml_*.py`）**：`icml_freeze_catalogs_and_budgets.py`、`icml_exp1_static_storage.py`、`icml_exp2_exp3_runner.py`（精确去重 204 次 CPU 运行）、`icml_exp4_overlay_depth_microbench.py` 与 `icml_exp6_correctness_and_adversarial.py`。
 
 ### 1.3 两步冻结与强制门禁命令（程序化断言测试集 + 零残留安全计数）
 ```bash
@@ -84,7 +81,7 @@ cd "$REPO_DIR"
 git rev-parse HEAD > freeze_git_sha.txt
 git diff --stat > freeze_git_diff_stat.txt
 
-# 1) 程序化校验全部 23 项必选单测 ID、0 fail、0 error、0 skip，并记录实际执行的沙箱后端分支
+# 1) 程序化校验全部 25 项必选单测 ID、0 fail、0 error、0 skip，并记录实际执行的沙箱后端分支
 /data/nodelite/venv/bin/python -W error::ResourceWarning - <<'PY'
 import json, os, shutil, subprocess, unittest
 from pathlib import Path
@@ -100,7 +97,7 @@ if has_bwrap_overlay and Path("/proc/mounts").exists():
 
 suite = unittest.defaultTestLoader.loadTestsFromName("nodelite_v3.tests.test_v3_suite")
 discovered = sorted(t.id().rsplit(".", 1)[-1] for g in suite for t in g)
-required = [f"test_{i:02d}_" for i in range(1, 24)]
+required = [f"test_{i:02d}_" for i in range(1, 26)]
 missing = [p for p in required if not any(name.startswith(p) for name in discovered)]
 assert not missing, f"Missing required tests: {missing}"
 res = unittest.TextTestRunner(verbosity=2).run(suite)
@@ -115,7 +112,7 @@ report = {
     "skipped": len(res.skipped),
 }
 print("UNIT_FREEZE_REPORT=" + json.dumps(report, ensure_ascii=False))
-assert res.testsRun >= 23 and res.wasSuccessful() and len(res.skipped) == 0, report
+assert res.testsRun >= 25 and res.wasSuccessful() and len(res.skipped) == 0, report
 PY
 
 # 2) 全部外部回归脚本：rev3 输入闭包 (3/3) + rev2 硬预算/pnpm (7/7) + 压平双模式 (各 3/3)
@@ -567,7 +564,7 @@ test "$LEFTOVER_MOUNTS" -eq 0
 | **对抗注入 6a (C++ 头文件)** | C/C++ 公共 `.h` 头文件篡改 + 阴性对照 | Real `facebook/zstd` | `□` | `□` | `□` | 仅改被引用 `.h`→构建键变且重编结果与干净一致；改无关文档不重建 | `□` |
 | **对抗注入 6b (C++ 模板)** | C/C++ `config.h.in` 模板与 `build/cmake` 源码脚本目录 | `test_23` + `rev3_inputs(--case cpp)` | `□` | `□` | `□` | 仅改 `config.h.in` 或 `build/cmake/CMakeLists.txt`→构建键变并编译输出新值（同输入仍命中，改 README 不重建） | `□` |
 | **硬预算与压平契约** | 硬上限防越界 + 压平归属 + CostDB 自主拒慢增量 | `test_06/07/16/17/19/20` + `rev2(7/7)` + `compaction(3/3×2)` | `□` | `□` | `□` | 任意超限必拒发且 `layers/ready/peak <= B_max`；压平与回退归 `delta_build` 不污染全量且 CostDB 自主避慢增量 | `□` |
-| **物理存储与无泄漏** | 稀疏/硬链接 + `statvfs` + 全量 23 项套件 | `test_01..23` + `rev3_inputs(3/3)` | `□` | `□` | `□` | `23/23 PASS`、`-W error::ResourceWarning` 0 警告、`pins=0`、`mounts=0` | `□` |
+| **物理存储与无泄漏** | 稀疏/硬链接 + `statvfs` + 三层监控/评估服 + 全量 25 项套件 | `test_01..25` + `rev3_inputs(3/3)` | `□` | `□` | `□` | `25/25 PASS`、`-W error::ResourceWarning` 0 警告、`pins=0`、`mounts=0` | `□` |
 
 ### 7.2 零上下文执行手册（Exp. 6）
 - 编写 `/data/nodelite/scripts/icml_exp6_correctness_and_adversarial.py`，在冻结清单前先跑完三语言正/负例等价、Table 6A-Fallback 与 Table 6B 全部 **13 项**（每项对抗注入先证明目标仓确实读取被改文件再测阴性对照；并对正式三语言清单中凡含生命周期脚本、嵌套 requirements 或代码生成模板的真实提交额外补做热缓存复用 vs 独立干净构建配对验证），并在 Exp. 5 完成后把全部 1,800 个三模型留出集补丁送入双侧 `Verify-c` vs `Verify-n` 补齐 Table 6A 后三行，输出 `/data/nodelite/results/icml2027_final/exp6_correctness_adversarial.json`。

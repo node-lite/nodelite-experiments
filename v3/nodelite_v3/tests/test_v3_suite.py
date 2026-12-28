@@ -1522,6 +1522,17 @@ class TestNodeLiteV3AcceptanceSuite(unittest.TestCase):
         self.assertFalse(sp_da.supports_incremental)
         self.assertNotEqual(sp_da.node_id, sp_db.node_id)
 
+        # Explicitly passing --ignore-scripts disables lifecycle execution -> preserves exact & incremental reuse
+        prof_ign = {
+            "owner": "org", "repo": "ign", "commit": "c1", "profile_id": "org/ign@c1",
+            "package_manager": "npm",
+            "roots": [{"dependency_root": ".", "install_commands": ["npm install --ignore-scripts"]}],
+        }
+        sp_ia = build_profile_specs(prof_ign, dyn_a, cfg)[1][0]
+        sp_ib = build_profile_specs(prof_ign, dyn_b, cfg)[1][0]
+        self.assertTrue(sp_ia.supports_incremental)
+        self.assertEqual(sp_ia.node_id, sp_ib.node_id)
+
     # ------------------------------------------------------------------
     # Test 22: Python Recursive -r/-c Requirements, Cycle Safety & [docs] Extras Toggle
     # ------------------------------------------------------------------
@@ -1589,6 +1600,215 @@ class TestNodeLiteV3AcceptanceSuite(unittest.TestCase):
         self.assertNotEqual(n1, n2_tpl)
         # Checked-in build/cmake/CMakeLists.txt change MUST invalidate (not skipped as build output dir!)
         self.assertNotEqual(n1, n3_cmake)
+
+    # ------------------------------------------------------------------
+    # Test 24: Telemetry Three-Tier Disk Isolation (excludes rollouts/pm_cache/sqlite)
+    # ------------------------------------------------------------------
+    def test_24_telemetry_three_tier_disk_isolation(self) -> None:
+        from nodelite_v3.telemetry import HostResourceMonitor
+
+        sr = self.tmp / "t24_store"
+        for sub in ("layers", "layers_extra", "staging", "rollouts/r1", "pm_cache"):
+            (sr / sub).mkdir(parents=True, exist_ok=True)
+
+        # Write real allocated blocks into each directory
+        (sr / "layers" / "a.bin").write_bytes(b"A" * (128 * 1024))
+        # Hardlink across layers -> layers_extra MUST NOT double count
+        os.link(sr / "layers" / "a.bin", sr / "layers_extra" / "a_hl.bin")
+        (sr / "staging" / "s.bin").write_bytes(b"S" * (64 * 1024))
+        # Large files in rollouts, pm_cache, and costdb.sqlite MUST NOT pollute store_plus_staging
+        (sr / "rollouts" / "r1" / "scratch.bin").write_bytes(b"R" * (512 * 1024))
+        (sr / "pm_cache" / "pkg.tgz").write_bytes(b"P" * (1024 * 1024))
+        (sr / "costdb.sqlite").write_bytes(b"D" * (256 * 1024))
+
+        ledger_val = [200 * 1024]
+        mon = HostResourceMonitor(
+            store_root=sr,
+            ledger_bytes_fn=lambda: ledger_val[0],
+            interval_s=0.1,
+            disk_sample_every_n=1,
+        )
+        mon.start()
+        snap = mon.record_disk_snapshot()
+        summary = mon.stop()
+
+        # Store + staging should be roughly 192 KiB (+ dir blocks), definitely < 320 KiB
+        # (well below the 1024 KiB pm_cache + 512 KiB rollouts + 256 KiB sqlite!)
+        self.assertEqual(snap.ledger_committed_bytes, 200 * 1024)
+        self.assertGreaterEqual(snap.store_plus_staging_bytes, 192 * 1024)
+        self.assertLess(snap.store_plus_staging_bytes, 320 * 1024)
+        self.assertGreaterEqual(snap.scratch_bytes, 512 * 1024)
+        self.assertLess(snap.scratch_bytes, 700 * 1024)
+        self.assertEqual(summary["peak_ledger_committed_bytes"], 200 * 1024)
+        self.assertEqual(summary["store_plus_staging_excludes"], ["rollouts", "pm_cache", "costdb.sqlite"])
+
+    # ------------------------------------------------------------------
+    # Test 25: 5-Backend Eval Server Combined-Diff Rebuild, Scope Guard & Idempotency
+    # ------------------------------------------------------------------
+    def test_25_server_combined_diff_scope_rebuild_and_idempotency(self) -> None:
+        from nodelite_v3.server import (
+            EvalItemRequest,
+            EvalStatus,
+            JobEvalCoordinator,
+            ServerJobConfig,
+        )
+
+        base = self.tmp / "t25"
+        repo = base / "repo"
+        (repo / "src").mkdir(parents=True, exist_ok=True)
+        (repo / "dist").mkdir(parents=True, exist_ok=True)
+        (repo / "src" / "val.txt").write_text("GOOD\n", encoding="utf-8")
+        (repo / "dist" / "out.txt").write_text("GOOD\n", encoding="utf-8")
+        (repo / "README.md").write_text("hello\n", encoding="utf-8")
+        (repo / "package.json").write_text(json.dumps({"name": "demo", "version": "1.0.0"}), encoding="utf-8")
+        (repo / "package-lock.json").write_text(json.dumps({"name": "demo", "lockfileVersion": 3, "packages": {"": {"name": "demo"}}}), encoding="utf-8")
+
+        # Create read-only pm_cache snapshot to verify private copy isolation
+        snap_pm = base / "pm_snapshot"
+        snap_pm.mkdir(parents=True, exist_ok=True)
+        (snap_pm / "marker.txt").write_text("SNAP_OK\n", encoding="utf-8")
+
+        profile = {
+            "profile_id": "org/demo@c1",
+            "owner": "org",
+            "repo": "demo",
+            "commit": "c1",
+            "package_manager": "npm",
+            "roots": [
+                {
+                    "dependency_root": ".",
+                    "install_commands": ["true"],
+                    "build_commands": ["cp src/val.txt dist/out.txt"],
+                    "build_input_paths": ["src"],
+                }
+            ],
+        }
+
+        def fake_builder(spec, stage_work, parent_stack, is_inc, cancel_ev):
+            out = stage_work / "out"
+            out.mkdir(parents=True, exist_ok=True)
+            if spec.kind == NodeKind.BUILD_ARTIFACT:
+                (out / "dist").mkdir(parents=True, exist_ok=True)
+                (out / "dist" / "out.txt").write_text("GOOD\n", encoding="utf-8")
+            else:
+                (out / "ok.txt").write_text("dep\n", encoding="utf-8")
+            return out, True
+
+        bug_patch = (
+            "diff --git a/src/val.txt b/src/val.txt\n"
+            "--- a/src/val.txt\n"
+            "+++ b/src/val.txt\n"
+            "@@ -1 +1 @@\n"
+            "-GOOD\n"
+            "+BUGGY\n"
+        )
+        gold_patch = (
+            "diff --git a/src/val.txt b/src/val.txt\n"
+            "--- a/src/val.txt\n"
+            "+++ b/src/val.txt\n"
+            "@@ -1 +1 @@\n"
+            "-BUGGY\n"
+            "+GOOD\n"
+        )
+        readme_patch = (
+            "diff --git a/README.md b/README.md\n"
+            "--- a/README.md\n"
+            "+++ b/README.md\n"
+            "@@ -1 +1 @@\n"
+            "-hello\n"
+            "+hello world\n"
+        )
+        bad_scope_patch = (
+            "diff --git a/package.json b/package.json\n"
+            "--- a/package.json\n"
+            "+++ b/package.json\n"
+            "@@ -1 +1 @@\n"
+            '-{"name": "demo", "version": "1.0.0"}\n'
+            '+{"name": "demo", "version": "1.0.1"}\n'
+        )
+        test_cmd = (
+            'v=$(cat dist/out.txt); echo "TEST_ID=prot_check"; '
+            'if [ "$v" = "GOOD" ]; then echo "1 passing"; exit 0; else echo "1 failing"; exit 1; fi'
+        )
+
+        coord = JobEvalCoordinator(
+            ServerJobConfig(
+                job_id="job-t25",
+                backend="nodelite_v3",
+                store_root=base / "job_store",
+                budget_bytes=256 * 1024 * 1024,
+                fg_concurrency=4,
+                pm_cache_snapshot=snap_pm,
+                backend_mode="mock",
+            ),
+            custom_builder=fake_builder,
+        )
+        try:
+            self.assertTrue((coord.private_pm_cache / "marker.txt").is_file())
+            batch = coord.evaluate_batch(
+                [
+                    # 1. bug_patch-only + empty pred_patch -> MUST rebuild dist/out.txt from BUGGY & FAIL!
+                    EvalItemRequest(
+                        rollout_id="r-empty", task_id="t1", profile=profile, source_dir=str(repo),
+                        bug_patch=bug_patch, pred_patch="", test_cmd=test_cmd,
+                        required_test_ids=["TEST_ID=prot_check"], min_executed_tests=1,
+                    ),
+                    # 2. bug_patch + irrelevant README pred_patch -> combined diff hits src/ -> rebuild & FAIL!
+                    EvalItemRequest(
+                        rollout_id="r-readme", task_id="t1", profile=profile, source_dir=str(repo),
+                        bug_patch=bug_patch, pred_patch=readme_patch, test_cmd=test_cmd,
+                        required_test_ids=["TEST_ID=prot_check"], min_executed_tests=1,
+                    ),
+                    # 3. bug_patch + gold_patch -> rebuilds GOOD & PASS!
+                    EvalItemRequest(
+                        rollout_id="r-gold", task_id="t1", profile=profile, source_dir=str(repo),
+                        bug_patch=bug_patch, pred_patch=gold_patch, test_cmd=test_cmd,
+                        required_test_ids=["TEST_ID=prot_check"], min_executed_tests=1,
+                    ),
+                    # 4. pred_patch touches package.json -> INVALID_SCOPE_PATCH
+                    EvalItemRequest(
+                        rollout_id="r-scope", task_id="t1", profile=profile, source_dir=str(repo),
+                        bug_patch=bug_patch, pred_patch=bad_scope_patch, test_cmd=test_cmd,
+                        required_test_ids=["TEST_ID=prot_check"], min_executed_tests=1,
+                    ),
+                    # 5. Missing protected test ID -> TEST_NOT_FOUND
+                    EvalItemRequest(
+                        rollout_id="r-missing-id", task_id="t1", profile=profile, source_dir=str(repo),
+                        bug_patch=bug_patch, pred_patch=gold_patch, test_cmd="echo '1 passing'",
+                        required_test_ids=["TEST_ID=prot_check"], min_executed_tests=1,
+                    ),
+                ]
+            )
+            by_id = {r["rollout_id"]: r for r in batch["results"]}
+            self.assertEqual(by_id["r-empty"]["status"], EvalStatus.FAIL.value)
+            self.assertTrue(by_id["r-empty"]["rebuilt"])
+            self.assertEqual(by_id["r-readme"]["status"], EvalStatus.FAIL.value)
+            self.assertTrue(by_id["r-readme"]["rebuilt"])
+            self.assertEqual(by_id["r-gold"]["status"], EvalStatus.PASS.value)
+            self.assertEqual(by_id["r-gold"]["reward"], 1.0)
+            self.assertTrue(by_id["r-gold"]["rebuilt"])
+            self.assertEqual(by_id["r-scope"]["status"], EvalStatus.INVALID_SCOPE_PATCH.value)
+            self.assertEqual(by_id["r-scope"]["reward"], 0.0)
+            self.assertEqual(by_id["r-missing-id"]["status"], EvalStatus.TEST_NOT_FOUND.value)
+            # Only PASS + FAIL count as Valid Traj (3 out of 5)
+            self.assertEqual(batch["valid_traj_count"], 3)
+
+            # 6. Idempotent rollout_id retry returns cached result without double-counting
+            dup = coord.evaluate_item(
+                EvalItemRequest(
+                    rollout_id="r-gold", task_id="t1", profile=profile, source_dir=str(repo),
+                    bug_patch=bug_patch, pred_patch=gold_patch, test_cmd=test_cmd,
+                )
+            )
+            self.assertTrue(dup.deduplicated)
+            self.assertEqual(dup.status, EvalStatus.PASS.value)
+
+            snap = coord.metrics_snapshot()
+            self.assertEqual(snap["unique_rollouts_evaluated"], 5)
+            self.assertEqual(snap["valid_traj_total"], 3)
+            self.assertIn("peak_store_plus_staging_bytes", snap["host_telemetry"])
+        finally:
+            coord.close()
 
 
 if __name__ == "__main__":

@@ -429,7 +429,25 @@ def _trace_js_lifecycle_closure(
     return blobs, statically_closed
 
 
-def _parse_manifest_closure(source_dir: Path, root_dir: Path) -> dict[str, Any]:
+def _install_cmds_ignore_scripts(install_cmds: list[str]) -> bool:
+    """Return True iff every install command explicitly disables lifecycle scripts via --ignore-scripts."""
+    if not install_cmds:
+        return False
+    for cmd in install_cmds:
+        try:
+            toks = shlex.split(cmd)
+        except ValueError:
+            toks = cmd.split()
+        if "--ignore-scripts" not in toks:
+            return False
+    return True
+
+
+def _parse_manifest_closure(
+    source_dir: Path,
+    root_dir: Path,
+    ignore_scripts: bool = False,
+) -> dict[str, Any]:
     pj = root_dir / "package.json"
     if not pj.is_file():
         return {
@@ -455,8 +473,13 @@ def _parse_manifest_closure(source_dir: Path, root_dir: Path) -> dict[str, Any]:
     scripts = data.get("scripts") if isinstance(data.get("scripts"), dict) else {}
     lifecycle = {k: scripts[k] for k in LIFECYCLE_KEYS if k in scripts}
 
-    # Transitively trace referenced local scripts & static imports (with conservative fallback if unclosed)
-    lifecycle_blobs, lifecycle_closed = _trace_js_lifecycle_closure(source_dir, root_dir, lifecycle)
+    if ignore_scripts:
+        # Install commands explicitly pass --ignore-scripts: lifecycle hooks do not execute
+        lifecycle_blobs = {"__ignore_scripts__": "true"}
+        lifecycle_closed = True
+    else:
+        # Transitively trace referenced local scripts & static imports (with conservative fallback if unclosed)
+        lifecycle_blobs, lifecycle_closed = _trace_js_lifecycle_closure(source_dir, root_dir, lifecycle)
 
     dep_fields: dict[str, Any] = {}
     dep_specs: set[str] = set()
@@ -1419,7 +1442,9 @@ def build_profile_specs(
         for r in roots:
             dr = r.get("dependency_root", ".")
             rd = source_dir if dr == "." else source_dir / dr
-            mc = _parse_manifest_closure(source_dir, rd)
+            rcmds = list(r.get("install_commands", []))
+            icmds_wt, _ = _split_install_and_build_cmds(rcmds)
+            mc = _parse_manifest_closure(source_dir, rd, ignore_scripts=_install_cmds_ignore_scripts(icmds_wt or rcmds))
             lc_hashes.append(mc["lifecycle_hash"])
             loc_hashes.append(mc["local_deps_hash"])
             lock_sha = ""
@@ -1483,7 +1508,12 @@ def build_profile_specs(
             r_pm_ver = str(r.get("package_manager_version") or pm_ver)
             r_rt_key = host_runtime_key(lang, node_ver, r_pm, r_pm_ver)
             pm_cfg_h = _hash_pm_configs(source_dir, rd)
-            mc = _parse_manifest_closure(source_dir, rd)
+            raw_cmds = list(r.get("install_commands", ["npm install"]))
+            install_cmds, split_build_cmds = _split_install_and_build_cmds(raw_cmds)
+            if not install_cmds:
+                install_cmds = raw_cmds
+            build_cmds = split_build_cmds + list(r.get("build_commands", []))
+            mc = _parse_manifest_closure(source_dir, rd, ignore_scripts=_install_cmds_ignore_scripts(install_cmds))
 
             lock_sha = ""
             lock_name = None
@@ -1505,12 +1535,6 @@ def build_profile_specs(
                 pkgs = parse_lockfile_packages(lock_name, raw)
             if not pkgs:
                 pkgs = mc["dep_specs"]
-
-            raw_cmds = list(r.get("install_commands", ["npm install"]))
-            install_cmds, split_build_cmds = _split_install_and_build_cmds(raw_cmds)
-            if not install_cmds:
-                install_cmds = raw_cmds
-            build_cmds = split_build_cmds + list(r.get("build_commands", []))
 
             install_norm = " && ".join(install_cmds)
             # If enable_rg_exact is False (e.g. F00 / F01), salt by commit so cross-commit exact reuse is disabled

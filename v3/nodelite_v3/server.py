@@ -1,27 +1,976 @@
-"""Batch HTTP Execution Server for NodeLite V3 (Rev. 3.1 Section 6.1)."""
+"""5-Backend Job-Isolated Concurrent Evaluation Server for NodeLite V3 (Rev. 4).
+
+Implements Rev. 4 Section 1.2 (Item B) & Section 6.2:
+  - Strict job-level isolation: dedicated `job_id`, `store_root`, `costdb.sqlite`,
+    port, and private copy of read-only `pm_cache_snapshot`.
+  - Uniform 5-backend support:
+      `docker`, `tarball_js`, `b7_p2_gdsf`, `p2_rg_w_gdsf`, `nodelite_v3`
+  - Uniform scoring protocol shared identically across all 5 backends:
+      1. Explicit `EvalStatus` enum:
+         PASS | FAIL | PATCH_APPLY_ERR | INVALID_SCOPE_PATCH | BUILD_ERR |
+         TEST_NOT_FOUND | TIMEOUT | INFRA_EXC
+      2. Scope guard on `pred_patch`: rejects edits to dependency manifests/lockfiles
+         as `INVALID_SCOPE_PATCH` (reward=0.0, bucketed separately from Valid Traj).
+      3. Combined effective diff (`bug_patch` | `test_patch` | `pred_patch`) rebuild
+         trigger: if any touched file hits build inputs, runs exact profile rebuild
+         commands inside the rollout's private writable workspace (`upperdir`) BEFORE
+         running tests (counting rebuild time into `test_exec_ms`). Covers bug_patch-only,
+         empty model patch, and irrelevant-file edits identically across all backends.
+      4. Protected test ID & non-empty execution count verification (`TEST_NOT_FOUND`).
+      5. Idempotent `rollout_id` deduplication across retried HTTP calls.
+  - Endpoints:
+      GET  /health
+      POST /window/register
+      POST /batch/eval
+      GET  /metrics
+      POST /batch/create, /batch/exec, /batch/close (backward-compatible)
+"""
 
 from __future__ import annotations
 
+import argparse
+import concurrent.futures
+import fnmatch
+import os
+import posixpath
+import re
+import shutil
+import subprocess
+import threading
+import time
+import uuid
+from dataclasses import asdict, dataclass, field
+from enum import Enum
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable, Optional
 
 from .config import NodeLiteConfig
 from .engine import NodeLiteEngine
-from .models import TaskRequest
+from .models import BudgetExceededError, ExecResult, TaskRequest
+from .storage_meter import measure_dir_usage
+from .telemetry import HostResourceMonitor
 
 
-def create_app(engine: NodeLiteEngine):
-    """Create a FastAPI app exposing /health, /window/register, /batch/{create,exec,evaluate,close}."""
+class EvalStatus(str, Enum):
+    PASS = "PASS"
+    FAIL = "FAIL"
+    PATCH_APPLY_ERR = "PATCH_APPLY_ERR"
+    INVALID_SCOPE_PATCH = "INVALID_SCOPE_PATCH"
+    BUILD_ERR = "BUILD_ERR"
+    TEST_NOT_FOUND = "TEST_NOT_FOUND"
+    TIMEOUT = "TIMEOUT"
+    INFRA_EXC = "INFRA_EXC"
+
+
+VALID_TRAJ_STATUSES = frozenset({EvalStatus.PASS.value, EvalStatus.FAIL.value})
+
+_DEPENDENCY_BASENAMES = frozenset(
+    {
+        "package.json",
+        "package-lock.json",
+        "npm-shrinkwrap.json",
+        "pnpm-lock.yaml",
+        "yarn.lock",
+        "bun.lockb",
+        "bun.lock",
+        ".npmrc",
+        ".yarnrc",
+        ".yarnrc.yml",
+        "pnpm-workspace.yaml",
+        "pyproject.toml",
+        "setup.cfg",
+        "setup.py",
+        "poetry.lock",
+        "uv.lock",
+        "pipfile",
+        "pipfile.lock",
+        "cmakelists.txt",
+        "meson.build",
+    }
+)
+
+_NON_BUILD_PREFIXES = ("test/", "tests/", "__tests__/", "docs/", "doc/", ".github/", ".vscode/")
+_NON_BUILD_EXTS = frozenset({".md", ".rst", ".txt", ".png", ".jpg", ".jpeg", ".gif", ".svg", ".pdf"})
+
+
+def extract_patch_touched_files(patch_text: str) -> set[str]:
+    """Extract normalized repo-relative paths touched by a unified diff."""
+    if not patch_text or not patch_text.strip():
+        return set()
+    touched: set[str] = set()
+    for line in patch_text.splitlines():
+        if line.startswith("diff --git "):
+            parts = line.split()
+            if len(parts) >= 4:
+                for raw in (parts[2], parts[3]):
+                    norm = _norm_diff_path(raw)
+                    if norm:
+                        touched.add(norm)
+        elif line.startswith("+++ ") or line.startswith("--- "):
+            raw = line[4:].split("\t", 1)[0].strip()
+            norm = _norm_diff_path(raw)
+            if norm:
+                touched.add(norm)
+    return touched
+
+
+def _norm_diff_path(raw: str) -> str:
+    if not raw or raw == "/dev/null":
+        return ""
+    s = raw.strip().strip('"').replace("\\", "/")
+    if s.startswith("a/") or s.startswith("b/"):
+        s = s[2:]
+    s = posixpath.normpath(s)
+    if s in ("", ".", "/dev/null") or s.startswith(".."):
+        return ""
+    return s
+
+
+def is_dependency_declaration_path(rel_path: str) -> bool:
+    """Return True if modifying `rel_path` violates dependency-scope boundaries."""
+    norm = _norm_diff_path(rel_path)
+    if not norm:
+        return False
+    base = posixpath.basename(norm).lower()
+    if base in _DEPENDENCY_BASENAMES:
+        return True
+    if (base.startswith("requirements") or base.startswith("constraints")) and base.endswith(".txt"):
+        return True
+    return False
+
+
+def collect_profile_build_commands(profile: dict[str, Any]) -> list[tuple[str, str]]:
+    """Return ordered list of `(dependency_root, cmd)` build commands for a profile."""
+    cmds: list[tuple[str, str]] = []
+    for c in profile.get("rebuild_commands", []) or []:
+        if str(c).strip():
+            cmds.append((".", str(c).strip()))
+    if cmds:
+        return cmds
+    for r in profile.get("roots", []) or []:
+        dr = str(r.get("dependency_root", "."))
+        for c in r.get("build_commands", []) or []:
+            if str(c).strip():
+                cmds.append((dr, str(c).strip()))
+    return cmds
+
+
+def should_rebuild_for_combined_diff(
+    combined_files: set[str],
+    profile: dict[str, Any],
+    force_rebuild: bool = False,
+) -> bool:
+    """Decide whether the combined effective diff (`bug_patch | test_patch | pred_patch`) hits build inputs."""
+    build_cmds = collect_profile_build_commands(profile)
+    if not build_cmds:
+        return False
+    if force_rebuild:
+        return True
+    if not combined_files:
+        return False
+
+    explicit_globs: list[str] = []
+    for g in profile.get("build_trigger_globs", []) or []:
+        explicit_globs.append(str(g))
+    for r in profile.get("roots", []) or []:
+        for g in r.get("build_trigger_globs", []) or []:
+            explicit_globs.append(str(g))
+        for p in r.get("build_input_paths", []) or []:
+            p_norm = str(p).rstrip("/")
+            explicit_globs.append(p_norm)
+            explicit_globs.append(f"{p_norm}/*")
+            explicit_globs.append(f"{p_norm}/**")
+
+    if explicit_globs:
+        for f in combined_files:
+            for g in explicit_globs:
+                g_clean = g.rstrip("/")
+                if fnmatch.fnmatch(f, g_clean) or f == g_clean or f.startswith(g_clean + "/"):
+                    return True
+                if g_clean.endswith("/**"):
+                    prefix = g_clean[:-3].rstrip("/")
+                    if f == prefix or f.startswith(prefix + "/"):
+                        return True
+        return False
+
+    # Default heuristic when build_commands exist without explicit globs:
+    # any file outside pure docs/tests triggers rebuild (conservative against stale artifacts).
+    for f in combined_files:
+        fl = f.lower()
+        base = posixpath.basename(fl)
+        if base.startswith("readme") or base.startswith("license") or base.startswith("changelog"):
+            continue
+        if any(fl.startswith(pref) for pref in _NON_BUILD_PREFIXES):
+            continue
+        _, ext = posixpath.splitext(fl)
+        if ext in _NON_BUILD_EXTS:
+            continue
+        return True
+    return False
+
+
+def parse_executed_test_count(output: str, custom_regex: str = "") -> int:
+    """Best-effort parser for executed test counts across Mocha, Jest, Vitest, pytest, TAP, CTest."""
+    if not output:
+        return 0
+    if custom_regex:
+        m = re.search(custom_regex, output, re.M)
+        if m:
+            try:
+                return int(m.group(1))
+            except Exception:
+                pass
+
+    total = 0
+    # Mocha / Vitest / Jest: "5 passing", "2 failing", "1 pending"
+    mocha_hits = re.findall(r"\b(\d+)\s+(?:passing|failing|passed|failed|errors?)\b", output, re.I)
+    if mocha_hits:
+        total = max(total, sum(int(x) for x in mocha_hits))
+
+    # Jest summary: "Tests: 1 failed, 3 passed, 4 total"
+    m_jest = re.search(r"Tests:\s+.*?(\d+)\s+total\b", output)
+    if m_jest:
+        total = max(total, int(m_jest.group(1)))
+
+    # TAP / node --test: "# tests 12" or "1..12"
+    m_tap = re.search(r"(?:^#\s*tests\s+(\d+)|^1\.\.(\d+))", output, re.M)
+    if m_tap:
+        val = int(m_tap.group(1) or m_tap.group(2))
+        total = max(total, val)
+
+    # CTest: "100% tests passed, 0 tests failed out of 12"
+    m_ctest = re.search(r"out of\s+(\d+)\b", output, re.I)
+    if m_ctest:
+        total = max(total, int(m_ctest.group(1)))
+
+    # Explicit marker from custom harnesses: "EXECUTED_TESTS=4"
+    m_exp = re.search(r"EXECUTED_TESTS\s*=\s*(\d+)", output)
+    if m_exp:
+        total = max(total, int(m_exp.group(1)))
+
+    return total
+
+
+def verify_protected_tests(
+    output: str,
+    required_test_ids: list[str],
+    min_executed_tests: int = 1,
+    custom_regex: str = "",
+) -> tuple[bool, int, list[str]]:
+    """Verify non-empty executed test count and presence of all protected test IDs."""
+    executed = parse_executed_test_count(output, custom_regex=custom_regex)
+    missing = [tid for tid in required_test_ids if tid and tid not in output]
+    ok = (executed >= min_executed_tests) and (len(missing) == 0)
+    return ok, executed, missing
+
+
+@dataclass
+class ServerJobConfig:
+    job_id: str
+    backend: str  # docker | tarball_js | b7_p2_gdsf | p2_rg_w_gdsf | nodelite_v3
+    store_root: Path
+    budget_bytes: int
+    fg_concurrency: int = 16
+    pm_cache_snapshot: Optional[Path] = None
+    backend_mode: str = "auto"  # auto | overlay_priv | overlay_bwrap | mock
+    tarball_unpack_concurrency: int = 8
+    port: int = 8443
+    host: str = "0.0.0.0"
+
+
+@dataclass
+class EvalItemRequest:
+    rollout_id: str
+    task_id: str
+    profile: dict[str, Any]
+    source_dir: str
+    bug_patch: str = ""
+    test_patch: str = ""
+    pred_patch: str = ""
+    test_cmd: str = ""
+    regression_cmd: str = ""
+    required_test_ids: list[str] = field(default_factory=list)
+    min_executed_tests: int = 0
+    test_count_regex: str = ""
+    timeout_s: int = 180
+    force_rebuild: bool = False
+
+
+@dataclass
+class EvalItemResult:
+    rollout_id: str
+    task_id: str
+    backend: str
+    status: str
+    reward: float
+    cache_hit: bool = False
+    rebuilt: bool = False
+    wait_ms: float = 0.0
+    attach_ms: float = 0.0
+    rebuild_ms: float = 0.0
+    test_exec_ms: float = 0.0
+    cleanup_ms: float = 0.0
+    executed_tests: int = 0
+    missing_protected_ids: list[str] = field(default_factory=list)
+    touched_scope_violations: list[str] = field(default_factory=list)
+    combined_touched_files: list[str] = field(default_factory=list)
+    detail: str = ""
+    stdout_tail: str = ""
+    stderr_tail: str = ""
+    deduplicated: bool = False
+
+    def to_dict(self) -> dict[str, Any]:
+        return asdict(self)
+
+
+def _auto_detect_backend_mode() -> str:
+    if os.name == "posix" and hasattr(os, "geteuid") and os.geteuid() == 0 and Path("/proc/mounts").exists():
+        return "overlay_priv"
+    if shutil.which("bwrap") is not None and Path("/proc/mounts").exists():
+        r = subprocess.run(["bwrap", "--help"], capture_output=True, text=True)
+        if "--overlay-src" in (r.stdout + r.stderr):
+            return "overlay_bwrap"
+    return "mock"
+
+
+def _apply_patch_in_dir(ws: Path, patch_text: str) -> tuple[bool, str]:
+    if not patch_text or not patch_text.strip():
+        return True, ""
+    p = subprocess.run(
+        ["git", "apply", "--whitespace=nowarn", "-"],
+        input=patch_text,
+        cwd=str(ws),
+        text=True,
+        capture_output=True,
+    )
+    if p.returncode == 0:
+        return True, ""
+    p2 = subprocess.run(
+        ["patch", "-p1", "--batch", "--forward"],
+        input=patch_text,
+        cwd=str(ws),
+        text=True,
+        capture_output=True,
+    )
+    if p2.returncode == 0:
+        return True, ""
+    return False, (p.stderr or p2.stderr or "patch apply failed")[:600]
+
+
+class JobEvalCoordinator:
+    """Job-isolated concurrent evaluation coordinator powering all 5 backends identically."""
+
+    SUPPORTED_BACKENDS = frozenset({"docker", "tarball_js", "b7_p2_gdsf", "p2_rg_w_gdsf", "nodelite_v3"})
+
+    def __init__(
+        self,
+        job_cfg: ServerJobConfig,
+        engine: Optional[NodeLiteEngine] = None,
+        custom_builder: Optional[Callable[..., Any]] = None,
+    ) -> None:
+        if job_cfg.backend not in self.SUPPORTED_BACKENDS:
+            raise ValueError(f"Unsupported backend {job_cfg.backend!r}; expected one of {sorted(self.SUPPORTED_BACKENDS)}")
+        self.job_cfg = job_cfg
+        self.job_cfg.store_root = Path(job_cfg.store_root)
+        self.job_cfg.store_root.mkdir(parents=True, exist_ok=True)
+
+        # Copy read-only pm_cache_snapshot into job-private writable directory (strict isolation!)
+        self.private_pm_cache = self.job_cfg.store_root / "pm_cache_priv"
+        if job_cfg.pm_cache_snapshot is not None and Path(job_cfg.pm_cache_snapshot).is_dir():
+            if not self.private_pm_cache.exists():
+                shutil.copytree(job_cfg.pm_cache_snapshot, self.private_pm_cache, symlinks=True)
+
+        self._backend_mode = (
+            _auto_detect_backend_mode() if job_cfg.backend_mode == "auto" else job_cfg.backend_mode
+        )
+        self.engine: Optional[NodeLiteEngine] = engine
+        if self.engine is None and job_cfg.backend in ("b7_p2_gdsf", "p2_rg_w_gdsf", "nodelite_v3"):
+            preset_map = {
+                "b7_p2_gdsf": "B7+P2+GDSF",
+                "p2_rg_w_gdsf": "P2+RG+W-GDSF",
+                "nodelite_v3": "NodeLite-V3",
+            }
+            nl_cfg = NodeLiteConfig.preset(
+                preset_map[job_cfg.backend],
+                store_root=self.job_cfg.store_root,
+                cache_budget_bytes=self.job_cfg.budget_bytes,
+                backend_mode=self._backend_mode,
+                fg_concurrency=self.job_cfg.fg_concurrency,
+                pm_cache_root=self.private_pm_cache if self.private_pm_cache.exists() else None,
+            )
+            self.engine = NodeLiteEngine(nl_cfg, custom_builder=custom_builder)
+
+        self._tarball_sem = threading.Semaphore(max(1, int(job_cfg.tarball_unpack_concurrency)))
+        self._dedup_lock = threading.Lock()
+        self._results_by_rollout_id: dict[str, EvalItemResult] = {}
+        self._status_counts: dict[str, int] = {s.value: 0 for s in EvalStatus}
+        self._executor = concurrent.futures.ThreadPoolExecutor(
+            max_workers=max(1, int(job_cfg.fg_concurrency)),
+            thread_name_prefix=f"eval-{job_cfg.job_id[:8]}",
+        )
+
+        ledger_fn = None
+        if self.engine is not None:
+            ledger_fn = lambda: (
+                self.engine.rg.total_allocated_bytes() + self.engine.p2.ledger.total_reserved_bytes()
+            )
+        self.telemetry = HostResourceMonitor(
+            store_root=self.job_cfg.store_root,
+            ledger_bytes_fn=ledger_fn,
+            track_docker_cgroup=(job_cfg.backend == "docker"),
+        ).start()
+
+    def register_window(self, items: list[dict[str, Any]]) -> int:
+        if self.engine is None:
+            return len(items)
+        tasks = []
+        for it in items:
+            plan = self.engine.resolve_profile(it["profile"], Path(it["source_dir"]))
+            tasks.append(TaskRequest(task_id=it["task_id"], plan=plan, release_ts=float(it.get("release_ts", 0.0))))
+        self.engine.register_window(tasks)
+        return len(tasks)
+
+    def evaluate_item(self, req: EvalItemRequest) -> EvalItemResult:
+        # 0. Idempotent rollout_id deduplication
+        with self._dedup_lock:
+            cached = self._results_by_rollout_id.get(req.rollout_id)
+            if cached is not None:
+                dup = EvalItemResult(**cached.to_dict())
+                dup.deduplicated = True
+                return dup
+
+        # 1. Uniform patch scope check on pred_patch (before allocating sandbox)
+        pred_files = extract_patch_touched_files(req.pred_patch)
+        violations = sorted(f for f in pred_files if is_dependency_declaration_path(f))
+        bug_files = extract_patch_touched_files(req.bug_patch)
+        test_files = extract_patch_touched_files(req.test_patch)
+        combined = sorted(bug_files | test_files | pred_files)
+        if violations:
+            res = EvalItemResult(
+                rollout_id=req.rollout_id,
+                task_id=req.task_id,
+                backend=self.job_cfg.backend,
+                status=EvalStatus.INVALID_SCOPE_PATCH.value,
+                reward=0.0,
+                touched_scope_violations=violations,
+                combined_touched_files=combined,
+                detail=f"pred_patch modified disallowed dependency files: {violations}",
+            )
+            return self._record_result(res)
+
+        need_rebuild = should_rebuild_for_combined_diff(set(combined), req.profile, force_rebuild=req.force_rebuild)
+        build_cmds = collect_profile_build_commands(req.profile) if need_rebuild else []
+
+        if self.engine is not None:
+            res = self._eval_via_nodelite(req, combined, build_cmds)
+        elif self.job_cfg.backend == "tarball_js":
+            res = self._eval_via_tarball_js(req, combined, build_cmds)
+        else:
+            res = self._eval_via_docker(req, combined, build_cmds)
+        return self._record_result(res)
+
+    def _record_result(self, res: EvalItemResult) -> EvalItemResult:
+        with self._dedup_lock:
+            existing = self._results_by_rollout_id.get(res.rollout_id)
+            if existing is not None:
+                dup = EvalItemResult(**existing.to_dict())
+                dup.deduplicated = True
+                return dup
+            self._results_by_rollout_id[res.rollout_id] = res
+            self._status_counts[res.status] = self._status_counts.get(res.status, 0) + 1
+        return res
+
+    def _run_scoring_protocol(
+        self,
+        req: EvalItemRequest,
+        exec_cmd_fn: Callable[[str, int], ExecResult],
+        ws_dir: Optional[Path],
+        combined: list[str],
+        build_cmds: list[tuple[str, str]],
+        cache_hit: bool,
+        wait_ms: float,
+        attach_ms: float,
+    ) -> EvalItemResult:
+        # Apply test_patch and pred_patch in private writable workspace (bug_patch already applied at acquire)
+        if ws_dir is not None:
+            for label, patch_txt in (("test_patch", req.test_patch), ("pred_patch", req.pred_patch)):
+                ok, err = _apply_patch_in_dir(ws_dir, patch_txt)
+                if not ok:
+                    return EvalItemResult(
+                        rollout_id=req.rollout_id,
+                        task_id=req.task_id,
+                        backend=self.job_cfg.backend,
+                        status=EvalStatus.PATCH_APPLY_ERR.value,
+                        reward=0.0,
+                        cache_hit=cache_hit,
+                        wait_ms=round(wait_ms, 2),
+                        attach_ms=round(attach_ms, 2),
+                        combined_touched_files=combined,
+                        detail=f"{label} apply failed: {err}",
+                    )
+
+        rebuild_ms = 0.0
+        rebuilt = False
+        try:
+            # Isolated rebuild inside rollout upperdir whenever combined diff hits build inputs
+            for dep_root, bcmd in build_cmds:
+                cmd = bcmd if dep_root in (".", "") else f"cd {dep_root} && {bcmd}"
+                er_b = exec_cmd_fn(cmd, req.timeout_s)
+                rebuild_ms += er_b.wall_ms
+                if er_b.rc != 0:
+                    return EvalItemResult(
+                        rollout_id=req.rollout_id,
+                        task_id=req.task_id,
+                        backend=self.job_cfg.backend,
+                        status=EvalStatus.BUILD_ERR.value,
+                        reward=0.0,
+                        cache_hit=cache_hit,
+                        rebuilt=True,
+                        wait_ms=round(wait_ms, 2),
+                        attach_ms=round(attach_ms, 2),
+                        rebuild_ms=round(rebuild_ms, 2),
+                        test_exec_ms=round(rebuild_ms, 2),
+                        combined_touched_files=combined,
+                        detail=f"rebuild failed (rc={er_b.rc}): {cmd}",
+                        stdout_tail=er_b.stdout[-800:],
+                        stderr_tail=er_b.stderr[-800:],
+                    )
+                rebuilt = True
+
+            # Execute target test command
+            test_cmd = req.test_cmd or str(req.profile.get("test_cmd", "true"))
+            er_t = exec_cmd_fn(test_cmd, req.timeout_s)
+            total_exec_ms = rebuild_ms + er_t.wall_ms
+            combined_out = (er_t.stdout or "") + "\n" + (er_t.stderr or "")
+
+            ok_prot, n_exec, missing_ids = verify_protected_tests(
+                combined_out,
+                req.required_test_ids,
+                min_executed_tests=req.min_executed_tests,
+                custom_regex=req.test_count_regex,
+            )
+            if not ok_prot:
+                return EvalItemResult(
+                    rollout_id=req.rollout_id,
+                    task_id=req.task_id,
+                    backend=self.job_cfg.backend,
+                    status=EvalStatus.TEST_NOT_FOUND.value,
+                    reward=0.0,
+                    cache_hit=cache_hit,
+                    rebuilt=rebuilt,
+                    wait_ms=round(wait_ms, 2),
+                    attach_ms=round(attach_ms, 2),
+                    rebuild_ms=round(rebuild_ms, 2),
+                    test_exec_ms=round(total_exec_ms, 2),
+                    executed_tests=n_exec,
+                    missing_protected_ids=missing_ids,
+                    combined_touched_files=combined,
+                    detail=f"protected test verification failed: executed={n_exec}, missing={missing_ids}",
+                    stdout_tail=er_t.stdout[-800:],
+                    stderr_tail=er_t.stderr[-800:],
+                )
+
+            if er_t.rc != 0:
+                return EvalItemResult(
+                    rollout_id=req.rollout_id,
+                    task_id=req.task_id,
+                    backend=self.job_cfg.backend,
+                    status=EvalStatus.FAIL.value,
+                    reward=0.0,
+                    cache_hit=cache_hit,
+                    rebuilt=rebuilt,
+                    wait_ms=round(wait_ms, 2),
+                    attach_ms=round(attach_ms, 2),
+                    rebuild_ms=round(rebuild_ms, 2),
+                    test_exec_ms=round(total_exec_ms, 2),
+                    executed_tests=n_exec,
+                    combined_touched_files=combined,
+                    stdout_tail=er_t.stdout[-800:],
+                    stderr_tail=er_t.stderr[-800:],
+                )
+
+            # Optional regression test check (0 regression required for reward=1.0)
+            if req.regression_cmd:
+                er_r = exec_cmd_fn(req.regression_cmd, req.timeout_s)
+                total_exec_ms += er_r.wall_ms
+                if er_r.rc != 0:
+                    return EvalItemResult(
+                        rollout_id=req.rollout_id,
+                        task_id=req.task_id,
+                        backend=self.job_cfg.backend,
+                        status=EvalStatus.FAIL.value,
+                        reward=0.0,
+                        cache_hit=cache_hit,
+                        rebuilt=rebuilt,
+                        wait_ms=round(wait_ms, 2),
+                        attach_ms=round(attach_ms, 2),
+                        rebuild_ms=round(rebuild_ms, 2),
+                        test_exec_ms=round(total_exec_ms, 2),
+                        executed_tests=n_exec,
+                        combined_touched_files=combined,
+                        detail=f"regression test failed (rc={er_r.rc})",
+                        stdout_tail=er_r.stdout[-800:],
+                        stderr_tail=er_r.stderr[-800:],
+                    )
+
+            return EvalItemResult(
+                rollout_id=req.rollout_id,
+                task_id=req.task_id,
+                backend=self.job_cfg.backend,
+                status=EvalStatus.PASS.value,
+                reward=1.0,
+                cache_hit=cache_hit,
+                rebuilt=rebuilt,
+                wait_ms=round(wait_ms, 2),
+                attach_ms=round(attach_ms, 2),
+                rebuild_ms=round(rebuild_ms, 2),
+                test_exec_ms=round(total_exec_ms, 2),
+                executed_tests=n_exec,
+                combined_touched_files=combined,
+                stdout_tail=er_t.stdout[-800:],
+                stderr_tail=er_t.stderr[-800:],
+            )
+        except subprocess.TimeoutExpired as exc:
+            return EvalItemResult(
+                rollout_id=req.rollout_id,
+                task_id=req.task_id,
+                backend=self.job_cfg.backend,
+                status=EvalStatus.TIMEOUT.value,
+                reward=0.0,
+                cache_hit=cache_hit,
+                rebuilt=rebuilt,
+                wait_ms=round(wait_ms, 2),
+                attach_ms=round(attach_ms, 2),
+                rebuild_ms=round(rebuild_ms, 2),
+                combined_touched_files=combined,
+                detail=f"command timeout after {req.timeout_s}s: {exc}",
+            )
+        except Exception as exc:
+            return EvalItemResult(
+                rollout_id=req.rollout_id,
+                task_id=req.task_id,
+                backend=self.job_cfg.backend,
+                status=EvalStatus.INFRA_EXC.value,
+                reward=0.0,
+                cache_hit=cache_hit,
+                rebuilt=rebuilt,
+                wait_ms=round(wait_ms, 2),
+                attach_ms=round(attach_ms, 2),
+                rebuild_ms=round(rebuild_ms, 2),
+                combined_touched_files=combined,
+                detail=f"{type(exc).__name__}: {exc}",
+            )
+
+    def _eval_via_nodelite(
+        self,
+        req: EvalItemRequest,
+        combined: list[str],
+        build_cmds: list[tuple[str, str]],
+    ) -> EvalItemResult:
+        assert self.engine is not None
+        handle = None
+        try:
+            plan = self.engine.resolve_profile(req.profile, Path(req.source_dir))
+            handle, hit, wait_ms = self.engine.acquire_sandbox(
+                plan,
+                bug_patch=req.bug_patch,
+            )
+            res = self._run_scoring_protocol(
+                req=req,
+                exec_cmd_fn=lambda cmd, to: self.engine.exec_in_sandbox(handle, cmd, timeout=to),  # type: ignore[union-attr]
+                ws_dir=handle.workspace_dir,
+                combined=combined,
+                build_cmds=build_cmds,
+                cache_hit=hit,
+                wait_ms=wait_ms,
+                attach_ms=handle.attach_ms,
+            )
+            return res
+        except BudgetExceededError as exc:
+            return EvalItemResult(
+                rollout_id=req.rollout_id,
+                task_id=req.task_id,
+                backend=self.job_cfg.backend,
+                status=EvalStatus.INFRA_EXC.value,
+                reward=0.0,
+                combined_touched_files=combined,
+                detail=f"BudgetExceededError: {exc}",
+            )
+        except Exception as exc:
+            return EvalItemResult(
+                rollout_id=req.rollout_id,
+                task_id=req.task_id,
+                backend=self.job_cfg.backend,
+                status=EvalStatus.INFRA_EXC.value,
+                reward=0.0,
+                combined_touched_files=combined,
+                detail=f"{type(exc).__name__}: {exc}",
+            )
+        finally:
+            if handle is not None:
+                c_ms = self.engine.release_sandbox(handle.sandbox_id)
+                if "res" in locals():
+                    res.cleanup_ms = round(c_ms, 2)
+
+    def _eval_via_tarball_js(
+        self,
+        req: EvalItemRequest,
+        combined: list[str],
+        build_cmds: list[tuple[str, str]],
+    ) -> EvalItemResult:
+        """Tarball-JS (MiniSandbox-style) runner with bounded unpack concurrency semaphore."""
+        t0 = time.perf_counter()
+        rdir = self.job_cfg.store_root / "rollouts" / f"tb-{uuid.uuid4().hex[:10]}"
+        ws = rdir / "ws"
+        home = rdir / "home"
+        home.mkdir(parents=True, exist_ok=True)
+        tarball = req.profile.get("tarball_path")
+        try:
+            with self._tarball_sem:
+                if tarball and Path(tarball).is_file():
+                    ws.mkdir(parents=True, exist_ok=True)
+                    p = subprocess.run(["tar", "-xf", str(tarball), "-C", str(ws)], capture_output=True, text=True)
+                    if p.returncode != 0:
+                        raise RuntimeError(f"tar extract failed: {p.stderr[:400]}")
+                else:
+                    shutil.copytree(Path(req.source_dir), ws, symlinks=True)
+            if req.bug_patch:
+                ok, err = _apply_patch_in_dir(ws, req.bug_patch)
+                if not ok:
+                    raise RuntimeError(f"bug_patch apply failed: {err}")
+            attach_ms = (time.perf_counter() - t0) * 1000.0
+
+            def _exec(cmd: str, to: int) -> ExecResult:
+                et0 = time.perf_counter()
+                env = dict(os.environ)
+                env.update({"TZ": "UTC", "LC_ALL": "C.UTF-8", "CI": "1", "NO_COLOR": "1", "HOME": str(home)})
+                p = subprocess.run(["sh", "-c", cmd], cwd=str(ws), env=env, capture_output=True, text=True, timeout=to)
+                return ExecResult(rc=p.returncode, stdout=p.stdout, stderr=p.stderr, wall_ms=(time.perf_counter() - et0) * 1000.0)
+
+            res = self._run_scoring_protocol(
+                req=req,
+                exec_cmd_fn=_exec,
+                ws_dir=ws,
+                combined=combined,
+                build_cmds=build_cmds,
+                cache_hit=bool(tarball and Path(tarball).is_file()),
+                wait_ms=0.0,
+                attach_ms=attach_ms,
+            )
+            return res
+        except Exception as exc:
+            return EvalItemResult(
+                rollout_id=req.rollout_id,
+                task_id=req.task_id,
+                backend=self.job_cfg.backend,
+                status=EvalStatus.INFRA_EXC.value,
+                reward=0.0,
+                combined_touched_files=combined,
+                detail=f"{type(exc).__name__}: {exc}",
+            )
+        finally:
+            ct0 = time.perf_counter()
+            shutil.rmtree(rdir, ignore_errors=True)
+            if "res" in locals():
+                res.cleanup_ms = round((time.perf_counter() - ct0) * 1000.0, 2)
+
+    def _eval_via_docker(
+        self,
+        req: EvalItemRequest,
+        combined: list[str],
+        build_cmds: list[tuple[str, str]],
+    ) -> EvalItemResult:
+        """Docker baseline runner sharing the exact same scope, combined-diff rebuild & test protocol."""
+        image = str(req.profile.get("docker_image", "")).strip()
+        if not image:
+            return EvalItemResult(
+                rollout_id=req.rollout_id,
+                task_id=req.task_id,
+                backend="docker",
+                status=EvalStatus.INFRA_EXC.value,
+                reward=0.0,
+                combined_touched_files=combined,
+                detail="profile missing `docker_image` for docker backend",
+            )
+        t0 = time.perf_counter()
+        cname = f"nlv3-ev-{self.job_cfg.job_id[:8]}-{uuid.uuid4().hex[:8]}"
+        workdir = str(req.profile.get("docker_workdir", "/workspace"))
+        rdir = self.job_cfg.store_root / "rollouts" / cname
+        rdir.mkdir(parents=True, exist_ok=True)
+        try:
+            p_start = subprocess.run(
+                ["docker", "run", "-d", "--name", cname, "-w", workdir, image, "sleep", str(max(600, req.timeout_s * 3))],
+                capture_output=True,
+                text=True,
+                timeout=120,
+            )
+            if p_start.returncode != 0:
+                raise RuntimeError(f"docker run failed: {p_start.stderr[:400]}")
+            attach_ms = (time.perf_counter() - t0) * 1000.0
+
+            def _dexec(cmd: str, to: int) -> ExecResult:
+                et0 = time.perf_counter()
+                p = subprocess.run(
+                    [
+                        "docker", "exec",
+                        "-e", "TZ=UTC", "-e", "LC_ALL=C.UTF-8", "-e", "CI=1", "-e", "NO_COLOR=1",
+                        cname, "sh", "-c", cmd,
+                    ],
+                    capture_output=True,
+                    text=True,
+                    timeout=to,
+                )
+                return ExecResult(rc=p.returncode, stdout=p.stdout, stderr=p.stderr, wall_ms=(time.perf_counter() - et0) * 1000.0)
+
+            for label, patch_txt in (("bug_patch", req.bug_patch), ("test_patch", req.test_patch), ("pred_patch", req.pred_patch)):
+                if patch_txt and patch_txt.strip():
+                    pf = rdir / f"{label}.diff"
+                    pf.write_text(patch_txt, encoding="utf-8")
+                    subprocess.run(["docker", "cp", str(pf), f"{cname}:/tmp/{label}.diff"], check=True, capture_output=True)
+                    er_p = _dexec(f"git apply --whitespace=nowarn /tmp/{label}.diff || patch -p1 --batch --forward < /tmp/{label}.diff", 60)
+                    if er_p.rc != 0:
+                        return EvalItemResult(
+                            rollout_id=req.rollout_id,
+                            task_id=req.task_id,
+                            backend="docker",
+                            status=EvalStatus.PATCH_APPLY_ERR.value,
+                            reward=0.0,
+                            attach_ms=round(attach_ms, 2),
+                            combined_touched_files=combined,
+                            detail=f"docker {label} apply failed: {er_p.stderr[:400]}",
+                        )
+
+            res = self._run_scoring_protocol(
+                req=req,
+                exec_cmd_fn=_dexec,
+                ws_dir=None,  # patches already applied inside container
+                combined=combined,
+                build_cmds=build_cmds,
+                cache_hit=True,
+                wait_ms=0.0,
+                attach_ms=attach_ms,
+            )
+            return res
+        except Exception as exc:
+            return EvalItemResult(
+                rollout_id=req.rollout_id,
+                task_id=req.task_id,
+                backend="docker",
+                status=EvalStatus.INFRA_EXC.value,
+                reward=0.0,
+                combined_touched_files=combined,
+                detail=f"{type(exc).__name__}: {exc}",
+            )
+        finally:
+            ct0 = time.perf_counter()
+            subprocess.run(["docker", "rm", "-f", cname], capture_output=True)
+            shutil.rmtree(rdir, ignore_errors=True)
+            if "res" in locals():
+                res.cleanup_ms = round((time.perf_counter() - ct0) * 1000.0, 2)
+
+    def evaluate_batch(self, items: list[EvalItemRequest]) -> dict[str, Any]:
+        t0 = time.perf_counter()
+        futs = [self._executor.submit(self.evaluate_item, it) for it in items]
+        results = [f.result() for f in futs]
+        batch_wall_s = time.perf_counter() - t0
+        self.telemetry.record_disk_snapshot()
+
+        status_bucket: dict[str, int] = {}
+        valid_traj = 0
+        for r in results:
+            status_bucket[r.status] = status_bucket.get(r.status, 0) + 1
+            if r.status in VALID_TRAJ_STATUSES:
+                valid_traj += 1
+        env_prep_s = sum((r.wait_ms + r.attach_ms) for r in results) / 1000.0
+        return {
+            "job_id": self.job_cfg.job_id,
+            "backend": self.job_cfg.backend,
+            "batch_wall_s": round(batch_wall_s, 4),
+            "sum_env_prepare_s": round(env_prep_s, 4),
+            "valid_traj_count": valid_traj,
+            "status_counts": status_bucket,
+            "results": [r.to_dict() for r in results],
+        }
+
+    def metrics_snapshot(self) -> dict[str, Any]:
+        self.telemetry.record_disk_snapshot()
+        with self._dedup_lock:
+            status_counts = dict(self._status_counts)
+            total_unique = len(self._results_by_rollout_id)
+        out: dict[str, Any] = {
+            "job_id": self.job_cfg.job_id,
+            "backend": self.job_cfg.backend,
+            "budget_bytes": self.job_cfg.budget_bytes,
+            "fg_concurrency": self.job_cfg.fg_concurrency,
+            "unique_rollouts_evaluated": total_unique,
+            "valid_traj_total": sum(status_counts.get(s, 0) for s in VALID_TRAJ_STATUSES),
+            "status_counts": status_counts,
+            "host_telemetry": self.telemetry.summary(),
+        }
+        if self.engine is not None:
+            out["engine"] = {
+                "allocated_bytes": self.engine.rg.total_allocated_bytes(),
+                "reserved_bytes": self.engine.p2.ledger.total_reserved_bytes(),
+                "active_pins": self.engine.rg.total_active_pins(),
+                "p2_metrics": dict(self.engine.p2.metrics),
+                "ledger_lock_wait_s": round(self.engine.p2.ledger.lock_wait_s, 6),
+                "costdb_sim_calls": self.engine.costdb.sim_calls,
+                "costdb_sim_total_s": round(self.engine.costdb.sim_total_s, 6),
+            }
+        return out
+
+    def close(self) -> None:
+        self._executor.shutdown(wait=True)
+        self.telemetry.stop()
+        if self.engine is not None:
+            self.engine.close()
+
+
+def create_app(coordinator_or_engine: JobEvalCoordinator | NodeLiteEngine):
+    """Create a FastAPI app exposing /health, /window/register, /batch/eval, /metrics, and legacy /batch/*."""
     from fastapi import FastAPI, HTTPException
     from pydantic import BaseModel
 
-    app = FastAPI(title="NodeLite V3 Execution Server")
+    if isinstance(coordinator_or_engine, NodeLiteEngine):
+        eng = coordinator_or_engine
+        coord = JobEvalCoordinator(
+            ServerJobConfig(
+                job_id="legacy-engine",
+                backend="nodelite_v3",
+                store_root=eng.cfg.store_root,
+                budget_bytes=eng.cfg.cache_budget_bytes,
+                fg_concurrency=eng.cfg.fg_concurrency,
+                backend_mode=eng.cfg.backend_mode,
+            ),
+            engine=eng,
+        )
+    else:
+        coord = coordinator_or_engine
+        eng = coord.engine
+
+    app = FastAPI(title=f"NodeLite V3 Execution Server ({coord.job_cfg.job_id})")
 
     class WindowItem(BaseModel):
         task_id: str
         profile: dict[str, Any]
         source_dir: str
         release_ts: float = 0.0
+
+    class EvalItemPayload(BaseModel):
+        rollout_id: str
+        task_id: str
+        profile: dict[str, Any]
+        source_dir: str
+        bug_patch: str = ""
+        test_patch: str = ""
+        pred_patch: str = ""
+        test_cmd: str = ""
+        regression_cmd: str = ""
+        required_test_ids: list[str] = []
+        min_executed_tests: int = 0
+        test_count_regex: str = ""
+        timeout_s: int = 180
+        force_rebuild: bool = False
 
     class CreateReq(BaseModel):
         profile: dict[str, Any]
@@ -38,50 +987,122 @@ def create_app(engine: NodeLiteEngine):
 
     @app.get("/health")
     def health():
-        return {
+        out = {
             "status": "ok",
-            "allocated_bytes": engine.rg.total_allocated_bytes(),
-            "reserved_bytes": engine.p2.ledger.total_reserved_bytes(),
-            "budget_bytes": engine.cfg.cache_budget_bytes,
-            "active_pins": engine.rg.total_active_pins(),
-            "metrics": engine.p2.metrics,
+            "job_id": coord.job_cfg.job_id,
+            "backend": coord.job_cfg.backend,
+            "budget_bytes": coord.job_cfg.budget_bytes,
+            "fg_concurrency": coord.job_cfg.fg_concurrency,
         }
+        if eng is not None:
+            out.update(
+                {
+                    "allocated_bytes": eng.rg.total_allocated_bytes(),
+                    "reserved_bytes": eng.p2.ledger.total_reserved_bytes(),
+                    "active_pins": eng.rg.total_active_pins(),
+                    "metrics": eng.p2.metrics,
+                }
+            )
+        return out
+
+    @app.get("/metrics")
+    def metrics():
+        return coord.metrics_snapshot()
 
     @app.post("/window/register")
     def register_window(items: list[WindowItem]):
-        tasks = []
-        for it in items:
-            plan = engine.resolve_profile(it.profile, Path(it.source_dir))
-            tasks.append(TaskRequest(task_id=it.task_id, plan=plan, release_ts=it.release_ts))
-        engine.register_window(tasks)
-        return {"registered": len(tasks)}
+        n = coord.register_window([it.model_dump() for it in items])
+        return {"registered": n}
+
+    @app.post("/batch/eval")
+    def batch_eval(items: list[EvalItemPayload]):
+        reqs = [EvalItemRequest(**it.model_dump()) for it in items]
+        return coord.evaluate_batch(reqs)
 
     @app.post("/batch/create")
     def batch_create(reqs: list[CreateReq]):
+        if eng is None:
+            raise HTTPException(status_code=400, detail="/batch/create requires a NodeLite engine backend")
         out = []
         for r in reqs:
-            plan = engine.resolve_profile(r.profile, Path(r.source_dir))
-            handle, hit, wait_ms = engine.acquire_sandbox(plan, bug_patch=r.bug_patch)
+            plan = eng.resolve_profile(r.profile, Path(r.source_dir))
+            handle, hit, wait_ms = eng.acquire_sandbox(plan, bug_patch=r.bug_patch)
             out.append({"sandbox_id": handle.sandbox_id, "cache_hit": hit, "wait_ms": round(wait_ms, 2)})
         return {"sandboxes": out}
 
     @app.post("/batch/exec")
     def batch_exec(reqs: list[ExecReq]):
+        if eng is None:
+            raise HTTPException(status_code=400, detail="/batch/exec requires a NodeLite engine backend")
         out = []
         for r in reqs:
-            handle = engine._active_sandboxes.get(r.sandbox_id)
+            handle = eng._active_sandboxes.get(r.sandbox_id)
             if handle is None:
                 raise HTTPException(status_code=404, detail=f"Unknown sandbox_id: {r.sandbox_id}")
-            er = engine.exec_in_sandbox(handle, r.cmd, timeout=r.timeout)
+            er = eng.exec_in_sandbox(handle, r.cmd, timeout=r.timeout)
             out.append({"sandbox_id": r.sandbox_id, "rc": er.rc, "stdout": er.stdout, "stderr": er.stderr, "wall_ms": round(er.wall_ms, 2)})
         return {"results": out}
 
     @app.post("/batch/close")
     def batch_close(req: CloseReq):
+        if eng is None:
+            raise HTTPException(status_code=400, detail="/batch/close requires a NodeLite engine backend")
         closed = []
         for sid in req.sandbox_ids:
-            ms = engine.release_sandbox(sid)
+            ms = eng.release_sandbox(sid)
             closed.append({"sandbox_id": sid, "cleanup_ms": round(ms, 2)})
         return {"closed": closed}
 
     return app
+
+
+def main(argv: Optional[list[str]] = None) -> None:
+    ap = argparse.ArgumentParser(description="NodeLite V3 5-Backend Job-Isolated Concurrent Eval Server")
+    ap.add_argument("--job-id", required=True)
+    ap.add_argument("--port", type=int, default=8443)
+    ap.add_argument("--host", default="0.0.0.0")
+    ap.add_argument("--store-root", required=True)
+    ap.add_argument(
+        "--backend",
+        required=True,
+        choices=sorted(JobEvalCoordinator.SUPPORTED_BACKENDS),
+    )
+    ap.add_argument("--budget-bytes", type=int, required=True)
+    ap.add_argument("--fg-concurrency", type=int, default=16)
+    ap.add_argument("--pm-cache-snapshot", default=None)
+    ap.add_argument("--backend-mode", default="auto", choices=["auto", "overlay_priv", "overlay_bwrap", "mock"])
+    ap.add_argument("--tarball-unpack-concurrency", type=int, default=8)
+    ap.add_argument("--ssl-certfile", default=None)
+    ap.add_argument("--ssl-keyfile", default=None)
+    args = ap.parse_args(argv)
+
+    cfg = ServerJobConfig(
+        job_id=args.job_id,
+        backend=args.backend,
+        store_root=Path(args.store_root),
+        budget_bytes=args.budget_bytes,
+        fg_concurrency=args.fg_concurrency,
+        pm_cache_snapshot=Path(args.pm_cache_snapshot) if args.pm_cache_snapshot else None,
+        backend_mode=args.backend_mode,
+        tarball_unpack_concurrency=args.tarball_unpack_concurrency,
+        port=args.port,
+        host=args.host,
+    )
+    coord = JobEvalCoordinator(cfg)
+    app = create_app(coord)
+    import uvicorn
+
+    try:
+        uvicorn.run(
+            app,
+            host=args.host,
+            port=args.port,
+            ssl_certfile=args.ssl_certfile,
+            ssl_keyfile=args.ssl_keyfile,
+        )
+    finally:
+        coord.close()
+
+
+if __name__ == "__main__":
+    main()
