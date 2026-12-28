@@ -118,8 +118,8 @@ def build_frozen_catalogs() -> dict[str, Any]:
     # 1b. vuejs/core (6c) — real .git HEAD + pnpm run build + ESM artifact import + vitest
     vue_test_cmd = (
         "node --input-type=module -e \""
-        "import {ref,effect} from './packages/reactivity/dist/reactivity.esm-bundler.js';"
-        "const c=ref(1); let d=0; effect(()=>{d=c.value*2;}); c.value=5; if(d!==10) process.exit(2);\" && "
+        "import {escapeHtml,camelize} from './packages/shared/dist/shared.esm-bundler.js';"
+        "if(escapeHtml('<a&b>')!=='&lt;a&amp;b&gt;'||camelize('foo-bar')!=='fooBar') process.exit(2);\" && "
         "./node_modules/.bin/vitest run packages/reactivity/__tests__/ref.spec.ts"
     )
     vue_profs_all = by_repo("vuejs/core")
@@ -129,7 +129,7 @@ def build_frozen_catalogs() -> dict[str, Any]:
         p["commit"] = full_sha
         p["source_dir"] = str(src)
         p["test_cmd"] = vue_test_cmd
-        p["artifact_neg_delete"] = "packages/reactivity/dist/reactivity.esm-bundler.js"
+        p["artifact_neg_delete"] = "packages/shared/dist/shared.esm-bundler.js"
         p["roots"] = [
             {
                 "dependency_root": ".",
@@ -152,7 +152,7 @@ def build_frozen_catalogs() -> dict[str, Any]:
     # 1c. sveltejs/svelte (5c = 4 base + natural counterexample b0374f88) — real UMD compiler execution + vitest
     svelte_test_cmd = (
         "node -e \"const s=require('./packages/svelte/compiler/index.js');"
-        "const o=s.compile('<script>let x=1;</script><p>{x}</p>');"
+        "const o=s.compile('<script>let x=1;</script><p>{x}</p>',{});"
         "if(!o||!o.js||!o.js.code||o.js.code.length<50) process.exit(2);\" && "
         "./node_modules/.bin/vitest run packages/svelte/tests/validator/test.ts"
     )

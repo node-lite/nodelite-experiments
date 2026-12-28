@@ -1,0 +1,81 @@
+{
+  "generated_at": "2026-12-28T09:39:17Z",
+  "rows": [
+    {
+      "workload": "SWE-smith JS/TS (64 repos) host scan",
+      "toolchain_allocated_gb": 0.8626,
+      "toolchain_logical_gb": 0.8035,
+      "sources_allocated_gb": 0.0864,
+      "views_allocated_gb": 4.0612,
+      "exp1_64_allocated_gb": 0.0,
+      "docker_root": "/data/docker",
+      "docker_overlay2_allocated_gb": 130.4491
+    },
+    {
+      "workload": "Wmulti-js",
+      "method": "B7 (Whole-Tree)",
+      "profiles": 29,
+      "tasks": 87,
+      "source_allocated_gb": 0.5157,
+      "toolchain_allocated_gb": 0.6872,
+      "env_cache_allocated_gb": 10.0104,
+      "total_allocated_gb": 11.2133,
+      "mb_per_task": 128.89
+    },
+    {
+      "workload": "Wmulti-js",
+      "method": "NodeLite V3 (RG DAG)",
+      "profiles": 29,
+      "tasks": 87,
+      "source_allocated_gb": 0.5157,
+      "toolchain_allocated_gb": 0.6872,
+      "env_cache_allocated_gb": 5.3291,
+      "total_allocated_gb": 6.5321,
+      "mb_per_task": 75.08
+    },
+    {
+      "workload": "Wmulti-python",
+      "method": "B7 (Whole-Tree)",
+      "profiles": 8,
+      "tasks": 24,
+      "source_allocated_gb": 0.3847,
+      "toolchain_allocated_gb": 0.1754,
+      "env_cache_allocated_gb": 1.0084,
+      "total_allocated_gb": 1.5685,
+      "mb_per_task": 65.35
+    },
+    {
+      "workload": "Wmulti-python",
+      "method": "NodeLite V3 (RG DAG)",
+      "profiles": 8,
+      "tasks": 24,
+      "source_allocated_gb": 0.3847,
+      "toolchain_allocated_gb": 0.1754,
+      "env_cache_allocated_gb": 0.1942,
+      "total_allocated_gb": 0.7543,
+      "mb_per_task": 31.43
+    },
+    {
+      "workload": "Wmulti-cpp",
+      "method": "B7 (Whole-Tree)",
+      "profiles": 8,
+      "tasks": 24,
+      "source_allocated_gb": 0.046,
+      "toolchain_allocated_gb": 0.0,
+      "env_cache_allocated_gb": 0.2444,
+      "total_allocated_gb": 0.2905,
+      "mb_per_task": 12.1
+    },
+    {
+      "workload": "Wmulti-cpp",
+      "method": "NodeLite V3 (RG DAG)",
+      "profiles": 8,
+      "tasks": 24,
+      "source_allocated_gb": 0.046,
+      "toolchain_allocated_gb": 0.0,
+      "env_cache_allocated_gb": 0.1984,
+      "total_allocated_gb": 0.2445,
+      "mb_per_task": 10.19
+    }
+  ]
+}

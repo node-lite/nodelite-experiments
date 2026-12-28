@@ -1,0 +1,1292 @@
+{
+  "profiles": [
+    {
+      "profile_id": "advplyr/audiobookshelf@9c890056",
+      "safe_profile_id": "advplyr__audiobookshelf.9c890056",
+      "owner": "advplyr",
+      "repo": "audiobookshelf",
+      "repo_family": "advplyr/audiobookshelf",
+      "source_dataset": "Selected-GitHub-History (non-SWE-bench)",
+      "commit": "9c8900560c8261ce885f138e3b2de5c8f77a0687",
+      "language": "javascript",
+      "node_version": "18",
+      "package_manager": "npm",
+      "package_manager_version": "",
+      "roots": [
+        {
+          "dependency_root": ".",
+          "package_manager": "npm",
+          "install_commands": [
+            "npm ci"
+          ],
+          "lockfiles": [
+            "package-lock.json"
+          ]
+        },
+        {
+          "dependency_root": "client",
+          "package_manager": "npm",
+          "install_commands": [
+            "cd client && npm ci && npm run generate"
+          ],
+          "lockfiles": [
+            "package-lock.json"
+          ]
+        }
+      ],
+      "test_runner": "mocha",
+      "test_cmd": "node -e \"const fs=require('fs'),h=fs.readFileSync('client/dist/index.html','utf8');if(!/<html|<!doctype/i.test(h)||h.length<500) process.exit(2);\" && ./node_modules/.bin/mocha 'test/server/finders/BookFinder.test.js' --exit --timeout 30000",
+      "source_dir": "/data/nodelite/wmulti/sources/advplyr__audiobookshelf.9c890056",
+      "clean_build_ms": 108690.5,
+      "test_ms": 784.6,
+      "b7_allocated_bytes": 535597056,
+      "rg_node_ids": [
+        "dep_cc24157761bfd22b86f06416",
+        "dep_904262952e4d2c9c270f679c",
+        "art_6d2bf0efa92f7d971b2889cd"
+      ],
+      "rg_node_sizes": {
+        "dep_cc24157761bfd22b86f06416": 89591808,
+        "dep_904262952e4d2c9c270f679c": 406306816,
+        "art_6d2bf0efa92f7d971b2889cd": 13303808
+      },
+      "rg_verify_rc": 0,
+      "rg_verify_wait_ms": 95776.1,
+      "artifact_neg_delete": "client/dist/index.html"
+    },
+    {
+      "profile_id": "advplyr/audiobookshelf@ac381854",
+      "safe_profile_id": "advplyr__audiobookshelf.ac381854",
+      "owner": "advplyr",
+      "repo": "audiobookshelf",
+      "repo_family": "advplyr/audiobookshelf",
+      "source_dataset": "Selected-GitHub-History (non-SWE-bench)",
+      "commit": "ac381854e56b736be5b629e46bafb26fd62131cf",
+      "language": "javascript",
+      "node_version": "18",
+      "package_manager": "npm",
+      "package_manager_version": "",
+      "roots": [
+        {
+          "dependency_root": ".",
+          "package_manager": "npm",
+          "install_commands": [
+            "npm ci"
+          ],
+          "lockfiles": [
+            "package-lock.json"
+          ]
+        },
+        {
+          "dependency_root": "client",
+          "package_manager": "npm",
+          "install_commands": [
+            "cd client && npm ci && npm run generate"
+          ],
+          "lockfiles": [
+            "package-lock.json"
+          ]
+        }
+      ],
+      "test_runner": "mocha",
+      "test_cmd": "node -e \"const fs=require('fs'),h=fs.readFileSync('client/dist/index.html','utf8');if(!/<html|<!doctype/i.test(h)||h.length<500) process.exit(2);\" && ./node_modules/.bin/mocha 'test/server/finders/BookFinder.test.js' --exit --timeout 30000",
+      "source_dir": "/data/nodelite/wmulti/sources/advplyr__audiobookshelf.ac381854",
+      "clean_build_ms": 96327.9,
+      "test_ms": 781.1,
+      "b7_allocated_bytes": 535740416,
+      "rg_node_ids": [
+        "dep_500d85d9a77ca4284d6f23bc",
+        "dep_904262952e4d2c9c270f679c",
+        "art_6d2bf0efa92f7d971b2889cd"
+      ],
+      "rg_node_sizes": {
+        "dep_500d85d9a77ca4284d6f23bc": 89735168,
+        "dep_904262952e4d2c9c270f679c": 406306816,
+        "art_6d2bf0efa92f7d971b2889cd": 13303808
+      },
+      "rg_verify_rc": 0,
+      "rg_verify_wait_ms": 4331.0,
+      "artifact_neg_delete": "client/dist/index.html"
+    },
+    {
+      "profile_id": "advplyr/audiobookshelf@ca785217",
+      "safe_profile_id": "advplyr__audiobookshelf.ca785217",
+      "owner": "advplyr",
+      "repo": "audiobookshelf",
+      "repo_family": "advplyr/audiobookshelf",
+      "source_dataset": "Selected-GitHub-History (non-SWE-bench)",
+      "commit": "ca7852171bc998a0510b0e0c0806cf1892c8f512",
+      "language": "javascript",
+      "node_version": "18",
+      "package_manager": "npm",
+      "package_manager_version": "",
+      "roots": [
+        {
+          "dependency_root": ".",
+          "package_manager": "npm",
+          "install_commands": [
+            "npm ci"
+          ],
+          "lockfiles": [
+            "package-lock.json"
+          ]
+        },
+        {
+          "dependency_root": "client",
+          "package_manager": "npm",
+          "install_commands": [
+            "cd client && npm ci && npm run generate"
+          ],
+          "lockfiles": [
+            "package-lock.json"
+          ]
+        }
+      ],
+      "test_runner": "mocha",
+      "test_cmd": "node -e \"const fs=require('fs'),h=fs.readFileSync('client/dist/index.html','utf8');if(!/<html|<!doctype/i.test(h)||h.length<500) process.exit(2);\" && ./node_modules/.bin/mocha 'test/server/finders/BookFinder.test.js' --exit --timeout 30000",
+      "source_dir": "/data/nodelite/wmulti/sources/advplyr__audiobookshelf.ca785217",
+      "clean_build_ms": 97847.3,
+      "test_ms": 785.8,
+      "b7_allocated_bytes": 534126592,
+      "rg_node_ids": [
+        "dep_fd92b50ff4532c3dab55bbb8",
+        "dep_525271287b385954a771c3a7",
+        "art_2b35d8d871a86f5c1343bf9a"
+      ],
+      "rg_node_sizes": {
+        "dep_fd92b50ff4532c3dab55bbb8": 89591808,
+        "dep_525271287b385954a771c3a7": 405803008,
+        "art_2b35d8d871a86f5c1343bf9a": 13029376
+      },
+      "rg_verify_rc": 0,
+      "rg_verify_wait_ms": 98217.6,
+      "artifact_neg_delete": "client/dist/index.html"
+    },
+    {
+      "profile_id": "advplyr/audiobookshelf@91c1f50a",
+      "safe_profile_id": "advplyr__audiobookshelf.91c1f50a",
+      "owner": "advplyr",
+      "repo": "audiobookshelf",
+      "repo_family": "advplyr/audiobookshelf",
+      "source_dataset": "Selected-GitHub-History (non-SWE-bench)",
+      "commit": "91c1f50a510908b7457d0408414f1bce39afd6d7",
+      "language": "javascript",
+      "node_version": "18",
+      "package_manager": "npm",
+      "package_manager_version": "",
+      "roots": [
+        {
+          "dependency_root": ".",
+          "package_manager": "npm",
+          "install_commands": [
+            "npm ci"
+          ],
+          "lockfiles": [
+            "package-lock.json"
+          ]
+        },
+        {
+          "dependency_root": "client",
+          "package_manager": "npm",
+          "install_commands": [
+            "cd client && npm ci && npm run generate"
+          ],
+          "lockfiles": [
+            "package-lock.json"
+          ]
+        }
+      ],
+      "test_runner": "mocha",
+      "test_cmd": "node -e \"const fs=require('fs'),h=fs.readFileSync('client/dist/index.html','utf8');if(!/<html|<!doctype/i.test(h)||h.length<500) process.exit(2);\" && ./node_modules/.bin/mocha 'test/server/finders/BookFinder.test.js' --exit --timeout 30000",
+      "source_dir": "/data/nodelite/wmulti/sources/advplyr__audiobookshelf.91c1f50a",
+      "clean_build_ms": 98162.8,
+      "test_ms": 788.9,
+      "b7_allocated_bytes": 534552576,
+      "rg_node_ids": [
+        "dep_fd92b50ff4532c3dab55bbb8",
+        "dep_ac1efefe1e71759427b9d32c",
+        "art_fdd0ab0753ce753ddfcd2b83"
+      ],
+      "rg_node_sizes": {
+        "dep_fd92b50ff4532c3dab55bbb8": 89591808,
+        "dep_ac1efefe1e71759427b9d32c": 406306816,
+        "art_fdd0ab0753ce753ddfcd2b83": 12984320
+      },
+      "rg_verify_rc": 0,
+      "rg_verify_wait_ms": 91863.0,
+      "artifact_neg_delete": "client/dist/index.html"
+    },
+    {
+      "profile_id": "vuejs/core@0e8bbe87",
+      "safe_profile_id": "vuejs__core.0e8bbe87",
+      "owner": "vuejs",
+      "repo": "core",
+      "repo_family": "vuejs/core",
+      "source_dataset": "Multi-SWE-bench/ts",
+      "commit": "0e8bbe873e579f3d3a74c44af28f7df9e7a06978",
+      "language": "typescript",
+      "node_version": "20",
+      "package_manager": "pnpm",
+      "package_manager_version": "9.15.0",
+      "roots": [
+        {
+          "dependency_root": ".",
+          "package_manager": "pnpm",
+          "package_manager_version": "9.15.0",
+          "install_commands": [
+            "pnpm install --no-frozen-lockfile --ignore-scripts"
+          ],
+          "build_commands": [
+            "pnpm run build shared reactivity runtime-core runtime-dom -f esm-bundler"
+          ],
+          "build_input_paths": [
+            "packages/shared/src",
+            "packages/reactivity/src",
+            "packages/runtime-core/src",
+            "packages/runtime-dom/src",
+            "scripts/build.js"
+          ],
+          "lockfiles": [
+            "pnpm-lock.yaml"
+          ]
+        }
+      ],
+      "test_runner": "vitest",
+      "test_cmd": "node --input-type=module -e \"import {escapeHtml,camelize} from './packages/shared/dist/shared.esm-bundler.js';if(escapeHtml('<a&b>')!=='&lt;a&amp;b&gt;'||camelize('foo-bar')!=='fooBar') process.exit(2);\" && ./node_modules/.bin/vitest run packages/reactivity/__tests__/ref.spec.ts",
+      "source_dir": "/data/nodelite/icml2027_frozen/sources/vuejs__core.0e8bbe87",
+      "clean_build_ms": 12765.9,
+      "test_ms": 1596.1,
+      "b7_allocated_bytes": 296169472,
+      "rg_node_ids": [
+        "dep_15117292b55ab5e60c492a1a"
+      ],
+      "rg_node_sizes": {
+        "dep_15117292b55ab5e60c492a1a": 289906688
+      },
+      "rg_verify_rc": 0,
+      "rg_verify_wait_ms": 8831.6,
+      "artifact_neg_delete": "packages/shared/dist/shared.esm-bundler.js"
+    },
+    {
+      "profile_id": "vuejs/core@020851e5",
+      "safe_profile_id": "vuejs__core.020851e5",
+      "owner": "vuejs",
+      "repo": "core",
+      "repo_family": "vuejs/core",
+      "source_dataset": "Multi-SWE-bench/ts",
+      "commit": "020851e57d9a9f727c6ea07e9c1575430af02b73",
+      "language": "typescript",
+      "node_version": "20",
+      "package_manager": "pnpm",
+      "package_manager_version": "9.15.0",
+      "roots": [
+        {
+          "dependency_root": ".",
+          "package_manager": "pnpm",
+          "package_manager_version": "9.15.0",
+          "install_commands": [
+            "pnpm install --no-frozen-lockfile --ignore-scripts"
+          ],
+          "build_commands": [
+            "pnpm run build shared reactivity runtime-core runtime-dom -f esm-bundler"
+          ],
+          "build_input_paths": [
+            "packages/shared/src",
+            "packages/reactivity/src",
+            "packages/runtime-core/src",
+            "packages/runtime-dom/src",
+            "scripts/build.js"
+          ],
+          "lockfiles": [
+            "pnpm-lock.yaml"
+          ]
+        }
+      ],
+      "test_runner": "vitest",
+      "test_cmd": "node --input-type=module -e \"import {escapeHtml,camelize} from './packages/shared/dist/shared.esm-bundler.js';if(escapeHtml('<a&b>')!=='&lt;a&amp;b&gt;'||camelize('foo-bar')!=='fooBar') process.exit(2);\" && ./node_modules/.bin/vitest run packages/reactivity/__tests__/ref.spec.ts",
+      "source_dir": "/data/nodelite/icml2027_frozen/sources/vuejs__core.020851e5",
+      "clean_build_ms": 8150.1,
+      "test_ms": 1615.2,
+      "b7_allocated_bytes": 296165376,
+      "rg_node_ids": [
+        "dep_15117292b55ab5e60c492a1a"
+      ],
+      "rg_node_sizes": {
+        "dep_15117292b55ab5e60c492a1a": 289906688
+      },
+      "rg_verify_rc": 0,
+      "rg_verify_wait_ms": 0.0,
+      "artifact_neg_delete": "packages/shared/dist/shared.esm-bundler.js"
+    },
+    {
+      "profile_id": "vuejs/core@6277cb99",
+      "safe_profile_id": "vuejs__core.6277cb99",
+      "owner": "vuejs",
+      "repo": "core",
+      "repo_family": "vuejs/core",
+      "source_dataset": "Multi-SWE-bench/ts",
+      "commit": "6277cb994acecf56f5f0745f5e2dac9785a34957",
+      "language": "typescript",
+      "node_version": "20",
+      "package_manager": "pnpm",
+      "package_manager_version": "9.15.0",
+      "roots": [
+        {
+          "dependency_root": ".",
+          "package_manager": "pnpm",
+          "package_manager_version": "9.15.0",
+          "install_commands": [
+            "pnpm install --no-frozen-lockfile --ignore-scripts"
+          ],
+          "build_commands": [
+            "pnpm run build shared reactivity runtime-core runtime-dom -f esm-bundler"
+          ],
+          "build_input_paths": [
+            "packages/shared/src",
+            "packages/reactivity/src",
+            "packages/runtime-core/src",
+            "packages/runtime-dom/src",
+            "scripts/build.js"
+          ],
+          "lockfiles": [
+            "pnpm-lock.yaml"
+          ]
+        }
+      ],
+      "test_runner": "vitest",
+      "test_cmd": "node --input-type=module -e \"import {escapeHtml,camelize} from './packages/shared/dist/shared.esm-bundler.js';if(escapeHtml('<a&b>')!=='&lt;a&amp;b&gt;'||camelize('foo-bar')!=='fooBar') process.exit(2);\" && ./node_modules/.bin/vitest run packages/reactivity/__tests__/ref.spec.ts",
+      "source_dir": "/data/nodelite/icml2027_frozen/sources/vuejs__core.6277cb99",
+      "clean_build_ms": 8247.1,
+      "test_ms": 1708.6,
+      "b7_allocated_bytes": 296165376,
+      "rg_node_ids": [
+        "dep_15117292b55ab5e60c492a1a"
+      ],
+      "rg_node_sizes": {
+        "dep_15117292b55ab5e60c492a1a": 289906688
+      },
+      "rg_verify_rc": 0,
+      "rg_verify_wait_ms": 0.0,
+      "artifact_neg_delete": "packages/shared/dist/shared.esm-bundler.js"
+    },
+    {
+      "profile_id": "vuejs/core@edf25726",
+      "safe_profile_id": "vuejs__core.edf25726",
+      "owner": "vuejs",
+      "repo": "core",
+      "repo_family": "vuejs/core",
+      "source_dataset": "Multi-SWE-bench/ts",
+      "commit": "edf2572615d0b065bb7ae49de4c3b71086771310",
+      "language": "typescript",
+      "node_version": "20",
+      "package_manager": "pnpm",
+      "package_manager_version": "9.15.0",
+      "roots": [
+        {
+          "dependency_root": ".",
+          "package_manager": "pnpm",
+          "package_manager_version": "9.15.0",
+          "install_commands": [
+            "pnpm install --no-frozen-lockfile --ignore-scripts"
+          ],
+          "build_commands": [
+            "pnpm run build shared reactivity runtime-core runtime-dom -f esm-bundler"
+          ],
+          "build_input_paths": [
+            "packages/shared/src",
+            "packages/reactivity/src",
+            "packages/runtime-core/src",
+            "packages/runtime-dom/src",
+            "scripts/build.js"
+          ],
+          "lockfiles": [
+            "pnpm-lock.yaml"
+          ]
+        }
+      ],
+      "test_runner": "vitest",
+      "test_cmd": "node --input-type=module -e \"import {escapeHtml,camelize} from './packages/shared/dist/shared.esm-bundler.js';if(escapeHtml('<a&b>')!=='&lt;a&amp;b&gt;'||camelize('foo-bar')!=='fooBar') process.exit(2);\" && ./node_modules/.bin/vitest run packages/reactivity/__tests__/ref.spec.ts",
+      "source_dir": "/data/nodelite/icml2027_frozen/sources/vuejs__core.edf25726",
+      "clean_build_ms": 12110.7,
+      "test_ms": 1976.8,
+      "b7_allocated_bytes": 358850560,
+      "rg_node_ids": [
+        "dep_6bbea243f2f394fcfe41464f"
+      ],
+      "rg_node_sizes": {
+        "dep_6bbea243f2f394fcfe41464f": 352497664
+      },
+      "rg_verify_rc": 0,
+      "rg_verify_wait_ms": 8880.2,
+      "artifact_neg_delete": "packages/shared/dist/shared.esm-bundler.js"
+    },
+    {
+      "profile_id": "vuejs/core@a9893458",
+      "safe_profile_id": "vuejs__core.a9893458",
+      "owner": "vuejs",
+      "repo": "core",
+      "repo_family": "vuejs/core",
+      "source_dataset": "Multi-SWE-bench/ts",
+      "commit": "a9893458ec519aae442e1b99e64e6d74685cd22c",
+      "language": "typescript",
+      "node_version": "20",
+      "package_manager": "pnpm",
+      "package_manager_version": "9.15.0",
+      "roots": [
+        {
+          "dependency_root": ".",
+          "package_manager": "pnpm",
+          "package_manager_version": "9.15.0",
+          "install_commands": [
+            "pnpm install --no-frozen-lockfile --ignore-scripts"
+          ],
+          "build_commands": [
+            "pnpm run build shared reactivity runtime-core runtime-dom -f esm-bundler"
+          ],
+          "build_input_paths": [
+            "packages/shared/src",
+            "packages/reactivity/src",
+            "packages/runtime-core/src",
+            "packages/runtime-dom/src",
+            "scripts/build.js"
+          ],
+          "lockfiles": [
+            "pnpm-lock.yaml"
+          ]
+        }
+      ],
+      "test_runner": "vitest",
+      "test_cmd": "node --input-type=module -e \"import {escapeHtml,camelize} from './packages/shared/dist/shared.esm-bundler.js';if(escapeHtml('<a&b>')!=='&lt;a&amp;b&gt;'||camelize('foo-bar')!=='fooBar') process.exit(2);\" && ./node_modules/.bin/vitest run packages/reactivity/__tests__/ref.spec.ts",
+      "source_dir": "/data/nodelite/icml2027_frozen/sources/vuejs__core.a9893458",
+      "clean_build_ms": 8592.3,
+      "test_ms": 1367.1,
+      "b7_allocated_bytes": 358850560,
+      "rg_node_ids": [
+        "dep_6bbea243f2f394fcfe41464f"
+      ],
+      "rg_node_sizes": {
+        "dep_6bbea243f2f394fcfe41464f": 352497664
+      },
+      "rg_verify_rc": 0,
+      "rg_verify_wait_ms": 0.0,
+      "artifact_neg_delete": "packages/shared/dist/shared.esm-bundler.js"
+    },
+    {
+      "profile_id": "vuejs/core@a93bcc4e",
+      "safe_profile_id": "vuejs__core.a93bcc4e",
+      "owner": "vuejs",
+      "repo": "core",
+      "repo_family": "vuejs/core",
+      "source_dataset": "Multi-SWE-bench/ts",
+      "commit": "a93bcc4e29be0db6c310f717db3687feb3e4287c",
+      "language": "typescript",
+      "node_version": "20",
+      "package_manager": "pnpm",
+      "package_manager_version": "9.15.0",
+      "roots": [
+        {
+          "dependency_root": ".",
+          "package_manager": "pnpm",
+          "package_manager_version": "9.15.0",
+          "install_commands": [
+            "pnpm install --no-frozen-lockfile --ignore-scripts"
+          ],
+          "build_commands": [
+            "pnpm run build shared reactivity runtime-core runtime-dom -f esm-bundler"
+          ],
+          "build_input_paths": [
+            "packages/shared/src",
+            "packages/reactivity/src",
+            "packages/runtime-core/src",
+            "packages/runtime-dom/src",
+            "scripts/build.js"
+          ],
+          "lockfiles": [
+            "pnpm-lock.yaml"
+          ]
+        }
+      ],
+      "test_runner": "vitest",
+      "test_cmd": "node --input-type=module -e \"import {escapeHtml,camelize} from './packages/shared/dist/shared.esm-bundler.js';if(escapeHtml('<a&b>')!=='&lt;a&amp;b&gt;'||camelize('foo-bar')!=='fooBar') process.exit(2);\" && ./node_modules/.bin/vitest run packages/reactivity/__tests__/ref.spec.ts",
+      "source_dir": "/data/nodelite/icml2027_frozen/sources/vuejs__core.a93bcc4e",
+      "clean_build_ms": 8789.7,
+      "test_ms": 1591.1,
+      "b7_allocated_bytes": 358670336,
+      "rg_node_ids": [
+        "dep_30ff0b7083eabc899ffe03ed"
+      ],
+      "rg_node_sizes": {
+        "dep_30ff0b7083eabc899ffe03ed": 30134272
+      },
+      "rg_verify_rc": 0,
+      "rg_verify_wait_ms": 2320.3,
+      "artifact_neg_delete": "packages/shared/dist/shared.esm-bundler.js"
+    },
+    {
+      "profile_id": "sveltejs/svelte@1f99935b",
+      "safe_profile_id": "sveltejs__svelte.1f99935b",
+      "owner": "sveltejs",
+      "repo": "svelte",
+      "repo_family": "sveltejs/svelte",
+      "source_dataset": "Multi-SWE-bench/js",
+      "commit": "1f99935b992f0db255fd8d93138af00398e4b56f",
+      "language": "javascript",
+      "node_version": "20",
+      "package_manager": "pnpm",
+      "package_manager_version": "9.15.0",
+      "roots": [
+        {
+          "dependency_root": ".",
+          "package_manager": "pnpm",
+          "package_manager_version": "9.15.0",
+          "install_commands": [
+            "pnpm install --no-frozen-lockfile --ignore-scripts"
+          ],
+          "build_commands": [
+            "pnpm --filter svelte build"
+          ],
+          "build_input_paths": [
+            "packages/svelte/src",
+            "packages/svelte/package.json",
+            "packages/svelte/tsconfig.json",
+            "packages/svelte/rollup.config.js"
+          ],
+          "lockfiles": [
+            "pnpm-lock.yaml"
+          ]
+        }
+      ],
+      "test_runner": "vitest",
+      "test_cmd": "node -e \"const s=require('./packages/svelte/compiler/index.js');const o=s.compile('<script>let x=1;</script><p>{x}</p>',{});if(!o||!o.js||!o.js.code||o.js.code.length<50) process.exit(2);\" && ./node_modules/.bin/vitest run packages/svelte/tests/validator/test.ts",
+      "source_dir": "/data/nodelite/wmulti/sources/sveltejs__svelte.1f99935b",
+      "clean_build_ms": 19990.4,
+      "test_ms": 2408.1,
+      "b7_allocated_bytes": 429264896,
+      "rg_node_ids": [
+        "dep_d4027c89f830486c6691f808"
+      ],
+      "rg_node_sizes": {
+        "dep_d4027c89f830486c6691f808": 376508416
+      },
+      "rg_verify_rc": 0,
+      "rg_verify_wait_ms": 11354.2,
+      "artifact_neg_delete": "packages/svelte/compiler/index.js"
+    },
+    {
+      "profile_id": "sveltejs/svelte@e4b73043",
+      "safe_profile_id": "sveltejs__svelte.e4b73043",
+      "owner": "sveltejs",
+      "repo": "svelte",
+      "repo_family": "sveltejs/svelte",
+      "source_dataset": "Multi-SWE-bench/js",
+      "commit": "e4b7304365d5f0c95223bcaa25290f933174d40e",
+      "language": "javascript",
+      "node_version": "20",
+      "package_manager": "pnpm",
+      "package_manager_version": "9.15.0",
+      "roots": [
+        {
+          "dependency_root": ".",
+          "package_manager": "pnpm",
+          "package_manager_version": "9.15.0",
+          "install_commands": [
+            "pnpm install --no-frozen-lockfile --ignore-scripts"
+          ],
+          "build_commands": [
+            "pnpm --filter svelte build"
+          ],
+          "build_input_paths": [
+            "packages/svelte/src",
+            "packages/svelte/package.json",
+            "packages/svelte/tsconfig.json",
+            "packages/svelte/rollup.config.js"
+          ],
+          "lockfiles": [
+            "pnpm-lock.yaml"
+          ]
+        }
+      ],
+      "test_runner": "vitest",
+      "test_cmd": "node -e \"const s=require('./packages/svelte/compiler/index.js');const o=s.compile('<script>let x=1;</script><p>{x}</p>',{});if(!o||!o.js||!o.js.code||o.js.code.length<50) process.exit(2);\" && ./node_modules/.bin/vitest run packages/svelte/tests/validator/test.ts",
+      "source_dir": "/data/nodelite/wmulti/sources/sveltejs__svelte.e4b73043",
+      "clean_build_ms": 13776.9,
+      "test_ms": 2457.6,
+      "b7_allocated_bytes": 429240320,
+      "rg_node_ids": [
+        "dep_d4027c89f830486c6691f808"
+      ],
+      "rg_node_sizes": {
+        "dep_d4027c89f830486c6691f808": 376508416
+      },
+      "rg_verify_rc": 0,
+      "rg_verify_wait_ms": 0.0,
+      "artifact_neg_delete": "packages/svelte/compiler/index.js"
+    },
+    {
+      "profile_id": "sveltejs/svelte@32808ac0",
+      "safe_profile_id": "sveltejs__svelte.32808ac0",
+      "owner": "sveltejs",
+      "repo": "svelte",
+      "repo_family": "sveltejs/svelte",
+      "source_dataset": "Multi-SWE-bench/js",
+      "commit": "32808ac054a83f294024b57aa0bde3cbb03b86d6",
+      "language": "javascript",
+      "node_version": "20",
+      "package_manager": "pnpm",
+      "package_manager_version": "9.15.0",
+      "roots": [
+        {
+          "dependency_root": ".",
+          "package_manager": "pnpm",
+          "package_manager_version": "9.15.0",
+          "install_commands": [
+            "pnpm install --no-frozen-lockfile --ignore-scripts"
+          ],
+          "build_commands": [
+            "pnpm --filter svelte build"
+          ],
+          "build_input_paths": [
+            "packages/svelte/src",
+            "packages/svelte/package.json",
+            "packages/svelte/tsconfig.json",
+            "packages/svelte/rollup.config.js"
+          ],
+          "lockfiles": [
+            "pnpm-lock.yaml"
+          ]
+        }
+      ],
+      "test_runner": "vitest",
+      "test_cmd": "node -e \"const s=require('./packages/svelte/compiler/index.js');const o=s.compile('<script>let x=1;</script><p>{x}</p>',{});if(!o||!o.js||!o.js.code||o.js.code.length<50) process.exit(2);\" && ./node_modules/.bin/vitest run packages/svelte/tests/validator/test.ts",
+      "source_dir": "/data/nodelite/wmulti/sources/sveltejs__svelte.32808ac0",
+      "clean_build_ms": 13864.0,
+      "test_ms": 2387.0,
+      "b7_allocated_bytes": 429142016,
+      "rg_node_ids": [
+        "dep_d4027c89f830486c6691f808"
+      ],
+      "rg_node_sizes": {
+        "dep_d4027c89f830486c6691f808": 376508416
+      },
+      "rg_verify_rc": 0,
+      "rg_verify_wait_ms": 0.0,
+      "artifact_neg_delete": "packages/svelte/compiler/index.js"
+    },
+    {
+      "profile_id": "sveltejs/svelte@4a0c90e8",
+      "safe_profile_id": "sveltejs__svelte.4a0c90e8",
+      "owner": "sveltejs",
+      "repo": "svelte",
+      "repo_family": "sveltejs/svelte",
+      "source_dataset": "Multi-SWE-bench/js",
+      "commit": "4a0c90e87de3bf1b1d74f287049bc018565d65e1",
+      "language": "javascript",
+      "node_version": "20",
+      "package_manager": "pnpm",
+      "package_manager_version": "9.15.0",
+      "roots": [
+        {
+          "dependency_root": ".",
+          "package_manager": "pnpm",
+          "package_manager_version": "9.15.0",
+          "install_commands": [
+            "pnpm install --no-frozen-lockfile --ignore-scripts"
+          ],
+          "build_commands": [
+            "pnpm --filter svelte build"
+          ],
+          "build_input_paths": [
+            "packages/svelte/src",
+            "packages/svelte/package.json",
+            "packages/svelte/tsconfig.json",
+            "packages/svelte/rollup.config.js"
+          ],
+          "lockfiles": [
+            "pnpm-lock.yaml"
+          ]
+        }
+      ],
+      "test_runner": "vitest",
+      "test_cmd": "node -e \"const s=require('./packages/svelte/compiler/index.js');const o=s.compile('<script>let x=1;</script><p>{x}</p>',{});if(!o||!o.js||!o.js.code||o.js.code.length<50) process.exit(2);\" && ./node_modules/.bin/vitest run packages/svelte/tests/validator/test.ts",
+      "source_dir": "/data/nodelite/wmulti/sources/sveltejs__svelte.4a0c90e8",
+      "clean_build_ms": 15198.1,
+      "test_ms": 2083.7,
+      "b7_allocated_bytes": 409567232,
+      "rg_node_ids": [
+        "dep_9329398f0202d6cc17255ada"
+      ],
+      "rg_node_sizes": {
+        "dep_9329398f0202d6cc17255ada": 358481920
+      },
+      "rg_verify_rc": 0,
+      "rg_verify_wait_ms": 10231.5,
+      "artifact_neg_delete": "packages/svelte/compiler/index.js"
+    },
+    {
+      "profile_id": "sveltejs/svelte@b0374f88",
+      "safe_profile_id": "sveltejs__svelte.b0374f88",
+      "owner": "sveltejs",
+      "repo": "svelte",
+      "repo_family": "sveltejs/svelte",
+      "source_dataset": "Multi-SWE-bench/js",
+      "commit": "b0374f8863538c7ae9d035c00c824b7c043bb4e0",
+      "language": "javascript",
+      "node_version": "20",
+      "package_manager": "pnpm",
+      "package_manager_version": "9.15.0",
+      "roots": [
+        {
+          "dependency_root": ".",
+          "package_manager": "pnpm",
+          "package_manager_version": "9.15.0",
+          "install_commands": [
+            "pnpm install --no-frozen-lockfile --ignore-scripts"
+          ],
+          "build_commands": [
+            "pnpm --filter svelte build"
+          ],
+          "build_input_paths": [
+            "packages/svelte/src",
+            "packages/svelte/package.json",
+            "packages/svelte/tsconfig.json",
+            "packages/svelte/rollup.config.js"
+          ],
+          "lockfiles": [
+            "pnpm-lock.yaml"
+          ]
+        }
+      ],
+      "test_runner": "vitest",
+      "test_cmd": "node -e \"const s=require('./packages/svelte/compiler/index.js');const o=s.compile('<script>let x=1;</script><p>{x}</p>',{});if(!o||!o.js||!o.js.code||o.js.code.length<50) process.exit(2);\" && ./node_modules/.bin/vitest run packages/svelte/tests/validator/test.ts",
+      "source_dir": "/data/nodelite/wmulti/sources/sveltejs__svelte.b0374f88",
+      "clean_build_ms": 15198.1,
+      "test_ms": 2083.7,
+      "b7_allocated_bytes": 409567232,
+      "rg_node_ids": [
+        "dep_9329398f0202d6cc17255ada"
+      ],
+      "rg_node_sizes": {
+        "dep_9329398f0202d6cc17255ada": 358481920
+      },
+      "rg_verify_rc": 0,
+      "rg_verify_wait_ms": 10231.5,
+      "artifact_neg_delete": "packages/svelte/compiler/index.js"
+    },
+    {
+      "profile_id": "prettier/prettier@b50dfd19",
+      "safe_profile_id": "prettier__prettier.b50dfd19",
+      "owner": "prettier",
+      "repo": "prettier",
+      "repo_family": "prettier/prettier",
+      "source_dataset": "SWE-PolyBench/js",
+      "commit": "b50dfd1974d33abb980e9b4df949913932eeb478",
+      "language": "javascript",
+      "node_version": "20",
+      "package_manager": "yarn",
+      "package_manager_version": "1.22.22",
+      "roots": [
+        {
+          "dependency_root": ".",
+          "package_manager": "yarn",
+          "package_manager_version": "1.22.22",
+          "install_commands": [
+            "yarn install --ignore-scripts"
+          ],
+          "lockfiles": [
+            "yarn.lock"
+          ]
+        }
+      ],
+      "test_runner": "jest",
+      "test_cmd": "./node_modules/.bin/jest tests/format/json/json/jsfmt.spec.js --runInBand",
+      "source_dir": "/data/nodelite/icml2027_frozen/sources/prettier__prettier.b50dfd19"
+    },
+    {
+      "profile_id": "prettier/prettier@985b895c",
+      "safe_profile_id": "prettier__prettier.985b895c",
+      "owner": "prettier",
+      "repo": "prettier",
+      "repo_family": "prettier/prettier",
+      "source_dataset": "SWE-PolyBench/js",
+      "commit": "985b895c47d1b9da25cde0c0b56376606b9c1559",
+      "language": "javascript",
+      "node_version": "20",
+      "package_manager": "yarn",
+      "package_manager_version": "1.22.22",
+      "roots": [
+        {
+          "dependency_root": ".",
+          "package_manager": "yarn",
+          "package_manager_version": "1.22.22",
+          "install_commands": [
+            "yarn install --ignore-scripts"
+          ],
+          "lockfiles": [
+            "yarn.lock"
+          ]
+        }
+      ],
+      "test_runner": "jest",
+      "test_cmd": "./node_modules/.bin/jest tests/format/json/json/jsfmt.spec.js --runInBand",
+      "source_dir": "/data/nodelite/icml2027_frozen/sources/prettier__prettier.985b895c"
+    },
+    {
+      "profile_id": "prettier/prettier@20fad630",
+      "safe_profile_id": "prettier__prettier.20fad630",
+      "owner": "prettier",
+      "repo": "prettier",
+      "repo_family": "prettier/prettier",
+      "source_dataset": "SWE-PolyBench/js",
+      "commit": "20fad630fab9f62ad37220ffdc7fbff1faf0f2af",
+      "language": "javascript",
+      "node_version": "20",
+      "package_manager": "yarn",
+      "package_manager_version": "1.22.22",
+      "roots": [
+        {
+          "dependency_root": ".",
+          "package_manager": "yarn",
+          "package_manager_version": "1.22.22",
+          "install_commands": [
+            "yarn install --ignore-scripts"
+          ],
+          "lockfiles": [
+            "yarn.lock"
+          ]
+        }
+      ],
+      "test_runner": "jest",
+      "test_cmd": "./node_modules/.bin/jest tests/format/json/json/jsfmt.spec.js --runInBand",
+      "source_dir": "/data/nodelite/icml2027_frozen/sources/prettier__prettier.20fad630"
+    },
+    {
+      "profile_id": "axios/axios@7fbfbbef",
+      "safe_profile_id": "axios__axios.7fbfbbef",
+      "owner": "axios",
+      "repo": "axios",
+      "repo_family": "axios/axios",
+      "source_dataset": "Multi-SWE-bench/js",
+      "commit": "7fbfbbeff69904cd64e8ac62da8969a1e633ee23",
+      "language": "javascript",
+      "node_version": "18",
+      "package_manager": "npm",
+      "package_manager_version": "",
+      "roots": [
+        {
+          "dependency_root": ".",
+          "package_manager": "npm",
+          "install_commands": [
+            "npm install --no-audit --no-fund --ignore-scripts"
+          ],
+          "lockfiles": [
+            "package-lock.json"
+          ]
+        }
+      ],
+      "test_runner": "mocha",
+      "test_cmd": "./node_modules/.bin/mocha 'test/unit/helpers/parseProtocol.js' --exit --timeout 30000",
+      "source_dir": "/data/nodelite/wmulti/sources/axios__axios.7fbfbbef",
+      "clean_build_ms": 16186.8,
+      "test_ms": 196.3,
+      "b7_allocated_bytes": 330371072,
+      "rg_node_ids": [
+        "dep_6860738658e78515159ee38f"
+      ],
+      "rg_node_sizes": {
+        "dep_6860738658e78515159ee38f": 325906432
+      },
+      "rg_verify_rc": 0,
+      "rg_verify_wait_ms": 12015.6
+    },
+    {
+      "profile_id": "axios/axios@0abc7056",
+      "safe_profile_id": "axios__axios.0abc7056",
+      "owner": "axios",
+      "repo": "axios",
+      "repo_family": "axios/axios",
+      "source_dataset": "Multi-SWE-bench/js",
+      "commit": "0abc70564746496eb211bbd951041b4655aec268",
+      "language": "javascript",
+      "node_version": "18",
+      "package_manager": "npm",
+      "package_manager_version": "",
+      "roots": [
+        {
+          "dependency_root": ".",
+          "package_manager": "npm",
+          "install_commands": [
+            "npm install --no-audit --no-fund --ignore-scripts"
+          ],
+          "lockfiles": [
+            "package-lock.json"
+          ]
+        }
+      ],
+      "test_runner": "mocha",
+      "test_cmd": "./node_modules/.bin/mocha 'test/unit/helpers/parseProtocol.js' --exit --timeout 30000",
+      "source_dir": "/data/nodelite/wmulti/sources/axios__axios.0abc7056",
+      "clean_build_ms": 11488.7,
+      "test_ms": 196.4,
+      "b7_allocated_bytes": 330387456,
+      "rg_node_ids": [
+        "dep_b8173520bfbab95d1d80ee28"
+      ],
+      "rg_node_sizes": {
+        "dep_b8173520bfbab95d1d80ee28": 876544
+      },
+      "rg_verify_rc": 0,
+      "rg_verify_wait_ms": 3594.2
+    },
+    {
+      "profile_id": "axios/axios@bc9af51b",
+      "safe_profile_id": "axios__axios.bc9af51b",
+      "owner": "axios",
+      "repo": "axios",
+      "repo_family": "axios/axios",
+      "source_dataset": "Multi-SWE-bench/js",
+      "commit": "bc9af51b1886d1b3529617702f2a21a6c0ed5d92",
+      "language": "javascript",
+      "node_version": "18",
+      "package_manager": "npm",
+      "package_manager_version": "",
+      "roots": [
+        {
+          "dependency_root": ".",
+          "package_manager": "npm",
+          "install_commands": [
+            "npm install --no-audit --no-fund --ignore-scripts"
+          ],
+          "lockfiles": [
+            "package-lock.json"
+          ]
+        }
+      ],
+      "test_runner": "mocha",
+      "test_cmd": "./node_modules/.bin/mocha 'test/unit/helpers/parseProtocol.js' --exit --timeout 30000",
+      "source_dir": "/data/nodelite/wmulti/sources/axios__axios.bc9af51b",
+      "clean_build_ms": 11489.6,
+      "test_ms": 197.4,
+      "b7_allocated_bytes": 330342400,
+      "rg_node_ids": [
+        "dep_182e48ee8840def7a361d507"
+      ],
+      "rg_node_sizes": {
+        "dep_182e48ee8840def7a361d507": 876544
+      },
+      "rg_verify_rc": 0,
+      "rg_verify_wait_ms": 3660.8
+    },
+    {
+      "profile_id": "iamkun/dayjs@566873ac",
+      "safe_profile_id": "iamkun__dayjs.566873ac",
+      "owner": "iamkun",
+      "repo": "dayjs",
+      "repo_family": "iamkun/dayjs",
+      "source_dataset": "Multi-SWE-bench/js",
+      "commit": "566873acbdb562ff6354d255579eb323777d86f2",
+      "language": "javascript",
+      "node_version": "18",
+      "package_manager": "npm",
+      "package_manager_version": "",
+      "roots": [
+        {
+          "dependency_root": ".",
+          "package_manager": "npm",
+          "install_commands": [
+            "npm install --no-audit --no-fund --ignore-scripts"
+          ],
+          "lockfiles": [
+            "package-lock.json"
+          ]
+        }
+      ],
+      "test_runner": "jest",
+      "test_cmd": "./node_modules/.bin/jest test/parse.test.js",
+      "source_dir": "/data/nodelite/wmulti/sources/iamkun__dayjs.566873ac",
+      "clean_build_ms": 28036.0,
+      "test_ms": 2141.0,
+      "b7_allocated_bytes": 291520512,
+      "rg_node_ids": [
+        "dep_ba21da3ecb854675ec51730e"
+      ],
+      "rg_node_sizes": {
+        "dep_ba21da3ecb854675ec51730e": 289312768
+      },
+      "rg_verify_rc": 0,
+      "rg_verify_wait_ms": 24782.0
+    },
+    {
+      "profile_id": "iamkun/dayjs@ffffacff",
+      "safe_profile_id": "iamkun__dayjs.ffffacff",
+      "owner": "iamkun",
+      "repo": "dayjs",
+      "repo_family": "iamkun/dayjs",
+      "source_dataset": "Multi-SWE-bench/js",
+      "commit": "ffffacffd02132aefa0ed811092a02eb7f80d10f",
+      "language": "javascript",
+      "node_version": "18",
+      "package_manager": "npm",
+      "package_manager_version": "",
+      "roots": [
+        {
+          "dependency_root": ".",
+          "package_manager": "npm",
+          "install_commands": [
+            "npm install --no-audit --no-fund --ignore-scripts"
+          ],
+          "lockfiles": [
+            "package-lock.json"
+          ]
+        }
+      ],
+      "test_runner": "jest",
+      "test_cmd": "./node_modules/.bin/jest test/parse.test.js",
+      "source_dir": "/data/nodelite/wmulti/sources/iamkun__dayjs.ffffacff",
+      "clean_build_ms": 18282.8,
+      "test_ms": 2196.7,
+      "b7_allocated_bytes": 291524608,
+      "rg_node_ids": [
+        "dep_ba21da3ecb854675ec51730e"
+      ],
+      "rg_node_sizes": {
+        "dep_ba21da3ecb854675ec51730e": 289312768
+      },
+      "rg_verify_rc": 0,
+      "rg_verify_wait_ms": 0.0
+    },
+    {
+      "profile_id": "iamkun/dayjs@de14682f",
+      "safe_profile_id": "iamkun__dayjs.de14682f",
+      "owner": "iamkun",
+      "repo": "dayjs",
+      "repo_family": "iamkun/dayjs",
+      "source_dataset": "Multi-SWE-bench/js",
+      "commit": "de14682fa5e5815d73ae3d377b499321648c20ba",
+      "language": "javascript",
+      "node_version": "18",
+      "package_manager": "npm",
+      "package_manager_version": "",
+      "roots": [
+        {
+          "dependency_root": ".",
+          "package_manager": "npm",
+          "install_commands": [
+            "npm install --no-audit --no-fund --ignore-scripts"
+          ],
+          "lockfiles": [
+            "package-lock.json"
+          ]
+        }
+      ],
+      "test_runner": "jest",
+      "test_cmd": "./node_modules/.bin/jest test/parse.test.js",
+      "source_dir": "/data/nodelite/wmulti/sources/iamkun__dayjs.de14682f",
+      "clean_build_ms": 18456.0,
+      "test_ms": 2308.5,
+      "b7_allocated_bytes": 291540992,
+      "rg_node_ids": [
+        "dep_ba21da3ecb854675ec51730e"
+      ],
+      "rg_node_sizes": {
+        "dep_ba21da3ecb854675ec51730e": 289312768
+      },
+      "rg_verify_rc": 0,
+      "rg_verify_wait_ms": 0.0
+    },
+    {
+      "profile_id": "iamkun/dayjs@9ad2e47e",
+      "safe_profile_id": "iamkun__dayjs.9ad2e47e",
+      "owner": "iamkun",
+      "repo": "dayjs",
+      "repo_family": "iamkun/dayjs",
+      "source_dataset": "Multi-SWE-bench/js",
+      "commit": "9ad2e47e0569b23991bb0d5578f49c792c12df08",
+      "language": "javascript",
+      "node_version": "18",
+      "package_manager": "npm",
+      "package_manager_version": "",
+      "roots": [
+        {
+          "dependency_root": ".",
+          "package_manager": "npm",
+          "install_commands": [
+            "npm install --no-audit --no-fund --ignore-scripts"
+          ],
+          "lockfiles": [
+            "package-lock.json"
+          ]
+        }
+      ],
+      "test_runner": "jest",
+      "test_cmd": "./node_modules/.bin/jest test/parse.test.js",
+      "source_dir": "/data/nodelite/wmulti/sources/iamkun__dayjs.9ad2e47e",
+      "clean_build_ms": 18194.2,
+      "test_ms": 2178.6,
+      "b7_allocated_bytes": 291561472,
+      "rg_node_ids": [
+        "dep_ba21da3ecb854675ec51730e"
+      ],
+      "rg_node_sizes": {
+        "dep_ba21da3ecb854675ec51730e": 289312768
+      },
+      "rg_verify_rc": 0,
+      "rg_verify_wait_ms": 0.0
+    },
+    {
+      "profile_id": "anuraghazra/github-readme-stats@e1932fdf",
+      "safe_profile_id": "anuraghazra__github-readme-stats.e1932fdf",
+      "owner": "anuraghazra",
+      "repo": "github-readme-stats",
+      "repo_family": "anuraghazra/github-readme-stats",
+      "source_dataset": "Multi-SWE-bench/js",
+      "commit": "e1932fdf7479fd48051de5ec788fcb76d4e783f0",
+      "language": "javascript",
+      "node_version": "18",
+      "package_manager": "npm",
+      "package_manager_version": "",
+      "roots": [
+        {
+          "dependency_root": ".",
+          "package_manager": "npm",
+          "install_commands": [
+            "npm install --no-audit --no-fund --ignore-scripts"
+          ],
+          "lockfiles": [
+            "package-lock.json"
+          ]
+        }
+      ],
+      "test_runner": "jest",
+      "test_cmd": "./node_modules/.bin/jest 'tests/utils.test.js' --ci --runInBand --silent",
+      "source_dir": "/data/nodelite/wmulti/sources/anuraghazra__github-readme-stats.e1932fdf",
+      "clean_build_ms": 13425.2,
+      "test_ms": 2158.2,
+      "b7_allocated_bytes": 125124608,
+      "rg_node_ids": [
+        "dep_9d69d5f669ea7f7c56e9ff2a"
+      ],
+      "rg_node_sizes": {
+        "dep_9d69d5f669ea7f7c56e9ff2a": 124260352
+      },
+      "rg_verify_rc": 0,
+      "rg_verify_wait_ms": 11369.2
+    },
+    {
+      "profile_id": "anuraghazra/github-readme-stats@99591915",
+      "safe_profile_id": "anuraghazra__github-readme-stats.99591915",
+      "owner": "anuraghazra",
+      "repo": "github-readme-stats",
+      "repo_family": "anuraghazra/github-readme-stats",
+      "source_dataset": "Multi-SWE-bench/js",
+      "commit": "99591915eceb5136c0882037aa893cda5b5dbb34",
+      "language": "javascript",
+      "node_version": "18",
+      "package_manager": "npm",
+      "package_manager_version": "",
+      "roots": [
+        {
+          "dependency_root": ".",
+          "package_manager": "npm",
+          "install_commands": [
+            "npm install --no-audit --no-fund --ignore-scripts"
+          ],
+          "lockfiles": [
+            "package-lock.json"
+          ]
+        }
+      ],
+      "test_runner": "jest",
+      "test_cmd": "./node_modules/.bin/jest 'tests/utils.test.js' --ci --runInBand --silent",
+      "source_dir": "/data/nodelite/wmulti/sources/anuraghazra__github-readme-stats.99591915",
+      "clean_build_ms": 9759.6,
+      "test_ms": 2144.7,
+      "b7_allocated_bytes": 125210624,
+      "rg_node_ids": [
+        "dep_9d69d5f669ea7f7c56e9ff2a"
+      ],
+      "rg_node_sizes": {
+        "dep_9d69d5f669ea7f7c56e9ff2a": 124260352
+      },
+      "rg_verify_rc": 0,
+      "rg_verify_wait_ms": 0.0
+    },
+    {
+      "profile_id": "anuraghazra/github-readme-stats@fef8bc3a",
+      "safe_profile_id": "anuraghazra__github-readme-stats.fef8bc3a",
+      "owner": "anuraghazra",
+      "repo": "github-readme-stats",
+      "repo_family": "anuraghazra/github-readme-stats",
+      "source_dataset": "Multi-SWE-bench/js",
+      "commit": "fef8bc3a4a4ddb12a5c779e7cae18438231845a7",
+      "language": "javascript",
+      "node_version": "18",
+      "package_manager": "npm",
+      "package_manager_version": "",
+      "roots": [
+        {
+          "dependency_root": ".",
+          "package_manager": "npm",
+          "install_commands": [
+            "npm install --no-audit --no-fund --ignore-scripts"
+          ],
+          "lockfiles": [
+            "package-lock.json"
+          ]
+        }
+      ],
+      "test_runner": "jest",
+      "test_cmd": "./node_modules/.bin/jest 'tests/utils.test.js' --ci --runInBand --silent",
+      "source_dir": "/data/nodelite/wmulti/sources/anuraghazra__github-readme-stats.fef8bc3a",
+      "clean_build_ms": 9569.2,
+      "test_ms": 2132.9,
+      "b7_allocated_bytes": 125276160,
+      "rg_node_ids": [
+        "dep_9d69d5f669ea7f7c56e9ff2a"
+      ],
+      "rg_node_sizes": {
+        "dep_9d69d5f669ea7f7c56e9ff2a": 124260352
+      },
+      "rg_verify_rc": 0,
+      "rg_verify_wait_ms": 0.0
+    },
+    {
+      "profile_id": "anuraghazra/github-readme-stats@4dbb9e93",
+      "safe_profile_id": "anuraghazra__github-readme-stats.4dbb9e93",
+      "owner": "anuraghazra",
+      "repo": "github-readme-stats",
+      "repo_family": "anuraghazra/github-readme-stats",
+      "source_dataset": "Multi-SWE-bench/js",
+      "commit": "4dbb9e93b9be070169228d89bff9a82342587a81",
+      "language": "javascript",
+      "node_version": "18",
+      "package_manager": "npm",
+      "package_manager_version": "",
+      "roots": [
+        {
+          "dependency_root": ".",
+          "package_manager": "npm",
+          "install_commands": [
+            "npm install --no-audit --no-fund --ignore-scripts"
+          ],
+          "lockfiles": [
+            "package-lock.json"
+          ]
+        }
+      ],
+      "test_runner": "jest",
+      "test_cmd": "./node_modules/.bin/jest 'tests/utils.test.js' --ci --runInBand --silent",
+      "source_dir": "/data/nodelite/wmulti/sources/anuraghazra__github-readme-stats.4dbb9e93",
+      "clean_build_ms": 9667.1,
+      "test_ms": 2149.9,
+      "b7_allocated_bytes": 125276160,
+      "rg_node_ids": [
+        "dep_9d69d5f669ea7f7c56e9ff2a"
+      ],
+      "rg_node_sizes": {
+        "dep_9d69d5f669ea7f7c56e9ff2a": 124260352
+      },
+      "rg_verify_rc": 0,
+      "rg_verify_wait_ms": 0.0
+    }
+  ]
+}

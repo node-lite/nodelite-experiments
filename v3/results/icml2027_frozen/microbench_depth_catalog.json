@@ -1,0 +1,354 @@
+{
+  "vuejs/core": [
+    {
+      "profile_id": "vuejs/core@0e8bbe87",
+      "safe_profile_id": "vuejs__core.0e8bbe87",
+      "owner": "vuejs",
+      "repo": "core",
+      "repo_family": "vuejs/core",
+      "source_dataset": "Multi-SWE-bench/ts",
+      "commit": "0e8bbe873e579f3d3a74c44af28f7df9e7a06978",
+      "language": "typescript",
+      "node_version": "20",
+      "package_manager": "pnpm",
+      "package_manager_version": "9.15.0",
+      "roots": [
+        {
+          "dependency_root": ".",
+          "package_manager": "pnpm",
+          "package_manager_version": "9.15.0",
+          "install_commands": [
+            "pnpm install --no-frozen-lockfile --ignore-scripts"
+          ],
+          "build_input_paths": [
+            "packages/shared/src",
+            "packages/reactivity/src",
+            "packages/runtime-core/src",
+            "packages/runtime-dom/src",
+            "scripts/build.js"
+          ],
+          "lockfiles": [
+            "pnpm-lock.yaml"
+          ]
+        }
+      ],
+      "test_runner": "vitest",
+      "test_cmd": "./node_modules/.bin/vitest run packages/reactivity/__tests__/ref.spec.ts",
+      "source_dir": "/data/nodelite/icml2027_frozen/sources/vuejs__core.0e8bbe87",
+      "clean_build_ms": 12765.9,
+      "test_ms": 1596.1,
+      "b7_allocated_bytes": 296169472,
+      "rg_node_ids": [
+        "dep_15117292b55ab5e60c492a1a"
+      ],
+      "rg_node_sizes": {
+        "dep_15117292b55ab5e60c492a1a": 289906688
+      },
+      "rg_verify_rc": 0,
+      "rg_verify_wait_ms": 8831.6,
+      "artifact_neg_delete": "packages/shared/dist/shared.esm-bundler.js"
+    },
+    {
+      "profile_id": "vuejs/core@edf25726",
+      "safe_profile_id": "vuejs__core.edf25726",
+      "owner": "vuejs",
+      "repo": "core",
+      "repo_family": "vuejs/core",
+      "source_dataset": "Multi-SWE-bench/ts",
+      "commit": "edf2572615d0b065bb7ae49de4c3b71086771310",
+      "language": "typescript",
+      "node_version": "20",
+      "package_manager": "pnpm",
+      "package_manager_version": "9.15.0",
+      "roots": [
+        {
+          "dependency_root": ".",
+          "package_manager": "pnpm",
+          "package_manager_version": "9.15.0",
+          "install_commands": [
+            "pnpm install --no-frozen-lockfile --ignore-scripts"
+          ],
+          "build_input_paths": [
+            "packages/shared/src",
+            "packages/reactivity/src",
+            "packages/runtime-core/src",
+            "packages/runtime-dom/src",
+            "scripts/build.js"
+          ],
+          "lockfiles": [
+            "pnpm-lock.yaml"
+          ]
+        }
+      ],
+      "test_runner": "vitest",
+      "test_cmd": "./node_modules/.bin/vitest run packages/reactivity/__tests__/ref.spec.ts",
+      "source_dir": "/data/nodelite/icml2027_frozen/sources/vuejs__core.edf25726",
+      "clean_build_ms": 12110.7,
+      "test_ms": 1976.8,
+      "b7_allocated_bytes": 358850560,
+      "rg_node_ids": [
+        "dep_6bbea243f2f394fcfe41464f"
+      ],
+      "rg_node_sizes": {
+        "dep_6bbea243f2f394fcfe41464f": 352497664
+      },
+      "rg_verify_rc": 0,
+      "rg_verify_wait_ms": 8880.2,
+      "artifact_neg_delete": "packages/shared/dist/shared.esm-bundler.js"
+    },
+    {
+      "profile_id": "vuejs/core@a93bcc4e",
+      "safe_profile_id": "vuejs__core.a93bcc4e",
+      "owner": "vuejs",
+      "repo": "core",
+      "repo_family": "vuejs/core",
+      "source_dataset": "Multi-SWE-bench/ts",
+      "commit": "a93bcc4e29be0db6c310f717db3687feb3e4287c",
+      "language": "typescript",
+      "node_version": "20",
+      "package_manager": "pnpm",
+      "package_manager_version": "9.15.0",
+      "roots": [
+        {
+          "dependency_root": ".",
+          "package_manager": "pnpm",
+          "package_manager_version": "9.15.0",
+          "install_commands": [
+            "pnpm install --no-frozen-lockfile --ignore-scripts"
+          ],
+          "build_input_paths": [
+            "packages/shared/src",
+            "packages/reactivity/src",
+            "packages/runtime-core/src",
+            "packages/runtime-dom/src",
+            "scripts/build.js"
+          ],
+          "lockfiles": [
+            "pnpm-lock.yaml"
+          ]
+        }
+      ],
+      "test_runner": "vitest",
+      "test_cmd": "./node_modules/.bin/vitest run packages/reactivity/__tests__/ref.spec.ts",
+      "source_dir": "/data/nodelite/icml2027_frozen/sources/vuejs__core.a93bcc4e",
+      "clean_build_ms": 8789.7,
+      "test_ms": 1591.1,
+      "b7_allocated_bytes": 358670336,
+      "rg_node_ids": [
+        "dep_30ff0b7083eabc899ffe03ed"
+      ],
+      "rg_node_sizes": {
+        "dep_30ff0b7083eabc899ffe03ed": 30134272
+      },
+      "rg_verify_rc": 0,
+      "rg_verify_wait_ms": 2320.3,
+      "artifact_neg_delete": "packages/shared/dist/shared.esm-bundler.js"
+    },
+    {
+      "profile_id": "vuejs/core@5cef325f",
+      "safe_profile_id": "vuejs__core.5cef325f",
+      "owner": "vuejs",
+      "repo": "core",
+      "repo_family": "vuejs/core",
+      "source_dataset": "Multi-SWE-bench/ts",
+      "commit": "5cef325f41e3b38657c72fa1a38dedeee1c7a60a",
+      "language": "typescript",
+      "node_version": "20",
+      "package_manager": "pnpm",
+      "package_manager_version": "9.15.0",
+      "roots": [
+        {
+          "dependency_root": ".",
+          "package_manager": "pnpm",
+          "package_manager_version": "9.15.0",
+          "install_commands": [
+            "pnpm install --no-frozen-lockfile --ignore-scripts"
+          ],
+          "build_input_paths": [
+            "packages/shared/src",
+            "packages/reactivity/src",
+            "packages/runtime-core/src",
+            "packages/runtime-dom/src",
+            "scripts/build.js"
+          ],
+          "lockfiles": [
+            "pnpm-lock.yaml"
+          ]
+        }
+      ],
+      "test_runner": "vitest",
+      "test_cmd": "./node_modules/.bin/vitest run packages/reactivity/__tests__/ref.spec.ts",
+      "source_dir": "/data/nodelite/icml2027_frozen/sources/vuejs__core.5cef325f",
+      "clean_build_ms": 12765.9,
+      "test_ms": 1596.1,
+      "b7_allocated_bytes": 296169472,
+      "rg_node_ids": [
+        "dep_15117292b55ab5e60c492a1a"
+      ],
+      "rg_node_sizes": {
+        "dep_15117292b55ab5e60c492a1a": 289906688
+      },
+      "rg_verify_rc": 0,
+      "rg_verify_wait_ms": 8831.6,
+      "artifact_neg_delete": "packages/shared/dist/shared.esm-bundler.js"
+    }
+  ],
+  "axios/axios": [
+    {
+      "profile_id": "axios/axios@7fbfbbef",
+      "safe_profile_id": "axios__axios.7fbfbbef",
+      "owner": "axios",
+      "repo": "axios",
+      "repo_family": "axios/axios",
+      "source_dataset": "Multi-SWE-bench/js",
+      "commit": "7fbfbbeff69904cd64e8ac62da8969a1e633ee23",
+      "language": "javascript",
+      "node_version": "18",
+      "package_manager": "npm",
+      "package_manager_version": "",
+      "roots": [
+        {
+          "dependency_root": ".",
+          "package_manager": "npm",
+          "install_commands": [
+            "npm install --no-audit --no-fund --ignore-scripts"
+          ],
+          "lockfiles": [
+            "package-lock.json"
+          ]
+        }
+      ],
+      "test_runner": "mocha",
+      "test_cmd": "./node_modules/.bin/mocha 'test/unit/helpers/parseProtocol.js' --exit --timeout 30000",
+      "source_dir": "/data/nodelite/wmulti/sources/axios__axios.7fbfbbef",
+      "clean_build_ms": 16186.8,
+      "test_ms": 196.3,
+      "b7_allocated_bytes": 330371072,
+      "rg_node_ids": [
+        "dep_6860738658e78515159ee38f"
+      ],
+      "rg_node_sizes": {
+        "dep_6860738658e78515159ee38f": 325906432
+      },
+      "rg_verify_rc": 0,
+      "rg_verify_wait_ms": 12015.6
+    },
+    {
+      "profile_id": "axios/axios@0abc7056",
+      "safe_profile_id": "axios__axios.0abc7056",
+      "owner": "axios",
+      "repo": "axios",
+      "repo_family": "axios/axios",
+      "source_dataset": "Multi-SWE-bench/js",
+      "commit": "0abc70564746496eb211bbd951041b4655aec268",
+      "language": "javascript",
+      "node_version": "18",
+      "package_manager": "npm",
+      "package_manager_version": "",
+      "roots": [
+        {
+          "dependency_root": ".",
+          "package_manager": "npm",
+          "install_commands": [
+            "npm install --no-audit --no-fund --ignore-scripts"
+          ],
+          "lockfiles": [
+            "package-lock.json"
+          ]
+        }
+      ],
+      "test_runner": "mocha",
+      "test_cmd": "./node_modules/.bin/mocha 'test/unit/helpers/parseProtocol.js' --exit --timeout 30000",
+      "source_dir": "/data/nodelite/wmulti/sources/axios__axios.0abc7056",
+      "clean_build_ms": 11488.7,
+      "test_ms": 196.4,
+      "b7_allocated_bytes": 330387456,
+      "rg_node_ids": [
+        "dep_b8173520bfbab95d1d80ee28"
+      ],
+      "rg_node_sizes": {
+        "dep_b8173520bfbab95d1d80ee28": 876544
+      },
+      "rg_verify_rc": 0,
+      "rg_verify_wait_ms": 3594.2
+    },
+    {
+      "profile_id": "axios/axios@bc9af51b",
+      "safe_profile_id": "axios__axios.bc9af51b",
+      "owner": "axios",
+      "repo": "axios",
+      "repo_family": "axios/axios",
+      "source_dataset": "Multi-SWE-bench/js",
+      "commit": "bc9af51b1886d1b3529617702f2a21a6c0ed5d92",
+      "language": "javascript",
+      "node_version": "18",
+      "package_manager": "npm",
+      "package_manager_version": "",
+      "roots": [
+        {
+          "dependency_root": ".",
+          "package_manager": "npm",
+          "install_commands": [
+            "npm install --no-audit --no-fund --ignore-scripts"
+          ],
+          "lockfiles": [
+            "package-lock.json"
+          ]
+        }
+      ],
+      "test_runner": "mocha",
+      "test_cmd": "./node_modules/.bin/mocha 'test/unit/helpers/parseProtocol.js' --exit --timeout 30000",
+      "source_dir": "/data/nodelite/wmulti/sources/axios__axios.bc9af51b",
+      "clean_build_ms": 11489.6,
+      "test_ms": 197.4,
+      "b7_allocated_bytes": 330342400,
+      "rg_node_ids": [
+        "dep_182e48ee8840def7a361d507"
+      ],
+      "rg_node_sizes": {
+        "dep_182e48ee8840def7a361d507": 876544
+      },
+      "rg_verify_rc": 0,
+      "rg_verify_wait_ms": 3660.8
+    },
+    {
+      "profile_id": "axios/axios@f7adacdb",
+      "safe_profile_id": "axios__axios.f7adacdb",
+      "owner": "axios",
+      "repo": "axios",
+      "repo_family": "axios/axios",
+      "source_dataset": "Multi-SWE-bench/js",
+      "commit": "f7adacdbaa569281253c8cfc623ad3f4dc909c60",
+      "language": "javascript",
+      "node_version": "18",
+      "package_manager": "npm",
+      "package_manager_version": "",
+      "roots": [
+        {
+          "dependency_root": ".",
+          "package_manager": "npm",
+          "install_commands": [
+            "npm install --no-audit --no-fund --ignore-scripts"
+          ],
+          "lockfiles": [
+            "package-lock.json"
+          ]
+        }
+      ],
+      "test_runner": "mocha",
+      "test_cmd": "./node_modules/.bin/mocha 'test/unit/helpers/parseProtocol.js' --exit --timeout 30000",
+      "source_dir": "/data/nodelite/icml2027_frozen/sources/axios__axios.f7adacdb",
+      "clean_build_ms": 11489.6,
+      "test_ms": 197.4,
+      "b7_allocated_bytes": 330342400,
+      "rg_node_ids": [
+        "dep_182e48ee8840def7a361d507"
+      ],
+      "rg_node_sizes": {
+        "dep_182e48ee8840def7a361d507": 876544
+      },
+      "rg_verify_rc": 0,
+      "rg_verify_wait_ms": 3660.8
+    }
+  ]
+}

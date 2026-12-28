@@ -1,0 +1,316 @@
+{
+  "profiles": [
+    {
+      "profile_id": "facebook/zstd@54e9412d",
+      "safe_profile_id": "facebook__zstd.54e9412d",
+      "owner": "facebook",
+      "repo": "zstd",
+      "repo_family": "facebook/zstd",
+      "source_dataset": "Multi-SWE-bench/c",
+      "commit": "54e9412ddd02ca4c6663d09dbf44f5a209a9a7ce",
+      "language": "c",
+      "compiler_version": "gcc-13",
+      "package_manager": "cmake-ninja",
+      "package_manager_version": "3.28",
+      "roots": [
+        {
+          "dependency_root": ".",
+          "package_manager": "cmake-ninja",
+          "target_subpath": "build_out",
+          "install_commands": [
+            "cmake -S build/cmake -B build_out -G Ninja -DCMAKE_BUILD_TYPE=Release -DZSTD_BUILD_PROGRAMS=ON -DZSTD_BUILD_TESTS=ON -DZSTD_BUILD_SHARED=OFF && cmake --build build_out -j 16"
+          ],
+          "incremental_commands": [
+            "cmake --build build_out -j 16"
+          ],
+          "supports_incremental": true
+        }
+      ],
+      "test_runner": "ctest",
+      "test_cmd": "ctest --test-dir build_out --output-on-failure -R 'playTests|fuzzer|zstreamtest' || ./build_out/tests/fuzzer -i50 -s1",
+      "source_dir": "/data/nodelite/wmulti_polyglot/sources/facebook__zstd.54e9412d",
+      "cold_build_ms": 10631.1,
+      "b7_warm_ccache_ms": 10770.1,
+      "rg_build_ms": 10669.4,
+      "test_ms": 14.6,
+      "b7_allocated_bytes": 14684160,
+      "rg_allocated_bytes": 6762496,
+      "rg_node_ids": [
+        "dep_5613dcfefcfad0640cb71c9b"
+      ]
+    },
+    {
+      "profile_id": "facebook/zstd@eb3a7a38",
+      "safe_profile_id": "facebook__zstd.eb3a7a38",
+      "owner": "facebook",
+      "repo": "zstd",
+      "repo_family": "facebook/zstd",
+      "source_dataset": "Multi-SWE-bench/c",
+      "commit": "eb3a7a38270dc2a1f533c1b347f8b9b56e789f8f",
+      "language": "c",
+      "compiler_version": "gcc-13",
+      "package_manager": "cmake-ninja",
+      "package_manager_version": "3.28",
+      "roots": [
+        {
+          "dependency_root": ".",
+          "package_manager": "cmake-ninja",
+          "target_subpath": "build_out",
+          "install_commands": [
+            "cmake -S build/cmake -B build_out -G Ninja -DCMAKE_BUILD_TYPE=Release -DZSTD_BUILD_PROGRAMS=ON -DZSTD_BUILD_TESTS=ON -DZSTD_BUILD_SHARED=OFF && cmake --build build_out -j 16"
+          ],
+          "incremental_commands": [
+            "cmake --build build_out -j 16"
+          ],
+          "supports_incremental": true
+        }
+      ],
+      "test_runner": "ctest",
+      "test_cmd": "ctest --test-dir build_out --output-on-failure -R 'playTests|fuzzer|zstreamtest' || ./build_out/tests/fuzzer -i50 -s1",
+      "source_dir": "/data/nodelite/wmulti_polyglot/sources/facebook__zstd.eb3a7a38",
+      "cold_build_ms": 10608.8,
+      "b7_warm_ccache_ms": 3181.7,
+      "rg_build_ms": 4051.4,
+      "test_ms": 14.5,
+      "b7_allocated_bytes": 14700544,
+      "rg_allocated_bytes": 6774784,
+      "rg_node_ids": [
+        "dep_dc89c7f4abb8a39870e75848"
+      ]
+    },
+    {
+      "profile_id": "facebook/zstd@517d8c98",
+      "safe_profile_id": "facebook__zstd.517d8c98",
+      "owner": "facebook",
+      "repo": "zstd",
+      "repo_family": "facebook/zstd",
+      "source_dataset": "Multi-SWE-bench/c",
+      "commit": "517d8c984ce9b30792fe5b6c8c79547d3748f34d",
+      "language": "c",
+      "compiler_version": "gcc-13",
+      "package_manager": "cmake-ninja",
+      "package_manager_version": "3.28",
+      "roots": [
+        {
+          "dependency_root": ".",
+          "package_manager": "cmake-ninja",
+          "target_subpath": "build_out",
+          "install_commands": [
+            "cmake -S build/cmake -B build_out -G Ninja -DCMAKE_BUILD_TYPE=Release -DZSTD_BUILD_PROGRAMS=ON -DZSTD_BUILD_TESTS=ON -DZSTD_BUILD_SHARED=OFF && cmake --build build_out -j 16"
+          ],
+          "incremental_commands": [
+            "cmake --build build_out -j 16"
+          ],
+          "supports_incremental": true
+        }
+      ],
+      "test_runner": "ctest",
+      "test_cmd": "ctest --test-dir build_out --output-on-failure -R 'playTests|fuzzer|zstreamtest' || ./build_out/tests/fuzzer -i50 -s1",
+      "source_dir": "/data/nodelite/wmulti_polyglot/sources/facebook__zstd.517d8c98",
+      "cold_build_ms": 10548.1,
+      "b7_warm_ccache_ms": 10358.8,
+      "rg_build_ms": 10215.1,
+      "test_ms": 14.6,
+      "b7_allocated_bytes": 14659584,
+      "rg_allocated_bytes": 6819840,
+      "rg_node_ids": [
+        "dep_478ee8b8948760c129656b78"
+      ]
+    },
+    {
+      "profile_id": "facebook/zstd@d0e15f8d",
+      "safe_profile_id": "facebook__zstd.d0e15f8d",
+      "owner": "facebook",
+      "repo": "zstd",
+      "repo_family": "facebook/zstd",
+      "source_dataset": "Multi-SWE-bench/c",
+      "commit": "d0e15f8d327f72f891d4cae80850e3303f31ddb5",
+      "language": "c",
+      "compiler_version": "gcc-13",
+      "package_manager": "cmake-ninja",
+      "package_manager_version": "3.28",
+      "roots": [
+        {
+          "dependency_root": ".",
+          "package_manager": "cmake-ninja",
+          "target_subpath": "build_out",
+          "install_commands": [
+            "cmake -S build/cmake -B build_out -G Ninja -DCMAKE_BUILD_TYPE=Release -DZSTD_BUILD_PROGRAMS=ON -DZSTD_BUILD_TESTS=ON -DZSTD_BUILD_SHARED=OFF && cmake --build build_out -j 16"
+          ],
+          "incremental_commands": [
+            "cmake --build build_out -j 16"
+          ],
+          "supports_incremental": true
+        }
+      ],
+      "test_runner": "ctest",
+      "test_cmd": "ctest --test-dir build_out --output-on-failure -R 'playTests|fuzzer|zstreamtest' || ./build_out/tests/fuzzer -i50 -s1",
+      "source_dir": "/data/nodelite/wmulti_polyglot/sources/facebook__zstd.d0e15f8d",
+      "cold_build_ms": 10526.5,
+      "b7_warm_ccache_ms": 10196.7,
+      "rg_build_ms": 17813.4,
+      "test_ms": 14.6,
+      "b7_allocated_bytes": 14663680,
+      "rg_allocated_bytes": 6836224,
+      "rg_node_ids": [
+        "dep_3f8d6c82031b4177100f568e"
+      ]
+    },
+    {
+      "profile_id": "fmtlib/fmt@649fe0fc",
+      "safe_profile_id": "fmtlib__fmt.649fe0fc",
+      "owner": "fmtlib",
+      "repo": "fmt",
+      "repo_family": "fmtlib/fmt",
+      "source_dataset": "Multi-SWE-bench/cpp",
+      "commit": "649fe0fc8b9366375eab67639cab404617c527cd",
+      "language": "cpp",
+      "compiler_version": "gcc-13",
+      "package_manager": "cmake-ninja",
+      "package_manager_version": "3.28",
+      "roots": [
+        {
+          "dependency_root": ".",
+          "package_manager": "cmake-ninja",
+          "target_subpath": "build_out",
+          "install_commands": [
+            "cmake -S . -B build_out -G Ninja -DCMAKE_BUILD_TYPE=Release -DFMT_TEST=ON -DFMT_DOC=OFF && cmake --build build_out -j 16"
+          ],
+          "incremental_commands": [
+            "cmake --build build_out -j 16"
+          ],
+          "supports_incremental": true
+        }
+      ],
+      "test_runner": "ctest",
+      "test_cmd": "ctest --test-dir build_out --output-on-failure -R 'format-test|chrono-test|args-test'",
+      "source_dir": "/data/nodelite/wmulti_polyglot/sources/fmtlib__fmt.649fe0fc",
+      "cold_build_ms": 32436.8,
+      "b7_warm_ccache_ms": 32739.8,
+      "rg_build_ms": 32754.8,
+      "test_ms": 56.8,
+      "b7_allocated_bytes": 46796800,
+      "rg_allocated_bytes": 42864640,
+      "rg_node_ids": [
+        "dep_ea67edf122f07b3a9bb2d066"
+      ]
+    },
+    {
+      "profile_id": "fmtlib/fmt@06f1c0d7",
+      "safe_profile_id": "fmtlib__fmt.06f1c0d7",
+      "owner": "fmtlib",
+      "repo": "fmt",
+      "repo_family": "fmtlib/fmt",
+      "source_dataset": "Multi-SWE-bench/cpp",
+      "commit": "06f1c0d725855861535e9e65cd4d502aca7c61ed",
+      "language": "cpp",
+      "compiler_version": "gcc-13",
+      "package_manager": "cmake-ninja",
+      "package_manager_version": "3.28",
+      "roots": [
+        {
+          "dependency_root": ".",
+          "package_manager": "cmake-ninja",
+          "target_subpath": "build_out",
+          "install_commands": [
+            "cmake -S . -B build_out -G Ninja -DCMAKE_BUILD_TYPE=Release -DFMT_TEST=ON -DFMT_DOC=OFF && cmake --build build_out -j 16"
+          ],
+          "incremental_commands": [
+            "cmake --build build_out -j 16"
+          ],
+          "supports_incremental": true
+        }
+      ],
+      "test_runner": "ctest",
+      "test_cmd": "ctest --test-dir build_out --output-on-failure -R 'format-test|chrono-test|args-test'",
+      "source_dir": "/data/nodelite/wmulti_polyglot/sources/fmtlib__fmt.06f1c0d7",
+      "cold_build_ms": 32722.4,
+      "b7_warm_ccache_ms": 32761.4,
+      "rg_build_ms": 50504.9,
+      "test_ms": 56.9,
+      "b7_allocated_bytes": 46878720,
+      "rg_allocated_bytes": 43003904,
+      "rg_node_ids": [
+        "dep_e4d63c36e489f6870ddb4c10"
+      ]
+    },
+    {
+      "profile_id": "fmtlib/fmt@ccea3380",
+      "safe_profile_id": "fmtlib__fmt.ccea3380",
+      "owner": "fmtlib",
+      "repo": "fmt",
+      "repo_family": "fmtlib/fmt",
+      "source_dataset": "Multi-SWE-bench/cpp",
+      "commit": "ccea338070c795fd966a4dc08b19268b6fbad5ef",
+      "language": "cpp",
+      "compiler_version": "gcc-13",
+      "package_manager": "cmake-ninja",
+      "package_manager_version": "3.28",
+      "roots": [
+        {
+          "dependency_root": ".",
+          "package_manager": "cmake-ninja",
+          "target_subpath": "build_out",
+          "install_commands": [
+            "cmake -S . -B build_out -G Ninja -DCMAKE_BUILD_TYPE=Release -DFMT_TEST=ON -DFMT_DOC=OFF && cmake --build build_out -j 16"
+          ],
+          "incremental_commands": [
+            "cmake --build build_out -j 16"
+          ],
+          "supports_incremental": true
+        }
+      ],
+      "test_runner": "ctest",
+      "test_cmd": "ctest --test-dir build_out --output-on-failure -R 'format-test|chrono-test|args-test'",
+      "source_dir": "/data/nodelite/wmulti_polyglot/sources/fmtlib__fmt.ccea3380",
+      "cold_build_ms": 31848.7,
+      "b7_warm_ccache_ms": 32352.6,
+      "rg_build_ms": 32433.7,
+      "test_ms": 57.0,
+      "b7_allocated_bytes": 45985792,
+      "rg_allocated_bytes": 42659840,
+      "rg_node_ids": [
+        "dep_c39c4f4620a95336bfd3f8e2"
+      ]
+    },
+    {
+      "profile_id": "fmtlib/fmt@1408f182",
+      "safe_profile_id": "fmtlib__fmt.1408f182",
+      "owner": "fmtlib",
+      "repo": "fmt",
+      "repo_family": "fmtlib/fmt",
+      "source_dataset": "Multi-SWE-bench/cpp",
+      "commit": "1408f1824d6a23643e178ee6e46478fb550a0963",
+      "language": "cpp",
+      "compiler_version": "gcc-13",
+      "package_manager": "cmake-ninja",
+      "package_manager_version": "3.28",
+      "roots": [
+        {
+          "dependency_root": ".",
+          "package_manager": "cmake-ninja",
+          "target_subpath": "build_out",
+          "install_commands": [
+            "cmake -S . -B build_out -G Ninja -DCMAKE_BUILD_TYPE=Release -DFMT_TEST=ON -DFMT_DOC=OFF && cmake --build build_out -j 16"
+          ],
+          "incremental_commands": [
+            "cmake --build build_out -j 16"
+          ],
+          "supports_incremental": true
+        }
+      ],
+      "test_runner": "ctest",
+      "test_cmd": "ctest --test-dir build_out --output-on-failure -R 'format-test|chrono-test|args-test'",
+      "source_dir": "/data/nodelite/wmulti_polyglot/sources/fmtlib__fmt.1408f182",
+      "cold_build_ms": 32021.6,
+      "b7_warm_ccache_ms": 32602.7,
+      "rg_build_ms": 49693.0,
+      "test_ms": 55.3,
+      "b7_allocated_bytes": 46055424,
+      "rg_allocated_bytes": 42790912,
+      "rg_node_ids": [
+        "dep_68b30e24072e7cb35cdcfef1"
+      ]
+    }
+  ]
+}

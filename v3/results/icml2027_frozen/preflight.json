@@ -1,0 +1,1355 @@
+{
+  "js": {
+    "ecosystem": "js",
+    "n_profiles": 29,
+    "rg_ws_bytes": 5329133568,
+    "rg_disk_layers_plus_extra_bytes": 5329141760,
+    "b7_ws_bytes": 10010390528,
+    "b7_disk_layers_bytes": 10010394624,
+    "max_single_b7_bytes": 545947648,
+    "max_single_rg_bytes": 509345792,
+    "budgets_bytes": {
+      "B_tight": 2398110105,
+      "B_conc": 3410645483,
+      "B_med": 4529763532,
+      "strictly_monotonic": true,
+      "single_rg_feasible_at_tight": true,
+      "single_b7_feasible_at_tight": true,
+      "conflict_note": ""
+    },
+    "rg_passed": 29,
+    "b7_passed": 29,
+    "neg_controls_ok": true,
+    "rg_per_commit": [
+      {
+        "profile_id": "advplyr/audiobookshelf@9c890056",
+        "node_ids": [
+          "dep_0c18c3ee229795bf8aeb1a5f",
+          "dep_6b5df6d9d42f8157f2a7de62",
+          "art_bc46c323b55bfdb695336a1b"
+        ],
+        "node_allocated_bytes": {
+          "dep_0c18c3ee229795bf8aeb1a5f": 89591808,
+          "dep_6b5df6d9d42f8157f2a7de62": 406306816,
+          "art_bc46c323b55bfdb695336a1b": 13303808
+        },
+        "single_rg_allocated_bytes": 509202432,
+        "cache_hit": false,
+        "wait_ms": 101253.1,
+        "test_ms": 866.9,
+        "rc": 0,
+        "extra_rcs": [],
+        "neg_delete_target": "client/dist/index.html",
+        "neg_rc": 1,
+        "neg_control_ok": true,
+        "stderr_tail": ""
+      },
+      {
+        "profile_id": "advplyr/audiobookshelf@ac381854",
+        "node_ids": [
+          "dep_e481807b8a220bc497c4a11c",
+          "dep_6b5df6d9d42f8157f2a7de62",
+          "art_bc46c323b55bfdb695336a1b"
+        ],
+        "node_allocated_bytes": {
+          "dep_e481807b8a220bc497c4a11c": 89735168,
+          "dep_6b5df6d9d42f8157f2a7de62": 406306816,
+          "art_bc46c323b55bfdb695336a1b": 13303808
+        },
+        "single_rg_allocated_bytes": 509345792,
+        "cache_hit": false,
+        "wait_ms": 5234.2,
+        "test_ms": 863.6,
+        "rc": 0,
+        "extra_rcs": [],
+        "neg_delete_target": "client/dist/index.html",
+        "neg_rc": 1,
+        "neg_control_ok": true,
+        "stderr_tail": ""
+      },
+      {
+        "profile_id": "advplyr/audiobookshelf@ca785217",
+        "node_ids": [
+          "dep_901a5ef9348d72bb3aa8da24",
+          "dep_3dca157478e1fdeb610d42f7",
+          "art_ecc635e3bb16eb30053825d7"
+        ],
+        "node_allocated_bytes": {
+          "dep_901a5ef9348d72bb3aa8da24": 89591808,
+          "dep_3dca157478e1fdeb610d42f7": 405803008,
+          "art_ecc635e3bb16eb30053825d7": 13029376
+        },
+        "single_rg_allocated_bytes": 508424192,
+        "cache_hit": false,
+        "wait_ms": 102143.4,
+        "test_ms": 862.5,
+        "rc": 0,
+        "extra_rcs": [],
+        "neg_delete_target": "client/dist/index.html",
+        "neg_rc": 1,
+        "neg_control_ok": true,
+        "stderr_tail": ""
+      },
+      {
+        "profile_id": "advplyr/audiobookshelf@91c1f50a",
+        "node_ids": [
+          "dep_901a5ef9348d72bb3aa8da24",
+          "dep_3128d1fdd628dfb449d02608",
+          "art_1c6bf7a7682670ccf561d787"
+        ],
+        "node_allocated_bytes": {
+          "dep_901a5ef9348d72bb3aa8da24": 89591808,
+          "dep_3128d1fdd628dfb449d02608": 406306816,
+          "art_1c6bf7a7682670ccf561d787": 12984320
+        },
+        "single_rg_allocated_bytes": 508882944,
+        "cache_hit": false,
+        "wait_ms": 93688.5,
+        "test_ms": 852.9,
+        "rc": 0,
+        "extra_rcs": [],
+        "neg_delete_target": "client/dist/index.html",
+        "neg_rc": 1,
+        "neg_control_ok": true,
+        "stderr_tail": ""
+      },
+      {
+        "profile_id": "vuejs/core@0e8bbe87",
+        "node_ids": [
+          "dep_daa4fc8e7fb887401ac7e914",
+          "art_7a0a8374c32f07c27ec13d9a"
+        ],
+        "node_allocated_bytes": {
+          "dep_daa4fc8e7fb887401ac7e914": 289906688,
+          "art_7a0a8374c32f07c27ec13d9a": 344064
+        },
+        "single_rg_allocated_bytes": 290250752,
+        "cache_hit": false,
+        "wait_ms": 11585.5,
+        "test_ms": 2214.5,
+        "rc": 0,
+        "extra_rcs": [],
+        "neg_delete_target": "packages/shared/dist/shared.esm-bundler.js",
+        "neg_rc": 1,
+        "neg_control_ok": true,
+        "stderr_tail": ""
+      },
+      {
+        "profile_id": "vuejs/core@020851e5",
+        "node_ids": [
+          "dep_daa4fc8e7fb887401ac7e914",
+          "art_f150059d258079bcae20fc67"
+        ],
+        "node_allocated_bytes": {
+          "dep_daa4fc8e7fb887401ac7e914": 289906688,
+          "art_f150059d258079bcae20fc67": 344064
+        },
+        "single_rg_allocated_bytes": 290250752,
+        "cache_hit": false,
+        "wait_ms": 2052.9,
+        "test_ms": 2258.9,
+        "rc": 0,
+        "extra_rcs": [],
+        "neg_delete_target": "packages/shared/dist/shared.esm-bundler.js",
+        "neg_rc": 1,
+        "neg_control_ok": true,
+        "stderr_tail": ""
+      },
+      {
+        "profile_id": "vuejs/core@6277cb99",
+        "node_ids": [
+          "dep_daa4fc8e7fb887401ac7e914",
+          "art_8fe25105fdd09e51e73c5b02"
+        ],
+        "node_allocated_bytes": {
+          "dep_daa4fc8e7fb887401ac7e914": 289906688,
+          "art_8fe25105fdd09e51e73c5b02": 344064
+        },
+        "single_rg_allocated_bytes": 290250752,
+        "cache_hit": false,
+        "wait_ms": 2108.1,
+        "test_ms": 2262.2,
+        "rc": 0,
+        "extra_rcs": [],
+        "neg_delete_target": "packages/shared/dist/shared.esm-bundler.js",
+        "neg_rc": 1,
+        "neg_control_ok": true,
+        "stderr_tail": ""
+      },
+      {
+        "profile_id": "vuejs/core@edf25726",
+        "node_ids": [
+          "dep_1e7402b763aa5e7487ca0785",
+          "art_cb6d1a1169a1fdd3bd0b292c"
+        ],
+        "node_allocated_bytes": {
+          "dep_1e7402b763aa5e7487ca0785": 352497664,
+          "art_cb6d1a1169a1fdd3bd0b292c": 348160
+        },
+        "single_rg_allocated_bytes": 352845824,
+        "cache_hit": false,
+        "wait_ms": 11700.5,
+        "test_ms": 1992.0,
+        "rc": 0,
+        "extra_rcs": [],
+        "neg_delete_target": "packages/shared/dist/shared.esm-bundler.js",
+        "neg_rc": 1,
+        "neg_control_ok": true,
+        "stderr_tail": ""
+      },
+      {
+        "profile_id": "vuejs/core@a9893458",
+        "node_ids": [
+          "dep_1e7402b763aa5e7487ca0785",
+          "art_e44074e867e806e807ed6625"
+        ],
+        "node_allocated_bytes": {
+          "dep_1e7402b763aa5e7487ca0785": 352497664,
+          "art_e44074e867e806e807ed6625": 348160
+        },
+        "single_rg_allocated_bytes": 352845824,
+        "cache_hit": false,
+        "wait_ms": 2000.0,
+        "test_ms": 1990.5,
+        "rc": 0,
+        "extra_rcs": [],
+        "neg_delete_target": "packages/shared/dist/shared.esm-bundler.js",
+        "neg_rc": 1,
+        "neg_control_ok": true,
+        "stderr_tail": ""
+      },
+      {
+        "profile_id": "vuejs/core@a93bcc4e",
+        "node_ids": [
+          "dep_ed699c222c3d288992325885",
+          "art_c89a848f9eae35c2e96efb89"
+        ],
+        "node_allocated_bytes": {
+          "dep_ed699c222c3d288992325885": 352317440,
+          "art_c89a848f9eae35c2e96efb89": 348160
+        },
+        "single_rg_allocated_bytes": 352665600,
+        "cache_hit": false,
+        "wait_ms": 10769.7,
+        "test_ms": 2068.7,
+        "rc": 0,
+        "extra_rcs": [],
+        "neg_delete_target": "packages/shared/dist/shared.esm-bundler.js",
+        "neg_rc": 1,
+        "neg_control_ok": true,
+        "stderr_tail": ""
+      },
+      {
+        "profile_id": "sveltejs/svelte@1f99935b",
+        "node_ids": [
+          "dep_7cd1679773b0e65f535599ac",
+          "art_d3af9cc229be8e466d0669d1"
+        ],
+        "node_allocated_bytes": {
+          "dep_7cd1679773b0e65f535599ac": 376508416,
+          "art_d3af9cc229be8e466d0669d1": 1073152
+        },
+        "single_rg_allocated_bytes": 377581568,
+        "cache_hit": false,
+        "wait_ms": 48265.9,
+        "test_ms": 2564.4,
+        "rc": 0,
+        "extra_rcs": [],
+        "neg_delete_target": "packages/svelte/compiler/index.js",
+        "neg_rc": 1,
+        "neg_control_ok": true,
+        "stderr_tail": ""
+      },
+      {
+        "profile_id": "sveltejs/svelte@e4b73043",
+        "node_ids": [
+          "dep_3d1ef329e2e00e457d4f7caf",
+          "art_451b0b736cd0d1aa868f33b8"
+        ],
+        "node_allocated_bytes": {
+          "dep_3d1ef329e2e00e457d4f7caf": 376508416,
+          "art_451b0b736cd0d1aa868f33b8": 1073152
+        },
+        "single_rg_allocated_bytes": 377581568,
+        "cache_hit": false,
+        "wait_ms": 48165.1,
+        "test_ms": 2622.1,
+        "rc": 0,
+        "extra_rcs": [],
+        "neg_delete_target": "packages/svelte/compiler/index.js",
+        "neg_rc": 1,
+        "neg_control_ok": true,
+        "stderr_tail": ""
+      },
+      {
+        "profile_id": "sveltejs/svelte@32808ac0",
+        "node_ids": [
+          "dep_2ac53cd1cb3751233215bb75",
+          "art_1442fef98f9bc2ee5d519c87"
+        ],
+        "node_allocated_bytes": {
+          "dep_2ac53cd1cb3751233215bb75": 376508416,
+          "art_1442fef98f9bc2ee5d519c87": 1069056
+        },
+        "single_rg_allocated_bytes": 377577472,
+        "cache_hit": false,
+        "wait_ms": 48005.4,
+        "test_ms": 2580.0,
+        "rc": 0,
+        "extra_rcs": [],
+        "neg_delete_target": "packages/svelte/compiler/index.js",
+        "neg_rc": 1,
+        "neg_control_ok": true,
+        "stderr_tail": ""
+      },
+      {
+        "profile_id": "sveltejs/svelte@4a0c90e8",
+        "node_ids": [
+          "dep_fe766f913f19540975978ec3",
+          "art_d8e68b1221d9b2859924876b"
+        ],
+        "node_allocated_bytes": {
+          "dep_fe766f913f19540975978ec3": 358481920,
+          "art_d8e68b1221d9b2859924876b": 1171456
+        },
+        "single_rg_allocated_bytes": 359653376,
+        "cache_hit": false,
+        "wait_ms": 47263.8,
+        "test_ms": 2327.6,
+        "rc": 0,
+        "extra_rcs": [],
+        "neg_delete_target": "packages/svelte/compiler/index.js",
+        "neg_rc": 1,
+        "neg_control_ok": true,
+        "stderr_tail": ""
+      },
+      {
+        "profile_id": "sveltejs/svelte@b0374f88",
+        "node_ids": [
+          "dep_46f8b3071bf2a7da7b31c4c8",
+          "art_ef7d2bcf8f1a51a503d67f99"
+        ],
+        "node_allocated_bytes": {
+          "dep_46f8b3071bf2a7da7b31c4c8": 245080064,
+          "art_ef7d2bcf8f1a51a503d67f99": 1249280
+        },
+        "single_rg_allocated_bytes": 246329344,
+        "cache_hit": false,
+        "wait_ms": 46677.3,
+        "test_ms": 2340.1,
+        "rc": 0,
+        "extra_rcs": [],
+        "neg_delete_target": "packages/svelte/compiler/index.js",
+        "neg_rc": 1,
+        "neg_control_ok": true,
+        "stderr_tail": ""
+      },
+      {
+        "profile_id": "prettier/prettier@b50dfd19",
+        "node_ids": [
+          "dep_4386cc8a83e6d54bf4496a60"
+        ],
+        "node_allocated_bytes": {
+          "dep_4386cc8a83e6d54bf4496a60": 324456448
+        },
+        "single_rg_allocated_bytes": 324456448,
+        "cache_hit": false,
+        "wait_ms": 14700.2,
+        "test_ms": 2735.2,
+        "rc": 0,
+        "extra_rcs": [],
+        "neg_delete_target": null,
+        "neg_rc": null,
+        "neg_control_ok": true,
+        "stderr_tail": ""
+      },
+      {
+        "profile_id": "prettier/prettier@985b895c",
+        "node_ids": [
+          "dep_4386cc8a83e6d54bf4496a60"
+        ],
+        "node_allocated_bytes": {
+          "dep_4386cc8a83e6d54bf4496a60": 324456448
+        },
+        "single_rg_allocated_bytes": 324456448,
+        "cache_hit": true,
+        "wait_ms": 0.0,
+        "test_ms": 2638.7,
+        "rc": 0,
+        "extra_rcs": [],
+        "neg_delete_target": null,
+        "neg_rc": null,
+        "neg_control_ok": true,
+        "stderr_tail": ""
+      },
+      {
+        "profile_id": "prettier/prettier@20fad630",
+        "node_ids": [
+          "dep_8ff046220463408d1caaad8b"
+        ],
+        "node_allocated_bytes": {
+          "dep_8ff046220463408d1caaad8b": 1269760
+        },
+        "single_rg_allocated_bytes": 1269760,
+        "cache_hit": false,
+        "wait_ms": 5843.0,
+        "test_ms": 2693.5,
+        "rc": 0,
+        "extra_rcs": [],
+        "neg_delete_target": null,
+        "neg_rc": null,
+        "neg_control_ok": true,
+        "stderr_tail": ""
+      },
+      {
+        "profile_id": "axios/axios@7fbfbbef",
+        "node_ids": [
+          "dep_566856e441b8c9680c0a4b36"
+        ],
+        "node_allocated_bytes": {
+          "dep_566856e441b8c9680c0a4b36": 325906432
+        },
+        "single_rg_allocated_bytes": 325906432,
+        "cache_hit": false,
+        "wait_ms": 12091.1,
+        "test_ms": 199.5,
+        "rc": 0,
+        "extra_rcs": [],
+        "neg_delete_target": null,
+        "neg_rc": null,
+        "neg_control_ok": true,
+        "stderr_tail": ""
+      },
+      {
+        "profile_id": "axios/axios@0abc7056",
+        "node_ids": [
+          "dep_a774a33f869eb30f3b345c9a"
+        ],
+        "node_allocated_bytes": {
+          "dep_a774a33f869eb30f3b345c9a": 876544
+        },
+        "single_rg_allocated_bytes": 876544,
+        "cache_hit": false,
+        "wait_ms": 3972.1,
+        "test_ms": 202.7,
+        "rc": 0,
+        "extra_rcs": [],
+        "neg_delete_target": null,
+        "neg_rc": null,
+        "neg_control_ok": true,
+        "stderr_tail": ""
+      },
+      {
+        "profile_id": "axios/axios@bc9af51b",
+        "node_ids": [
+          "dep_63babb2791f31e09c6d4f56d"
+        ],
+        "node_allocated_bytes": {
+          "dep_63babb2791f31e09c6d4f56d": 876544
+        },
+        "single_rg_allocated_bytes": 876544,
+        "cache_hit": false,
+        "wait_ms": 3919.4,
+        "test_ms": 199.6,
+        "rc": 0,
+        "extra_rcs": [],
+        "neg_delete_target": null,
+        "neg_rc": null,
+        "neg_control_ok": true,
+        "stderr_tail": ""
+      },
+      {
+        "profile_id": "iamkun/dayjs@566873ac",
+        "node_ids": [
+          "dep_3aec254c3f8130f158f1a5d5"
+        ],
+        "node_allocated_bytes": {
+          "dep_3aec254c3f8130f158f1a5d5": 289312768
+        },
+        "single_rg_allocated_bytes": 289312768,
+        "cache_hit": false,
+        "wait_ms": 27766.7,
+        "test_ms": 2275.7,
+        "rc": 0,
+        "extra_rcs": [
+          0,
+          0
+        ],
+        "neg_delete_target": null,
+        "neg_rc": null,
+        "neg_control_ok": true,
+        "stderr_tail": ""
+      },
+      {
+        "profile_id": "iamkun/dayjs@ffffacff",
+        "node_ids": [
+          "dep_3aec254c3f8130f158f1a5d5"
+        ],
+        "node_allocated_bytes": {
+          "dep_3aec254c3f8130f158f1a5d5": 289312768
+        },
+        "single_rg_allocated_bytes": 289312768,
+        "cache_hit": true,
+        "wait_ms": 0.0,
+        "test_ms": 2264.9,
+        "rc": 0,
+        "extra_rcs": [
+          0,
+          0
+        ],
+        "neg_delete_target": null,
+        "neg_rc": null,
+        "neg_control_ok": true,
+        "stderr_tail": ""
+      },
+      {
+        "profile_id": "iamkun/dayjs@de14682f",
+        "node_ids": [
+          "dep_3aec254c3f8130f158f1a5d5"
+        ],
+        "node_allocated_bytes": {
+          "dep_3aec254c3f8130f158f1a5d5": 289312768
+        },
+        "single_rg_allocated_bytes": 289312768,
+        "cache_hit": true,
+        "wait_ms": 0.0,
+        "test_ms": 2289.7,
+        "rc": 0,
+        "extra_rcs": [
+          0,
+          0
+        ],
+        "neg_delete_target": null,
+        "neg_rc": null,
+        "neg_control_ok": true,
+        "stderr_tail": ""
+      },
+      {
+        "profile_id": "iamkun/dayjs@9ad2e47e",
+        "node_ids": [
+          "dep_3aec254c3f8130f158f1a5d5"
+        ],
+        "node_allocated_bytes": {
+          "dep_3aec254c3f8130f158f1a5d5": 289312768
+        },
+        "single_rg_allocated_bytes": 289312768,
+        "cache_hit": true,
+        "wait_ms": 0.0,
+        "test_ms": 2352.4,
+        "rc": 0,
+        "extra_rcs": [
+          0,
+          0
+        ],
+        "neg_delete_target": null,
+        "neg_rc": null,
+        "neg_control_ok": true,
+        "stderr_tail": ""
+      },
+      {
+        "profile_id": "anuraghazra/github-readme-stats@e1932fdf",
+        "node_ids": [
+          "dep_fc3770e70fc9db220435c7ba"
+        ],
+        "node_allocated_bytes": {
+          "dep_fc3770e70fc9db220435c7ba": 124260352
+        },
+        "single_rg_allocated_bytes": 124260352,
+        "cache_hit": false,
+        "wait_ms": 12146.6,
+        "test_ms": 2175.4,
+        "rc": 0,
+        "extra_rcs": [],
+        "neg_delete_target": null,
+        "neg_rc": null,
+        "neg_control_ok": true,
+        "stderr_tail": ""
+      },
+      {
+        "profile_id": "anuraghazra/github-readme-stats@99591915",
+        "node_ids": [
+          "dep_fc3770e70fc9db220435c7ba"
+        ],
+        "node_allocated_bytes": {
+          "dep_fc3770e70fc9db220435c7ba": 124260352
+        },
+        "single_rg_allocated_bytes": 124260352,
+        "cache_hit": true,
+        "wait_ms": 0.0,
+        "test_ms": 2236.1,
+        "rc": 0,
+        "extra_rcs": [],
+        "neg_delete_target": null,
+        "neg_rc": null,
+        "neg_control_ok": true,
+        "stderr_tail": ""
+      },
+      {
+        "profile_id": "anuraghazra/github-readme-stats@fef8bc3a",
+        "node_ids": [
+          "dep_fc3770e70fc9db220435c7ba"
+        ],
+        "node_allocated_bytes": {
+          "dep_fc3770e70fc9db220435c7ba": 124260352
+        },
+        "single_rg_allocated_bytes": 124260352,
+        "cache_hit": true,
+        "wait_ms": 0.0,
+        "test_ms": 2175.7,
+        "rc": 0,
+        "extra_rcs": [],
+        "neg_delete_target": null,
+        "neg_rc": null,
+        "neg_control_ok": true,
+        "stderr_tail": ""
+      },
+      {
+        "profile_id": "anuraghazra/github-readme-stats@4dbb9e93",
+        "node_ids": [
+          "dep_fc3770e70fc9db220435c7ba"
+        ],
+        "node_allocated_bytes": {
+          "dep_fc3770e70fc9db220435c7ba": 124260352
+        },
+        "single_rg_allocated_bytes": 124260352,
+        "cache_hit": true,
+        "wait_ms": 0.0,
+        "test_ms": 2176.5,
+        "rc": 0,
+        "extra_rcs": [],
+        "neg_delete_target": null,
+        "neg_rc": null,
+        "neg_control_ok": true,
+        "stderr_tail": ""
+      }
+    ],
+    "b7_per_commit": [
+      {
+        "profile_id": "advplyr/audiobookshelf@9c890056",
+        "b7_allocated_bytes": 545800192,
+        "wait_ms": 99320.9,
+        "test_ms": 832.7,
+        "rc": 0,
+        "stderr_tail": ""
+      },
+      {
+        "profile_id": "advplyr/audiobookshelf@ac381854",
+        "b7_allocated_bytes": 545947648,
+        "wait_ms": 99519.1,
+        "test_ms": 827.4,
+        "rc": 0,
+        "stderr_tail": ""
+      },
+      {
+        "profile_id": "advplyr/audiobookshelf@ca785217",
+        "b7_allocated_bytes": 544165888,
+        "wait_ms": 99525.6,
+        "test_ms": 828.6,
+        "rc": 0,
+        "stderr_tail": ""
+      },
+      {
+        "profile_id": "advplyr/audiobookshelf@91c1f50a",
+        "b7_allocated_bytes": 544595968,
+        "wait_ms": 99508.1,
+        "test_ms": 837.1,
+        "rc": 0,
+        "stderr_tail": ""
+      },
+      {
+        "profile_id": "vuejs/core@0e8bbe87",
+        "b7_allocated_bytes": 297693184,
+        "wait_ms": 11159.9,
+        "test_ms": 2213.1,
+        "rc": 0,
+        "stderr_tail": ""
+      },
+      {
+        "profile_id": "vuejs/core@020851e5",
+        "b7_allocated_bytes": 297689088,
+        "wait_ms": 10016.6,
+        "test_ms": 2364.7,
+        "rc": 0,
+        "stderr_tail": ""
+      },
+      {
+        "profile_id": "vuejs/core@6277cb99",
+        "b7_allocated_bytes": 297689088,
+        "wait_ms": 10532.7,
+        "test_ms": 2317.8,
+        "rc": 0,
+        "stderr_tail": ""
+      },
+      {
+        "profile_id": "vuejs/core@edf25726",
+        "b7_allocated_bytes": 360394752,
+        "wait_ms": 11094.3,
+        "test_ms": 1997.3,
+        "rc": 0,
+        "stderr_tail": ""
+      },
+      {
+        "profile_id": "vuejs/core@a9893458",
+        "b7_allocated_bytes": 360394752,
+        "wait_ms": 10635.2,
+        "test_ms": 2134.5,
+        "rc": 0,
+        "stderr_tail": ""
+      },
+      {
+        "profile_id": "vuejs/core@a93bcc4e",
+        "b7_allocated_bytes": 360214528,
+        "wait_ms": 10690.6,
+        "test_ms": 2034.9,
+        "rc": 0,
+        "stderr_tail": ""
+      },
+      {
+        "profile_id": "sveltejs/svelte@1f99935b",
+        "b7_allocated_bytes": 450322432,
+        "wait_ms": 41631.5,
+        "test_ms": 2479.5,
+        "rc": 0,
+        "stderr_tail": ""
+      },
+      {
+        "profile_id": "sveltejs/svelte@e4b73043",
+        "b7_allocated_bytes": 450301952,
+        "wait_ms": 41343.5,
+        "test_ms": 2481.3,
+        "rc": 0,
+        "stderr_tail": ""
+      },
+      {
+        "profile_id": "sveltejs/svelte@32808ac0",
+        "b7_allocated_bytes": 450195456,
+        "wait_ms": 40298.4,
+        "test_ms": 2461.1,
+        "rc": 0,
+        "stderr_tail": ""
+      },
+      {
+        "profile_id": "sveltejs/svelte@4a0c90e8",
+        "b7_allocated_bytes": 430698496,
+        "wait_ms": 40722.0,
+        "test_ms": 2173.2,
+        "rc": 0,
+        "stderr_tail": ""
+      },
+      {
+        "profile_id": "sveltejs/svelte@b0374f88",
+        "b7_allocated_bytes": 281919488,
+        "wait_ms": 40598.0,
+        "test_ms": 2228.2,
+        "rc": 0,
+        "stderr_tail": ""
+      },
+      {
+        "profile_id": "prettier/prettier@b50dfd19",
+        "b7_allocated_bytes": 373481472,
+        "wait_ms": 15031.1,
+        "test_ms": 1496.3,
+        "rc": 0,
+        "stderr_tail": ""
+      },
+      {
+        "profile_id": "prettier/prettier@985b895c",
+        "b7_allocated_bytes": 373493760,
+        "wait_ms": 13887.6,
+        "test_ms": 1505.7,
+        "rc": 0,
+        "stderr_tail": ""
+      },
+      {
+        "profile_id": "prettier/prettier@20fad630",
+        "b7_allocated_bytes": 373710848,
+        "wait_ms": 14277.4,
+        "test_ms": 1496.8,
+        "rc": 0,
+        "stderr_tail": ""
+      },
+      {
+        "profile_id": "axios/axios@7fbfbbef",
+        "b7_allocated_bytes": 332496896,
+        "wait_ms": 11720.4,
+        "test_ms": 200.1,
+        "rc": 0,
+        "stderr_tail": ""
+      },
+      {
+        "profile_id": "axios/axios@0abc7056",
+        "b7_allocated_bytes": 332529664,
+        "wait_ms": 11768.7,
+        "test_ms": 199.4,
+        "rc": 0,
+        "stderr_tail": ""
+      },
+      {
+        "profile_id": "axios/axios@bc9af51b",
+        "b7_allocated_bytes": 332488704,
+        "wait_ms": 11812.2,
+        "test_ms": 198.8,
+        "rc": 0,
+        "stderr_tail": ""
+      },
+      {
+        "profile_id": "iamkun/dayjs@566873ac",
+        "b7_allocated_bytes": 292847616,
+        "wait_ms": 26117.8,
+        "test_ms": 2363.3,
+        "rc": 0,
+        "stderr_tail": ""
+      },
+      {
+        "profile_id": "iamkun/dayjs@ffffacff",
+        "b7_allocated_bytes": 292843520,
+        "wait_ms": 18661.6,
+        "test_ms": 2370.6,
+        "rc": 0,
+        "stderr_tail": ""
+      },
+      {
+        "profile_id": "iamkun/dayjs@de14682f",
+        "b7_allocated_bytes": 292896768,
+        "wait_ms": 18411.2,
+        "test_ms": 2310.6,
+        "rc": 0,
+        "stderr_tail": ""
+      },
+      {
+        "profile_id": "iamkun/dayjs@9ad2e47e",
+        "b7_allocated_bytes": 292917248,
+        "wait_ms": 18381.4,
+        "test_ms": 2308.4,
+        "rc": 0,
+        "stderr_tail": ""
+      },
+      {
+        "profile_id": "anuraghazra/github-readme-stats@e1932fdf",
+        "b7_allocated_bytes": 125526016,
+        "wait_ms": 11967.1,
+        "test_ms": 2192.8,
+        "rc": 0,
+        "stderr_tail": ""
+      },
+      {
+        "profile_id": "anuraghazra/github-readme-stats@99591915",
+        "b7_allocated_bytes": 125652992,
+        "wait_ms": 9955.4,
+        "test_ms": 2268.1,
+        "rc": 0,
+        "stderr_tail": ""
+      },
+      {
+        "profile_id": "anuraghazra/github-readme-stats@fef8bc3a",
+        "b7_allocated_bytes": 125739008,
+        "wait_ms": 9811.2,
+        "test_ms": 2191.8,
+        "rc": 0,
+        "stderr_tail": ""
+      },
+      {
+        "profile_id": "anuraghazra/github-readme-stats@4dbb9e93",
+        "b7_allocated_bytes": 125743104,
+        "wait_ms": 9766.4,
+        "test_ms": 2201.4,
+        "rc": 0,
+        "stderr_tail": ""
+      }
+    ],
+    "rg_no_abs_ws_bytes": 3802480640,
+    "B_med_no_abs_bytes": 3232108544
+  },
+  "python": {
+    "ecosystem": "python",
+    "n_profiles": 8,
+    "rg_ws_bytes": 194187264,
+    "rg_disk_layers_plus_extra_bytes": 194191360,
+    "b7_ws_bytes": 1008406528,
+    "b7_disk_layers_bytes": 1008410624,
+    "max_single_b7_bytes": 175624192,
+    "max_single_rg_bytes": 118767616,
+    "budgets_bytes": {
+      "B_tight": 324904755,
+      "B_conc": 438621419,
+      "B_med": 165059174,
+      "strictly_monotonic": false,
+      "single_rg_feasible_at_tight": true,
+      "single_b7_feasible_at_tight": true,
+      "conflict_note": "Candidate formula produced non-monotonic tiers: B_tight=324904755, B_conc=438621419, B_med=165059174; keeping raw candidate values and computing feasible fallback."
+    },
+    "rg_passed": 8,
+    "b7_passed": 8,
+    "neg_controls_ok": true,
+    "rg_per_commit": [
+      {
+        "profile_id": "astropy/astropy@a3f4ae6c",
+        "node_ids": [
+          "dep_b99d061594b054693f94b970",
+          "art_74420ebd62d04c04a34c5f4b"
+        ],
+        "node_allocated_bytes": {
+          "dep_b99d061594b054693f94b970": 90255360,
+          "art_74420ebd62d04c04a34c5f4b": 28512256
+        },
+        "single_rg_allocated_bytes": 118767616,
+        "cache_hit": false,
+        "wait_ms": 14414.1,
+        "test_ms": 6959.2,
+        "rc": 0,
+        "extra_rcs": [],
+        "neg_delete_target": null,
+        "neg_rc": null,
+        "neg_control_ok": true,
+        "stderr_tail": ""
+      },
+      {
+        "profile_id": "astropy/astropy@c0a24c1d",
+        "node_ids": [
+          "dep_b99d061594b054693f94b970",
+          "art_74420ebd62d04c04a34c5f4b"
+        ],
+        "node_allocated_bytes": {
+          "dep_b99d061594b054693f94b970": 90255360,
+          "art_74420ebd62d04c04a34c5f4b": 28512256
+        },
+        "single_rg_allocated_bytes": 118767616,
+        "cache_hit": true,
+        "wait_ms": 0.0,
+        "test_ms": 6901.1,
+        "rc": 0,
+        "extra_rcs": [],
+        "neg_delete_target": null,
+        "neg_rc": null,
+        "neg_control_ok": true,
+        "stderr_tail": ""
+      },
+      {
+        "profile_id": "astropy/astropy@80c3854a",
+        "node_ids": [
+          "dep_54d4ed471cebf661a2558bdb",
+          "art_a4c8ecc0d5afbf3bf55e482f"
+        ],
+        "node_allocated_bytes": {
+          "dep_54d4ed471cebf661a2558bdb": 0,
+          "art_a4c8ecc0d5afbf3bf55e482f": 28512256
+        },
+        "single_rg_allocated_bytes": 28512256,
+        "cache_hit": false,
+        "wait_ms": 13312.3,
+        "test_ms": 6967.3,
+        "rc": 0,
+        "extra_rcs": [],
+        "neg_delete_target": null,
+        "neg_rc": null,
+        "neg_control_ok": true,
+        "stderr_tail": ""
+      },
+      {
+        "profile_id": "astropy/astropy@b16c7d12",
+        "node_ids": [
+          "dep_89c4e77e3ba5fd3775af19e0",
+          "art_e5d1c4e2492b5ab3aeeb9797"
+        ],
+        "node_allocated_bytes": {
+          "dep_89c4e77e3ba5fd3775af19e0": 0,
+          "art_e5d1c4e2492b5ab3aeeb9797": 28508160
+        },
+        "single_rg_allocated_bytes": 28508160,
+        "cache_hit": false,
+        "wait_ms": 12953.5,
+        "test_ms": 6928.9,
+        "rc": 0,
+        "extra_rcs": [],
+        "neg_delete_target": null,
+        "neg_rc": null,
+        "neg_control_ok": true,
+        "stderr_tail": ""
+      },
+      {
+        "profile_id": "django/django@e3a4cee0",
+        "node_ids": [
+          "dep_202c56a7d8dd407a717f5d53"
+        ],
+        "node_allocated_bytes": {
+          "dep_202c56a7d8dd407a717f5d53": 18399232
+        },
+        "single_rg_allocated_bytes": 18399232,
+        "cache_hit": false,
+        "wait_ms": 1394.2,
+        "test_ms": 1449.9,
+        "rc": 0,
+        "extra_rcs": [],
+        "neg_delete_target": null,
+        "neg_rc": null,
+        "neg_control_ok": true,
+        "stderr_tail": ""
+      },
+      {
+        "profile_id": "django/django@bd366ca2",
+        "node_ids": [
+          "dep_202c56a7d8dd407a717f5d53"
+        ],
+        "node_allocated_bytes": {
+          "dep_202c56a7d8dd407a717f5d53": 18399232
+        },
+        "single_rg_allocated_bytes": 18399232,
+        "cache_hit": true,
+        "wait_ms": 0.0,
+        "test_ms": 1448.0,
+        "rc": 0,
+        "extra_rcs": [],
+        "neg_delete_target": null,
+        "neg_rc": null,
+        "neg_control_ok": true,
+        "stderr_tail": ""
+      },
+      {
+        "profile_id": "django/django@02c356f2",
+        "node_ids": [
+          "dep_9ce590b54116cef8a3e8ff9d"
+        ],
+        "node_allocated_bytes": {
+          "dep_9ce590b54116cef8a3e8ff9d": 0
+        },
+        "single_rg_allocated_bytes": 0,
+        "cache_hit": false,
+        "wait_ms": 943.2,
+        "test_ms": 1449.7,
+        "rc": 0,
+        "extra_rcs": [],
+        "neg_delete_target": null,
+        "neg_rc": null,
+        "neg_control_ok": true,
+        "stderr_tail": ""
+      },
+      {
+        "profile_id": "django/django@98f6ada0",
+        "node_ids": [
+          "dep_9ce590b54116cef8a3e8ff9d"
+        ],
+        "node_allocated_bytes": {
+          "dep_9ce590b54116cef8a3e8ff9d": 0
+        },
+        "single_rg_allocated_bytes": 0,
+        "cache_hit": true,
+        "wait_ms": 0.0,
+        "test_ms": 1446.6,
+        "rc": 0,
+        "extra_rcs": [],
+        "neg_delete_target": null,
+        "neg_rc": null,
+        "neg_control_ok": true,
+        "stderr_tail": ""
+      }
+    ],
+    "b7_per_commit": [
+      {
+        "profile_id": "astropy/astropy@a3f4ae6c",
+        "b7_allocated_bytes": 175484928,
+        "wait_ms": 13995.0,
+        "test_ms": 6865.6,
+        "rc": 0,
+        "stderr_tail": ""
+      },
+      {
+        "profile_id": "astropy/astropy@c0a24c1d",
+        "b7_allocated_bytes": 175521792,
+        "wait_ms": 13997.1,
+        "test_ms": 6797.3,
+        "rc": 0,
+        "stderr_tail": ""
+      },
+      {
+        "profile_id": "astropy/astropy@80c3854a",
+        "b7_allocated_bytes": 175624192,
+        "wait_ms": 13891.8,
+        "test_ms": 6912.7,
+        "rc": 0,
+        "stderr_tail": ""
+      },
+      {
+        "profile_id": "astropy/astropy@b16c7d12",
+        "b7_allocated_bytes": 175169536,
+        "wait_ms": 13902.4,
+        "test_ms": 6855.5,
+        "rc": 0,
+        "stderr_tail": ""
+      },
+      {
+        "profile_id": "django/django@e3a4cee0",
+        "b7_allocated_bytes": 76345344,
+        "wait_ms": 3026.2,
+        "test_ms": 1324.8,
+        "rc": 0,
+        "stderr_tail": ""
+      },
+      {
+        "profile_id": "django/django@bd366ca2",
+        "b7_allocated_bytes": 76390400,
+        "wait_ms": 3128.9,
+        "test_ms": 1329.0,
+        "rc": 0,
+        "stderr_tail": ""
+      },
+      {
+        "profile_id": "django/django@02c356f2",
+        "b7_allocated_bytes": 76562432,
+        "wait_ms": 3181.5,
+        "test_ms": 1345.8,
+        "rc": 0,
+        "stderr_tail": ""
+      },
+      {
+        "profile_id": "django/django@98f6ada0",
+        "b7_allocated_bytes": 77307904,
+        "wait_ms": 3338.5,
+        "test_ms": 1341.7,
+        "rc": 0,
+        "stderr_tail": ""
+      }
+    ]
+  },
+  "cpp": {
+    "ecosystem": "cpp",
+    "n_profiles": 8,
+    "rg_ws_bytes": 198447104,
+    "rg_disk_layers_plus_extra_bytes": 198451200,
+    "b7_ws_bytes": 244424704,
+    "b7_disk_layers_bytes": 244428800,
+    "max_single_b7_bytes": 46878720,
+    "max_single_rg_bytes": 43003904,
+    "budgets_bytes": {
+      "B_tight": 89301196,
+      "B_conc": 127006146,
+      "B_med": 158876057,
+      "strictly_monotonic": true,
+      "single_rg_feasible_at_tight": true,
+      "single_b7_feasible_at_tight": true,
+      "conflict_note": ""
+    },
+    "rg_passed": 8,
+    "b7_passed": 8,
+    "neg_controls_ok": true,
+    "rg_per_commit": [
+      {
+        "profile_id": "facebook/zstd@54e9412d",
+        "node_ids": [
+          "dep_1ddcd4821b7fd89d64d02db8"
+        ],
+        "node_allocated_bytes": {
+          "dep_1ddcd4821b7fd89d64d02db8": 6762496
+        },
+        "single_rg_allocated_bytes": 6762496,
+        "cache_hit": false,
+        "wait_ms": 10754.0,
+        "test_ms": 17.5,
+        "rc": 0,
+        "extra_rcs": [],
+        "neg_delete_target": null,
+        "neg_rc": null,
+        "neg_control_ok": true,
+        "stderr_tail": ""
+      },
+      {
+        "profile_id": "facebook/zstd@eb3a7a38",
+        "node_ids": [
+          "dep_fb2d4353d5f7bfb25b28aaab"
+        ],
+        "node_allocated_bytes": {
+          "dep_fb2d4353d5f7bfb25b28aaab": 6770688
+        },
+        "single_rg_allocated_bytes": 6770688,
+        "cache_hit": false,
+        "wait_ms": 3240.4,
+        "test_ms": 15.1,
+        "rc": 0,
+        "extra_rcs": [],
+        "neg_delete_target": null,
+        "neg_rc": null,
+        "neg_control_ok": true,
+        "stderr_tail": ""
+      },
+      {
+        "profile_id": "facebook/zstd@517d8c98",
+        "node_ids": [
+          "dep_2e338e10ecbd2f3dcc633daf"
+        ],
+        "node_allocated_bytes": {
+          "dep_2e338e10ecbd2f3dcc633daf": 6819840
+        },
+        "single_rg_allocated_bytes": 6819840,
+        "cache_hit": false,
+        "wait_ms": 10401.8,
+        "test_ms": 14.5,
+        "rc": 0,
+        "extra_rcs": [],
+        "neg_delete_target": null,
+        "neg_rc": null,
+        "neg_control_ok": true,
+        "stderr_tail": ""
+      },
+      {
+        "profile_id": "facebook/zstd@d0e15f8d",
+        "node_ids": [
+          "dep_986c7aaf56ee7f8d10976d18"
+        ],
+        "node_allocated_bytes": {
+          "dep_986c7aaf56ee7f8d10976d18": 6836224
+        },
+        "single_rg_allocated_bytes": 6836224,
+        "cache_hit": false,
+        "wait_ms": 17852.2,
+        "test_ms": 14.9,
+        "rc": 0,
+        "extra_rcs": [],
+        "neg_delete_target": null,
+        "neg_rc": null,
+        "neg_control_ok": true,
+        "stderr_tail": ""
+      },
+      {
+        "profile_id": "fmtlib/fmt@649fe0fc",
+        "node_ids": [
+          "dep_df9daa99bbd8a3f7bf839810"
+        ],
+        "node_allocated_bytes": {
+          "dep_df9daa99bbd8a3f7bf839810": 42864640
+        },
+        "single_rg_allocated_bytes": 42864640,
+        "cache_hit": false,
+        "wait_ms": 32553.4,
+        "test_ms": 57.1,
+        "rc": 0,
+        "extra_rcs": [],
+        "neg_delete_target": null,
+        "neg_rc": null,
+        "neg_control_ok": true,
+        "stderr_tail": ""
+      },
+      {
+        "profile_id": "fmtlib/fmt@06f1c0d7",
+        "node_ids": [
+          "dep_a4e955f83f5075f97c631f72"
+        ],
+        "node_allocated_bytes": {
+          "dep_a4e955f83f5075f97c631f72": 43003904
+        },
+        "single_rg_allocated_bytes": 43003904,
+        "cache_hit": false,
+        "wait_ms": 50147.3,
+        "test_ms": 58.9,
+        "rc": 0,
+        "extra_rcs": [],
+        "neg_delete_target": null,
+        "neg_rc": null,
+        "neg_control_ok": true,
+        "stderr_tail": ""
+      },
+      {
+        "profile_id": "fmtlib/fmt@ccea3380",
+        "node_ids": [
+          "dep_60907e9b139f9878f4680603"
+        ],
+        "node_allocated_bytes": {
+          "dep_60907e9b139f9878f4680603": 42659840
+        },
+        "single_rg_allocated_bytes": 42659840,
+        "cache_hit": false,
+        "wait_ms": 32573.0,
+        "test_ms": 56.6,
+        "rc": 0,
+        "extra_rcs": [],
+        "neg_delete_target": null,
+        "neg_rc": null,
+        "neg_control_ok": true,
+        "stderr_tail": ""
+      },
+      {
+        "profile_id": "fmtlib/fmt@1408f182",
+        "node_ids": [
+          "dep_93053dd62a92ae8f1f48d4a0"
+        ],
+        "node_allocated_bytes": {
+          "dep_93053dd62a92ae8f1f48d4a0": 42729472
+        },
+        "single_rg_allocated_bytes": 42729472,
+        "cache_hit": false,
+        "wait_ms": 32349.4,
+        "test_ms": 57.7,
+        "rc": 0,
+        "extra_rcs": [],
+        "neg_delete_target": null,
+        "neg_rc": null,
+        "neg_control_ok": true,
+        "stderr_tail": ""
+      }
+    ],
+    "b7_per_commit": [
+      {
+        "profile_id": "facebook/zstd@54e9412d",
+        "b7_allocated_bytes": 14684160,
+        "wait_ms": 1416.8,
+        "test_ms": 15.3,
+        "rc": 0,
+        "stderr_tail": ""
+      },
+      {
+        "profile_id": "facebook/zstd@eb3a7a38",
+        "b7_allocated_bytes": 14700544,
+        "wait_ms": 1478.3,
+        "test_ms": 15.8,
+        "rc": 0,
+        "stderr_tail": ""
+      },
+      {
+        "profile_id": "facebook/zstd@517d8c98",
+        "b7_allocated_bytes": 14659584,
+        "wait_ms": 1425.4,
+        "test_ms": 16.0,
+        "rc": 0,
+        "stderr_tail": ""
+      },
+      {
+        "profile_id": "facebook/zstd@d0e15f8d",
+        "b7_allocated_bytes": 14663680,
+        "wait_ms": 10160.0,
+        "test_ms": 15.9,
+        "rc": 0,
+        "stderr_tail": ""
+      },
+      {
+        "profile_id": "fmtlib/fmt@649fe0fc",
+        "b7_allocated_bytes": 46796800,
+        "wait_ms": 841.8,
+        "test_ms": 58.7,
+        "rc": 0,
+        "stderr_tail": ""
+      },
+      {
+        "profile_id": "fmtlib/fmt@06f1c0d7",
+        "b7_allocated_bytes": 46878720,
+        "wait_ms": 25273.1,
+        "test_ms": 57.7,
+        "rc": 0,
+        "stderr_tail": ""
+      },
+      {
+        "profile_id": "fmtlib/fmt@ccea3380",
+        "b7_allocated_bytes": 45985792,
+        "wait_ms": 787.9,
+        "test_ms": 57.2,
+        "rc": 0,
+        "stderr_tail": ""
+      },
+      {
+        "profile_id": "fmtlib/fmt@1408f182",
+        "b7_allocated_bytes": 46055424,
+        "wait_ms": 911.2,
+        "test_ms": 57.2,
+        "rc": 0,
+        "stderr_tail": ""
+      }
+    ]
+  }
+}

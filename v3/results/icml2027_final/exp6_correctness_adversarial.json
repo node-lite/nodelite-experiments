@@ -1,0 +1,776 @@
+{
+  "generated_at": "2026-12-28T10:18:44Z",
+  "table_6a_tri_language": {
+    "js": {
+      "planned": 58,
+      "evaluated": 58,
+      "binary_n": 58,
+      "fp": 0,
+      "fn": 0,
+      "agree": 58,
+      "agree_pct": 100.0,
+      "natural_fallback_metrics": {
+        "incremental_builds": 3,
+        "fresh_fallbacks": 0,
+        "compacted_builds": 0
+      },
+      "pairs": [
+        {
+          "profile_id": "advplyr/audiobookshelf@9c890056",
+          "polarity": "pos",
+          "nl_rc": 0,
+          "ref_rc": 0,
+          "agree": true,
+          "nl_cache_hit": false
+        },
+        {
+          "profile_id": "advplyr/audiobookshelf@9c890056",
+          "polarity": "neg",
+          "nl_rc": 1,
+          "ref_rc": 1,
+          "agree": true
+        },
+        {
+          "profile_id": "advplyr/audiobookshelf@ac381854",
+          "polarity": "pos",
+          "nl_rc": 0,
+          "ref_rc": 0,
+          "agree": true,
+          "nl_cache_hit": false
+        },
+        {
+          "profile_id": "advplyr/audiobookshelf@ac381854",
+          "polarity": "neg",
+          "nl_rc": 1,
+          "ref_rc": 1,
+          "agree": true
+        },
+        {
+          "profile_id": "advplyr/audiobookshelf@ca785217",
+          "polarity": "pos",
+          "nl_rc": 0,
+          "ref_rc": 0,
+          "agree": true,
+          "nl_cache_hit": false
+        },
+        {
+          "profile_id": "advplyr/audiobookshelf@ca785217",
+          "polarity": "neg",
+          "nl_rc": 1,
+          "ref_rc": 1,
+          "agree": true
+        },
+        {
+          "profile_id": "advplyr/audiobookshelf@91c1f50a",
+          "polarity": "pos",
+          "nl_rc": 0,
+          "ref_rc": 0,
+          "agree": true,
+          "nl_cache_hit": false
+        },
+        {
+          "profile_id": "advplyr/audiobookshelf@91c1f50a",
+          "polarity": "neg",
+          "nl_rc": 1,
+          "ref_rc": 1,
+          "agree": true
+        },
+        {
+          "profile_id": "vuejs/core@0e8bbe87",
+          "polarity": "pos",
+          "nl_rc": 0,
+          "ref_rc": 0,
+          "agree": true,
+          "nl_cache_hit": false
+        },
+        {
+          "profile_id": "vuejs/core@0e8bbe87",
+          "polarity": "neg",
+          "nl_rc": 1,
+          "ref_rc": 1,
+          "agree": true
+        },
+        {
+          "profile_id": "vuejs/core@020851e5",
+          "polarity": "pos",
+          "nl_rc": 0,
+          "ref_rc": 0,
+          "agree": true,
+          "nl_cache_hit": false
+        },
+        {
+          "profile_id": "vuejs/core@020851e5",
+          "polarity": "neg",
+          "nl_rc": 1,
+          "ref_rc": 1,
+          "agree": true
+        },
+        {
+          "profile_id": "vuejs/core@6277cb99",
+          "polarity": "pos",
+          "nl_rc": 0,
+          "ref_rc": 0,
+          "agree": true,
+          "nl_cache_hit": false
+        },
+        {
+          "profile_id": "vuejs/core@6277cb99",
+          "polarity": "neg",
+          "nl_rc": 1,
+          "ref_rc": 1,
+          "agree": true
+        },
+        {
+          "profile_id": "vuejs/core@edf25726",
+          "polarity": "pos",
+          "nl_rc": 0,
+          "ref_rc": 0,
+          "agree": true,
+          "nl_cache_hit": false
+        },
+        {
+          "profile_id": "vuejs/core@edf25726",
+          "polarity": "neg",
+          "nl_rc": 1,
+          "ref_rc": 1,
+          "agree": true
+        },
+        {
+          "profile_id": "vuejs/core@a9893458",
+          "polarity": "pos",
+          "nl_rc": 0,
+          "ref_rc": 0,
+          "agree": true,
+          "nl_cache_hit": false
+        },
+        {
+          "profile_id": "vuejs/core@a9893458",
+          "polarity": "neg",
+          "nl_rc": 1,
+          "ref_rc": 1,
+          "agree": true
+        },
+        {
+          "profile_id": "vuejs/core@a93bcc4e",
+          "polarity": "pos",
+          "nl_rc": 0,
+          "ref_rc": 0,
+          "agree": true,
+          "nl_cache_hit": false
+        },
+        {
+          "profile_id": "vuejs/core@a93bcc4e",
+          "polarity": "neg",
+          "nl_rc": 1,
+          "ref_rc": 1,
+          "agree": true
+        },
+        {
+          "profile_id": "sveltejs/svelte@1f99935b",
+          "polarity": "pos",
+          "nl_rc": 0,
+          "ref_rc": 0,
+          "agree": true,
+          "nl_cache_hit": false
+        },
+        {
+          "profile_id": "sveltejs/svelte@1f99935b",
+          "polarity": "neg",
+          "nl_rc": 1,
+          "ref_rc": 1,
+          "agree": true
+        },
+        {
+          "profile_id": "sveltejs/svelte@e4b73043",
+          "polarity": "pos",
+          "nl_rc": 0,
+          "ref_rc": 0,
+          "agree": true,
+          "nl_cache_hit": false
+        },
+        {
+          "profile_id": "sveltejs/svelte@e4b73043",
+          "polarity": "neg",
+          "nl_rc": 1,
+          "ref_rc": 1,
+          "agree": true
+        },
+        {
+          "profile_id": "sveltejs/svelte@32808ac0",
+          "polarity": "pos",
+          "nl_rc": 0,
+          "ref_rc": 0,
+          "agree": true,
+          "nl_cache_hit": false
+        },
+        {
+          "profile_id": "sveltejs/svelte@32808ac0",
+          "polarity": "neg",
+          "nl_rc": 1,
+          "ref_rc": 1,
+          "agree": true
+        },
+        {
+          "profile_id": "sveltejs/svelte@4a0c90e8",
+          "polarity": "pos",
+          "nl_rc": 0,
+          "ref_rc": 0,
+          "agree": true,
+          "nl_cache_hit": false
+        },
+        {
+          "profile_id": "sveltejs/svelte@4a0c90e8",
+          "polarity": "neg",
+          "nl_rc": 1,
+          "ref_rc": 1,
+          "agree": true
+        },
+        {
+          "profile_id": "sveltejs/svelte@b0374f88",
+          "polarity": "pos",
+          "nl_rc": 0,
+          "ref_rc": 0,
+          "agree": true,
+          "nl_cache_hit": false
+        },
+        {
+          "profile_id": "sveltejs/svelte@b0374f88",
+          "polarity": "neg",
+          "nl_rc": 1,
+          "ref_rc": 1,
+          "agree": true
+        },
+        {
+          "profile_id": "prettier/prettier@b50dfd19",
+          "polarity": "pos",
+          "nl_rc": 0,
+          "ref_rc": 0,
+          "agree": true,
+          "nl_cache_hit": false
+        },
+        {
+          "profile_id": "prettier/prettier@b50dfd19",
+          "polarity": "neg",
+          "nl_rc": 1,
+          "ref_rc": 1,
+          "agree": true
+        },
+        {
+          "profile_id": "prettier/prettier@985b895c",
+          "polarity": "pos",
+          "nl_rc": 0,
+          "ref_rc": 0,
+          "agree": true,
+          "nl_cache_hit": true
+        },
+        {
+          "profile_id": "prettier/prettier@985b895c",
+          "polarity": "neg",
+          "nl_rc": 1,
+          "ref_rc": 1,
+          "agree": true
+        },
+        {
+          "profile_id": "prettier/prettier@20fad630",
+          "polarity": "pos",
+          "nl_rc": 0,
+          "ref_rc": 0,
+          "agree": true,
+          "nl_cache_hit": false
+        },
+        {
+          "profile_id": "prettier/prettier@20fad630",
+          "polarity": "neg",
+          "nl_rc": 1,
+          "ref_rc": 1,
+          "agree": true
+        },
+        {
+          "profile_id": "axios/axios@7fbfbbef",
+          "polarity": "pos",
+          "nl_rc": 0,
+          "ref_rc": 0,
+          "agree": true,
+          "nl_cache_hit": false
+        },
+        {
+          "profile_id": "axios/axios@7fbfbbef",
+          "polarity": "neg",
+          "nl_rc": 1,
+          "ref_rc": 1,
+          "agree": true
+        },
+        {
+          "profile_id": "axios/axios@0abc7056",
+          "polarity": "pos",
+          "nl_rc": 0,
+          "ref_rc": 0,
+          "agree": true,
+          "nl_cache_hit": false
+        },
+        {
+          "profile_id": "axios/axios@0abc7056",
+          "polarity": "neg",
+          "nl_rc": 1,
+          "ref_rc": 1,
+          "agree": true
+        },
+        {
+          "profile_id": "axios/axios@bc9af51b",
+          "polarity": "pos",
+          "nl_rc": 0,
+          "ref_rc": 0,
+          "agree": true,
+          "nl_cache_hit": false
+        },
+        {
+          "profile_id": "axios/axios@bc9af51b",
+          "polarity": "neg",
+          "nl_rc": 1,
+          "ref_rc": 1,
+          "agree": true
+        },
+        {
+          "profile_id": "iamkun/dayjs@566873ac",
+          "polarity": "pos",
+          "nl_rc": 0,
+          "ref_rc": 0,
+          "agree": true,
+          "nl_cache_hit": false
+        },
+        {
+          "profile_id": "iamkun/dayjs@566873ac",
+          "polarity": "neg",
+          "nl_rc": 1,
+          "ref_rc": 1,
+          "agree": true
+        },
+        {
+          "profile_id": "iamkun/dayjs@ffffacff",
+          "polarity": "pos",
+          "nl_rc": 0,
+          "ref_rc": 0,
+          "agree": true,
+          "nl_cache_hit": true
+        },
+        {
+          "profile_id": "iamkun/dayjs@ffffacff",
+          "polarity": "neg",
+          "nl_rc": 1,
+          "ref_rc": 1,
+          "agree": true
+        },
+        {
+          "profile_id": "iamkun/dayjs@de14682f",
+          "polarity": "pos",
+          "nl_rc": 0,
+          "ref_rc": 0,
+          "agree": true,
+          "nl_cache_hit": true
+        },
+        {
+          "profile_id": "iamkun/dayjs@de14682f",
+          "polarity": "neg",
+          "nl_rc": 1,
+          "ref_rc": 1,
+          "agree": true
+        },
+        {
+          "profile_id": "iamkun/dayjs@9ad2e47e",
+          "polarity": "pos",
+          "nl_rc": 0,
+          "ref_rc": 0,
+          "agree": true,
+          "nl_cache_hit": true
+        },
+        {
+          "profile_id": "iamkun/dayjs@9ad2e47e",
+          "polarity": "neg",
+          "nl_rc": 1,
+          "ref_rc": 1,
+          "agree": true
+        },
+        {
+          "profile_id": "anuraghazra/github-readme-stats@e1932fdf",
+          "polarity": "pos",
+          "nl_rc": 0,
+          "ref_rc": 0,
+          "agree": true,
+          "nl_cache_hit": false
+        },
+        {
+          "profile_id": "anuraghazra/github-readme-stats@e1932fdf",
+          "polarity": "neg",
+          "nl_rc": 1,
+          "ref_rc": 1,
+          "agree": true
+        },
+        {
+          "profile_id": "anuraghazra/github-readme-stats@99591915",
+          "polarity": "pos",
+          "nl_rc": 0,
+          "ref_rc": 0,
+          "agree": true,
+          "nl_cache_hit": true
+        },
+        {
+          "profile_id": "anuraghazra/github-readme-stats@99591915",
+          "polarity": "neg",
+          "nl_rc": 1,
+          "ref_rc": 1,
+          "agree": true
+        },
+        {
+          "profile_id": "anuraghazra/github-readme-stats@fef8bc3a",
+          "polarity": "pos",
+          "nl_rc": 0,
+          "ref_rc": 0,
+          "agree": true,
+          "nl_cache_hit": true
+        },
+        {
+          "profile_id": "anuraghazra/github-readme-stats@fef8bc3a",
+          "polarity": "neg",
+          "nl_rc": 1,
+          "ref_rc": 1,
+          "agree": true
+        },
+        {
+          "profile_id": "anuraghazra/github-readme-stats@4dbb9e93",
+          "polarity": "pos",
+          "nl_rc": 0,
+          "ref_rc": 0,
+          "agree": true,
+          "nl_cache_hit": true
+        },
+        {
+          "profile_id": "anuraghazra/github-readme-stats@4dbb9e93",
+          "polarity": "neg",
+          "nl_rc": 1,
+          "ref_rc": 1,
+          "agree": true
+        }
+      ]
+    },
+    "python": {
+      "planned": 16,
+      "evaluated": 16,
+      "binary_n": 16,
+      "fp": 0,
+      "fn": 0,
+      "agree": 16,
+      "agree_pct": 100.0,
+      "natural_fallback_metrics": {
+        "incremental_builds": 3,
+        "fresh_fallbacks": 0,
+        "compacted_builds": 0
+      },
+      "pairs": [
+        {
+          "profile_id": "astropy/astropy@a3f4ae6c",
+          "polarity": "pos",
+          "nl_rc": 0,
+          "ref_rc": 0,
+          "agree": true,
+          "nl_cache_hit": false
+        },
+        {
+          "profile_id": "astropy/astropy@a3f4ae6c",
+          "polarity": "neg",
+          "nl_rc": 1,
+          "ref_rc": 1,
+          "agree": true
+        },
+        {
+          "profile_id": "astropy/astropy@c0a24c1d",
+          "polarity": "pos",
+          "nl_rc": 0,
+          "ref_rc": 0,
+          "agree": true,
+          "nl_cache_hit": true
+        },
+        {
+          "profile_id": "astropy/astropy@c0a24c1d",
+          "polarity": "neg",
+          "nl_rc": 1,
+          "ref_rc": 1,
+          "agree": true
+        },
+        {
+          "profile_id": "astropy/astropy@80c3854a",
+          "polarity": "pos",
+          "nl_rc": 0,
+          "ref_rc": 0,
+          "agree": true,
+          "nl_cache_hit": false
+        },
+        {
+          "profile_id": "astropy/astropy@80c3854a",
+          "polarity": "neg",
+          "nl_rc": 1,
+          "ref_rc": 1,
+          "agree": true
+        },
+        {
+          "profile_id": "astropy/astropy@b16c7d12",
+          "polarity": "pos",
+          "nl_rc": 0,
+          "ref_rc": 0,
+          "agree": true,
+          "nl_cache_hit": false
+        },
+        {
+          "profile_id": "astropy/astropy@b16c7d12",
+          "polarity": "neg",
+          "nl_rc": 1,
+          "ref_rc": 1,
+          "agree": true
+        },
+        {
+          "profile_id": "django/django@e3a4cee0",
+          "polarity": "pos",
+          "nl_rc": 0,
+          "ref_rc": 0,
+          "agree": true,
+          "nl_cache_hit": false
+        },
+        {
+          "profile_id": "django/django@e3a4cee0",
+          "polarity": "neg",
+          "nl_rc": 1,
+          "ref_rc": 1,
+          "agree": true
+        },
+        {
+          "profile_id": "django/django@bd366ca2",
+          "polarity": "pos",
+          "nl_rc": 0,
+          "ref_rc": 0,
+          "agree": true,
+          "nl_cache_hit": true
+        },
+        {
+          "profile_id": "django/django@bd366ca2",
+          "polarity": "neg",
+          "nl_rc": 1,
+          "ref_rc": 1,
+          "agree": true
+        },
+        {
+          "profile_id": "django/django@02c356f2",
+          "polarity": "pos",
+          "nl_rc": 0,
+          "ref_rc": 0,
+          "agree": true,
+          "nl_cache_hit": false
+        },
+        {
+          "profile_id": "django/django@02c356f2",
+          "polarity": "neg",
+          "nl_rc": 1,
+          "ref_rc": 1,
+          "agree": true
+        },
+        {
+          "profile_id": "django/django@98f6ada0",
+          "polarity": "pos",
+          "nl_rc": 0,
+          "ref_rc": 0,
+          "agree": true,
+          "nl_cache_hit": true
+        },
+        {
+          "profile_id": "django/django@98f6ada0",
+          "polarity": "neg",
+          "nl_rc": 1,
+          "ref_rc": 1,
+          "agree": true
+        }
+      ]
+    },
+    "cpp": {
+      "planned": 16,
+      "evaluated": 16,
+      "binary_n": 16,
+      "fp": 0,
+      "fn": 0,
+      "agree": 16,
+      "agree_pct": 100.0,
+      "natural_fallback_metrics": {
+        "incremental_builds": 0,
+        "fresh_fallbacks": 0,
+        "compacted_builds": 3
+      },
+      "pairs": [
+        {
+          "profile_id": "facebook/zstd@54e9412d",
+          "polarity": "pos",
+          "nl_rc": 0,
+          "ref_rc": 0,
+          "agree": true,
+          "nl_cache_hit": false
+        },
+        {
+          "profile_id": "facebook/zstd@54e9412d",
+          "polarity": "neg",
+          "nl_rc": 1,
+          "ref_rc": 1,
+          "agree": true
+        },
+        {
+          "profile_id": "facebook/zstd@eb3a7a38",
+          "polarity": "pos",
+          "nl_rc": 0,
+          "ref_rc": 0,
+          "agree": true,
+          "nl_cache_hit": false
+        },
+        {
+          "profile_id": "facebook/zstd@eb3a7a38",
+          "polarity": "neg",
+          "nl_rc": 1,
+          "ref_rc": 1,
+          "agree": true
+        },
+        {
+          "profile_id": "facebook/zstd@517d8c98",
+          "polarity": "pos",
+          "nl_rc": 0,
+          "ref_rc": 0,
+          "agree": true,
+          "nl_cache_hit": false
+        },
+        {
+          "profile_id": "facebook/zstd@517d8c98",
+          "polarity": "neg",
+          "nl_rc": 1,
+          "ref_rc": 1,
+          "agree": true
+        },
+        {
+          "profile_id": "facebook/zstd@d0e15f8d",
+          "polarity": "pos",
+          "nl_rc": 0,
+          "ref_rc": 0,
+          "agree": true,
+          "nl_cache_hit": false
+        },
+        {
+          "profile_id": "facebook/zstd@d0e15f8d",
+          "polarity": "neg",
+          "nl_rc": 1,
+          "ref_rc": 1,
+          "agree": true
+        },
+        {
+          "profile_id": "fmtlib/fmt@649fe0fc",
+          "polarity": "pos",
+          "nl_rc": 0,
+          "ref_rc": 0,
+          "agree": true,
+          "nl_cache_hit": false
+        },
+        {
+          "profile_id": "fmtlib/fmt@649fe0fc",
+          "polarity": "neg",
+          "nl_rc": 1,
+          "ref_rc": 1,
+          "agree": true
+        },
+        {
+          "profile_id": "fmtlib/fmt@06f1c0d7",
+          "polarity": "pos",
+          "nl_rc": 0,
+          "ref_rc": 0,
+          "agree": true,
+          "nl_cache_hit": false
+        },
+        {
+          "profile_id": "fmtlib/fmt@06f1c0d7",
+          "polarity": "neg",
+          "nl_rc": 1,
+          "ref_rc": 1,
+          "agree": true
+        },
+        {
+          "profile_id": "fmtlib/fmt@ccea3380",
+          "polarity": "pos",
+          "nl_rc": 0,
+          "ref_rc": 0,
+          "agree": true,
+          "nl_cache_hit": false
+        },
+        {
+          "profile_id": "fmtlib/fmt@ccea3380",
+          "polarity": "neg",
+          "nl_rc": 1,
+          "ref_rc": 1,
+          "agree": true
+        },
+        {
+          "profile_id": "fmtlib/fmt@1408f182",
+          "polarity": "pos",
+          "nl_rc": 0,
+          "ref_rc": 0,
+          "agree": true,
+          "nl_cache_hit": false
+        },
+        {
+          "profile_id": "fmtlib/fmt@1408f182",
+          "polarity": "neg",
+          "nl_rc": 1,
+          "ref_rc": 1,
+          "agree": true
+        }
+      ]
+    }
+  },
+  "table_6b_adversarial": [
+    {
+      "item": "Adversarial 1 (.npmrc + README on real axios)",
+      "passed": true,
+      "n_base": "dep_fd2d23e08c284cc94e5780c9",
+      "n_npmrc": "dep_60d335a24f0d0567949cfc0f",
+      "n_readme": "dep_fd2d23e08c284cc94e5780c9"
+    },
+    {
+      "item": "Adversarial 3 (pnpm-workspace.yaml subpackage on real vuejs/core)",
+      "passed": true
+    },
+    {
+      "item": "Adversarial 6a (C/C++ public .h header + README on real zstd)",
+      "passed": true
+    },
+    {
+      "item": "Full 25-test suite (Linux root overlay_priv)",
+      "passed": true,
+      "rc": 0,
+      "tail": "\n.........................\n----------------------------------------------------------------------\nRan 25 tests in 8.564s\n\nOK\n"
+    },
+    {
+      "item": "GPT check_nodelite_rev3_inputs.py (3/3)",
+      "passed": true,
+      "rc": 0,
+      "tail": " \"hit\": true, \"value\": \"1\"}, \"warm_B\": {\"commit\": \"b\", \"dep\": \"dep_1142af3cc97bab9a14fecff8\", \"hit\": false, \"value\": \"2\"}, \"cold_B\": {\"commit\": \"b\", \"dep\": \"dep_1142af3cc97bab9a14fecff8\", \"hit\": false, \"value\": \"2\"}, \"exact_off_B\": {\"commit\": \"b\", \"dep\": \"dep_afd9d8674c13b8c9aefc7147\", \"hit\": false, \"value\": \"2\"}, \"correct\": true, \"same_input_hit\": true}\n{\"cases\": 3, \"incorrect\": 0, \"errors\": 0}\n\n"
+    },
+    {
+      "item": "GPT check_nodelite_rev2.py (7/7)",
+      "passed": true,
+      "rc": 0,
+      "tail": "744, \"DEP_ROOT\": 25169920}}\n{\"artifact_changed\": true, \"check\": \"pnpm_yaml\", \"dep_root_changed\": true, \"local_deps_hash_changed\": true, \"passed\": true, \"readme_keeps_dep_root\": true}\n{\"artifact_changed\": true, \"check\": \"package_json_workspaces_control\", \"dep_root_changed\": true, \"local_deps_hash_changed\": true, \"passed\": true, \"readme_keeps_dep_root\": true}\n{\"total\": 7, \"failed\": 0, \"passed\": 7}\n\n"
+    },
+    {
+      "item": "GPT check_nodelite_compaction.py (default)",
+      "passed": true,
+      "rc": 0,
+      "tail": ", \"passed\": true}\n{\"actual_depth\": 0, \"attempts\": [[\"a\", \"fresh\"], [\"b\", \"incremental\"]], \"case\": \"compaction\", \"compactions\": 1, \"cost_parent\": false, \"costdb_samples\": {\"delta_build\": 1, \"warm_cache_build\": 1}, \"expected_delta_build\": 1, \"expected_warm_cache_build\": 1, \"final_active_pins\": 0, \"final_reserved_bytes\": 0, \"fixture_ok\": true, \"passed\": true}\n{\"checks\": 3, \"passed\": 3, \"failed\": 0}\n\n"
+    },
+    {
+      "item": "GPT check_nodelite_compaction.py (--cost-parent)",
+      "passed": true,
+      "rc": 0,
+      "tail": "e, \"passed\": true}\n{\"actual_depth\": 0, \"attempts\": [[\"a\", \"fresh\"], [\"b\", \"incremental\"]], \"case\": \"compaction\", \"compactions\": 1, \"cost_parent\": true, \"costdb_samples\": {\"delta_build\": 1, \"warm_cache_build\": 1}, \"expected_delta_build\": 1, \"expected_warm_cache_build\": 1, \"final_active_pins\": 0, \"final_reserved_bytes\": 0, \"fixture_ok\": true, \"passed\": true}\n{\"checks\": 3, \"passed\": 3, \"failed\": 0}\n\n"
+    }
+  ],
+  "all_6b_passed": true
+}

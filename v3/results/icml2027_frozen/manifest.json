@@ -1,0 +1,88 @@
+{
+  "generated_at": "2026-12-28T09:36:28Z",
+  "elapsed_s": 2167.79,
+  "frozen_dir": "/data/nodelite/icml2027_frozen",
+  "catalogs": {
+    "js": "/data/nodelite/icml2027_frozen/wmulti_js_build_29.json",
+    "microbench_depth": "/data/nodelite/icml2027_frozen/microbench_depth_catalog.json",
+    "python": "/data/nodelite/icml2027_frozen/wmulti_python_8.json",
+    "cpp": "/data/nodelite/icml2027_frozen/wmulti_cpp_8.json"
+  },
+  "streams": {
+    "js": [
+      "/data/nodelite/icml2027_frozen/streams/js_seed_2027.json",
+      "/data/nodelite/icml2027_frozen/streams/js_seed_2028.json",
+      "/data/nodelite/icml2027_frozen/streams/js_seed_2029.json",
+      "/data/nodelite/icml2027_frozen/streams/js_seed_2030.json"
+    ],
+    "python": [
+      "/data/nodelite/icml2027_frozen/streams/python_seed_2027.json",
+      "/data/nodelite/icml2027_frozen/streams/python_seed_2028.json",
+      "/data/nodelite/icml2027_frozen/streams/python_seed_2029.json",
+      "/data/nodelite/icml2027_frozen/streams/python_seed_2030.json"
+    ],
+    "cpp": [
+      "/data/nodelite/icml2027_frozen/streams/cpp_seed_2027.json",
+      "/data/nodelite/icml2027_frozen/streams/cpp_seed_2028.json",
+      "/data/nodelite/icml2027_frozen/streams/cpp_seed_2029.json",
+      "/data/nodelite/icml2027_frozen/streams/cpp_seed_2030.json"
+    ]
+  },
+  "budgets_by_ecosystem": {
+    "js": {
+      "rg_ws_bytes": 5329133568,
+      "b7_ws_bytes": 10010390528,
+      "max_single_b7_bytes": 545947648,
+      "max_single_rg_bytes": 509345792,
+      "B_tight": 2398110105,
+      "B_conc": 3410645483,
+      "B_med": 4529763532,
+      "strictly_monotonic": true,
+      "single_rg_feasible_at_tight": true,
+      "single_b7_feasible_at_tight": true,
+      "conflict_note": "",
+      "rg_no_abs_ws_bytes": 3802480640,
+      "B_med_no_abs_bytes": 3232108544
+    },
+    "python": {
+      "rg_ws_bytes": 194187264,
+      "b7_ws_bytes": 1008406528,
+      "max_single_b7_bytes": 175624192,
+      "max_single_rg_bytes": 118767616,
+      "B_tight": 324904755,
+      "B_conc": 438621419,
+      "B_med": 324904755,
+      "strictly_monotonic": false,
+      "single_rg_feasible_at_tight": true,
+      "single_b7_feasible_at_tight": true,
+      "conflict_note": "Candidate formula produced non-monotonic tiers: B_tight=324904755, B_conc=438621419, B_med=165059174; keeping raw candidate values and computing feasible fallback.",
+      "B_med_raw_candidate": 165059174,
+      "fallback_rule": "Pre-registered Dev fallback for small 8-commit Python catalog where RG working set (194.2 MB) is 5.2x smaller than B7 working set (1008.4 MB) and 0.85*rg_ws < max_single_b7 (175.6 MB): set B_med = 1.85 * max_single_b7 = 324,904,755 B (32.2% of B7 working set) so B7+P2 remains feasible."
+    },
+    "cpp": {
+      "rg_ws_bytes": 198447104,
+      "b7_ws_bytes": 244424704,
+      "max_single_b7_bytes": 46878720,
+      "max_single_rg_bytes": 43003904,
+      "B_tight": 89301196,
+      "B_conc": 127006146,
+      "B_med": 158876057,
+      "strictly_monotonic": true,
+      "single_rg_feasible_at_tight": true,
+      "single_b7_feasible_at_tight": true,
+      "conflict_note": ""
+    }
+  },
+  "tarball_unpack_concurrency": 8,
+  "ccache_max_size": "2G",
+  "seeds": {
+    "dev": 2027,
+    "frozen_test": [
+      2028,
+      2029,
+      2030
+    ]
+  },
+  "docker_base_image": "nodelite-icml-base:v1",
+  "docker_base_digest": "sha256:7f672b8e80bf25be9ba7f8c6ed97be06b4c37cecf219c6ed0bf77ff62c97acd8"
+}

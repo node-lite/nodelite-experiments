@@ -28,6 +28,7 @@ import argparse
 import concurrent.futures
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -72,9 +73,9 @@ def _build_env_path(profile: dict[str, Any]) -> dict[str, str]:
         node_bins = sorted(Path("/data/nodelite/toolchain/node").glob("node-v*/bin"))
     extra = [
         "/data/nodelite/venv/bin",
-        "/data/nodelite/toolchain/pm/pnpm-9/bin",
-        "/data/nodelite/toolchain/pm/yarn-classic/bin",
-        "/data/nodelite/toolchain/pm/npm-10/bin",
+        "/data/nodelite/toolchain/pm/pnpm-9/node_modules/.bin",
+        "/data/nodelite/toolchain/pm/yarn-classic/node_modules/.bin",
+        "/data/nodelite/toolchain/pm/npm-10/node_modules/.bin",
         "/data/nodelite/toolchain/pm/bun/bin",
         "/root/.local/bin",
     ]
@@ -118,11 +119,9 @@ def run_nodelite_variant(
     shutil.rmtree(run_root, ignore_errors=True)
     run_root.mkdir(parents=True, exist_ok=True)
     priv_pm = _copy_private_pm_cache(pm_cache_snapshot, run_root / "pm_cache")
+    cc_priv = priv_pm / "ccache"
     if ccache_dir is not None:
-        cc_priv = run_root / "ccache_priv"
         cc_priv.mkdir(parents=True, exist_ok=True)
-        os.environ["CCACHE_DIR"] = str(cc_priv)
-        os.environ["CCACHE_MAXSIZE"] = "2G"
 
     cfg = NodeLiteConfig.preset(
         preset_name,
@@ -189,7 +188,11 @@ def run_nodelite_variant(
             if first_exec_start_ts[0] > 0
             else res["ttfe_s"]
         )
-        ccache_peak_b = measure_dir_usage(run_root / "ccache_priv").allocated_bytes if ccache_dir is not None else 0
+        ccache_peak_b = measure_dir_usage(cc_priv).allocated_bytes if ccache_dir is not None else 0
+        ccache_stats = ""
+        if ccache_dir is not None and shutil.which("ccache") is not None:
+            r_cc = subprocess.run(["ccache", "-s"], env={**os.environ, "CCACHE_DIR": str(cc_priv)}, capture_output=True, text=True)
+            ccache_stats = r_cc.stdout.strip()[-600:]
 
         return {
             "run_id": run_id,
@@ -223,6 +226,7 @@ def run_nodelite_variant(
             "peak_store_plus_staging_bytes": host_tel["peak_store_plus_staging_bytes"],
             "peak_scratch_bytes": host_tel["peak_scratch_bytes"],
             "ccache_peak_bytes": ccache_peak_b,
+            "ccache_stats": ccache_stats,
             "budget_respected": budget_ok,
             "ledger_lock_wait_s": round(engine.p2.ledger.lock_wait_s, 6),
             "costdb_sim_calls": engine.costdb.sim_calls,
@@ -326,14 +330,37 @@ def run_tarball_js_lru(
         env["npm_config_cache"] = str(priv_pm / "npm")
         env["PNPM_STORE_DIR"] = str(priv_pm / "pnpm")
         env["YARN_CACHE_FOLDER"] = str(priv_pm / "yarn")
+        env["UV_PYTHON_INSTALL_DIR"] = "/data/nodelite/toolchain/python"
+        env["UV_CACHE_DIR"] = str(priv_pm / "uv")
+        env["PIP_CACHE_DIR"] = str(priv_pm / "pip")
+        cc_dir = priv_pm / "ccache"
+        cc_dir.mkdir(parents=True, exist_ok=True)
+        if p.get("language") in ("python", "c", "cpp") and shutil.which("ccache") is not None:
+            env.update({"CC": "ccache gcc", "CXX": "ccache g++", "CCACHE_DIR": str(cc_dir), "CCACHE_MAXSIZE": "2G", "CCACHE_BASEDIR": str(stage), "CCACHE_NOHASHDIR": "1"})
+        py_ver = str(p.get("python_version") or "3.10")
+        is_py = p.get("language") == "python"
         try:
             for r in p.get("roots", []):
                 dr = r.get("dependency_root", ".")
                 cwd = stage if dr == "." else stage / dr
-                for cmd in list(r.get("install_commands", [])) + list(r.get("build_commands", [])):
-                    proc = subprocess.run(["sh", "-c", cmd], cwd=str(cwd), env=env, capture_output=True, text=True, timeout=600)
+                cmds = list(r.get("install_commands", [])) + list(r.get("build_commands", []))
+                if is_py:
+                    cmds = [f"uv venv .venv --python {py_ver}"] + cmds
+                for cmd in cmds:
+                    run_cwd = stage if cmd.lstrip().startswith("cd ") else cwd
+                    proc = subprocess.run(["sh", "-c", cmd], cwd=str(run_cwd), env=env, capture_output=True, text=True, timeout=600)
                     if proc.returncode != 0:
-                        raise RuntimeError(f"Tarball-JS build failed ({p['profile_id']}): {proc.stderr[-400:]}")
+                        raise RuntimeError(f"Tarball build failed ({p['profile_id']}): {proc.stderr[-400:]}")
+                if is_py and (cwd / ".venv/bin").is_dir():
+                    for f in (cwd / ".venv/bin").iterdir():
+                        if f.is_file() and not f.is_symlink():
+                            try:
+                                raw = f.read_bytes()
+                                if raw.startswith(b"#!") and b"python" in raw.splitlines()[0]:
+                                    rest = raw.split(b"\n", 1)[1] if b"\n" in raw else b""
+                                    f.write_bytes(b"#!/usr/bin/env python3\n" + rest)
+                            except OSError:
+                                pass
             tar_out = run_root / "layers" / f"{p['safe_profile_id']}_{uuid.uuid4().hex[:6]}.tar"
             subprocess.run(["tar", "-cf", str(tar_out), "-C", str(stage), "."], check=True, capture_output=True)
             alloc = measure_dir_usage(tar_out).allocated_bytes
@@ -385,6 +412,10 @@ def run_tarball_js_lru(
         et0 = time.perf_counter()
         env = _build_env_path(p)
         env["HOME"] = str(rdir)
+        if p.get("language") == "python":
+            env["VIRTUAL_ENV"] = str(ws / ".venv")
+            env["PYTHONPATH"] = "."
+            env["PATH"] = f"{ws / '.venv/bin'}:" + env["PATH"]
         proc = subprocess.run(["sh", "-c", p["test_cmd"]], cwd=str(ws), env=env, capture_output=True, text=True, timeout=300)
         exec_ms = (time.perf_counter() - et0) * 1000.0
 
@@ -469,7 +500,7 @@ def run_docker_lru(
     prof_by_id: dict[str, dict[str, Any]],
     pm_cache_snapshot: Optional[Path],
     fg_concurrency: int = 1,
-    base_image: str = "ubuntu:22.04",
+    base_image: str = "nodelite-icml-base:v1",
     use_ccache: bool = False,
 ) -> dict[str, Any]:
     """Per-commit Docker container baseline strictly bounded by LRU <= budget_bytes."""
@@ -506,7 +537,9 @@ def run_docker_lru(
     rec_lock = threading.Lock()
 
     def _build_commit_image(p: dict[str, Any]) -> tuple[str, int]:
-        tag = f"nlv3-dk-{run_id.lower()[:18]}-{p['safe_profile_id'].lower()[:24]}-{uuid.uuid4().hex[:6]}".replace("_", "-")
+        clean_rid = re.sub(r"[^a-z0-9]+", "-", run_id.lower()).strip("-")[:18]
+        clean_pid = re.sub(r"[^a-z0-9]+", "-", p["safe_profile_id"].lower()).strip("-")[:24]
+        tag = f"nlv3-dk-{clean_rid}-{clean_pid}-{uuid.uuid4().hex[:6]}"
         cname = f"bld-{uuid.uuid4().hex[:10]}"
         env_p = _build_env_path(p)["PATH"]
         vols = [
@@ -514,15 +547,27 @@ def run_docker_lru(
             "-v", "/data/nodelite/venv:/data/nodelite/venv:ro",
             "-v", f"{priv_pm}:/pm_cache",
         ]
-        if use_ccache:
+        is_py = p.get("language") == "python"
+        want_ccache = use_ccache or is_py
+        if want_ccache:
+            cc_priv.mkdir(parents=True, exist_ok=True)
             vols.extend(["-v", f"{cc_priv}:/ccache"])
         setup_cmds = []
+        py_ver = str(p.get("python_version") or "3.10")
         for r in p.get("roots", []):
             dr = r.get("dependency_root", ".")
             sub = "/workspace" if dr == "." else f"/workspace/{dr}"
+            if is_py:
+                setup_cmds.append(f"(cd {sub} && uv venv .venv --python {py_ver})")
             for cmd in list(r.get("install_commands", [])) + list(r.get("build_commands", [])):
-                setup_cmds.append(f"(cd {sub} && {cmd})")
+                c_sub = "/workspace" if cmd.lstrip().startswith("cd ") else sub
+                setup_cmds.append(f"(cd {c_sub} && {cmd})")
         full_setup = " && ".join(setup_cmds) or "true"
+        cc_envs = (
+            ["-e", "CC=ccache gcc", "-e", "CXX=ccache g++", "-e", "CCACHE_DIR=/ccache", "-e", "CCACHE_MAXSIZE=2G", "-e", "CCACHE_BASEDIR=/workspace", "-e", "CCACHE_NOHASHDIR=1"]
+            if want_ccache
+            else []
+        )
         try:
             subprocess.run(
                 [
@@ -531,10 +576,11 @@ def run_docker_lru(
                     "-e", "npm_config_cache=/pm_cache/npm",
                     "-e", "PNPM_STORE_DIR=/pm_cache/pnpm",
                     "-e", "YARN_CACHE_FOLDER=/pm_cache/yarn",
+                    "-e", "UV_PYTHON_INSTALL_DIR=/data/nodelite/toolchain/python",
                     "-e", "UV_CACHE_DIR=/pm_cache/uv",
-                    "-e", "CCACHE_DIR=/ccache",
-                    "-e", "CCACHE_MAXSIZE=2G",
+                    "-e", "PIP_CACHE_DIR=/pm_cache/pip",
                     "-e", "TZ=UTC", "-e", "LC_ALL=C.UTF-8", "-e", "CI=1", "-e", "NO_COLOR=1",
+                    *cc_envs,
                     *vols,
                     base_image, "sh", "-c", full_setup,
                 ],
@@ -589,6 +635,7 @@ def run_docker_lru(
                 "-v", "/data/nodelite/toolchain:/data/nodelite/toolchain:ro",
                 "-v", "/data/nodelite/venv:/data/nodelite/venv:ro",
                 "-e", f"PATH={env_p}",
+                "-e", "PYTHONPATH=.",
                 "-e", "TZ=UTC", "-e", "LC_ALL=C.UTF-8", "-e", "CI=1", "-e", "NO_COLOR=1",
                 img_tag, "sleep", "600",
             ],
@@ -863,8 +910,8 @@ def main() -> None:
             cat_by_eco[eco] = {p["profile_id"]: p for p in profs}
 
     pm_snap_by_eco = {
-        "js": ROOT / "wmulti/pm_cache",
-        "python": ROOT / "wmulti_polyglot/pm_cache_py",
+        "js": FROZEN_DIR / "pm_cache_snapshot/js",
+        "python": FROZEN_DIR / "pm_cache_snapshot/py",
         "cpp": None,
     }
 

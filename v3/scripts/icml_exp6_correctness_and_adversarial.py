@@ -45,9 +45,9 @@ def run_tri_language_pos_neg_equivalence() -> dict[str, Any]:
     ample = 40 * 1024 * 1024 * 1024
 
     for eco, cat_file, pm_cache in (
-        ("js", FROZEN_DIR / "wmulti_js_build_29.json", ROOT / "wmulti/pm_cache"),
-        ("python", FROZEN_DIR / "wmulti_python_8.json", ROOT / "wmulti_polyglot/pm_cache_py"),
-        ("cpp", FROZEN_DIR / "wmulti_cpp_8.json", FROZEN_DIR / "pm_cache_cpp"),
+        ("js", FROZEN_DIR / "wmulti_js_build_29.json", FROZEN_DIR / "pm_cache_snapshot/js"),
+        ("python", FROZEN_DIR / "wmulti_python_8.json", FROZEN_DIR / "pm_cache_snapshot/py"),
+        ("cpp", FROZEN_DIR / "wmulti_cpp_8.json", None),
     ):
         profs = json.loads(cat_file.read_text())["profiles"]
         base_dir = ROOT / "runs/icml2027_exec" / f"exp6a_{eco}"
@@ -62,7 +62,7 @@ def run_tri_language_pos_neg_equivalence() -> dict[str, Any]:
             backend_mode="overlay_priv",
             enable_p2=False,
             bg_workers=0,
-            pm_cache_root=pm_cache,
+            pm_cache_root=pm_cache if pm_cache is not None else (base_dir / "nl_pm"),
         )
         # Independent clean B7-OD engine (separate fresh install per commit, zero cross-commit reuse)
         cfg_ref = NodeLiteConfig.preset(
@@ -70,7 +70,7 @@ def run_tri_language_pos_neg_equivalence() -> dict[str, Any]:
             store_root=base_dir / "ref_store",
             cache_budget_bytes=ample,
             backend_mode="overlay_priv",
-            pm_cache_root=pm_cache,
+            pm_cache_root=pm_cache if pm_cache is not None else (base_dir / "ref_pm"),
         )
         eng_nl = NodeLiteEngine(cfg_nl)
         eng_ref = NodeLiteEngine(cfg_ref)
